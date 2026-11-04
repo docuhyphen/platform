@@ -21,12 +21,6 @@ const SessionsHeader = ({activeSessionsCount, endedSessionsCount, onSignOutAllDe
                 id={"device-sessions-summary"}
                 className={styles.summaryBlock}>
                 <Text
-                    id={"device-sessions-title"}
-                    size={600}
-                    weight={"semibold"}>
-                    Device sessions
-                </Text>
-                <Text
                     id={"device-sessions-count"}
                     size={200}
                     className={styles.subtleText}>
@@ -37,7 +31,7 @@ const SessionsHeader = ({activeSessionsCount, endedSessionsCount, onSignOutAllDe
 
             <Button
                 id={"button-sign-out-all-devices"}
-                appearance={"secondary"}
+                appearance={"subtle"}
                 shape="circular"
                 icon={<SignOutButtonIcon/>}
                 onClick={onSignOutAllDevices}
