@@ -1,5 +1,7 @@
 package com.docuhyphen.app.api.service.informationrequest.parent
 
+import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.Exchange
 import com.docuhyphen.app.api.model.entity.ExchangeStatus
 import com.docuhyphen.app.api.model.entity.InformationRequest
@@ -8,9 +10,8 @@ import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.model.informationrequest.lifecycle.InformationRequestMutation
 import com.docuhyphen.app.api.model.informationrequest.lifecycle.InformationRequestState
 import com.docuhyphen.app.api.repository.informationrequest.InformationRequestRepository
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog
+import com.docuhyphen.app.api.service.informationrequest.InformationRequestMutationGate
 import com.docuhyphen.app.api.service.informationrequest.lifecycle.InformationRequestTransitionHistoryService
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
@@ -90,6 +91,48 @@ class InformationRequestExchangeCompletionServiceTest {
         assertEquals(InformationRequestErrorCatalog.REMAINING_REQUESTS_NOT_CANCELLABLE, refusal.reasonCode)
         assertEquals(setOf(covered.id, later.id), refusal.requestIds.toSet())
         verify(history, never()).record(any())
+    }
+
+    @Test
+    fun `an Exchange whose owner has Information Requests turned off ends by cancelling every open request without asking`() {
+        val requests = mock<InformationRequestRepository>()
+        val history = mock<InformationRequestTransitionHistoryService>()
+        val gate = mock<InformationRequestMutationGate>()
+        val exchange = Exchange().apply { status = ExchangeStatus.ACCEPTED_STARTED }
+        val gating = remaining(exchange, Instant.parse("2026-10-29T08:00:00Z")).apply { gatesExchangeClosure = true }
+        val other = remaining(exchange, Instant.parse("2026-10-29T08:00:00Z"))
+        val closed = remaining(exchange, Instant.parse("2026-10-29T08:00:00Z")).apply {
+            state = InformationRequestState.CLOSED
+        }
+        whenever(requests.findForExchange(exchange.id)).thenReturn(listOf(gating, other, closed))
+        listOf(gating, other, closed).forEach { whenever(requests.findRequestByIdForUpdate(it.id)).thenReturn(it) }
+        whenever(gate.featureTurnedOff(exchange)).thenReturn(true)
+        val access = RequestAccessContext(
+            PrincipalRef.user(UUID.randomUUID()),
+            AuthorizationContext(sessionRef = "ending-session")
+        )
+        val service = InformationRequestExchangeCompletionService(
+            requestRepository = requests,
+            transitionHistory = history,
+            clockStopper = mock(),
+            bootstrapLinks = mock(),
+            gate = gate,
+            clock = Clock.systemUTC(),
+        )
+
+        service.checkEnding(exchange, cancelRemaining = false, access = access)
+        service.prepareEnding(
+            exchange,
+            InformationRequestAuditActor.of(access),
+            cancelRemaining = false,
+            access = access
+        )
+
+        assertEquals(InformationRequestState.CANCELLED, gating.state)
+        assertEquals(InformationRequestState.CANCELLED, other.state)
+        assertEquals(InformationRequestState.CLOSED, closed.state)
+        verify(history, times(2)).record(any())
+        verify(gate, never()).permitsRequest(any(), any(), any())
     }
 
     private fun remaining(exchange: Exchange, created: Instant) = InformationRequest().apply {

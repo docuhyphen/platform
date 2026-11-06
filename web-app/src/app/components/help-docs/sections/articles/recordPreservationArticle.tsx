@@ -11,8 +11,9 @@ export const recordPreservationArticle = (
             read access, placing and releasing holds needs legal hold management, and publishing retention needs
             retention management. Organization Owners and Administrators hold all three. Changing holds or retention
             also needs audit governance in the organization&apos;s Business subscription, or Information Requests in
-            your plan for personal records. The page stays readable when the plan no longer includes Information
-            Requests, and it says why new requests cannot be created. Switching to another organization or to your
+            your plan for personal records. The page is opened from Information Request operations, which is offered
+            only while the plan includes Information Requests; opened directly, it stays readable and says why
+            new requests cannot be created. Switching to another organization or to your
             personal workspace shows only that workspace&apos;s holds, retention schedule, and disposals. When the
             holds,
             the retention schedule, or the disposals cannot be read, the page says why and offers <b id={"record-preservation-article-b-2"}>Try again</b>.

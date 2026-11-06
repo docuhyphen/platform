@@ -1,14 +1,13 @@
 package com.docuhyphen.app.api.service.informationrequest.capability
 
-import com.docuhyphen.app.api.model.entity.InformationRequestOwnerType
 import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.model.informationrequest.capability.InformationRequestCapabilities
+import com.docuhyphen.app.api.model.subscription.SubscriptionContext
 import com.docuhyphen.app.api.repository.informationrequest.InformationRequestRepository
 import com.docuhyphen.app.api.service.informationrequest.execution.InformationRequestExecutionStandingService
 import com.docuhyphen.app.api.service.informationrequest.party.InformationRequestCallerPartyResolver
 import com.docuhyphen.app.api.service.subscription.PlanFeature
 import com.docuhyphen.app.api.service.subscription.SubscriptionAccessService
-import com.docuhyphen.app.api.model.subscription.SubscriptionContext
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 
@@ -27,20 +26,24 @@ class InformationRequestCapabilityService @Inject constructor(
         val personal = standingService.ownerStanding(person)
         val scope = organization?.let(standingService::ownerStanding) ?: personal
         val creation = standingService.creationStanding(organization ?: person)
+        val organizationTurnedOff = organization != null && scope.featureTurnedOff
         return InformationRequestCapabilities(
             scope = scope,
             quotas = creation.quotas,
             newWorkUnavailableReason = creation.unavailableReason,
             typedAnswersAvailable = organization?.let(::organizationTypedAnswersAvailable) ?: true,
-            personalTemplatesAvailable = personal.newWorkAvailable || (organization != null && scope.newWorkAvailable),
-            assignedWork = callerParties.activePartiesActedFor(access.principal).any { party ->
-                requestRepository.findById(party.informationRequestId)?.state?.isTerminal == false
-            },
-            holdsRequests = organization
-                ?.let { requestRepository.existsForOwner(InformationRequestOwnerType.ORGANIZATION, it.ownerId) }
-                ?: requestRepository.existsForOwner(InformationRequestOwnerType.USER, access.principal.id),
+            personalTemplatesAvailable = !organizationTurnedOff &&
+                    (personal.newWorkAvailable || (organization != null && scope.newWorkAvailable)),
+            assignedWork = !organizationTurnedOff && holdsOpenWork(access),
         )
     }
+
+    private fun holdsOpenWork(access: RequestAccessContext): Boolean =
+        callerParties.activePartiesActedFor(access.principal).any { party ->
+            requestRepository.findById(party.informationRequestId)
+                ?.let { request -> !request.state.isTerminal && !standingService.ownerStanding(request).featureTurnedOff }
+                ?: false
+        }
 
     private fun organizationTypedAnswersAvailable(organization: SubscriptionContext): Boolean =
         !subscriptionAccessService.enforcementMode().refusesDeniedRequests ||

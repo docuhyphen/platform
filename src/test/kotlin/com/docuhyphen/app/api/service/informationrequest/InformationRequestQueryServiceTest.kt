@@ -1,20 +1,15 @@
 package com.docuhyphen.app.api.service.informationrequest
 
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.Decision
-import com.docuhyphen.app.api.model.auth.authz.OwnerContext
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
-import com.docuhyphen.app.api.model.auth.authz.ResourceAuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.ResourcePolicyOutcome
-import com.docuhyphen.app.api.model.auth.authz.ResourcePolicyRequest
-import com.docuhyphen.app.api.model.auth.authz.ResourceRef
+import com.docuhyphen.app.api.model.auth.authz.*
 import com.docuhyphen.app.api.model.entity.Exchange
 import com.docuhyphen.app.api.model.entity.InformationRequest
 import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.model.informationrequest.lifecycle.InformationRequestParentSnapshot
 import com.docuhyphen.app.api.model.informationrequest.lifecycle.InformationRequestState
 import com.docuhyphen.app.api.repository.informationrequest.InformationRequestRepository
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
+import com.docuhyphen.app.api.service.auth.authz.Capability
 import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestPolicyEvaluator
 import io.quarkus.security.ForbiddenException
@@ -59,7 +54,7 @@ class InformationRequestQueryServiceTest
                 ResourceRef.informationRequest(request.id), access.authorization
             )
         ).thenAnswer {
-            val outcome = InformationRequestPolicyEvaluator().evaluate(
+            val outcome = InformationRequestPolicyEvaluator(mock()).evaluate(
                 ResourcePolicyRequest(
                     access.principal,
                     Action.INFORMATION_REQUEST_VIEW,
@@ -150,7 +145,7 @@ class InformationRequestQueryServiceTest
         vararg capabilities: Capability,
     ): Decision
     {
-        val outcome = InformationRequestPolicyEvaluator().evaluate(
+        val outcome = InformationRequestPolicyEvaluator(mock()).evaluate(
             ResourcePolicyRequest(
                 access.principal,
                 Action.INFORMATION_REQUEST_VIEW, ResourceRef.informationRequest(requestId),

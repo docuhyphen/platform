@@ -17,7 +17,8 @@ import com.docuhyphen.app.api.model.informationrequest.response.InformationReque
 import com.docuhyphen.app.api.model.informationrequest.response.InformationRequestProgressProjection
 import com.docuhyphen.app.api.model.informationrequest.review.InformationRequestReviewQueueEntry
 import com.docuhyphen.app.api.repository.informationrequest.clock.InformationRequestClockRepository
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
 import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestMutationGate
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestQueryService
@@ -241,10 +242,10 @@ class InformationRequestExchangeSummaryServiceTest
             )
         )
             .thenReturn(Decision.Allow())
-        val lapsedOwner = owner(InformationRequestStandingReason.FEATURE_NOT_INCLUDED)
+        val lapsedOwner = owner(InformationRequestStandingReason.TRIAL_ENDED)
         whenever(standingService.ownerStanding(exchange)).thenReturn(lapsedOwner)
         whenever(standingService.creationStanding(exchange))
-            .thenReturn(creation(lapsedOwner, InformationRequestStandingReason.FEATURE_NOT_INCLUDED))
+            .thenReturn(creation(lapsedOwner, InformationRequestStandingReason.TRIAL_ENDED))
         val lapsed = service.listForExchange(exchange.id, access)
         whenever(standingService.ownerStanding(exchange)).thenReturn(owner(null))
         whenever(standingService.creationStanding(exchange))
@@ -257,12 +258,29 @@ class InformationRequestExchangeSummaryServiceTest
         assertEquals(true, offered)
         assertEquals(false, denied)
         assertEquals(false, lapsed.canCreate)
-        assertEquals(InformationRequestStandingReason.FEATURE_NOT_INCLUDED, lapsed.creationUnavailableReason)
+        assertEquals(InformationRequestStandingReason.TRIAL_ENDED, lapsed.creationUnavailableReason)
         assertEquals(false, full.canCreate)
         assertEquals(InformationRequestStandingReason.OPEN_REQUEST_LIMIT_REACHED, full.creationUnavailableReason)
         assertEquals(false, ended.canCreate)
         assertEquals(null, ended.creationUnavailableReason)
         assertEquals(emptyList<Any>(), service.listForExchange(exchange.id, access).requests)
+    }
+
+    @Test
+    fun `an owner whose plan has Information Requests turned off offers nothing to create and gives no reason`() {
+        whenever(queryService.listForExchange(exchange.id, access)).thenReturn(emptyList())
+        whenever(titleReader.titlesOf(emptyList())).thenReturn(emptyMap())
+        val turnedOff = owner(InformationRequestStandingReason.FEATURE_NOT_INCLUDED)
+        whenever(standingService.ownerStanding(exchange)).thenReturn(turnedOff)
+        whenever(standingService.creationStanding(exchange))
+            .thenReturn(creation(turnedOff, InformationRequestStandingReason.FEATURE_NOT_INCLUDED))
+
+        val listing = service.listForExchange(exchange.id, access)
+
+        assertEquals(false, listing.canCreate)
+        assertEquals(null, listing.creationUnavailableReason)
+        assertEquals(null, listing.creationOwner)
+        assertEquals(emptyList<Any>(), listing.requests)
     }
 
     @Test
@@ -367,7 +385,7 @@ class InformationRequestExchangeSummaryServiceTest
         planCode = PlanCode.BUSINESS,
         status = SubscriptionStatus.ACTIVE,
         enforcementMode = SubscriptionEnforcementMode.ENFORCE,
-        featureIncluded = reason == null,
+        featureIncluded = reason != InformationRequestStandingReason.FEATURE_NOT_INCLUDED,
         operationallySuspended = false,
         newWorkUnavailableReason = reason,
     )

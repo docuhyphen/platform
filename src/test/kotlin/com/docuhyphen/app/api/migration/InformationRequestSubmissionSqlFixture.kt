@@ -108,6 +108,18 @@ internal class SubmissionTemplateSqlFixture(private val connection: Connection, 
                 "REG-${organizationId.toString().take(8)}",
                 now,
             )
+            execute(
+                connection,
+                """
+                INSERT INTO organization_subscription_policy
+                    (id, organization_id, tier_code, subscription_status, created_date, updated_date)
+                VALUES (?, ?, 'BUSINESS', 'ACTIVE', ?, ?)
+                """.trimIndent(),
+                UUID.randomUUID(),
+                organizationId,
+                now,
+                now,
+            )
         }
         execute(
             connection,

@@ -6,9 +6,10 @@ interface BlueprintEditorTabListProps
 {
     activeTab: BlueprintEditorTab;
     onTabSelect: (tab: BlueprintEditorTab) => void;
+    showInformationRequest: boolean;
 }
 
-const BlueprintEditorTabList = ({activeTab, onTabSelect}: BlueprintEditorTabListProps) =>
+const BlueprintEditorTabList = ({activeTab, onTabSelect, showInformationRequest}: BlueprintEditorTabListProps) =>
 {
     const styles = useBlueprintEditorTabListStyles();
 
@@ -31,10 +32,12 @@ const BlueprintEditorTabList = ({activeTab, onTabSelect}: BlueprintEditorTabList
                  value="fields">
                 Business Fields
             </Tab>
-            <Tab id={"blueprint-editor-information-request-tab"}
-                 value="informationRequest">
-                Information Request
-            </Tab>
+            {showInformationRequest && (
+                <Tab id={"blueprint-editor-information-request-tab"}
+                     value="informationRequest">
+                    Information Request
+                </Tab>
+            )}
             <Tab id={"blueprint-editor-permissions-tab"}
                  value="permissions">
                 Permissions

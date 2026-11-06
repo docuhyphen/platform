@@ -1,10 +1,6 @@
 package com.docuhyphen.app.api.service.informationrequest.party
 
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.Decision
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
-import com.docuhyphen.app.api.model.auth.authz.ResourceContextResolution
-import com.docuhyphen.app.api.model.auth.authz.ResourceRef
+import com.docuhyphen.app.api.model.auth.authz.*
 import com.docuhyphen.app.api.model.command.CommandPrecondition
 import com.docuhyphen.app.api.model.command.CommandReceiptRequest
 import com.docuhyphen.app.api.model.entity.*
@@ -279,7 +275,7 @@ internal class InformationRequestDelegatedAuthorityAuthorizationFixture {
         whenever(policyRegistry.policyFor(ResourceKind.INFORMATION_REQUEST_REQUIREMENT))
             .thenReturn(InformationRequestRequirementParentGrantInheritancePolicy())
         whenever(evaluatorRegistry.evaluatorFor(ResourceKind.INFORMATION_REQUEST_REQUIREMENT))
-            .thenReturn(InformationRequestRequirementPolicyEvaluator())
+            .thenReturn(InformationRequestRequirementPolicyEvaluator(mock()))
     }
 
     fun authorizeDelegateToRespond(): Decision = authorize(delegate, Action.INFORMATION_REQUEST_REQUIREMENT_RESPOND)

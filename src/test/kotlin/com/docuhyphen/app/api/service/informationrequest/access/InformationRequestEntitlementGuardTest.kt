@@ -1,6 +1,7 @@
 package com.docuhyphen.app.api.service.informationrequest.access
 
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
+import com.docuhyphen.app.api.model.auth.authz.OwnerContext
 import com.docuhyphen.app.api.model.entity.Exchange
 import com.docuhyphen.app.api.model.entity.InformationRequestOwnerType
 import com.docuhyphen.app.api.model.entity.OrganizationSubscriptionPolicy
@@ -8,8 +9,7 @@ import com.docuhyphen.app.api.model.entity.UserSubscriptionPolicy
 import com.docuhyphen.app.api.model.subscription.SubscriptionContext
 import com.docuhyphen.app.api.repository.informationrequest.InformationRequestRepository
 import com.docuhyphen.app.api.service.subscription.*
-import org.junit.jupiter.api.Assertions.assertDoesNotThrow
-import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.mockito.kotlin.mock
@@ -150,6 +150,67 @@ class InformationRequestEntitlementGuardTest
         val guard = guard()
 
         assertDoesNotThrow { guard.requireNotOperationallySuspended(personalExchange(appUserId)) }
+    }
+
+    @Test
+    fun `an organization whose override turns Information Requests off is refused everything`() {
+        givenOrganizationPlan(organizationId, commercialGrant = false)
+        whenever(policyService.featureOverrides(SubscriptionContext.forOrganization(organizationId)))
+            .thenReturn(mapOf(GATED_FEATURE to false))
+        val guard = guard()
+
+        assertTrue(guard.featureTurnedOff(organizationExchange(organizationId)))
+        assertTrue(guard.featureTurnedOff(OwnerContext.Organization(organizationId)))
+        assertEquals(
+            SubscriptionDenialReason.FEATURE_NOT_INCLUDED.name,
+            guard.featureRefusalFor(OwnerContext.Organization(organizationId))?.reasonCode,
+        )
+        val refusal = assertThrows<SubscriptionDenialException> {
+            guard.requireFeatureTurnedOn(organizationExchange(organizationId))
+        }
+        assertEquals(SubscriptionDenialReason.FEATURE_NOT_INCLUDED, refusal.denial.reason)
+    }
+
+    @Test
+    fun `an owner whose plan includes Information Requests keeps them turned on`() {
+        givenOrganizationPlan(organizationId, commercialGrant = false)
+        val guard = guard()
+
+        assertFalse(guard.featureTurnedOff(OwnerContext.Organization(organizationId)))
+        assertNull(guard.featureRefusalFor(OwnerContext.Organization(organizationId)))
+        assertDoesNotThrow { guard.requireFeatureTurnedOn(SubscriptionContext.forOrganization(organizationId)) }
+    }
+
+    @Test
+    fun `report only and disabled enforcement never turn Information Requests off`() {
+        givenOrganizationPlan(organizationId, commercialGrant = false)
+        whenever(policyService.featureOverrides(SubscriptionContext.forOrganization(organizationId)))
+            .thenReturn(mapOf(GATED_FEATURE to false))
+
+        listOf(SubscriptionEnforcementMode.REPORT_ONLY, SubscriptionEnforcementMode.OFF).forEach { mode ->
+            val guard = guard(mode)
+
+            assertFalse(guard.featureTurnedOff(OwnerContext.Organization(organizationId)))
+            assertNull(guard.featureRefusalFor(OwnerContext.Organization(organizationId)))
+            assertDoesNotThrow { guard.requireFeatureTurnedOn(organizationExchange(organizationId)) }
+        }
+    }
+
+    @Test
+    fun `a person on a plan without Information Requests is turned off while platform records never are`() {
+        whenever(policyService.findUserPolicy(appUserId)).thenReturn(
+            UserSubscriptionPolicy().apply {
+                this.appUserId = this@InformationRequestEntitlementGuardTest.appUserId
+                this.planCode = PlanCode.FREE.name
+                this.subscriptionStatus = SubscriptionStatus.ACTIVE.name
+            },
+        )
+        whenever(policyService.featureOverrides(SubscriptionContext.forUser(appUserId))).thenReturn(emptyMap())
+        val guard = guard()
+
+        assertTrue(guard.featureTurnedOff(OwnerContext.Personal(appUserId)))
+        assertFalse(guard.featureTurnedOff(OwnerContext.Platform))
+        assertNull(guard.featureRefusalFor(OwnerContext.Platform))
     }
 
     private fun guard(

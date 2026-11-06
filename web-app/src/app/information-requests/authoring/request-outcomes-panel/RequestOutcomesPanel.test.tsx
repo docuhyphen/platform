@@ -868,7 +868,7 @@ describe("RequestOutcomesPanel", () =>
             expect.objectContaining({subjectIdentityRefId: "subject-b"}), expect.any(String)));
     });
 
-    it("explains a refused promotion and a decision time that has not happened yet", {timeout: 15000}, async () =>
+    it("explains a refused promotion in its dialog and closes it on Cancel", async () =>
     {
         vi.mocked(outcomes.promoteInformationRequestAcceptedFact).mockRejectedValue({
             errorMessage: "Processing for this subject is restricted, so no fact is promoted",
@@ -881,11 +881,15 @@ describe("RequestOutcomesPanel", () =>
         fireEvent.change(within(dialog).getByLabelText(/Purpose/), {target: {value: "contact-details"}});
         fireEvent.change(within(dialog).getByLabelText(/Reuse policy basis/), {target: {value: "policy.contact"}});
         fireEvent.click(within(dialog).getByRole("button", {name: "Promote"}));
-        expect((await screen.findByRole("alert")).textContent).toContain("Processing for this subject is restricted, so no fact is promoted");
+        expect((await within(dialog).findByRole("alert")).textContent).toContain("Processing for this subject is restricted, so no fact is promoted");
         fireEvent.click(within(dialog).getByRole("button", {name: "Cancel"}));
         await waitFor(() => expect(screen.queryByRole("dialog", {name: "Promote Preferred contact time"})).toBeNull());
+    });
 
-        fireEvent.click(await screen.findByRole("button", {name: "Record decision"}, {timeout: 5000}));
+    it("explains that a decision cannot be recorded for a time that has not happened yet", async () => {
+        renderPanel();
+
+        fireEvent.click(await screen.findByRole("button", {name: "Record decision"}));
         const decisionDialog = await screen.findByRole("dialog", {name: "Record a business decision"});
         fireEvent.change(within(decisionDialog).getByLabelText(/Decided/), {target: {value: "2999-01-01T10:00"}});
         expect(within(decisionDialog).getByText("A decision cannot be recorded for a time that has not happened yet.")).toBeTruthy();

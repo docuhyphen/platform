@@ -20,7 +20,6 @@ data class InformationRequestCapabilitiesDto(
     val typedAnswersAvailable: Boolean,
     val personalTemplatesAvailable: Boolean,
     val assignedWork: Boolean,
-    val holdsRequests: Boolean,
     val quotas: InformationRequestPlanQuotasDto,
 )
 

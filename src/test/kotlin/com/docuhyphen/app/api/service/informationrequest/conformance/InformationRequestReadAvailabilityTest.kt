@@ -94,7 +94,7 @@ class InformationRequestReadAvailabilityTest
     }
 
     @Test
-    fun `issued work continues after the owner loses the feature, and its parties are not told why`()
+    fun `issued work stops for its parties while the owner has Information Requests turned off and resumes once they are back on`()
     {
         val request = support.fieldRequest()
         dataSource.connection.use { connection ->
@@ -111,7 +111,19 @@ class InformationRequestReadAvailabilityTest
             )
         }
 
-        answer(request, "continuing-answer")
+        assertThrows<ForbiddenException> { answer(request, "turned-off-answer") }
+        assertThrows<ForbiddenException> {
+            QuarkusTransaction.requiringNew().call { workspaces.load(request.requestId, support.contributor(request)) }
+        }
+
+        dataSource.connection.use { connection ->
+            execute(
+                connection,
+                "DELETE FROM subscription_feature_entitlement WHERE organization_id = ? AND feature_code = 'INFORMATION_REQUESTS'",
+                request.runtime.template.organizationId,
+            )
+        }
+        answer(request, "resumed-answer")
         val workspace = QuarkusTransaction.requiringNew().call { workspaces.load(request.requestId, support.contributor(request)) }
 
         assertEquals(InformationRequestExecutionStandingKind.ACTIVE, workspace.executionStanding.kind)

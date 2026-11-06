@@ -361,7 +361,7 @@ describe("InformationRequestTemplatesTab", () =>
         render(<InformationRequestTemplatesTab/>);
 
         expect(screen.queryByRole("status")).toBeNull();
-        expect(screen.queryByText(/does not include creating Information Requests/)).toBeNull();
+        expect(screen.queryByText(/does not include Information Requests/)).toBeNull();
         expect(templateApi.list).not.toHaveBeenCalled();
         expect(screen.queryByRole("button", {name: "New Template"})).toBeNull();
     });

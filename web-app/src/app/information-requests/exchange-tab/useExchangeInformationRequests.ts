@@ -20,7 +20,12 @@ interface KeyedListing
     listing: InformationRequestExchangeListingDto;
 }
 
-export const useExchangeInformationRequests = (exchangeId?: string, exchangeStatus?: ExchangeStatus): ExchangeInformationRequestsState => {
+export const useExchangeInformationRequests = (
+    selectedExchangeId?: string,
+    exchangeStatus?: ExchangeStatus,
+    enabled = true,
+): ExchangeInformationRequestsState => {
+    const exchangeId = enabled ? selectedExchangeId : undefined;
     const [keyed, setKeyed] = useState<KeyedListing | null>(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -34,6 +39,7 @@ export const useExchangeInformationRequests = (exchangeId?: string, exchangeStat
         {
             setKeyed(null);
             setError(null);
+            setLoading(false);
             return;
         }
         setLoading(true);
@@ -66,11 +72,11 @@ export const useExchangeInformationRequests = (exchangeId?: string, exchangeStat
 
     return {
         listing,
-        loading,
-        error,
-        visible: listing
+        loading: enabled && loading,
+        error: enabled ? error : null,
+        visible: enabled && (listing
             ? listing.requests.length > 0 || listing.canCreate || Boolean(listing.creationUnavailableReason)
-            : Boolean(error && !accessRefused),
+            : Boolean(error && !accessRefused)),
         reload,
     };
 };

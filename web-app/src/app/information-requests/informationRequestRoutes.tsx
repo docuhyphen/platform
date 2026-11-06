@@ -3,6 +3,8 @@ import ProtectedRoute from "../components/protected-routes/ProtectedRoutes.tsx";
 import RecordPreservation from "../record-preservation/record-preservation-page/RecordPreservation.tsx";
 import InformationRequestAssignedWork from "./assigned-work/assigned-work-page/InformationRequestAssignedWork.tsx";
 import InformationRequestAuthorWorkspace from "./authoring/author-workspace/InformationRequestAuthorWorkspace.tsx";
+import InformationRequestProtectedContent
+    from "./capabilities/protected-content/InformationRequestProtectedContent.tsx";
 import InformationRequestOperationsDetail from "./operations/operations-detail/InformationRequestOperationsDetail.tsx";
 import InformationRequestOperations from "./operations/operations-page/InformationRequestOperations.tsx";
 import InformationRequestRespondentWorkspace from "./respondent-workspace/InformationRequestRespondentWorkspace.tsx";
@@ -37,25 +39,38 @@ export const informationRequestRoutes = (
         <Route path="/information-request-reviews"
                element={
                    <ProtectedRoute path='/sign-in'
-                                   element={<InformationRequestReviewQueue/>}/>
+                                   element={
+                                       <InformationRequestProtectedContent requires={"workspaceEnabled"}
+                                                                           element={<InformationRequestReviewQueue/>}/>
+                                   }/>
                }/>
 
         <Route path="/information-request-assignments"
                element={
                    <ProtectedRoute path='/sign-in'
-                                   element={<InformationRequestAssignedWork/>}/>
+                                   element={
+                                       <InformationRequestProtectedContent requires={"workspaceEnabled"}
+                                                                           element={<InformationRequestAssignedWork/>}/>
+                                   }/>
                }/>
 
         <Route path="/information-request-operations"
                element={
                    <ProtectedRoute path='/sign-in'
-                                   element={<InformationRequestOperations/>}/>
+                                   element={
+                                       <InformationRequestProtectedContent requires={"ownerEnabled"}
+                                                                           element={<InformationRequestOperations/>}/>
+                                   }/>
                }/>
 
         <Route path="/information-request-operations/:requestId"
                element={
                    <ProtectedRoute path='/sign-in'
-                                   element={<InformationRequestOperationsDetail/>}/>
+                                   element={
+                                       <InformationRequestProtectedContent requires={"ownerEnabled"}
+                                                                           element={
+                                                                               <InformationRequestOperationsDetail/>}/>
+                                   }/>
                }/>
 
         <Route path="/record-preservation"

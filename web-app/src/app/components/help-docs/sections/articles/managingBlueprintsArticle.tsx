@@ -83,7 +83,9 @@ export const managingBlueprintsArticle = (
                 blueprint&apos;s own workspace, and the blueprint names the Template&apos;s current published Version.
                 To use a platform Template, copy it with <b id={"managing-blueprints-article-b-16"}>Copy as a new Template</b> in Settings, Content -
                 Information Requests, publish the copy, and choose it here. A platform blueprint cannot start an
-                Information Request, so its tab only says so. If the Templates cannot be read, the tab says so and
+                Information Request, so its tab only says so. The tab is hidden on organization and personal blueprints
+                while the workspace&apos;s plan does not include Information Requests, and a version already chosen
+                is kept. If the Templates cannot be read, the tab says so and
                 offers <b id={"managing-blueprints-article-b-17"}>Try again</b>.
             </li>
             <li id={"managing-blueprints-article-li-21"}>

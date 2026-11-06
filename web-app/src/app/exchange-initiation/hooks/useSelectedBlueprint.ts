@@ -13,7 +13,7 @@ interface Selection {
     startsRequest: boolean;
 }
 
-const useSelectedBlueprint = () => {
+const useSelectedBlueprint = (informationRequestsEnabled = true) => {
     const [selection, setSelection] = useState<Selection | null>(null);
 
     const selectBlueprint = (blueprint: BlueprintDefinitionSummaryDto) =>
@@ -32,7 +32,7 @@ const useSelectedBlueprint = () => {
         selectedBlueprint: selection?.blueprint ?? null,
         selectBlueprint,
         clearBlueprint,
-        startsInformationRequest: selection?.startsRequest === true,
+        startsInformationRequest: informationRequestsEnabled && selection?.startsRequest === true,
     };
 };
 

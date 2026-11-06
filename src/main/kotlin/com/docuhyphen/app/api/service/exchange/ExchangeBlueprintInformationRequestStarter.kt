@@ -1,5 +1,6 @@
 package com.docuhyphen.app.api.service.exchange
 
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.command.CommandPrecondition
 import com.docuhyphen.app.api.model.entity.InformationRequestShareRoleKey
 import com.docuhyphen.app.api.model.entity.InformationRequestTemplateScopeKind
@@ -7,10 +8,11 @@ import com.docuhyphen.app.api.model.exchange.ExchangeBlueprintInformationRequest
 import com.docuhyphen.app.api.model.informationrequest.creation.CreateInformationRequestFromBlueprintCommand
 import com.docuhyphen.app.api.model.informationrequest.party.AssignInformationRequestPartyCommand
 import com.docuhyphen.app.api.model.informationrequest.template.InformationRequestTemplateVersionReference
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
+import com.docuhyphen.app.api.model.subscription.SubscriptionContext
 import com.docuhyphen.app.api.service.blueprint.BlueprintDefinitionService
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestETag
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
+import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestEntitlementGuard
 import com.docuhyphen.app.api.service.informationrequest.creation.InformationRequestBlueprintInstantiationService
 import com.docuhyphen.app.api.service.informationrequest.party.InformationRequestPartyAssignmentService
 import com.docuhyphen.app.api.service.informationrequest.template.InformationRequestTemplateVersionUnavailableException
@@ -25,6 +27,7 @@ class ExchangeBlueprintInformationRequestStarter @Inject constructor(
     private val blueprintInstantiationService: InformationRequestBlueprintInstantiationService,
     private val partyAssignments: InformationRequestPartyAssignmentService,
     private val accessContextFactory: InformationRequestAccessContextFactory,
+    private val entitlementGuard: InformationRequestEntitlementGuard,
     private val entityManager: EntityManager,
 ) {
     fun prepare(
@@ -33,6 +36,9 @@ class ExchangeBlueprintInformationRequestStarter @Inject constructor(
         activeOrganizationId: UUID?,
     ): ExchangeBlueprintInformationRequestStart? {
         val blueprintId = blueprintDefinitionId ?: return null
+        val exchangeOwner = activeOrganizationId?.let(SubscriptionContext::forOrganization)
+            ?: SubscriptionContext.forUser(initiatorId)
+        if (entitlementGuard.featureTurnedOff(exchangeOwner)) return null
         val version = blueprintDefinitionService.resolveInformationRequestTemplateVersionForInstantiation(blueprintId)
             ?: return null
         if (!heldByExchangeOwner(version, initiatorId, activeOrganizationId)) {

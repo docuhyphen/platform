@@ -218,6 +218,30 @@ describe("useSettingsPlanAvailability", () =>
 
         expect(result.current.visibleTabs.has(tabIds.informationRequestTemplates)).toBe(true);
     });
+
+    it("hides Information Request settings in an organization whose plan has them turned off, whatever the person's own plan", () => {
+        subscriptionMock.current = subscription(
+            PlanCode.BUSINESS,
+            SubscriptionOwnerType.ORGANIZATION,
+            [PlanFeature.EXCHANGE_CREATE],
+        );
+        authMock.currentSession = {
+            activeOrganizationId: "org-1",
+            availableOrganizations: [],
+            capabilities: [],
+        } as unknown as CurrentSessionDto;
+        authMock.appUserPersonOrganization = {isActive: true};
+        informationRequestCapabilitiesMock.current = {
+            featureIncluded: false,
+            personalTemplatesAvailable: true,
+        } as InformationRequestCapabilitiesDto;
+
+        const {result} = renderHook(() => useSettingsPlanAvailability());
+
+        expect(result.current.canUseInformationRequests).toBe(false);
+        expect(result.current.visibleTabs.has(tabIds.informationRequestTemplates)).toBe(false);
+    });
+
     it("offers organization registration only to a person with no organization", () =>
     {
         subscriptionMock.current = subscription(PlanCode.FREE, SubscriptionOwnerType.USER, [PlanFeature.EXCHANGE_CREATE]);

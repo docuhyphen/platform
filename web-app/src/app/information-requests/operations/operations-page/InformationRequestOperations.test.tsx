@@ -19,10 +19,7 @@ import {
 } from "../../../models/models.tsx";
 import {useInformationRequestCapabilities} from "../../capabilities/useInformationRequestCapabilities.ts";
 import InformationRequestOperations from "./InformationRequestOperations.tsx";
-import {
-    capabilitiesWithoutTheFeature,
-    informationRequestCapabilities
-} from "../../shared/testing/capabilityFixtures.ts";
+import {informationRequestCapabilities} from "../../shared/testing/capabilityFixtures.ts";
 import {
     formatInformationRequestCount,
     formatInformationRequestTime
@@ -656,15 +653,18 @@ describe("InformationRequestOperations", () =>
         expect(duplicateIds(document.body)).toEqual([]);
     });
 
-    it("keeps the queue readable and says why new work is unavailable when the plan lacks the feature", async () =>
+    it("keeps the queue readable and says why new work is unavailable after the owner's trial ends", async () =>
     {
-        vi.mocked(useInformationRequestCapabilities).mockReturnValue(capabilitiesWithoutTheFeature({holdsRequests: true}));
+        vi.mocked(useInformationRequestCapabilities).mockReturnValue(informationRequestCapabilities({
+            newWorkAvailable: false,
+            newWorkUnavailableReason: InformationRequestStandingReason.TRIAL_ENDED,
+        }));
 
         renderOperations();
 
         expect(await screen.findByText("Periodic records request")).toBeTruthy();
         expect(document.getElementById("information-request-operations-scope-standing")?.textContent)
-            .toMatch(/Your plan does not include creating Information Requests/);
+            .toMatch(/The trial has ended\. Requests already issued continue/);
     });
 
     it("withholds the previous workspace's queue and reads the queue of the workspace switched to", async () => {

@@ -30,7 +30,9 @@ export const usingBlueprintsArticle = (
             Click <b id={"using-blueprints-article-b-7"}>Use Blueprint</b> on the card you want. The picker closes and
             the Exchange form is pre-filled with all the saved settings. A card marked
             <b id={"using-blueprints-article-b-8"}> Starts an Information Request</b> belongs to a blueprint that also creates
-            an Information Request when the Exchange starts.
+            an Information Request when the Exchange starts. While the workspace&apos;s plan does not include
+            Information
+            Requests, the mark is not shown, no request is created, and the Exchange needs its documents as usual.
         </p>
 
         <h3 id={"using-blueprints-what-gets-pre-filled-heading"}>What gets pre-filled</h3>

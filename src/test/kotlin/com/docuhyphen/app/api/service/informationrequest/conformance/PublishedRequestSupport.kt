@@ -2,6 +2,8 @@ package com.docuhyphen.app.api.service.informationrequest.conformance
 
 import com.docuhyphen.app.api.migration.execute
 import com.docuhyphen.app.api.migration.queryStrings
+import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.command.CommandPrecondition
 import com.docuhyphen.app.api.model.dto.InformationRequestTemplateConfigurationRequest
 import com.docuhyphen.app.api.model.entity.FieldValueType
@@ -15,8 +17,6 @@ import com.docuhyphen.app.api.repository.informationrequest.InformationRequestRe
 import com.docuhyphen.app.api.repository.informationrequest.template.InformationRequestTemplateDefinitionRepository
 import com.docuhyphen.app.api.repository.informationrequest.template.InformationRequestTemplateVersionCapabilityRepository
 import com.docuhyphen.app.api.repository.informationrequest.template.InformationRequestTemplateVersionRepository
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestETag
 import com.docuhyphen.app.api.service.informationrequest.capability.InformationRequestTemplateWalkingSkeletonStore
 import com.docuhyphen.app.api.service.informationrequest.capability.model.WalkingSkeletonField
@@ -53,6 +53,14 @@ internal class PublishedRequestSupport(
     ): PublishedRequest
     {
         val owner = store.insertOwner()
+        dataSource.connection.use { connection ->
+            execute(
+                connection,
+                "INSERT INTO user_subscription_policy (id, app_user_id, plan_code, subscription_status) VALUES (?, ?, 'PERSONAL', 'ACTIVE')",
+                UUID.randomUUID(),
+                owner,
+            )
+        }
         val fields = fieldKeys.associateWith { store.insertField(it, fieldTypes[it] ?: FieldValueType.SHORT_TEXT) }
         val schemaVersionId = store.insertSchemaVersion(owner, fields.values.toList())
         dataSource.connection.use { connection ->

@@ -20,7 +20,6 @@ export const informationRequestCapabilities = (
     typedAnswersAvailable: true,
     personalTemplatesAvailable: true,
     assignedWork: false,
-    holdsRequests: false,
     quotas: {openRequests: 0, committedEvidenceBytes: 0},
     ...overrides,
 });

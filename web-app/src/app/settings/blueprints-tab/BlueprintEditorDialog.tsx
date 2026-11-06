@@ -13,6 +13,9 @@ import BlueprintPermissionsTab from './blueprint-permissions-tab/BlueprintPermis
 import BlueprintEditorActions from './blueprint-editor-actions/BlueprintEditorActions.tsx';
 import {useBlueprintEditorForm} from './useBlueprintEditorForm.ts';
 import {libraryEntriesToDocuments} from './blueprintEditorRequests.ts';
+import {
+    useInformationRequestAvailability
+} from '../../information-requests/capabilities/useInformationRequestAvailability.ts';
 
 interface BlueprintEditorDialogProps
 {
@@ -37,6 +40,8 @@ const BlueprintEditorDialog: React.FC<BlueprintEditorDialogProps> = (
     const editorStyles = useBlueprintEditorStyles();
     const form = useBlueprintEditorForm({open, blueprint, scope, enforcedScope, onSaved});
     const {effectiveScope, activeTab, values, pickerOpen, setPickerOpen} = form;
+    const {ownerEnabled: informationRequestsEnabled} = useInformationRequestAvailability();
+    const showInformationRequest = effectiveScope === 'APP' || informationRequestsEnabled;
 
     return (
         <Dialog open={open}
@@ -62,7 +67,8 @@ const BlueprintEditorDialog: React.FC<BlueprintEditorDialogProps> = (
                     </DialogTitle>
                     <DialogContent id={"blueprint-editor-dialog-content"}>
                         <BlueprintEditorTabList activeTab={activeTab}
-                                                onTabSelect={form.setActiveTab}/>
+                                                onTabSelect={form.setActiveTab}
+                                                showInformationRequest={showInformationRequest}/>
 
                         {activeTab === 'details' && <BlueprintDetailsTab form={form}/>}
 
@@ -89,7 +95,7 @@ const BlueprintEditorDialog: React.FC<BlueprintEditorDialogProps> = (
                             />
                         )}
 
-                        {activeTab === 'informationRequest' && (
+                        {activeTab === 'informationRequest' && showInformationRequest && (
                             <BlueprintInformationRequestTab scope={effectiveScope}
                                                             templateVersionId={values.templateVersionId}
                                                             pinnedVersion={values.templateVersionId === blueprint?.informationRequestTemplateVersionId

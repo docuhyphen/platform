@@ -47,6 +47,24 @@ class InformationRequestContinuationGuardTest {
     }
 
     @Test
+    fun `a request holding a grant still needs the owner's plan to keep Information Requests turned on`() {
+        whenever(grants.findForRequest(request.id)).thenReturn(grant())
+
+        guard.requireContinuation(locked, InformationRequestContinuationAction.RESPOND)
+        guard.requireOwnerRecovery(locked, InformationRequestContinuationAction.CANCEL)
+
+        verify(entitlementGuard, times(2)).requireFeatureTurnedOn(exchange)
+    }
+
+    @Test
+    fun `an owner withdrawing a request without a grant needs Information Requests turned on`() {
+        guard.requireOwnerWithdrawal(locked)
+
+        verify(entitlementGuard).requireNotOperationallySuspended(exchange)
+        verify(entitlementGuard).requireFeatureTurnedOn(exchange)
+    }
+
+    @Test
     fun `a revoked grant refuses continuation with a stable reason`() {
         whenever(grants.findForRequest(request.id)).thenReturn(grant().apply {
             revokedAt = Timestamp.from(Instant.now())
@@ -132,6 +150,22 @@ class InformationRequestContinuationGuardTest {
             guard.scheduledContinuationOf(locked, InformationRequestContinuationAction.SEND_REMINDER),
         )
         assertEquals(InformationRequestScheduledContinuation.OPERATIONALLY_SUSPENDED, guard.scheduledStandingOf(locked))
+    }
+
+    @Test
+    fun `scheduled work waits while the owner's plan has Information Requests turned off whether or not the request holds a grant`() {
+        whenever(entitlementGuard.featureTurnedOff(exchange)).thenReturn(true)
+
+        assertEquals(
+            InformationRequestScheduledContinuation.FEATURE_NOT_INCLUDED,
+            guard.scheduledContinuationOf(locked, InformationRequestContinuationAction.SEND_REMINDER),
+        )
+        whenever(grants.findForRequest(request.id)).thenReturn(grant())
+        assertEquals(
+            InformationRequestScheduledContinuation.FEATURE_NOT_INCLUDED,
+            guard.scheduledContinuationOf(locked, InformationRequestContinuationAction.SEND_REMINDER),
+        )
+        assertEquals(InformationRequestScheduledContinuation.FEATURE_NOT_INCLUDED, guard.scheduledStandingOf(locked))
     }
 
     @Test

@@ -1,12 +1,6 @@
 package com.docuhyphen.app.api.service.informationrequest.record
 
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.OwnerContext
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
-import com.docuhyphen.app.api.model.auth.authz.ResourceAuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.ResourcePolicyOutcome
-import com.docuhyphen.app.api.model.auth.authz.ResourcePolicyRequest
-import com.docuhyphen.app.api.model.auth.authz.ResourceRef
+import com.docuhyphen.app.api.model.auth.authz.*
 import com.docuhyphen.app.api.model.entity.ExchangeStatus
 import com.docuhyphen.app.api.model.entity.InformationRequestResponseMode
 import com.docuhyphen.app.api.model.entity.InformationRequestShareRoleKey
@@ -15,7 +9,8 @@ import com.docuhyphen.app.api.model.informationrequest.access.InformationRequest
 import com.docuhyphen.app.api.model.informationrequest.access.InformationRequestRequirementPolicyFacts
 import com.docuhyphen.app.api.model.informationrequest.lifecycle.InformationRequestParentSnapshot
 import com.docuhyphen.app.api.model.informationrequest.lifecycle.InformationRequestState
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.Capability
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestRequirementPolicyEvaluator
 import com.docuhyphen.app.api.service.informationrequest.parent.InformationRequestParentPolicy
@@ -23,10 +18,11 @@ import com.docuhyphen.app.api.service.informationrequest.parent.InformationReque
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.mockito.kotlin.mock
 import java.util.*
 
 class InformationRequestRequirementExportAuthorizationTest {
-    private val evaluator = InformationRequestRequirementPolicyEvaluator()
+    private val evaluator = InformationRequestRequirementPolicyEvaluator(mock())
     private val requirementId = UUID.randomUUID()
     private val exporter = PrincipalRef.user(UUID.randomUUID())
 

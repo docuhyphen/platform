@@ -7,9 +7,11 @@ export const informationRequestOperationsArticle = (
 
         <h3 id={"information-request-operations-access-heading"}>Who sees it</h3>
         <p id={"information-request-operations-access-help"}>
-            Select <b id={"information-request-operations-article-b-1"}>Information Request operations</b> in the top menu. It appears when the active account&apos;s plan
-            includes Information Requests or the account still owns requests. When new requests cannot be created, the
-            page says why, and existing requests, their records, and their exports stay available. Your personal
+            Select <b id={"information-request-operations-article-b-1"}>Information Request operations</b> in the top
+            menu. It appears only when the active account&apos;s plan
+            includes Information Requests. When the plan lapses or its trial ends, the page says why new requests cannot
+            be
+            created, and existing requests, their records, and their exports stay available. Your personal
             requests are always visible to you. In an organization, Organization Owners and Administrators see the queue
             for all of the organization&apos;s requests; a member without operations access sees a notice instead. A
             request&apos;s clocks, notices, audit history, and records

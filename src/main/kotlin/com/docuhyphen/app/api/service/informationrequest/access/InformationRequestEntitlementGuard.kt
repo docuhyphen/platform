@@ -1,6 +1,8 @@
 package com.docuhyphen.app.api.service.informationrequest.access
 
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
+import com.docuhyphen.app.api.model.auth.authz.OwnerContext
+import com.docuhyphen.app.api.model.auth.authz.ResourcePolicyOutcome
 import com.docuhyphen.app.api.model.entity.Exchange
 import com.docuhyphen.app.api.model.entity.InformationRequestOwnerType
 import com.docuhyphen.app.api.model.subscription.SubscriptionContext
@@ -35,6 +37,34 @@ class InformationRequestEntitlementGuard @Inject constructor(
         val owner = owner(exchange)
         subscriptionAccessService.requireMutationAllowed(owner)
         subscriptionAccessService.requireFeature(owner, PlanFeature.INFORMATION_REQUESTS)
+    }
+
+    fun featureTurnedOff(owner: SubscriptionContext): Boolean =
+        subscriptionAccessService.enforcementMode().refusesDeniedRequests &&
+                !subscriptionAccessService.isFeatureAvailable(owner, PlanFeature.INFORMATION_REQUESTS)
+
+    fun featureTurnedOff(owner: OwnerContext): Boolean = when (owner) {
+        is OwnerContext.Organization -> featureTurnedOff(SubscriptionContext.forOrganization(owner.organizationId))
+        is OwnerContext.Personal -> featureTurnedOff(SubscriptionContext.forUser(owner.userId))
+        OwnerContext.Platform -> false
+    }
+
+    fun featureTurnedOff(exchange: Exchange): Boolean = featureTurnedOff(owner(exchange))
+
+    fun featureRefusalFor(owner: OwnerContext): ResourcePolicyOutcome.Deny? =
+        if (featureTurnedOff(owner))
+            ResourcePolicyOutcome.Deny(
+                SubscriptionDenialReason.FEATURE_NOT_INCLUDED.name,
+                "The owner's plan does not include Information Requests",
+            )
+        else null
+
+    fun requireFeatureTurnedOn(owner: SubscriptionContext) {
+        subscriptionAccessService.requireFeature(owner, PlanFeature.INFORMATION_REQUESTS)
+    }
+
+    fun requireFeatureTurnedOn(exchange: Exchange) {
+        requireFeatureTurnedOn(owner(exchange))
     }
 
     fun requireNotOperationallySuspended(exchange: Exchange)

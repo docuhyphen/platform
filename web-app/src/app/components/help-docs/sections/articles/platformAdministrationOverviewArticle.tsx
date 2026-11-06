@@ -123,8 +123,9 @@ export const platformAdministrationOverviewArticle = (
             Use the <b id={"platform-administration-overview-article-b-23"}>Platform Content</b> section to create and manage platform-scoped workflow templates,
             Blueprints, communications, and Document Library entries, fields, and schemas. Platform Information
             Request Templates are authored in Settings, <b id={"platform-administration-overview-article-b-24"}>Content - Information Requests</b>, on
-            the <b id={"platform-administration-overview-article-b-25"}>Platform</b> tab, which is shown only while your plan or your active organization
-            includes Information Requests; select such an organization first.
+            the <b id={"platform-administration-overview-article-b-25"}>Platform</b> tab, which is shown only while the
+            active workspace&apos;s plan
+            includes Information Requests; select such a workspace first.
             All editors are fixed to platform scope. Workflow management does not
             load organization workflows, users, groups, or communications.
             Blueprint management requests only APP Blueprints and platform documents

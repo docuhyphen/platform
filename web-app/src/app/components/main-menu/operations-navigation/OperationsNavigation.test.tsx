@@ -2,11 +2,10 @@
 import {cleanup, fireEvent, render, screen} from "@testing-library/react";
 import {MemoryRouter, useLocation} from "react-router-dom";
 import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
-import {useInformationRequestCapabilities} from "../../../information-requests/capabilities/useInformationRequestCapabilities.ts";
 import {
-    capabilitiesWithoutTheFeature,
-    informationRequestCapabilities,
-} from "../../../information-requests/shared/testing/capabilityFixtures.ts";
+    InformationRequestAvailability,
+    useInformationRequestAvailability,
+} from "../../../information-requests/capabilities/useInformationRequestAvailability.ts";
 import {Capability} from "../../../models/models.tsx";
 import OperationsNavigation from "./OperationsNavigation.tsx";
 
@@ -19,9 +18,16 @@ vi.mock("../../../../context/AuthContext.tsx", () => ({
         hasCapability: mockHasCapability,
     }),
 }));
-vi.mock("../../../information-requests/capabilities/useInformationRequestCapabilities.ts", () => ({
-    useInformationRequestCapabilities: vi.fn(),
+vi.mock("../../../information-requests/capabilities/useInformationRequestAvailability.ts", () => ({
+    useInformationRequestAvailability: vi.fn(),
 }));
+
+const availability = (overrides: Partial<InformationRequestAvailability> = {}): InformationRequestAvailability => ({
+    known: true,
+    ownerEnabled: true,
+    workspaceEnabled: true,
+    ...overrides,
+});
 
 const CurrentPath = () =>
 {
@@ -40,7 +46,7 @@ describe("OperationsNavigation", () =>
 {
     beforeEach(() =>
     {
-        vi.mocked(useInformationRequestCapabilities).mockReturnValue(informationRequestCapabilities());
+        vi.mocked(useInformationRequestAvailability).mockReturnValue(availability());
         mockHasCapability.mockReturnValue(false);
     });
 
@@ -73,24 +79,27 @@ describe("OperationsNavigation", () =>
         expect(screen.getByLabelText("Information Request operations")).toBeTruthy();
     });
 
-    it("stays available to an owner that still holds requests after losing the feature", () =>
+    it("stays hidden from every member of an organization whose plan has Information Requests turned off", () =>
     {
-        mockSession.mockReturnValue({activeOrganizationId: null});
-        vi.mocked(useInformationRequestCapabilities).mockReturnValue(capabilitiesWithoutTheFeature({holdsRequests: true}));
+        mockSession.mockReturnValue({activeOrganizationId: "organization-a"});
+        mockHasCapability.mockReturnValue(true);
+        vi.mocked(useInformationRequestAvailability)
+            .mockReturnValue(availability({ownerEnabled: false, workspaceEnabled: false}));
         renderNavigation();
 
-        expect(screen.getByLabelText("Information Request operations")).toBeTruthy();
+        expect(screen.queryByLabelText("Information Request operations")).toBeNull();
     });
 
-    it("stays hidden for an owner with neither the feature nor requests, or while unknown", () =>
+    it("stays hidden for a person whose plan has no Information Requests, or while the plan is unknown", () =>
     {
         mockSession.mockReturnValue({activeOrganizationId: null});
-        vi.mocked(useInformationRequestCapabilities).mockReturnValue(capabilitiesWithoutTheFeature());
+        vi.mocked(useInformationRequestAvailability).mockReturnValue(availability({ownerEnabled: false}));
         renderNavigation();
         expect(screen.queryByLabelText("Information Request operations")).toBeNull();
         cleanup();
 
-        vi.mocked(useInformationRequestCapabilities).mockReturnValue(null);
+        vi.mocked(useInformationRequestAvailability)
+            .mockReturnValue(availability({known: false, ownerEnabled: false}));
         renderNavigation();
         expect(screen.queryByLabelText("Information Request operations")).toBeNull();
     });

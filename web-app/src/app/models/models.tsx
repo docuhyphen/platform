@@ -4204,7 +4204,6 @@ export interface InformationRequestCapabilitiesDto
     typedAnswersAvailable: boolean;
     personalTemplatesAvailable: boolean;
     assignedWork: boolean;
-    holdsRequests: boolean;
     quotas: InformationRequestPlanQuotasDto;
 }
 

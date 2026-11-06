@@ -5,10 +5,16 @@ import {usePlanFeature} from '../../hooks/subscription/usePlanFeature.ts';
 import {useDelayedLoading} from '../../hooks/useDelayedLoading.ts';
 import {Capability, PlanFeature} from '../models/models.tsx';
 import {useExchangeInformationRequests} from '../information-requests/exchange-tab/useExchangeInformationRequests.ts';
+import {
+    useInformationRequestAvailability
+} from '../information-requests/capabilities/useInformationRequestAvailability.ts';
 import {ExchangePermissions, getPermissions} from './ExchangePermissions.ts';
 import {useExchangeWorkspaceState} from './useExchangeWorkspaceState.ts';
 import {useExchangeDialogsState} from './components/exchange-dialog-group/useExchangeDialogsState.ts';
-import {DispatchToast, useExchangeUnavailableNotice} from './components/exchange-unavailable-toast/useExchangeUnavailableNotice.ts';
+import {
+    DispatchToast,
+    useExchangeUnavailableNotice
+} from './components/exchange-unavailable-toast/useExchangeUnavailableNotice.ts';
 import {usePreviewerPageLink} from './usePreviewerPageLink.ts';
 import {useExchangeDetailsTabAvailability} from './useExchangeDetailsTabAvailability.ts';
 import {useExchangeSelectionNavigation} from './useExchangeSelectionNavigation.ts';
@@ -29,7 +35,12 @@ export const useExchangesWorkspace = (dispatchToast: DispatchToast) =>
     const canViewWorkflows = usePlanFeature(PlanFeature.WORKFLOW_AUTOMATION).isDiscoverable;
     const state = useExchangeWorkspaceState();
     const dialogs = useExchangeDialogsState();
-    const informationRequests = useExchangeInformationRequests(state.exchangeDetails?.id, state.exchangeDetails?.status);
+    const {workspaceEnabled: informationRequestsEnabled} = useInformationRequestAvailability();
+    const informationRequests = useExchangeInformationRequests(
+        state.exchangeDetails?.id,
+        state.exchangeDetails?.status,
+        informationRequestsEnabled,
+    );
     const previewerLink = usePreviewerPageLink(state.selectedExchangeDocument, state.selectedSidebarExchangeDocument);
     const permissions = useMemo<ExchangePermissions>(
         () => getPermissions(state.exchangeDetails, appUser),

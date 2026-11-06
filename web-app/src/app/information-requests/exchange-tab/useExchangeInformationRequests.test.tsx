@@ -48,6 +48,24 @@ describe("useExchangeInformationRequests", () =>
         expect(authoring.getExchangeInformationRequests).toHaveBeenCalledWith("exchange-a");
     });
 
+    it("reads nothing and hides the tab while the workspace has Information Requests turned off", async () => {
+        vi.mocked(authoring.getExchangeInformationRequests).mockResolvedValue({requests: [retained], canCreate: true});
+
+        const {result, rerender} = renderHook(
+            ({enabled}: { enabled: boolean }) => useExchangeInformationRequests("exchange-a", undefined, enabled),
+            {initialProps: {enabled: true}},
+        );
+        await waitFor(() => expect(result.current.visible).toBe(true));
+
+        rerender({enabled: false});
+
+        expect(result.current.visible).toBe(false);
+        expect(result.current.listing).toBeNull();
+        await act(() => result.current.reload());
+        expect(result.current.visible).toBe(false);
+        expect(authoring.getExchangeInformationRequests).toHaveBeenCalledTimes(1);
+    });
+
     it("keeps the tab, with its error, when the listing fails for any reason but access", async () =>
     {
         vi.mocked(authoring.getExchangeInformationRequests).mockRejectedValueOnce({errorMessage: "Request failed"});

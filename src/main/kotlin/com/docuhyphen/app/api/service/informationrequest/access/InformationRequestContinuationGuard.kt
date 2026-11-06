@@ -33,6 +33,7 @@ class InformationRequestContinuationGuard @Inject constructor(
     fun requireOwnerWithdrawal(locked: LockedInformationRequest) {
         if (executionGrantService.findForRequest(locked.request.id) == null) {
             entitlementGuard.requireNotOperationallySuspended(locked.exchange)
+            entitlementGuard.requireFeatureTurnedOn(locked.exchange)
             return
         }
         requireOwnerRecovery(locked, InformationRequestContinuationAction.CANCEL)
@@ -58,6 +59,9 @@ class InformationRequestContinuationGuard @Inject constructor(
         if (entitlementGuard.isOperationallySuspended(locked.exchange)) {
             return InformationRequestScheduledContinuation.OPERATIONALLY_SUSPENDED
         }
+        if (entitlementGuard.featureTurnedOff(locked.exchange)) {
+            return InformationRequestScheduledContinuation.FEATURE_NOT_INCLUDED
+        }
         val grant = executionGrantService.findForRequest(locked.request.id)
             ?: return if (entitlementGuard.permitsRequestMutation(locked.exchange))
                 InformationRequestScheduledContinuation.PROCEEDS
@@ -79,6 +83,7 @@ class InformationRequestContinuationGuard @Inject constructor(
             return null
         }
         entitlementGuard.requireNotOperationallySuspended(locked.exchange)
+        entitlementGuard.requireFeatureTurnedOn(locked.exchange)
         return grant
     }
 

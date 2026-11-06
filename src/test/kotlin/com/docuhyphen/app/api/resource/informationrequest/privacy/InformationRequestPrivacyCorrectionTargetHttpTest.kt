@@ -10,7 +10,8 @@ import com.docuhyphen.app.api.model.entity.InformationRequestPrivacyRequestKind
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestSignedInCaller
 import com.docuhyphen.app.api.resource.model.InformationRequestItemCorrectionRequest
 import com.docuhyphen.app.api.resource.model.RecordInformationRequestPrivacyRequestRequest
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.DefaultAuthorizationService
 import com.docuhyphen.app.api.service.exchange.DocumentVersionStoragePostgreSQLResource
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog
 import com.docuhyphen.app.api.service.user.AppUserService
@@ -45,6 +46,11 @@ class InformationRequestPrivacyCorrectionTargetHttpTest {
         val fixture = dataSource.connection.use { connection ->
             SubmissionRuntimeSqlFixture(connection).also { configured ->
                 configured.insertUser(operator)
+                execute(
+                    connection,
+                    "INSERT INTO user_subscription_policy (id, app_user_id, plan_code, subscription_status) VALUES (?, ?, 'PERSONAL', 'ACTIVE')",
+                    UUID.randomUUID(), operator,
+                )
                 val submission = UUID.randomUUID()
                 configured.insertPackage(submission, 1)
                 configured.insertItem(

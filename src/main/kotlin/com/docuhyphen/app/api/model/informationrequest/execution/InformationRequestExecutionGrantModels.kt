@@ -23,6 +23,7 @@ enum class InformationRequestContinuationAction {
 enum class InformationRequestScheduledContinuation {
     PROCEEDS,
     OPERATIONALLY_SUSPENDED,
+    FEATURE_NOT_INCLUDED,
     OWNER_CHANGES_UNAVAILABLE,
     EXECUTION_GRANT_REVOKED,
     CONTINUATION_NOT_GRANTED,

@@ -117,13 +117,13 @@ describe("RecordPreservation", () =>
 
     it("keeps holds readable after the owner loses the feature", async () =>
     {
-        vi.mocked(useInformationRequestCapabilities).mockReturnValue(capabilitiesWithoutTheFeature({holdsRequests: true}));
+        vi.mocked(useInformationRequestCapabilities).mockReturnValue(capabilitiesWithoutTheFeature());
 
         renderRecords();
 
         expect(await screen.findByText("Pending review (case case-7)")).toBeTruthy();
         expect(document.getElementById("record-preservation-scope-standing")?.textContent)
-            .toMatch(/Your plan does not include creating Information Requests/);
+            .toMatch(/Your plan does not include Information Requests/);
     });
 
     it("lists active holds and releases one with a stated reason", async () =>

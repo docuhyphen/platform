@@ -73,4 +73,13 @@ describe("useSelectedBlueprint", () => {
 
         expect(result.current.startsInformationRequest).toBe(false);
     });
+
+    it("keeps the document rule while the workspace owner has Information Requests turned off", () => {
+        const {result} = renderHook(() => useSelectedBlueprint(false));
+
+        act(() => result.current.selectBlueprint(blueprint("template-version-3")));
+
+        expect(result.current.selectedBlueprint?.informationRequestTemplateVersionId).toBe("template-version-3");
+        expect(result.current.startsInformationRequest).toBe(false);
+    });
 });

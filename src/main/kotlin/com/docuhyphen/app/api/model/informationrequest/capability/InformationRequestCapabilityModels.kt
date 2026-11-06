@@ -11,7 +11,6 @@ data class InformationRequestCapabilities(
     val typedAnswersAvailable: Boolean,
     val personalTemplatesAvailable: Boolean,
     val assignedWork: Boolean,
-    val holdsRequests: Boolean,
 ) {
     val newWorkAvailable: Boolean get() = newWorkUnavailableReason == null
 }

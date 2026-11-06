@@ -1,16 +1,18 @@
 import {Button} from "@fluentui/react-components";
 import {useNavigate} from "react-router-dom";
-import {useInformationRequestCapabilities} from "../../../information-requests/capabilities/useInformationRequestCapabilities.ts";
+import {
+    useInformationRequestAvailability
+} from "../../../information-requests/capabilities/useInformationRequestAvailability.ts";
 import {useOperationsAccess} from "../../../information-requests/operations/useOperationsAccess.ts";
 import {RequestOperationsIcon} from "../../IconBundles.tsx";
 
 const OperationsNavigation = () =>
 {
     const navigate = useNavigate();
-    const capabilities = useInformationRequestCapabilities();
+    const {ownerEnabled} = useInformationRequestAvailability();
     const access = useOperationsAccess();
 
-    if (!capabilities || !(capabilities.featureIncluded || capabilities.holdsRequests) || !access.canViewOperations) return null;
+    if (!ownerEnabled || !access.canViewOperations) return null;
 
     return (
         <Button id={"information-request-operations-nav-btn"}

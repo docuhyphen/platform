@@ -7,14 +7,19 @@ import com.docuhyphen.app.api.model.entity.InformationRequestResponseMode
 import com.docuhyphen.app.api.model.informationrequest.access.InformationRequestRequirementCorrectionScope
 import com.docuhyphen.app.api.model.informationrequest.access.InformationRequestRequirementPolicyFacts
 import com.docuhyphen.app.api.model.informationrequest.lifecycle.InformationRequestState
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.ResourceKind
+import com.docuhyphen.app.api.service.auth.authz.ResourcePolicyEvaluator
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog
 import com.docuhyphen.app.api.service.informationrequest.parent.InformationRequestParentPolicy
 import jakarta.enterprise.context.ApplicationScoped
+import jakarta.inject.Inject
 import java.util.*
 
 @ApplicationScoped
-class InformationRequestRequirementPolicyEvaluator : ResourcePolicyEvaluator
+class InformationRequestRequirementPolicyEvaluator @Inject constructor(
+    private val entitlementGuard: InformationRequestEntitlementGuard,
+) : ResourcePolicyEvaluator
 {
     override val supportedKind: ResourceKind = ResourceKind.INFORMATION_REQUEST_REQUIREMENT
 
@@ -102,7 +107,8 @@ class InformationRequestRequirementPolicyEvaluator : ResourcePolicyEvaluator
             )
         }
 
-        return ResourcePolicyOutcome.Permit()
+        return entitlementGuard.featureRefusalFor(request.resourceContext.ownerContext)
+            ?: ResourcePolicyOutcome.Permit()
     }
 
     fun disclosesToParty(facts: InformationRequestRequirementPolicyFacts, partyId: UUID): Boolean {

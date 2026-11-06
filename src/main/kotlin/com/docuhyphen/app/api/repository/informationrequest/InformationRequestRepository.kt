@@ -146,23 +146,6 @@ class InformationRequestRepository :
     private fun searchTerm(criteria: InformationRequestOperationsCriteria): String? =
         criteria.search?.trim()?.lowercase()?.takeIf { it.isNotEmpty() }
 
-    fun existsForOwner(ownerType: InformationRequestOwnerType, ownerId: UUID): Boolean
-    {
-        val ownerClause = when (ownerType)
-        {
-            InformationRequestOwnerType.ORGANIZATION -> "request.ownerOrganizationId = :ownerId"
-            InformationRequestOwnerType.USER -> "request.ownerUserId = :ownerId"
-        }
-        return entityManager.createQuery(
-            "SELECT COUNT(request) FROM InformationRequest request WHERE request.ownerType = :ownerType AND $ownerClause",
-            java.lang.Long::class.java,
-        )
-            .setParameter("ownerType", ownerType)
-            .setParameter("ownerId", ownerId)
-            .singleResult
-            .toLong() > 0
-    }
-
     fun countOpenForOwner(ownerType: InformationRequestOwnerType, ownerId: UUID): Long
     {
         val ownerClause = when (ownerType)

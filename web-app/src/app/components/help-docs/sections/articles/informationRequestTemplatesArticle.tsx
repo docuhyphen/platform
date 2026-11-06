@@ -19,9 +19,11 @@ export const informationRequestTemplatesArticle = (
             Versions. Select <b id={"information-request-templates-article-b-6"}>New Template</b> to create a draft in the chosen scope.
         </p>
         <p id={"information-request-templates-availability-help"}>
-            The tab appears only when your plan or your active organization includes Information Requests, for platform
-            administrators too: select such an organization to author platform Templates. Without it, the tab is not
-            shown, and you can still respond to and review Information Requests shared with you. You author personal
+            The tab appears only when the active workspace includes Information Requests: your own plan in your
+            personal workspace, or the selected organization&apos;s plan. This applies to platform administrators too:
+            select such a workspace to author platform Templates. In an organization whose plan does not include them,
+            the tab is hidden even when your own plan includes them. Without the tab you can still respond to and review
+            Information Requests shared with you from your personal workspace. You author personal
             Templates on the Personal plan, or while an active organization whose plan includes Information Requests is
             selected. When new requests cannot be created, Templates stay readable but <b id={"information-request-templates-article-b-7"}>New Template</b> is not
             offered; reaching the open request limit does not stop Template authoring.

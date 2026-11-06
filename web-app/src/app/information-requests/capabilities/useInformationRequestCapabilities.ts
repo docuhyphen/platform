@@ -1,7 +1,7 @@
 import {useEffect, useState} from "react";
 import {useAuth} from "../../../context/AuthContext.tsx";
 import {getInformationRequestCapabilities} from "../../../services/informationRequestCapabilityService.ts";
-import {CurrentSessionDto, InformationRequestCapabilitiesDto} from "../../models/models.tsx";
+import {CurrentSessionDto, InformationRequestCapabilitiesDto, PlanFeature} from "../../models/models.tsx";
 
 interface ScopedCapabilities
 {
@@ -29,6 +29,7 @@ const scopeOf = (session: CurrentSessionDto | null): string | null =>
             session.subscription?.planCode ?? "",
             session.subscription?.status ?? "",
             session.subscription?.enforcementMode ?? "",
+            String(session.subscription?.features.includes(PlanFeature.INFORMATION_REQUESTS) ?? ""),
         ].join("|");
 
 export const useInformationRequestCapabilities = (): InformationRequestCapabilitiesDto | null =>

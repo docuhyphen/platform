@@ -648,7 +648,9 @@ describe('help documentation states what the platform actually does', () =>
         {
             expect(text).toContain(standing);
         }
-        expect(text).toMatch(/never hides a request/i);
+        expect(text).toMatch(/A lapse never hides a request/i);
+        expect(text).toMatch(/does not\s+include Information Requests, for example after a platform administrator turns them off/i);
+        expect(text).toMatch(/nobody can open, answer, or review the owner's requests/i);
         expect(text).toMatch(/Only people who manage the request see the owner's reason/i);
         expect(text).toMatch(/the tab says why/i);
         expect(text).toContain('Managers can still remove a party, revoke an access link or an accepted fact, pause or extend a clock, and cancel or replace the request, but cannot add a party, create or resend a link, or start or resume a clock.');
@@ -681,7 +683,8 @@ describe('help documentation states what the platform actually does', () =>
         const review = articleText('request-review', 'request-review-findings');
         const records = articleText('record-preservation');
 
-        expect(operations).toMatch(/still owns requests/i);
+        expect(operations).toMatch(/appears only when the active account's plan\s+includes Information Requests/i);
+        expect(operations).not.toMatch(/still owns requests/i);
         expect(operations).not.toMatch(/When your plan includes Information Requests/);
         expect(review).toMatch(/whatever your own plan/i);
         expect(review).toMatch(/Reviews assigned to you/);
@@ -756,7 +759,8 @@ describe('help documentation states what the platform actually does', () =>
         const text = articleText('request-templates', 'request-template-publishing');
 
         expect(text).not.toMatch(/every signed-in user/i);
-        expect(text).toMatch(/appears only when your plan or your active organization includes Information\s+Requests/i);
+        expect(text).toMatch(/appears only when the active workspace includes Information Requests/i);
+        expect(text).toMatch(/hidden even when your own plan includes them/i);
         expect(text).toMatch(/respond to and review/i);
         expect(text).toMatch(/active organization whose plan includes Information Requests/i);
     });

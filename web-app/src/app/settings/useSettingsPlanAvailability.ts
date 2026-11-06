@@ -4,7 +4,12 @@ import {useAuth} from "../../context/AuthContext.tsx";
 import {useCurrentSubscription} from "../../hooks/subscription/useCurrentSubscription.ts";
 import {usePlanFeature} from "../../hooks/subscription/usePlanFeature.ts";
 import {tabIds} from "./settingsTabs.ts";
-import {useInformationRequestCapabilities} from "../information-requests/capabilities/useInformationRequestCapabilities.ts";
+import {
+    useInformationRequestCapabilities
+} from "../information-requests/capabilities/useInformationRequestCapabilities.ts";
+import {
+    resolveInformationRequestAvailability
+} from "../information-requests/capabilities/useInformationRequestAvailability.ts";
 
 export const useSettingsPlanAvailability = () =>
 {
@@ -19,9 +24,15 @@ export const useSettingsPlanAvailability = () =>
     const audit = usePlanFeature(PlanFeature.AUDIT_GOVERNANCE);
     const informationRequests = usePlanFeature(PlanFeature.INFORMATION_REQUESTS);
     const informationRequestCapabilities = useInformationRequestCapabilities();
-    const canUseInformationRequests = informationRequests.isDiscoverable
+    const informationRequestAvailability = resolveInformationRequestAvailability(
+        currentSession?.activeOrganizationId,
+        informationRequests,
+    );
+    const canUseInformationRequests = informationRequestAvailability.workspaceEnabled && (
+        informationRequests.isDiscoverable
         || informationRequestCapabilities?.featureIncluded === true
-        || informationRequestCapabilities?.personalTemplatesAvailable === true;
+        || informationRequestCapabilities?.personalTemplatesAvailable === true
+    );
     const hasOrg = appUserPersonOrganization?.isActive === true
         || (currentSession?.availableOrganizations?.length ?? 0) > 0
         || subscription?.ownerType === SubscriptionOwnerType.ORGANIZATION;

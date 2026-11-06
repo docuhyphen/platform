@@ -1,12 +1,6 @@
 package com.docuhyphen.app.api.service.informationrequest.evidence
 
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.Decision
-import com.docuhyphen.app.api.model.auth.authz.OwnerContext
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
-import com.docuhyphen.app.api.model.auth.authz.ResourceAuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.ResourceContextResolution
-import com.docuhyphen.app.api.model.auth.authz.ResourceRef
+import com.docuhyphen.app.api.model.auth.authz.*
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.informationrequest.access.InformationRequestRequirementCorrectionScope
 import com.docuhyphen.app.api.model.informationrequest.lifecycle.InformationRequestParentSnapshot
@@ -327,9 +321,9 @@ class InformationRequestEvidenceAuthorizationMatrixTest
             whenever(policyRegistry.policyFor(ResourceKind.INFORMATION_REQUEST_REQUIREMENT))
                 .thenReturn(InformationRequestRequirementParentGrantInheritancePolicy())
             whenever(evaluatorRegistry.evaluatorFor(ResourceKind.INFORMATION_REQUEST))
-                .thenReturn(InformationRequestPolicyEvaluator())
+                .thenReturn(InformationRequestPolicyEvaluator(mock()))
             whenever(evaluatorRegistry.evaluatorFor(ResourceKind.INFORMATION_REQUEST_REQUIREMENT))
-                .thenReturn(InformationRequestRequirementPolicyEvaluator())
+                .thenReturn(InformationRequestRequirementPolicyEvaluator(mock()))
         }
 
         fun allowed(principal: PrincipalRef, context: AuthorizationContext = userContext): Set<Action> =

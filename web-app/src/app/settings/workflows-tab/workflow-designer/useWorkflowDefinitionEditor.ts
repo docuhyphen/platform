@@ -11,6 +11,10 @@ import {applicabilityTriggerKindOf, normalizedApplicability, savedApplicability}
 import {buildDefinitionGraph} from "../workflow-graph/workflowDefinitionGraphAdapter.ts";
 import {validateWorkflowGraph} from "../workflow-graph/workflowGraphValidation.ts";
 import {defaultState, defaultStep, WorkflowScope} from "./workflowDesignerDefaults.ts";
+import {offeredTriggers, offersInformationRequestTriggers} from "./workflowTriggerOffer.ts";
+import {
+    useInformationRequestAvailability
+} from "../../../information-requests/capabilities/useInformationRequestAvailability.ts";
 
 interface Options
 {
@@ -41,6 +45,12 @@ export const useWorkflowDefinitionEditor = ({definitionId, scope, enforcedScope,
     const selectedTrigger = triggers.find(t => t.eventName === state.triggerEvent);
     const triggerKind = applicabilityTriggerKindOf(selectedTrigger);
     const subjectFields = selectedTrigger?.subjectFields ?? [];
+    const {ownerEnabled: informationRequestsEnabled} = useInformationRequestAvailability();
+    const offersRequestTriggers = offersInformationRequestTriggers(enforcedScope ?? defScope, informationRequestsEnabled);
+    const offered = useMemo(
+        () => offeredTriggers(triggers, state.triggerEvent, offersRequestTriggers),
+        [offersRequestTriggers, state.triggerEvent, triggers],
+    );
 
     const load = useCallback(async () =>
     {
@@ -157,7 +167,7 @@ export const useWorkflowDefinitionEditor = ({definitionId, scope, enforcedScope,
     return {
         state,
         patch,
-        triggers,
+        triggers: offered,
         triggersError,
         loading,
         error,

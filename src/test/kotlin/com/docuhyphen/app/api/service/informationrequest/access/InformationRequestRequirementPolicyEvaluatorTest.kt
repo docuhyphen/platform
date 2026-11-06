@@ -1,13 +1,6 @@
 package com.docuhyphen.app.api.service.informationrequest.access
 
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.OwnerContext
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
-import com.docuhyphen.app.api.model.auth.authz.ResourceAuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.ResourcePolicyFacts
-import com.docuhyphen.app.api.model.auth.authz.ResourcePolicyOutcome
-import com.docuhyphen.app.api.model.auth.authz.ResourcePolicyRequest
-import com.docuhyphen.app.api.model.auth.authz.ResourceRef
+import com.docuhyphen.app.api.model.auth.authz.*
 import com.docuhyphen.app.api.model.entity.InformationRequestResponseMode
 import com.docuhyphen.app.api.model.entity.InformationRequestShareRoleKey
 import com.docuhyphen.app.api.model.entity.ResourceType
@@ -17,16 +10,21 @@ import com.docuhyphen.app.api.model.informationrequest.access.InformationRequest
 import com.docuhyphen.app.api.model.informationrequest.access.InformationRequestRequirementPolicyFacts
 import com.docuhyphen.app.api.model.informationrequest.lifecycle.InformationRequestParentSnapshot
 import com.docuhyphen.app.api.model.informationrequest.lifecycle.InformationRequestState
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.Capability
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog
+import com.docuhyphen.app.api.service.subscription.SubscriptionDenialReason
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
+import org.mockito.kotlin.mock
+import org.mockito.kotlin.whenever
 import java.util.*
 
 class InformationRequestRequirementPolicyEvaluatorTest
 {
-    private val evaluator = InformationRequestRequirementPolicyEvaluator()
+    private val entitlementGuard = mock<InformationRequestEntitlementGuard>()
+    private val evaluator = InformationRequestRequirementPolicyEvaluator(entitlementGuard)
     private val ownerOrgId = UUID.randomUUID()
     private val requestId = UUID.randomUUID()
     private val requirementId = UUID.randomUUID()
@@ -47,6 +45,23 @@ class InformationRequestRequirementPolicyEvaluatorTest
         )
 
         assertTrue(outcome is ResourcePolicyOutcome.Permit)
+    }
+
+    @Test
+    fun `an owner whose plan has Information Requests turned off is refused even for the assigned party`() {
+        val refusal = ResourcePolicyOutcome.Deny(
+            SubscriptionDenialReason.FEATURE_NOT_INCLUDED.name,
+            "The owner's plan does not include Information Requests",
+        )
+        whenever(entitlementGuard.featureRefusalFor(OwnerContext.Organization(ownerOrgId))).thenReturn(refusal)
+
+        val outcome = evaluate(
+            principal = assignedPrincipal,
+            action = Action.INFORMATION_REQUEST_REQUIREMENT_VIEW,
+            facts = facts(responseMode = InformationRequestResponseMode.PROVIDE),
+        )
+
+        assertEquals(refusal, outcome)
     }
 
     @Test

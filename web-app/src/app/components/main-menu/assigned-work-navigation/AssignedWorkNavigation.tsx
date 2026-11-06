@@ -1,6 +1,9 @@
 import {Button} from "@fluentui/react-components";
 import {useNavigate} from "react-router-dom";
 import {
+    useInformationRequestAvailability
+} from "../../../information-requests/capabilities/useInformationRequestAvailability.ts";
+import {
     useInformationRequestCapabilities
 } from "../../../information-requests/capabilities/useInformationRequestCapabilities.ts";
 import {
@@ -12,8 +15,9 @@ const AssignedWorkNavigation = () =>
 {
     const navigate = useNavigate();
     const capabilities = useInformationRequestCapabilities();
+    const {workspaceEnabled} = useInformationRequestAvailability();
 
-    if (!capabilities?.assignedWork) return null;
+    if (!workspaceEnabled || !capabilities?.assignedWork) return null;
 
     return (
         <Button id={"information-request-assigned-work-nav-btn"}

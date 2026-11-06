@@ -15,10 +15,16 @@ import {collectPendingVariableTokens} from "../blueprintVariableTokens.ts";
 const useExchangeInitiationBlueprint = (
     form: ExchangeInitiationFormState,
     availableVariables: AvailableVariablesDto | null,
+    informationRequestsEnabled = true,
 ) =>
 {
     const {setInternalParticipants, setSchemaDefinitionId, setFieldValueMap, setFieldBindings} = form;
-    const {selectedBlueprint, selectBlueprint, clearBlueprint, startsInformationRequest} = useSelectedBlueprint();
+    const {
+        selectedBlueprint,
+        selectBlueprint,
+        clearBlueprint,
+        startsInformationRequest,
+    } = useSelectedBlueprint(informationRequestsEnabled);
     const [blueprintLocked, setBlueprintLocked] = useState(false);
     const [schemaFromBlueprint, setSchemaFromBlueprint] = useState(false);
     const [variableOverrides, setVariableOverrides] = useState<Record<string, string>>({});

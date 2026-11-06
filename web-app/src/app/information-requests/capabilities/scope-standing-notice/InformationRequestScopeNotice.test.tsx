@@ -26,7 +26,6 @@ const unavailable: InformationRequestCapabilitiesDto = {
     typedAnswersAvailable: true,
     personalTemplatesAvailable: false,
     assignedWork: true,
-    holdsRequests: false,
     quotas: {openRequests: 0, committedEvidenceBytes: 0},
 };
 
@@ -64,7 +63,7 @@ describe("InformationRequestScopeNotice", () =>
 
         render(<InformationRequestScopeNotice idPrefix={"page"}/>);
 
-        expect(screen.getByRole("status").textContent).toMatch(/Your plan does not include creating Information Requests/);
+        expect(screen.getByRole("status").textContent).toMatch(/Your plan does not include Information Requests/);
         expect(document.getElementById("page-scope-standing")).not.toBeNull();
     });
 });

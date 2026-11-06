@@ -130,8 +130,9 @@ export const informationRequestAccessArticle = (
         <h3 id={"information-request-access-plans-heading"}>Plans and capacity</h3>
         <p id={"information-request-access-plans-help"}>
             Once a request is issued, response work uses the owner&apos;s request grant. A signed-in
-            party can open and save assigned items even when their own account is on Free. Later changes
-            to the owner&apos;s plan do not hide an issued workspace. When changes are paused or the
+            party can open and save assigned items even when their own account is on Free. A lapse of
+            the owner&apos;s plan does not hide an issued workspace, but while the owner&apos;s plan does not
+            include Information Requests at all, the request cannot be opened. When changes are paused or the
             request is stopped, no further answers or changes are accepted, but everything already
             recorded stays readable. Creating and issuing new requests still need
             the owner&apos;s current Information Requests access. The same grant sets how many acting

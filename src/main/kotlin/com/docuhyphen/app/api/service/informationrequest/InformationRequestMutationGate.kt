@@ -1,6 +1,8 @@
 package com.docuhyphen.app.api.service.informationrequest
 
 import com.docuhyphen.app.api.model.auth.authz.Decision
+import com.docuhyphen.app.api.model.auth.authz.ResourceRef
+import com.docuhyphen.app.api.model.entity.Exchange
 import com.docuhyphen.app.api.model.entity.InformationRequest
 import com.docuhyphen.app.api.model.informationrequest.LockedInformationRequest
 import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
@@ -13,7 +15,6 @@ import com.docuhyphen.app.api.model.informationrequest.lifecycle.InformationRequ
 import com.docuhyphen.app.api.repository.informationrequest.InformationRequestRepository
 import com.docuhyphen.app.api.service.auth.authz.Action
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
-import com.docuhyphen.app.api.model.auth.authz.ResourceRef
 import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestContinuationGuard
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestEntitlementGuard
@@ -140,6 +141,8 @@ class InformationRequestMutationGate @Inject constructor(
     fun requireNotOperationallySuspended(locked: LockedInformationRequest) {
         entitlementGuard.requireNotOperationallySuspended(locked.exchange)
     }
+
+    fun featureTurnedOff(exchange: Exchange): Boolean = entitlementGuard.featureTurnedOff(exchange)
 
     fun permitsRequest(access: RequestAccessContext, action: Action, requestId: UUID): Boolean =
         authorizationService.authorize(

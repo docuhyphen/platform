@@ -1,5 +1,7 @@
 package com.docuhyphen.app.api.resource.informationrequest.capability
 
+import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.dto.InformationRequestCapabilitiesDto
 import com.docuhyphen.app.api.model.dto.InformationRequestPlanQuotasDto
 import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
@@ -8,8 +10,6 @@ import com.docuhyphen.app.api.model.informationrequest.execution.InformationRequ
 import com.docuhyphen.app.api.model.informationrequest.execution.InformationRequestPlanQuotas
 import com.docuhyphen.app.api.model.informationrequest.execution.InformationRequestStandingReason
 import com.docuhyphen.app.api.resource.informationrequest.capability.operations.InformationRequestCapabilityResourceOperations
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.capability.InformationRequestCapabilityService
 import com.docuhyphen.app.api.service.subscription.PlanCode
@@ -63,7 +63,6 @@ class InformationRequestCapabilityResourceContractTest
                 typedAnswersAvailable = true,
                 personalTemplatesAvailable = false,
                 assignedWork = true,
-                holdsRequests = false,
             ),
         )
 
@@ -105,7 +104,6 @@ class InformationRequestCapabilityResourceContractTest
                 typedAnswersAvailable = true,
                 personalTemplatesAvailable = true,
                 assignedWork = false,
-                holdsRequests = true,
             ),
         )
 

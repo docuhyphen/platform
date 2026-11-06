@@ -1,6 +1,7 @@
 package com.docuhyphen.app.api.service.informationrequest.parent
 
 import com.docuhyphen.app.api.model.auth.authz.Decision
+import com.docuhyphen.app.api.model.auth.authz.ResourceRef
 import com.docuhyphen.app.api.model.entity.Exchange
 import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.model.informationrequest.access.InformationRequestOwnerRef
@@ -10,7 +11,6 @@ import com.docuhyphen.app.api.model.informationrequest.lifecycle.InformationRequ
 import com.docuhyphen.app.api.model.informationrequest.parent.InformationRequestExchangeListing
 import com.docuhyphen.app.api.service.auth.authz.Action
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
-import com.docuhyphen.app.api.model.auth.authz.ResourceRef
 import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestQueryService
 import com.docuhyphen.app.api.service.informationrequest.execution.InformationRequestExecutionStandingService
@@ -34,7 +34,9 @@ class InformationRequestExchangeSummaryService @Inject constructor(
         val exchange = exchangeLookup.findExchange(exchangeId)
             ?: throw IllegalArgumentException("Exchange not found")
         val owner = standingService.ownerStanding(exchange)
-        val creation = if (creationPermitted(exchange, access)) standingService.creationStanding(exchange) else null
+        val creation = if (!owner.featureTurnedOff && creationPermitted(exchange, access))
+            standingService.creationStanding(exchange)
+        else null
         return InformationRequestExchangeListing(
             requests = summaries.summarize(
                 requests,

@@ -2,6 +2,9 @@ package com.docuhyphen.app.api.service.exchange
 
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
+import com.docuhyphen.app.api.model.auth.AdminApprovalContext
+import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.dto.BlueprintDocumentConfig
 import com.docuhyphen.app.api.model.dto.UpdateBlueprintRequest
 import com.docuhyphen.app.api.model.entity.AuthToken
@@ -15,9 +18,6 @@ import com.docuhyphen.app.api.resource.model.ExchangeParticipantRequest
 import com.docuhyphen.app.api.resource.model.ExchangeRequestDocumentRequest
 import com.docuhyphen.app.api.resource.model.RegisteredUserRecipientSelectionRequest
 import com.docuhyphen.app.api.service.auth.AdminActionGuardService
-import com.docuhyphen.app.api.model.auth.AdminApprovalContext
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.blueprint.BlueprintDefinitionService
 import com.docuhyphen.app.api.service.documentlibrary.DocumentLibraryService
 import com.docuhyphen.app.api.service.exchange.model.BlueprintStartOwner
@@ -166,19 +166,22 @@ class ExchangeBlueprintInformationRequestStartTest {
     }
 
     @Test
-    fun `a missing Information Requests entitlement refuses the start and leaves no Exchange and no request`() {
+    fun `a withdrawn Information Requests entitlement starts the Exchange without its request and still needs a document`() {
         val owner = fixtures.personalOwner()
         val template = fixtures.personalTemplate(owner)
         val blueprintId = fixtures.blueprint(owner, template)
         fixtures.withdrawInformationRequests(owner)
         val name = uniqueName()
 
-        val refusal = assertThrows<SubscriptionDenialException> {
+        val undocumented = assertThrows<IllegalArgumentException> {
             start(owner, blueprintId, documents = emptyList(), name = name)
         }
+        val documented = start(owner, blueprintId, documents = listOf(document()))
 
-        assertEquals(SubscriptionDenialReason.FEATURE_NOT_INCLUDED, refusal.denial.reason)
+        assertEquals("Add at least one document", undocumented.message)
         assertEquals(0, fixtures.exchangesNamed(name))
+        assertEquals(1, fixtures.documentCount(documented.id))
+        assertEquals(emptyList<Any>(), fixtures.requestsFor(documented.id))
         assertEquals(0, fixtures.personalRequestsOf(owner.userId))
     }
 

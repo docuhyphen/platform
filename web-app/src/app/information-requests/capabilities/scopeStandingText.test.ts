@@ -25,7 +25,6 @@ const capabilities = (
     typedAnswersAvailable: true,
     personalTemplatesAvailable: reason === undefined,
     assignedWork: false,
-    holdsRequests: false,
     quotas: {maxOpenRequests: 25, openRequests: 25, committedEvidenceBytes: 0},
 });
 
@@ -36,13 +35,24 @@ describe("scopeStandingNotice", () =>
         expect(scopeStandingNotice(capabilities(SubscriptionOwnerType.USER))).toBeNull();
     });
 
-    it("tells a person without the feature that shared requests stay open to them", () =>
+    it("tells a person without the feature that their own requests are unavailable while shared ones stay open", () =>
     {
         expect(scopeStandingNotice(capabilities(SubscriptionOwnerType.USER, InformationRequestStandingReason.FEATURE_NOT_INCLUDED)))
             .toEqual({
                 intent: "info",
-                text: "Your plan does not include creating Information Requests. You can still respond to and review "
-                    + "Information Requests shared with you, and everything recorded stays readable.",
+                text: "Your plan does not include Information Requests, so requests you own are unavailable. "
+                    + "You can still respond to and review Information Requests that others share with you.",
+            });
+    });
+
+    it("tells an organization without the feature that Information Requests are turned off in its workspace", () => {
+        expect(scopeStandingNotice(capabilities(
+            SubscriptionOwnerType.ORGANIZATION,
+            InformationRequestStandingReason.FEATURE_NOT_INCLUDED,
+        )))
+            .toEqual({
+                intent: "info",
+                text: "This organization's plan does not include Information Requests, so they are turned off in this workspace.",
             });
     });
 

@@ -75,6 +75,7 @@ class InformationRequestExchangeCompletionService @Inject constructor(
             .sortedBy { it.id }
             .mapNotNull { requestRepository.findRequestByIdForUpdate(it.id) }
         if (requests.isEmpty()) return emptyList()
+        if (gate.featureTurnedOff(exchange)) return requests.filterNot { it.state.isTerminal }
         val parent = InformationRequestParentSnapshot(exchange.status, exchange.isDeleted, lockedForUpdate = true)
         val decision = InformationRequestTransitionMatrix.canEndExchange(parent, requests.map(::candidateOf))
         if (decision is InformationRequestPolicyDecision.Allow) return emptyList()

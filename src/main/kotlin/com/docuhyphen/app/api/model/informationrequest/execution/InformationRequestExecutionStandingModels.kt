@@ -52,6 +52,8 @@ data class InformationRequestOwnerStanding(
 )
 {
     val newWorkAvailable: Boolean get() = newWorkUnavailableReason == null
+
+    val featureTurnedOff: Boolean get() = enforcementMode.refusesDeniedRequests && !featureIncluded
 }
 
 data class InformationRequestPlanQuotas(

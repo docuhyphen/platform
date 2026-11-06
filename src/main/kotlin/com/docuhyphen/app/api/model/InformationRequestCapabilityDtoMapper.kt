@@ -20,7 +20,6 @@ object InformationRequestCapabilityDtoMapper
             typedAnswersAvailable = capabilities.typedAnswersAvailable,
             personalTemplatesAvailable = capabilities.personalTemplatesAvailable,
             assignedWork = capabilities.assignedWork,
-            holdsRequests = capabilities.holdsRequests,
             quotas = toDto(capabilities.quotas),
         )
 

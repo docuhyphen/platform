@@ -29,8 +29,10 @@ export const scopeStandingNotice = (capabilities: InformationRequestCapabilities
     {
         return {
             intent: "info",
-            text: `${organization ? "This organization's plan" : "Your plan"} does not include creating Information Requests. `
-                + "You can still respond to and review Information Requests shared with you, and everything recorded stays readable.",
+            text: organization
+                ? "This organization's plan does not include Information Requests, so they are turned off in this workspace."
+                : "Your plan does not include Information Requests, so requests you own are unavailable. "
+                + "You can still respond to and review Information Requests that others share with you.",
         };
     }
     if (capabilities.newWorkUnavailableReason === InformationRequestStandingReason.OPEN_REQUEST_LIMIT_REACHED) {

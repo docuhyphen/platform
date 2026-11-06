@@ -1,8 +1,15 @@
 /** @vitest-environment jsdom */
 import {cleanup, render, screen} from "@testing-library/react";
-import {afterEach, describe, expect, it} from "vitest";
+import {afterEach, beforeEach, describe, expect, it, vi} from "vitest";
+import {
+    useInformationRequestAvailability
+} from "../../../information-requests/capabilities/useInformationRequestAvailability.ts";
 import {BlueprintDefinitionSummaryDto, InformationRequestTemplateStatus} from "../../../models/models.tsx";
 import BlueprintInformationRequestBadge from "./BlueprintInformationRequestBadge.tsx";
+
+vi.mock("../../../information-requests/capabilities/useInformationRequestAvailability.ts", () => ({
+    useInformationRequestAvailability: vi.fn(),
+}));
 
 const blueprint = (informationRequestTemplateVersionId?: string): BlueprintDefinitionSummaryDto => ({
     id: "blueprint-a",
@@ -21,7 +28,21 @@ const blueprint = (informationRequestTemplateVersionId?: string): BlueprintDefin
 });
 
 describe("BlueprintInformationRequestBadge", () => {
+    beforeEach(() => {
+        vi.mocked(useInformationRequestAvailability)
+            .mockReturnValue({known: true, ownerEnabled: true, workspaceEnabled: true});
+    });
+
     afterEach(cleanup);
+
+    it("marks nothing while the workspace owner has Information Requests turned off", () => {
+        vi.mocked(useInformationRequestAvailability)
+            .mockReturnValue({known: true, ownerEnabled: false, workspaceEnabled: false});
+
+        const {container} = render(<BlueprintInformationRequestBadge blueprint={blueprint("template-version-3")}/>);
+
+        expect(container.textContent).toBe("");
+    });
 
     it("marks a Blueprint that starts an Information Request", () => {
         render(<BlueprintInformationRequestBadge blueprint={blueprint("template-version-3")}/>);

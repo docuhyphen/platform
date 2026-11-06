@@ -23,10 +23,7 @@ import {
     RecordPreservationScope,
 } from "../../../models/models.tsx";
 import {useInformationRequestCapabilities} from "../../capabilities/useInformationRequestCapabilities.ts";
-import {
-    capabilitiesWithoutTheFeature,
-    informationRequestCapabilities
-} from "../../shared/testing/capabilityFixtures.ts";
+import {informationRequestCapabilities} from "../../shared/testing/capabilityFixtures.ts";
 import {
     formatInformationRequestCount,
     formatInformationRequestSize,
@@ -254,15 +251,18 @@ describe("InformationRequestOperationsDetail", () =>
 
     afterEach(cleanup);
 
-    it("keeps a request's operations readable after its owner loses the feature", async () =>
+    it("keeps a request's operations readable after its owner's trial ends", async () =>
     {
-        vi.mocked(useInformationRequestCapabilities).mockReturnValue(capabilitiesWithoutTheFeature({holdsRequests: true}));
+        vi.mocked(useInformationRequestCapabilities).mockReturnValue(informationRequestCapabilities({
+            newWorkAvailable: false,
+            newWorkUnavailableReason: InformationRequestStandingReason.TRIAL_ENDED,
+        }));
 
         renderDetail();
 
         expect(await screen.findByText("response window")).toBeTruthy();
         expect(document.getElementById("information-request-operations-detail-scope-standing")?.textContent)
-            .toMatch(/Your plan does not include creating Information Requests/);
+            .toMatch(/The trial has ended\. Requests already issued continue/);
     });
 
     it("says why a request continues after its owner's plan lapsed", async () => {

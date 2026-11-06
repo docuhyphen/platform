@@ -16,7 +16,8 @@ import com.docuhyphen.app.api.repository.informationrequest.noauth.ParticipantAc
 import com.docuhyphen.app.api.repository.informationrequest.occurrence.InformationRequestGroupOccurrenceRepository
 import com.docuhyphen.app.api.repository.informationrequest.party.InformationRequestPartyRepository
 import com.docuhyphen.app.api.repository.informationrequest.template.InformationRequestTemplateRequirementBindingRepository
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
 import com.docuhyphen.app.api.service.exchange.ExchangeLifecycleStateService
 import com.docuhyphen.app.api.service.exchange.ShareService
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog
@@ -494,7 +495,7 @@ class InformationRequestGroupAuthorizationServiceTest
             },
             shareService = mock<ShareService>(),
         )
-        private val requirementPolicyEvaluator = InformationRequestRequirementPolicyEvaluator()
+        private val requirementPolicyEvaluator = InformationRequestRequirementPolicyEvaluator(mock())
         val service = InformationRequestGroupAuthorizationService(
             authorizationService = authorizationService,
             requirementRepository = requirementRepository,

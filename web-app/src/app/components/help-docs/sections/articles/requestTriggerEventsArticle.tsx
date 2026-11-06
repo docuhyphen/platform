@@ -3,7 +3,9 @@ export const requestTriggerEventsArticle = (
         <p id={"request-trigger-events-intro"}>
             A workflow can start from an Information Request instead of an Exchange.
             Choose one of these triggers when you create the workflow. Each run reads the request
-            and, where the trigger names one, the exact Submission Package that caused it.
+            and, where the trigger names one, the exact Submission Package that caused it. The triggers are
+            offered only while the active workspace&apos;s plan includes Information Requests, and always for
+            platform workflow templates.
         </p>
 
         <h3 id={"request-trigger-events-list-heading"}>Triggers</h3>
