@@ -25,6 +25,7 @@ const PrincipalAssigneeField = ({index, assignee, people, query, onQueryChange, 
                                 principalKind: "USER",
                             })}
                             placeholder="Find a user"
+                            ariaLabel="User"
                             selectedPersonId={assignee.principalId}
                             noResultsText="No matching organization users found" />
     );

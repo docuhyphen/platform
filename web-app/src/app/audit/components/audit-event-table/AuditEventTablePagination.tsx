@@ -47,7 +47,7 @@ const AuditEventTablePagination = ({
                 className={controlsClassName}
             >
                 <Tooltip content={"First page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"audit-event-table-pagination-first"}
                         icon={<FirstPageIcon/>}
@@ -58,7 +58,7 @@ const AuditEventTablePagination = ({
                     />
                 </Tooltip>
                 <Tooltip content={"Previous page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"audit-event-table-pagination-previous"}
                         icon={<PreviousPageIcon/>}
@@ -75,7 +75,7 @@ const AuditEventTablePagination = ({
                     {currentPage + 1} / {loadedPages}
                 </Text>
                 <Tooltip content={"Next page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"audit-event-table-pagination-next"}
                         icon={<NextPageIcon/>}
@@ -86,7 +86,7 @@ const AuditEventTablePagination = ({
                     />
                 </Tooltip>
                 <Tooltip content={"Last loaded page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"audit-event-table-pagination-last"}
                         icon={<LastPageIcon/>}

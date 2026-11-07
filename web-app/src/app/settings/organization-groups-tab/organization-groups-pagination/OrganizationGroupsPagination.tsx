@@ -36,7 +36,7 @@ const OrganizationGroupsPagination = ({
                 className={styles.controls}
             >
                 <Tooltip content="First page"
-                         relationship="description">
+                         relationship="label">
                     <Button
                         id="organization-groups-pagination-first"
                         icon={<FirstPageIcon/>}
@@ -47,7 +47,7 @@ const OrganizationGroupsPagination = ({
                     />
                 </Tooltip>
                 <Tooltip content="Previous page"
-                         relationship="description">
+                         relationship="label">
                     <Button
                         id="organization-groups-pagination-previous"
                         icon={<PreviousPageIcon/>}
@@ -59,7 +59,7 @@ const OrganizationGroupsPagination = ({
                 </Tooltip>
                 <Text id="organization-groups-pagination-page">{currentPage + 1} / {totalPages}</Text>
                 <Tooltip content="Next page"
-                         relationship="description">
+                         relationship="label">
                     <Button
                         id="organization-groups-pagination-next"
                         icon={<NextPageIcon/>}
@@ -70,7 +70,7 @@ const OrganizationGroupsPagination = ({
                     />
                 </Tooltip>
                 <Tooltip content="Last page"
-                         relationship="description">
+                         relationship="label">
                     <Button
                         id="organization-groups-pagination-last"
                         icon={<LastPageIcon/>}

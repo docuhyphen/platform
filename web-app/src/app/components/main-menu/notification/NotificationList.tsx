@@ -41,6 +41,7 @@ const NotificationList: React.FC = () =>
                      className={styles.notificationButtonContainer}>
                     <Button
                         id={"notification-list-bell-btn"}
+                        aria-label="Notifications"
                         icon={<NotificationsIcon/>}
                         appearance="subtle"
                         shape={"circular"}>

@@ -49,6 +49,7 @@ const ExchangeDocumentVersionCard: React.FC<ExchangeDocumentVersionCardProps> = 
                     <Menu>
                         <MenuTrigger disableButtonEnhancement>
                             <Button id={`version-actions-trigger-${version.id}`}
+                                    aria-label="Version actions"
                                     icon={actionInProgress
                                         ? <Spinner id={"exchange-document-versions-spinner-2"}
                                                    size="tiny"/>

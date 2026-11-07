@@ -71,6 +71,7 @@ const ExchangeInitiationDocumentsCard: React.FC<DocumentCardProps> = (
                     {!locked && (
                         <Button
                             id={`doc-card-delete-btn-${index}`}
+                            aria-label="Remove document"
                             icon={<DeleteIcon className={styles.iconDeleteFilled}/>}
                             appearance="transparent"
                             shape={"circular"}

@@ -69,6 +69,7 @@ const MfaConfigurationStep = ({
             </Text>}
         <RadioGroup
             id={"mfa-provider-options"}
+            aria-label="Authenticator method"
             className={styles.options}
             value={provider}
             onChange={(_, data) => onProviderChange(data.value as Exclude<MfaMethod, 'EMAIL'>)}>

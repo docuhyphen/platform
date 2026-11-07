@@ -38,6 +38,7 @@ const SignUpForm = ({signUp}: SignUpFormProps) =>
                        align={"center"}>
                 <Button
                     id={"sign-up-back-btn"}
+                    aria-label="Back"
                     shape={"circular"}
                     icon={<ArrowLeftRegular/>}
                     appearance={"transparent"}

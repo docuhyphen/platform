@@ -88,6 +88,7 @@ const MyOrganizationRecipients: React.FC<MyOrganizationRecipientsProps> = (
                             onQueryChange={setUserSearchQuery}
                             onPersonSelect={selectRecipientOrgUser}
                             placeholder="Select or find person"
+                            ariaLabel="Person"
                             selectedPersonId={selectedOrgUser?.id}
                             noResultsText="No matching organization users found"
                         />

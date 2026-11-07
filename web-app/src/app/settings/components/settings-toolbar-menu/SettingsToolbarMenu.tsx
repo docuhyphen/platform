@@ -40,7 +40,7 @@ const SettingsToolbarMenu = <T extends string>({
         <MenuTrigger>
             <Tooltip
                 content={tooltip}
-                relationship="description"
+                relationship="label"
             >
                 <Button
                     id={id}

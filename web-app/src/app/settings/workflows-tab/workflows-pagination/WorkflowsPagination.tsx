@@ -46,7 +46,7 @@ const WorkflowsPagination = ({
                 className={styles.actions}
             >
                 <Tooltip content={"First page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"workflows-pagination-first"}
                         icon={<FirstPageIcon/>}
@@ -57,7 +57,7 @@ const WorkflowsPagination = ({
                     />
                 </Tooltip>
                 <Tooltip content={"Previous page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"workflows-pagination-previous"}
                         icon={<PreviousPageIcon/>}
@@ -76,7 +76,7 @@ const WorkflowsPagination = ({
                         : `${currentPage + 1} / ${totalPages}`}
                 </Text>
                 <Tooltip content={"Next page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"workflows-pagination-next"}
                         icon={<NextPageIcon/>}
@@ -87,7 +87,7 @@ const WorkflowsPagination = ({
                     />
                 </Tooltip>
                 <Tooltip content={"Last page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"workflows-pagination-last"}
                         icon={<LastPageIcon/>}

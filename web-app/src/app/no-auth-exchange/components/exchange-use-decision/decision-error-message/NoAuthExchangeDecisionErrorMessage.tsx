@@ -30,6 +30,7 @@ const NoAuthExchangeDecisionErrorMessage: React.FC<NoAuthExchangeDecisionErrorMe
                 containerAction={
                     <Button
                         id={"no-auth-exchange-decision-dismiss-error-btn"}
+                        aria-label="Dismiss"
                         onClick={onDismiss}
                         appearance="transparent"
                         shape={"circular"}

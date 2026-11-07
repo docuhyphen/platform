@@ -96,6 +96,7 @@ const PendingApprovalsTab: React.FC<PendingApprovalsTabProps> = ({state}) =>
                                                          size={200}>Group: {step.groupName}</Text>}
                                 <Textarea
                                     id={`pending-approval-comment-${step.stepInstanceId}`}
+                                    aria-label="Optional comment"
                                     className={styles.comment}
                                     placeholder="Optional comment..."
                                     size="small"

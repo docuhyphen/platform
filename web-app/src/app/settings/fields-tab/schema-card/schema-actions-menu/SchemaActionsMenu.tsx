@@ -16,6 +16,7 @@ const SchemaActionsMenu = ({schema, onEdit, onPublish, onNewVersion, onRetire}: 
         <Menu>
             <MenuTrigger disableButtonEnhancement>
                 <Button id={`schema-menu-${schema.id}`}
+                        aria-label="More actions"
                         appearance="subtle"
                         shape="circular"
                         size="small"

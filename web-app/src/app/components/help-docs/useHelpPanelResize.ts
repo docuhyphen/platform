@@ -1,9 +1,23 @@
 import React, {useCallback, useEffect, useRef, useState} from "react";
-import {clampHelpPanelWidth, DEFAULT_HELP_PANEL_WIDTH} from "./helpPanelWidth.ts";
+import {
+    clampHelpPanelWidth,
+    DEFAULT_HELP_PANEL_WIDTH,
+    maxHelpPanelWidth,
+    MIN_HELP_PANEL_WIDTH,
+} from "./helpPanelWidth.ts";
+
+const KEYBOARD_RESIZE_STEP = 16;
+
+const keyboardResizeTargets: Record<string, (width: number) => number> = {
+    ArrowLeft: (width) => width + KEYBOARD_RESIZE_STEP,
+    ArrowRight: (width) => width - KEYBOARD_RESIZE_STEP,
+    Home: () => MIN_HELP_PANEL_WIDTH,
+    End: () => maxHelpPanelWidth(),
+};
 
 export const useHelpPanelResize = () =>
 {
-    const [panelWidth, setPanelWidth] = useState(DEFAULT_HELP_PANEL_WIDTH);
+    const [panelWidth, setPanelWidth] = useState(() => clampHelpPanelWidth(DEFAULT_HELP_PANEL_WIDTH));
     const dragStartRef = useRef<{ startX: number; startWidth: number } | null>(null);
     const spacerRef = useRef<HTMLDivElement | null>(null);
     const panelRef = useRef<HTMLElement | null>(null);
@@ -30,6 +44,14 @@ export const useHelpPanelResize = () =>
         window.addEventListener("pointerup", stopResize);
     }, [onResizePointerMove, panelWidth, stopResize]);
 
+    const onResizeKeyDown = useCallback((event: React.KeyboardEvent<HTMLDivElement>) =>
+    {
+        const target = keyboardResizeTargets[event.key];
+        if (!target) return;
+        event.preventDefault();
+        setPanelWidth((width) => clampHelpPanelWidth(target(width)));
+    }, []);
+
     useEffect(() =>
     {
         const onWindowResize = () => setPanelWidth((width) => clampHelpPanelWidth(width));
@@ -48,5 +70,5 @@ export const useHelpPanelResize = () =>
         panelRef.current?.style.setProperty("--help-doc-panel-width", width);
     }, [panelWidth]);
 
-    return {spacerRef, panelRef, onResizePointerDown};
+    return {spacerRef, panelRef, panelWidth, onResizePointerDown, onResizeKeyDown};
 };

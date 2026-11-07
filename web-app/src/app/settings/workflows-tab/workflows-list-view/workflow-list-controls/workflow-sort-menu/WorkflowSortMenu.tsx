@@ -30,6 +30,7 @@ const WorkflowSortMenu = ({value, onChange}: Props) => (
             >
                 <Button
                     id="workflow-list-sort"
+                    aria-label="Sort order"
                     icon={value === 'nameDesc' ? <SortDownIcon/> : <SortUpIcon/>}
                     appearance={value === 'newest' ? 'subtle' : 'primary'}
                     shape="circular"

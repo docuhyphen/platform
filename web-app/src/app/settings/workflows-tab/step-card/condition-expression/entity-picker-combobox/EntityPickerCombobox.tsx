@@ -53,6 +53,7 @@ const EntityPickerCombobox = ({value, lookupType, onSelect}: Props) =>
     return (
         <Combobox
             id={`entity-picker-combobox-${lookupType}`}
+            aria-label="Condition value"
             size="small"
             className={styles.valueControl}
             freeform={false}

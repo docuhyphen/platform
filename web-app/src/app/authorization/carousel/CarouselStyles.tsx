@@ -34,8 +34,14 @@ export const useCarouselStyles = makeStyles({
         height: "10px",
         backgroundColor: tokens.colorNeutralBackgroundAlpha,
         borderRadius: tokens.borderRadiusCircular,
+        border: "none",
+        padding: 0,
         cursor: "pointer",
         transition: "background-color 0.15s ease",
+        ":focus-visible": {
+            outline: `${tokens.strokeWidthThick} solid ${tokens.colorStrokeFocus2}`,
+            outlineOffset: tokens.strokeWidthThick,
+        },
     },
     dotActive: {
         backgroundColor: tokens.colorNeutralForegroundOnBrand,

@@ -49,7 +49,7 @@ const PreviewInlineControlsBar = (
 
             {showZoomAndFullscreen && (
                 <Tooltip content="Fullscreen"
-                         relationship="description">
+                         relationship="label">
                     <Button onClick={onToggleFullscreen}
                             id="exchange-document-preview-fullscreen-inline"
                             appearance="transparent"
@@ -59,7 +59,7 @@ const PreviewInlineControlsBar = (
             )}
 
             <Tooltip content="Enlarge"
-                     relationship="description">
+                     relationship="label">
                 <Button onClick={onToggleEnlarge}
                         id="exchange-document-preview-expand"
                         appearance="transparent"

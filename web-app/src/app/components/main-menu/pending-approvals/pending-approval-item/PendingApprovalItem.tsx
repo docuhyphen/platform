@@ -56,6 +56,7 @@ const PendingApprovalItem: React.FC<PendingApprovalItemProps> = ({step, comment,
                     )}
                     <Textarea
                         id={`pending-approval-comment-${step.stepInstanceId}`}
+                        aria-label="Optional comment"
                         className={styles.commentField}
                         placeholder="Optional comment..."
                         size="small"

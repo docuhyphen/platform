@@ -21,6 +21,7 @@ const ApplicabilitySchemaSelect = ({schemas, value, onChange}: Props) =>
                   weight="semibold">Schema</Text>
             <Select
                 id="applicability-schema-select"
+                aria-label="Schema"
                 size={"small"}
                 value={value}
                 onChange={(_, d) => onChange(d.value)}

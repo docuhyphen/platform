@@ -25,6 +25,7 @@ const OrganizationOnboardingErrorMessage = ({message, onDismiss}: OrganizationOn
                 containerAction={
                     <Button
                         id={"org-onboarding-dismiss-error-btn"}
+                        aria-label="Dismiss"
                         onClick={onDismiss}
                         appearance="transparent"
                         shape={"circular"}

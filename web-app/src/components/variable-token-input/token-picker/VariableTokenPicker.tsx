@@ -46,6 +46,7 @@ const VariableTokenPicker: React.FC<VariableTokenPickerProps> = (
                       className={styles.pickerTitle}>Insert Variable</Text>
                 <Input
                     id={"variable-token-input-input-1"}
+                    aria-label="Search variables"
                     size="small"
                     placeholder="Search variables…"
                     value={search}

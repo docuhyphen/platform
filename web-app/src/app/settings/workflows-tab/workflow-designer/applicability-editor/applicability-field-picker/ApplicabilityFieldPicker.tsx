@@ -21,6 +21,7 @@ const ApplicabilityFieldPicker = ({availableFields, onAdd}: Props) =>
             <Select
                 size={"small"}
                 id="applicability-add-field-select"
+                aria-label="Add condition"
                 value=""
                 onChange={(_, d) => { if (d.value) onAdd(d.value); }}
                 disabled={availableFields.length === 0}

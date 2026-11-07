@@ -8,6 +8,12 @@ export const useOnboardingStyles = makeStyles({
         width: "100%",
         height: "100%",
         background: tokens.colorNeutralBackground2,
+        "@media (max-width: 768px)": {
+            alignItems: "flex-start",
+            overflowY: "auto",
+            padding: `${tokens.spacingVerticalXL} ${tokens.spacingHorizontalS}`,
+            boxSizing: "border-box",
+        },
     },
 
     onboardingSection: {
@@ -23,6 +29,14 @@ export const useOnboardingStyles = makeStyles({
         borderRadius: tokens.borderRadiusXLarge,
         boxShadow: tokens.shadow16,
         background: tokens.colorNeutralBackground1,
+        "@media (max-width: 768px)": {
+            flexDirection: "column",
+            alignItems: "stretch",
+            width: "100%",
+            height: "auto",
+            maxHeight: "none",
+            margin: 0,
+        },
     },
     onboardingSection1: {
         borderRadius: `${tokens.borderRadiusXLarge} 0 0 ${tokens.borderRadiusXLarge}`,
@@ -34,6 +48,13 @@ export const useOnboardingStyles = makeStyles({
         flex: 1,
         padding: tokens.spacingHorizontalXXXL,
         maxWidth: "50%",
+        "@media (max-width: 768px)": {
+            borderRadius: `${tokens.borderRadiusXLarge} ${tokens.borderRadiusXLarge} 0 0`,
+            maxWidth: "100%",
+            height: "auto",
+            gap: tokens.spacingVerticalXL,
+            padding: tokens.spacingHorizontalXL,
+        },
     },
     onboardingSection2: {
         borderRadius: `0 ${tokens.borderRadiusXLarge} ${tokens.borderRadiusXLarge} 0`,
@@ -48,6 +69,13 @@ export const useOnboardingStyles = makeStyles({
         display: "flex",
         justifyContent: "center",
         flexDirection: "column",
+        "@media (max-width: 768px)": {
+            borderRadius: `0 0 ${tokens.borderRadiusXLarge} ${tokens.borderRadiusXLarge}`,
+            maxWidth: "100%",
+            height: "auto",
+            alignItems: "stretch",
+            padding: tokens.spacingHorizontalXL,
+        },
     },
 
     onboardingSection2_1: {

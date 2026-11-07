@@ -21,6 +21,7 @@ const EmailConfirmInvalidLink = ({tokenError}: EmailConfirmInvalidLinkProps) =>
             align={"center"}>
             <Button
                 id={"email-confirm-invalid-back-btn"}
+                aria-label="Back"
                 shape={"circular"}
                 icon={<ArrowLeftRegular/>}
                 appearance={"transparent"}

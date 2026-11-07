@@ -24,6 +24,7 @@ const FieldsNamespaceFilterSection = ({variant, namespaces, selected, search, on
             <Text id={ids.title}
                   className={styles.filterSectionTitle}>Namespace</Text>
             <SearchBox id={ids.search}
+                       aria-label="Search namespaces"
                        placeholder="Search namespaces"
                        size="small"
                        value={search}

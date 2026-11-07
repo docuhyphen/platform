@@ -26,6 +26,7 @@ const ExchangeListSortMenu: React.FC<ExchangeListSortMenuProps> = ({sortBy, sort
                     <Button
                         icon={sortDirection === "DESC" ? <SortDownIcon/> : <SortUpIcon/>}
                         id="exchange-list-sort-menu-trigger"
+                        aria-label="Sort order"
                         appearance="subtle"
                         shape={"circular"}
                     />

@@ -26,6 +26,7 @@ const EmailConfirmErrorBar = ({message, onDismiss}: EmailConfirmErrorBarProps) =
             containerAction={
                 <Button
                     id={"email-confirm-error-dismiss-btn"}
+                    aria-label="Dismiss"
                     shape={"circular"}
                     onClick={onDismiss}
                     appearance="transparent"

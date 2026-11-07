@@ -39,6 +39,7 @@ const MyGroupsTableRow = ({group, onManage, onDelete}: MyGroupsTableRowProps) =>
                     <MenuTrigger disableButtonEnhancement>
                         <Button
                             id={`group-menu-${group.id}`}
+                            aria-label="More actions"
                             icon={<MoreHorizontalRegular/>}
                             appearance="subtle"
                             shape={"circular"}

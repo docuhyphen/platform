@@ -68,6 +68,7 @@ const SchemaBindingsEditor = ({definitions, bindings, onChange}: Props) =>
             ))}
             <Combobox
                 id="binding-add-combobox"
+                aria-label="Add field"
                 placeholder={available.length === 0 ? 'All fields added' : 'Search fields to add...'}
                 value={fieldSearch}
                 selectedOptions={[]}

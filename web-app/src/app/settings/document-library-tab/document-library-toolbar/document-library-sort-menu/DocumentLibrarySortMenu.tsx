@@ -15,6 +15,7 @@ const DocumentLibrarySortMenu = ({sortOrder, onSortOrderChange}: DocumentLibrary
             <Tooltip content={documentLibrarySortLabels[sortOrder]}
                      relationship="description">
                 <Button id="doc-sort-btn"
+                        aria-label="Sort order"
                         icon={sortOrder === 'nameDesc' ? <SortDownIcon/> : <SortUpIcon/>}
                         appearance={sortOrder !== 'default' ? 'primary' : 'subtle'}
                         shape="circular"/>

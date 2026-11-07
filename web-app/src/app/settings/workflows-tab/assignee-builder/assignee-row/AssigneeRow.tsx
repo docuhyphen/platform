@@ -39,6 +39,7 @@ const AssigneeRow = (props: AssigneeRowProps) =>
                  className={styles.rowFields}>
 
                 <Select id={`assignee-kind-select-${index}`}
+                        aria-label="Assignee type"
                         className={styles.kindSelect}
                         value={assignee.kind}
                         onChange={(_, d) => onReplace(createAssignee(d.value as AssigneeKind))}

@@ -22,6 +22,7 @@ const StepIdentityFields = ({index, step, onPatch}: StepIdentityFieldsProps) =>
                       size={200}
                       weight="semibold">Step Name</Text>
                 <Input id={`step-card-name-input-${index}`}
+                       aria-label="Step name"
                        size="small"
                        placeholder="e.g. Manager Approval"
                        value={step.name ?? ""}
@@ -34,6 +35,7 @@ const StepIdentityFields = ({index, step, onPatch}: StepIdentityFieldsProps) =>
                       size={200}
                       weight="semibold">Step Type</Text>
                 <Select id={`step-card-type-select-${index}`}
+                        aria-label="Step type"
                         value={step.type}
                         onChange={(_, d) => onPatch({type: d.value as WorkflowStepType})}
                         size="small">

@@ -39,7 +39,7 @@ const BlueprintsTagFilter = (
                  }}>
             <PopoverTrigger disableButtonEnhancement>
                 <Tooltip content="Filter by tag"
-                         relationship="description">
+                         relationship="label">
                     <Button
                         id="blueprint-filter-btn"
                         icon={<FilterIcon/>}
@@ -52,6 +52,7 @@ const BlueprintsTagFilter = (
                             className={styles.filterPopover}>
                 <SearchBox
                     id={"blueprints-tab-search-box-1"}
+                    aria-label="Search tags"
                     placeholder="Search tags"
                     size="small"
                     value={filterSearch}

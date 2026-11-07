@@ -23,6 +23,7 @@ const IndividualOnboardingErrorBar = ({message, onDismiss}: IndividualOnboarding
                 containerAction={
                     <Button
                         id={"individual-onboarding-dismiss-error-btn"}
+                        aria-label="Dismiss"
                         onClick={onDismiss}
                         appearance="transparent"
                         shape={"circular"}

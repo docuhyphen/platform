@@ -32,6 +32,7 @@ const BlueprintTagEditor = ({tags, tagInput, onTagInputChange, onAddTag, onRemov
             ))}
             <Input
                 id={"input-blueprint-tag"}
+                aria-label="New tag"
                 size="small"
                 appearance="underline"
                 placeholder="Add tag, press Enter"
@@ -49,6 +50,7 @@ const BlueprintTagEditor = ({tags, tagInput, onTagInputChange, onAddTag, onRemov
             />
             <Button
                 id={"button-blueprint-add-tag"}
+                aria-label="Add tag"
                 shape={"circular"}
                 appearance="subtle"
                 size="medium"

@@ -34,6 +34,7 @@ const ExchangeAccessEntryCard: React.FC<ExchangeAccessEntryCardProps> = (props) 
                  className={styles.rowTop}>
                 <Button
                     id={`access-entry-toggle-${entry.shareId}`}
+                    aria-label={expanded ? "Collapse details" : "Expand details"}
                     className={styles.actionButton}
                     size="small"
                     appearance="subtle"

@@ -15,6 +15,7 @@ const AppRoleAssigneeSelect = ({index, roleName, onRoleChange}: AppRoleAssigneeS
 
     return (
         <Select id={`assignee-app-role-name-select-${index}`}
+                aria-label="Platform role"
                 className={styles.fieldInput}
                 value={roleName ?? ""}
                 onChange={(_, d) => onRoleChange(d.value)}

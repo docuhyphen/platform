@@ -36,6 +36,7 @@ const DocumentLibraryRestrictionFields = ({
                             onChange={(_, d) => onRestrictTypeChange(d.checked)}/>
                 </Field>
                 <Dropdown id="doc-lib-restricted-type-dropdown"
+                          aria-label="Allowed upload type"
                           className={exchangeStyles.exchangeDocumentsDropdown}
                           disabled={!restrictType}
                           value={restrictedType ?? ''}

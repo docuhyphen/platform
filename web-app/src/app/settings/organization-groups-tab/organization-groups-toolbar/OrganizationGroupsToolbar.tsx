@@ -44,6 +44,7 @@ const OrganizationGroupsToolbar = (props: OrganizationGroupsToolbarProps) =>
         >
             <SearchBox
                 id="organization-groups-search"
+                aria-label="Search groups"
                 className={styles.searchBox}
                 placeholder="Search by group or member"
                 value={props.searchQuery}

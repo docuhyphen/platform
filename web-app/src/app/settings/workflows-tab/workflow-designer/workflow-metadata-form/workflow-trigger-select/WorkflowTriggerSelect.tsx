@@ -30,6 +30,7 @@ const WorkflowTriggerSelect = ({value, onChange, triggers, triggersError, disabl
             ) : (
                 <Select
                     id="workflow-designer-trigger-select"
+                    aria-label="Trigger event"
                     value={value}
                     onChange={(_, d) => onChange(d.value)}
                     disabled={disabled}

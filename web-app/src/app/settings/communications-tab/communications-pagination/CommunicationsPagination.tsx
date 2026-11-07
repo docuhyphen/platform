@@ -36,7 +36,7 @@ const CommunicationsPagination = ({
                 className={styles.actions}
             >
                 <Tooltip content={"First page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"communications-pagination-first"}
                         icon={<FirstPageIcon/>}
@@ -47,7 +47,7 @@ const CommunicationsPagination = ({
                     />
                 </Tooltip>
                 <Tooltip content={"Previous page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"communications-pagination-previous"}
                         icon={<PreviousPageIcon/>}
@@ -64,7 +64,7 @@ const CommunicationsPagination = ({
                     {currentPage + 1} / {totalPages}
                 </Text>
                 <Tooltip content={"Next page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"communications-pagination-next"}
                         icon={<NextPageIcon/>}
@@ -75,7 +75,7 @@ const CommunicationsPagination = ({
                     />
                 </Tooltip>
                 <Tooltip content={"Last page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"communications-pagination-last"}
                         icon={<LastPageIcon/>}

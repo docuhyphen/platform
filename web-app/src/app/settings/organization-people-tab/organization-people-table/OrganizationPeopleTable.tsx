@@ -108,6 +108,7 @@ const OrganizationPeopleTable = ({users, currentUserId, onEdit}: OrganizationPeo
                                     <MenuTrigger disableButtonEnhancement>
                                         <Button
                                             id={`org-people-actions-menu-btn-${user.id}`}
+                                            aria-label="More actions"
                                             icon={<MoreHorizontalRegular/>}
                                             appearance="subtle"
                                             shape="circular"

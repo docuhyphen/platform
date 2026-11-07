@@ -62,6 +62,7 @@ const ExchangeDocumentActionsMenu: React.FC<DocumentActionsMenuProps> = (
             <Menu positioning={{autoSize: true}}>
                 <MenuTrigger disableButtonEnhancement>
                     <Button id={`exchange-document-actions-trigger-${exchangeDocument.id}`}
+                            aria-label="Document actions"
                             icon={<MoreVerticalRegular/>}
                             appearance="transparent"
                             shape={"circular"}

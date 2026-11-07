@@ -79,6 +79,7 @@ const ProfileOverviewCard = (
                          className={styles.inlineDetailRow}>
                         <Button
                             id={"button-profile-overview-edit"}
+                            aria-label="Edit profile"
                             appearance={"subtle"}
                             shape={"circular"}
                             size={"small"}
@@ -93,6 +94,7 @@ const ProfileOverviewCard = (
                          className={styles.inlineDetailRow}>
                         <Button
                             id={"button-edit-email"}
+                            aria-label="Edit email"
                             appearance={"subtle"}
                             shape={"circular"}
                             size={"small"}
@@ -109,6 +111,7 @@ const ProfileOverviewCard = (
                     {hasPhoneNumber ?<>
                             <Button
                                 id={"button-edit-phone"}
+                                aria-label="Edit phone number"
                                 appearance={"subtle"}
                                 shape={"circular"}
                                 size={"small"}

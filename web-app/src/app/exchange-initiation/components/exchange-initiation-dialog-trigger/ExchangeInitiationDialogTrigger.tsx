@@ -41,6 +41,7 @@ const ExchangeInitiationDialogTrigger = React.forwardRef<HTMLButtonElement, Exch
                     shape="circular"
                     appearance="primary"
                     icon={<ShareAndroidRegular/>}
+                    primaryActionButton={{"aria-label": "Start Exchange"}}
                     menuButton={{"aria-label": "Choose sharing type"}}
                 >
                     {!isMobile && "Start Exchange"}

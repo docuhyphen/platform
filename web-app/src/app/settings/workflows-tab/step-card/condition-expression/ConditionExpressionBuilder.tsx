@@ -32,6 +32,7 @@ const ConditionExpressionBuilder = ({
                       size={200}
                       weight="semibold">Condition Expression</Text>
                 <Input id="condition-expression-input"
+                       aria-label="Condition expression"
                        size="small"
                        placeholder="e.g. status equals 'approved'"
                        value={expression ?? ""}
@@ -52,6 +53,7 @@ const ConditionExpressionBuilder = ({
             <div id={"condition-expression-builder-div-3"}
                  className={styles.row}>
                 <Combobox id="condition-field-combobox"
+                          aria-label="Condition field"
                           size="small"
                           className={styles.fieldCombobox}
                           freeform={false}
@@ -68,6 +70,7 @@ const ConditionExpressionBuilder = ({
                     ))}
                 </Combobox>
                 <Select id="condition-operator-select"
+                        aria-label="Condition operator"
                         size="small"
                         className={styles.operatorSelect}
                         value={draft.operator}

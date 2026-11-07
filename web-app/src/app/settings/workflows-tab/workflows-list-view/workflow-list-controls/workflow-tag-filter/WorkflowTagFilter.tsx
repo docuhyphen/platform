@@ -38,7 +38,7 @@ const WorkflowTagFilter = ({availableTags, selectedTags, onTagToggle}: Props) =>
             <PopoverTrigger disableButtonEnhancement>
                 <Tooltip
                     content="Filter by tag"
-                    relationship="description"
+                    relationship="label"
                 >
                     <Button
                         id="workflow-list-filter"
@@ -52,6 +52,7 @@ const WorkflowTagFilter = ({availableTags, selectedTags, onTagToggle}: Props) =>
                             className={styles.filterPopover}>
                 <SearchBox
                     id="workflow-list-filter-search"
+                    aria-label="Search tags"
                     placeholder="Search tags"
                     size="small"
                     value={search}

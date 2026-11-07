@@ -29,6 +29,7 @@ const WorkflowMetadataForm = ({state, onPatch, triggers, triggersError, triggerD
                 </Text>
                 <Input
                     id="workflow-designer-name-input"
+                    aria-label="Name"
                     value={state.name}
                     onChange={(_, d) => onPatch({name: d.value})}
                     placeholder="Workflow name"
@@ -60,6 +61,7 @@ const WorkflowMetadataForm = ({state, onPatch, triggers, triggersError, triggerD
                 </Text>
                 <Textarea
                     id="workflow-designer-summary-textarea"
+                    aria-label="Summary"
                     value={state.summary}
                     onChange={(_, d) => onPatch({summary: d.value})}
                     placeholder="Brief description of what this workflow does"

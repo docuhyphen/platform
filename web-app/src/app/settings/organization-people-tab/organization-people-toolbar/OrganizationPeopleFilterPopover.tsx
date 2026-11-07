@@ -37,7 +37,7 @@ const OrganizationPeopleFilterPopover = ({
             <PopoverTrigger disableButtonEnhancement>
                 <Tooltip
                     content="Filter people"
-                    relationship="description"
+                    relationship="label"
                 >
                     <Button
                         id="organization-people-filter"

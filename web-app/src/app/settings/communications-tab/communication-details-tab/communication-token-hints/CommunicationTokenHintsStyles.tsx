@@ -15,7 +15,6 @@ export const useCommunicationTokenHintsStyles = makeStyles({
         color: tokens.colorNeutralForeground3,
     },
     tokenBadge: {
-        fontFamily: "monospace",
-        cursor: "pointer",
+        fontFamily: tokens.fontFamilyMonospace,
     },
 });

@@ -35,6 +35,7 @@ const AccessEntryRoleControls: React.FC<AccessEntryRoleControlsProps> = (props) 
             ) : (
                 <Combobox
                     id={`combobox-access-entry-role-${props.shareId}`}
+                    aria-label="Access role"
                     value={roleLabel}
                     selectedOptions={[props.roleName]}
                     disabled={props.busy}

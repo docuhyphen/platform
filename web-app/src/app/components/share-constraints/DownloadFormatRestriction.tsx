@@ -45,6 +45,7 @@ const DownloadFormatRestriction: React.FC<DownloadFormatRestrictionProps> = ({al
             </InfoLabel>
             <RadioGroup
                 id={"download-format-restriction-radio-group"}
+                aria-label="Download format restriction"
                 value={formatRestrictionActive ? 'restrict' : 'all'}
                 disabled={disabled}
                 onChange={(_e, data) =>

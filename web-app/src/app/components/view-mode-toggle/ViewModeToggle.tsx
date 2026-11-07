@@ -18,7 +18,7 @@ const ViewModeToggle: React.FC<Props> = ({value, onChange}) =>
     <div id={"view-mode-toggle-div-1"}
          className={styles.root}>
         <Tooltip content="Cards view"
-                 relationship="description">
+                 relationship="label">
             <ToggleButton
                 id={"view-mode-toggle-toggle-button-1"}
                 icon={<ViewCardsIcon/>}
@@ -30,7 +30,7 @@ const ViewModeToggle: React.FC<Props> = ({value, onChange}) =>
             />
         </Tooltip>
         <Tooltip content="Table view"
-                 relationship="description">
+                 relationship="label">
             <ToggleButton
                 id={"view-mode-toggle-toggle-button-2"}
                 icon={<ViewTableIcon/>}

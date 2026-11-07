@@ -43,6 +43,7 @@ const OrganizationPeopleToolbar = (props: OrganizationPeopleToolbarProps) =>
         >
             <SearchBox
                 id="organization-people-search"
+                aria-label="Search people"
                 className={styles.searchBox}
                 placeholder="Search by name or email"
                 value={props.searchQuery}

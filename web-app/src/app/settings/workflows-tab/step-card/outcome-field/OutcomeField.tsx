@@ -26,6 +26,7 @@ const OutcomeField = ({label, value, steps, triggers, onChange}: OutcomeFieldPro
             <div id={"step-card-div-2"}
                  className={styles.outcomeFieldRow}>
                 <Select id={`outcome-nextstep-select-${labelSlug}`}
+                        aria-label={`${label} next step`}
                         value={value?.nextStep ?? "END"}
                         onChange={(_, d) => onChange({...value, nextStep: d.value})}
                         size="small">
@@ -40,6 +41,7 @@ const OutcomeField = ({label, value, steps, triggers, onChange}: OutcomeFieldPro
                     ))}
                 </Select>
                 <Select id={`outcome-emit-select-${labelSlug}`}
+                        aria-label={`${label} event`}
                         value={value?.emit ?? ""}
                         onChange={(_, d) => onChange({
                             ...value,

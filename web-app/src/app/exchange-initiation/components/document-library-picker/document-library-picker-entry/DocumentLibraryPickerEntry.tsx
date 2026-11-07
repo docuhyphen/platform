@@ -31,6 +31,7 @@ const DocumentLibraryPickerEntry: React.FC<DocumentLibraryPickerEntryProps> = ({
                 </Text>
                 <Checkbox
                     id={`doc-picker-check-${entry.id}`}
+                    aria-label={`Select ${entry.title}`}
                     checked={selected}
                     onChange={() => onToggle(entry.id)}
                     onClick={e => e.stopPropagation()}

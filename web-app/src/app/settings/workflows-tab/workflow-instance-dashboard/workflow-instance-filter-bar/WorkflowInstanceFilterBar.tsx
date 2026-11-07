@@ -21,6 +21,7 @@ const WorkflowInstanceFilterBar = ({statusFilter, onStatusFilterChange, onRefres
                   weight="semibold">Filter by status:</Text>
             <Select
                 id="workflow-instance-status-filter-select"
+                aria-label="Filter by status"
                 value={statusFilter}
                 onChange={(_, d) => onStatusFilterChange(d.value as InstanceStatus)}
                 size="small"

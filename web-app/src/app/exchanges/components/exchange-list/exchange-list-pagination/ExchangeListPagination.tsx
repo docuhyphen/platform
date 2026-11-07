@@ -29,7 +29,7 @@ const ExchangeListPagination: React.FC<ExchangeListPaginationProps> = (
              className={styles.container}>
             <Tooltip
                 content={"First page"}
-                relationship={"description"}>
+                relationship={"label"}>
                 <Button
                     id="exchange-list-pagination-first"
                     icon={<FirstPageIcon/>}
@@ -42,7 +42,7 @@ const ExchangeListPagination: React.FC<ExchangeListPaginationProps> = (
 
             <Tooltip
                 content={"Previous page"}
-                relationship={"description"}>
+                relationship={"label"}>
                 <Button
                     id="exchange-list-pagination-previous"
                     icon={<PreviousPageIcon/>}
@@ -58,7 +58,7 @@ const ExchangeListPagination: React.FC<ExchangeListPaginationProps> = (
 
             <Tooltip
                 content={"Next page"}
-                relationship={"description"}>
+                relationship={"label"}>
                 <Button
                     id="exchange-list-pagination-next"
                     icon={<NextPageIcon/>}
@@ -70,7 +70,7 @@ const ExchangeListPagination: React.FC<ExchangeListPaginationProps> = (
 
             <Tooltip
                 content={"Last page"}
-                relationship={"description"}>
+                relationship={"label"}>
                 <Button
                     id="exchange-list-pagination-last"
                     icon={<LastPageIcon/>}

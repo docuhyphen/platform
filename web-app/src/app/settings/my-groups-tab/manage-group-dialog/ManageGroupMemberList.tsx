@@ -50,6 +50,7 @@ const ManageGroupMemberList = ({group, onRemove}: ManageGroupMemberListProps) =>
                         </Badge>
                         <Button
                             id={`remove-member-${i}`}
+                            aria-label="Remove member"
                             size="small"
                             appearance="subtle"
                             shape={"circular"}

@@ -1,4 +1,4 @@
-import {Badge, Text} from '@fluentui/react-components';
+import {InteractionTag, InteractionTagPrimary, Text} from '@fluentui/react-components';
 import {useCommunicationTokenHintsStyles} from './CommunicationTokenHintsStyles';
 
 const VISIBLE_HINT_COUNT = 12;
@@ -25,17 +25,22 @@ const CommunicationTokenHints = ({hints, onInsert}: Props) =>
             <div id={"communication-editor-dialog-div-3"}
                  className={styles.tokenHintRow}>
                 {hints.slice(0, VISIBLE_HINT_COUNT).map(hint => (
-                    <Badge
+                    <InteractionTag
                         id={`communication-editor-dialog-badge-1-${hint}`}
                         key={hint}
-                        appearance="tint"
-                        size="small"
-                        color="informative"
-                        className={styles.tokenBadge}
-                        onClick={() => onInsert(hint)}
+                        appearance="brand"
+                        size="extra-small"
+                        shape="circular"
                     >
-                        {hint}
-                    </Badge>
+                        <InteractionTagPrimary
+                            id={`communication-editor-dialog-token-insert-${hint}`}
+                            aria-label={`Insert ${hint}`}
+                            className={styles.tokenBadge}
+                            onClick={() => onInsert(hint)}
+                        >
+                            {hint}
+                        </InteractionTagPrimary>
+                    </InteractionTag>
                 ))}
                 {hints.length > VISIBLE_HINT_COUNT && (
                     <Text id={"communication-editor-dialog-text-2"}

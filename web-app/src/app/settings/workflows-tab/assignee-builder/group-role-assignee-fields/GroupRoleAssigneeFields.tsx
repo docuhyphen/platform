@@ -18,6 +18,7 @@ const GroupRoleAssigneeFields = ({index, assignee, groupRefOptions, onUpdate}: G
     return (
         <>
             <Select id={`assignee-group-id-select-${index}`}
+                    aria-label="Group"
                     className={styles.fieldInput}
                     value={assignee.groupIdRef ?? ""}
                     onChange={(_, d) => onUpdate({groupIdRef: d.value})}
@@ -31,6 +32,7 @@ const GroupRoleAssigneeFields = ({index, assignee, groupRefOptions, onUpdate}: G
                 ))}
             </Select>
             <Select id={`assignee-group-role-select-${index}`}
+                    aria-label="Group role"
                     className={styles.kindSelect}
                     value={assignee.groupRole ?? "MANAGER"}
                     onChange={(_, d) => onUpdate({groupRole: d.value})}

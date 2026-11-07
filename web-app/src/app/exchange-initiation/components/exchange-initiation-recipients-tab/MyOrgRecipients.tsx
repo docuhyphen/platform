@@ -83,6 +83,7 @@ const MyOrgRecipients: React.FC<{
                         query={internalRecipientsInputValue}
                         onQueryChange={setInternalRecipientsInputValue}
                         placeholder="Find additional participants"
+                        ariaLabel="Additional participants"
                         noResultsText="No matching organization users found"
                         requireQuery
                         searchPromptText="Start typing to search your organization"

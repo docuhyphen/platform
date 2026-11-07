@@ -26,6 +26,7 @@ const AccountRecoveryErrorMessage = ({message, onDismiss}: AccountRecoveryErrorM
                 containerAction={
                     <Button
                         id={"account-recovery-error-dismiss-btn"}
+                        aria-label="Dismiss"
                         shape={"circular"}
                         onClick={onDismiss}
                         appearance="transparent"

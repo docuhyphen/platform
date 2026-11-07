@@ -44,6 +44,7 @@ const DocumentLibraryTagEditor = ({tags, tagInput, onTagInputChange, onAddTag, o
                        }}
                        className={styles.tagInputField}/>
                 <Button id={"button-doc-editor-add-tag"}
+                        aria-label="Add tag"
                         shape={"circular"}
                         appearance="subtle"
                         size="medium"

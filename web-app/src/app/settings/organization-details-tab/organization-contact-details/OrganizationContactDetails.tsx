@@ -49,6 +49,7 @@ const OrganizationContactDetails = ({organization, canManageOrganization, onCont
                     {canManageOrganization && (
                         <Button
                             id={"button-edit-org-email"}
+                            aria-label="Edit email"
                             appearance="subtle"
                             shape={"circular"}
                             size="small"
@@ -69,6 +70,7 @@ const OrganizationContactDetails = ({organization, canManageOrganization, onCont
                             {canManageOrganization && (
                                 <Button
                                     id={"button-edit-org-phone"}
+                                    aria-label="Edit phone number"
                                     appearance="subtle"
                                     shape={"circular"}
                                     size="small"

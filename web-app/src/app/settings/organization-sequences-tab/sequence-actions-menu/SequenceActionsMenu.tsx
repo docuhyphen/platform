@@ -17,6 +17,7 @@ const SequenceActionsMenu = ({sequence, ids, onEdit, onReset, onDelete}: Sequenc
         <MenuTrigger disableButtonEnhancement>
             <Button
                 id={ids.trigger}
+                aria-label="More actions"
                 size="small"
                 appearance="subtle"
                 shape={"circular"}

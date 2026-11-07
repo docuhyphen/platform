@@ -46,6 +46,7 @@ const DocumentRestrictionControls: React.FC<DocumentRestrictionControlsProps> = 
                         onChange={(ev) => onRestrictionToggle(ev.target.checked)}/>
             </Field>
             <Dropdown id={dropdownId}
+                      aria-label="Allowed upload type"
                       disabled={!restrictionEnabled}
                       value={selectedType}
                       placeholder="Select allowed upload type"

@@ -35,6 +35,7 @@ const ExchangeDetailsHeaderMenu: React.FC<ExchangeDetailsHeaderMenuProps> = (pro
         <Menu positioning={{autoSize: true}}>
             <MenuTrigger disableButtonEnhancement>
                 <Button id="exchange-details-header-more-menu-trigger"
+                        aria-label="More actions"
                         icon={<MoreVerticalRegular/>}
                         appearance="subtle"
                         shape={"circular"}

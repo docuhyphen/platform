@@ -64,7 +64,7 @@ const CommunicationsToolbar = (props: CommunicationsToolbarProps) =>
                 <Popover positioning={"below-end"}>
                     <PopoverTrigger disableButtonEnhancement>
                         <Tooltip content={"Filter communications"}
-                                 relationship={"description"}>
+                                 relationship={"label"}>
                             <Button
                                 id={"communications-filter"}
                                 icon={<FilterIcon/>}
@@ -90,6 +90,7 @@ const CommunicationsToolbar = (props: CommunicationsToolbarProps) =>
                                  relationship={"description"}>
                             <Button
                                 id={"communications-sort"}
+                                aria-label="Sort order"
                                 icon={props.sortOrder === "nameDesc" ? <SortDownIcon/> : <SortUpIcon/>}
                                 appearance={props.sortOrder !== "updatedDesc" ? "primary" : "subtle"}
                                 shape={"circular"}

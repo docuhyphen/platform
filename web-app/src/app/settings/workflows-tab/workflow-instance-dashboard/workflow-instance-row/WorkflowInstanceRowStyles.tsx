@@ -11,6 +11,10 @@ export const useWorkflowInstanceRowStyles = makeStyles({
         ":hover": {
             background: tokens.colorNeutralBackground2,
         },
+        ":focus-visible": {
+            outline: `${tokens.strokeWidthThick} solid ${tokens.colorStrokeFocus2}`,
+            outlineOffset: `-${tokens.strokeWidthThick}`,
+        },
     },
     rowInfo: {
         flex: 1,

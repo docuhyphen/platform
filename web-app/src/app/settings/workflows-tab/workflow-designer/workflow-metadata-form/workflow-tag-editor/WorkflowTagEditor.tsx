@@ -40,6 +40,7 @@ const WorkflowTagEditor = ({tags, onChange}: Props) =>
             ))}
             <Input
                 id="workflow-designer-tag-input"
+                aria-label="New tag"
                 size="small"
                 appearance="underline"
                 placeholder="Add tag, press Enter"
@@ -50,6 +51,7 @@ const WorkflowTagEditor = ({tags, onChange}: Props) =>
             />
             <Button
                 id="workflow-designer-add-tag-btn"
+                aria-label="Add tag"
                 shape="circular"
                 appearance="subtle"
                 size={"medium"}

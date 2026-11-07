@@ -37,7 +37,7 @@ const BlueprintPickerTagFilter: React.FC<BlueprintPickerTagFilterProps> = ({tags
         >
             <PopoverTrigger disableButtonEnhancement>
                 <Tooltip content="Filter by tag"
-                         relationship="description">
+                         relationship="label">
                     <Button
                         id="blueprint-picker-filter-btn"
                         icon={<FilterIcon/>}
@@ -50,6 +50,7 @@ const BlueprintPickerTagFilter: React.FC<BlueprintPickerTagFilterProps> = ({tags
                             className={styles.blueprintPickerFilterPopover}>
                 <SearchBox
                     id={"blueprint-picker-filter-popover-search-box"}
+                    aria-label="Search tags"
                     placeholder="Search tags"
                     size="small"
                     value={filterSearch}

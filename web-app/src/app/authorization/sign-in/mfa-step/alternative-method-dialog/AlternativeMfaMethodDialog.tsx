@@ -41,6 +41,7 @@ const AlternativeMfaMethodDialog = ({
                 <DialogContent id={"sign-in-alternative-method-dialog-content"}>
                     <RadioGroup
                         id={"sign-in-alternative-method-list"}
+                        aria-labelledby={"sign-in-alternative-method-dialog-title"}
                         className={styles.methodList}
                         value={"EMAIL"}>
                         <Radio

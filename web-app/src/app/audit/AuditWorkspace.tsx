@@ -117,6 +117,7 @@ const AuditWorkspace = ({
             {canSelectScope && (
                 <Dropdown
                     id={"audit-workspace-scope-selector"}
+                    aria-label="Audit scope"
                     className={styles.scopeSelector}
                     appearance={"outline"}
                     selectedOptions={[scopeSelection]}

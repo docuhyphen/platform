@@ -25,6 +25,7 @@ const SignInErrorMessage = ({message, onDismiss}: SignInErrorMessageProps) =>
             containerAction={
                 <Button
                     id={"sign-in-error-dismiss-btn"}
+                    aria-label="Dismiss"
                     shape={"circular"}
                     onClick={onDismiss}
                     appearance="transparent"

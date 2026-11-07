@@ -30,6 +30,7 @@ const StepActionField = (props: StepActionFieldProps) =>
             </Text>
             {step.type === "ACTION" ? (
                 <Select id={`step-card-action-select-${index}`}
+                        aria-label="Action"
                         value={step.actionHandlerKey ?? ""}
                         onChange={(_, d) => onPatch({actionHandlerKey: d.value})}
                         size="small">

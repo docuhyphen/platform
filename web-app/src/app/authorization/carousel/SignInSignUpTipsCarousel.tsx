@@ -46,7 +46,9 @@ const SignInSignUpTipsCarousel: React.FC<CarouselProps> = ({slides}) =>
             id={"authorization-tips-carousel"}
             className={styles.carousel}
             onMouseEnter={stopAutoPlay}
-            onMouseLeave={startAutoPlay}>
+            onMouseLeave={startAutoPlay}
+            onFocus={stopAutoPlay}
+            onBlur={startAutoPlay}>
             <div
                 id={"authorization-tips-carousel-slides"}
                 className={styles.carouselInner}>
@@ -72,15 +74,18 @@ const SignInSignUpTipsCarousel: React.FC<CarouselProps> = ({slides}) =>
                 id={"authorization-tips-carousel-dots"}
                 className={styles.carouselDots}>
                 {slides.map((_, index) => (
-                    <span
+                    <button
                         id={`authorization-tip-dot-${index}`}
                         key={index}
+                        type="button"
+                        aria-label={`Show tip ${index + 1} of ${slides.length}`}
+                        aria-current={currentIndex === index ? "true" : undefined}
                         className={mergeClasses(
                             styles.dot,
                             currentIndex === index && styles.dotActive,
                         )}
                         onClick={() => setCurrentIndex(index)}>
-                    </span>
+                    </button>
                 ))}
             </div>
         </div>

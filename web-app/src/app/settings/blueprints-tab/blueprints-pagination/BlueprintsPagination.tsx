@@ -36,7 +36,7 @@ const BlueprintsPagination = ({
                 className={styles.actions}
             >
                 <Tooltip content={"First page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"blueprints-pagination-first"}
                         icon={<FirstPageIcon/>}
@@ -47,7 +47,7 @@ const BlueprintsPagination = ({
                     />
                 </Tooltip>
                 <Tooltip content={"Previous page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"blueprints-pagination-previous"}
                         icon={<PreviousPageIcon/>}
@@ -64,7 +64,7 @@ const BlueprintsPagination = ({
                     {currentPage + 1} / {totalPages}
                 </Text>
                 <Tooltip content={"Next page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"blueprints-pagination-next"}
                         icon={<NextPageIcon/>}
@@ -75,7 +75,7 @@ const BlueprintsPagination = ({
                     />
                 </Tooltip>
                 <Tooltip content={"Last page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"blueprints-pagination-last"}
                         icon={<LastPageIcon/>}

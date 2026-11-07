@@ -29,6 +29,7 @@ const ExchangeDocumentCommentActions: React.FC<ExchangeDocumentCommentActionsPro
                 {value.length} / 500
             </Text>
             <Button id={composerElementId(idPrefix, "comment-send-btn", "exchange-document-comment-send-btn")}
+                    aria-label="Send comment"
                     icon={isSubmitting ? <Spinner id={"exchange-document-comment-composer-spinner-1"}
                                                   size={"extra-small"}/> : <SendCommentIcon/>}
                     appearance={"transparent"}

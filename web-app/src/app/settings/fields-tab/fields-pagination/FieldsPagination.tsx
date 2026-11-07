@@ -38,7 +38,7 @@ const FieldsPagination = ({
                 className={styles.actions}
             >
                 <Tooltip content={"First page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"fields-pagination-first"}
                         icon={<FirstPageIcon/>}
@@ -49,7 +49,7 @@ const FieldsPagination = ({
                     />
                 </Tooltip>
                 <Tooltip content={"Previous page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"fields-pagination-previous"}
                         icon={<PreviousPageIcon/>}
@@ -66,7 +66,7 @@ const FieldsPagination = ({
                     {currentPage + 1} / {totalPages}
                 </Text>
                 <Tooltip content={"Next page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"fields-pagination-next"}
                         icon={<NextPageIcon/>}
@@ -77,7 +77,7 @@ const FieldsPagination = ({
                     />
                 </Tooltip>
                 <Tooltip content={"Last page"}
-                         relationship={"description"}>
+                         relationship={"label"}>
                     <Button
                         id={"fields-pagination-last"}
                         icon={<LastPageIcon/>}

@@ -36,6 +36,7 @@ const ConditionValueControl = (props: Props) =>
         return (
             <Select
                 id="condition-enum-value-select"
+                aria-label="Condition value"
                 size="small"
                 className={styles.valueControl}
                 value={props.value}
@@ -56,6 +57,7 @@ const ConditionValueControl = (props: Props) =>
         return (
             <Select
                 id="condition-bool-value-select"
+                aria-label="Condition value"
                 size="small"
                 className={styles.valueControl}
                 value={props.value}
@@ -73,6 +75,7 @@ const ConditionValueControl = (props: Props) =>
     return (
         <Input
             id="condition-value-input"
+            aria-label="Condition value"
             size="small"
             className={styles.valueControl}
             type={props.numeric ? "number" : "text"}

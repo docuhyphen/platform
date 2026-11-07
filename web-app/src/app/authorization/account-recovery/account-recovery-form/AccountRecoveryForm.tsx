@@ -37,6 +37,7 @@ const AccountRecoveryForm = ({recovery}: AccountRecoveryFormProps) =>
                        align={"center"}>
                 <Button
                     id={"account-recovery-back-btn"}
+                    aria-label="Back"
                     shape={"circular"}
                     icon={<ArrowLeftRegular/>}
                     appearance={"transparent"}

@@ -18,6 +18,7 @@ const DocumentTypeDropdown: React.FC<DocumentTypeDropdownProps> = ({index, value
     return (
         <Dropdown
             id={`doc-card-type-dropdown-${index}`}
+            aria-label="Allowed upload type"
             className={styles.exchangeDocumentsDropdown}
             disabled={disabled}
             appearance="underline"

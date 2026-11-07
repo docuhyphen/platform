@@ -41,7 +41,7 @@ const FieldDefinitionDialog = ({open, onClose, onSaved, existingNamespaces = [],
                         <span id={"field-definition-dialog-span-1"}> New field </span>
                         <div id={"field-definition-dialog-div-1"}>
                             <Tooltip content="View fields help article"
-                                     relationship="description">
+                                     relationship="label">
                                 <Button id="field-def-help"
                                         appearance="subtle"
                                         shape="circular"

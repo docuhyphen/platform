@@ -14,6 +14,7 @@ interface Props
     onQueryChange: (query: string) => void;
     onPersonSelect: (person: PersonPickerItem | null) => void;
     placeholder: string;
+    ariaLabel?: string;
     selectedPersonId?: string | null;
     loading?: boolean;
     disabled?: boolean;
@@ -30,6 +31,7 @@ const SinglePersonPicker = ({
     onQueryChange,
     onPersonSelect,
     placeholder,
+    ariaLabel,
     selectedPersonId,
     loading = false,
     disabled = false,
@@ -57,6 +59,7 @@ const SinglePersonPicker = ({
         <Combobox
             size={size}
             id={id}
+            aria-label={ariaLabel}
             placeholder={placeholder}
             value={displayValue}
             selectedOptions={selectedPersonId ? [selectedPersonId] : []}

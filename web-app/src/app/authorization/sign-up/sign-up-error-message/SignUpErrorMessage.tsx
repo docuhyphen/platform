@@ -26,6 +26,7 @@ const SignUpErrorMessage = ({message, onDismiss}: SignUpErrorMessageProps) =>
                 containerAction={
                     <Button
                         id={"sign-up-error-dismiss-btn"}
+                        aria-label="Dismiss"
                         shape={"circular"}
                         onClick={onDismiss}
                         appearance="transparent"

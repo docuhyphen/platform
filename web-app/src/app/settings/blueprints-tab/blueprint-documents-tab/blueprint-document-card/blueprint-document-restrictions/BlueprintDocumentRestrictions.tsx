@@ -35,6 +35,7 @@ const BlueprintDocumentRestrictions = ({index: i, document: doc, onChange}: Blue
                 </Field>
                 <Dropdown
                     id={`bp-doc-restricted-type-${i}`}
+                    aria-label="Allowed upload type"
                     className={styles.exchangeDocumentsDropdown}
                     disabled={!doc.restrictType || linked}
                     appearance="underline"

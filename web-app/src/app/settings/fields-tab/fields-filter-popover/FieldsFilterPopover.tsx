@@ -22,7 +22,7 @@ const FieldsFilterPopover = ({triggerId, surfaceId, tooltip, active, onClosed, c
                  onOpenChange={(_, data) => { if (!data.open) onClosed(); }}>
             <PopoverTrigger disableButtonEnhancement>
                 <Tooltip content={tooltip}
-                         relationship="description">
+                         relationship="label">
                     <Button id={triggerId}
                             icon={<FilterIcon/>}
                             appearance={active ? 'primary' : 'subtle'}

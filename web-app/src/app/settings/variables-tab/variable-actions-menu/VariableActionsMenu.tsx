@@ -16,6 +16,7 @@ const VariableActionsMenu = ({variable, ids, onEdit, onDelete}: VariableActionsM
         <MenuTrigger disableButtonEnhancement>
             <Button
                 id={ids.trigger}
+                aria-label="More actions"
                 size="small"
                 appearance="subtle"
                 shape={"circular"}

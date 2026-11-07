@@ -5,19 +5,26 @@ export const useHelpDocumentationSidebarStyles = makeStyles({
         flexShrink: 0,
         height: "100%",
         width: "var(--help-doc-panel-width, 400px)",
+        "@media (max-width: 768px)": {
+            display: "none",
+        },
     },
     panel: {
         position: "fixed",
         top: "0",
         right: "0",
         width: "var(--help-doc-panel-width, 400px)",
-        height: "100vh",
+        height: ["100vh", "100dvh"],
         zIndex: 1000010,
         backgroundColor: tokens.colorNeutralBackground1,
         borderLeft: `1px solid ${tokens.colorNeutralStroke2}`,
         display: "flex",
         flexDirection: "column",
         overflow: "hidden",
+        "@media (max-width: 768px)": {
+            width: "100%",
+            borderLeft: "none",
+        },
     },
     resizeHandle: {
         position: "absolute",
@@ -33,6 +40,13 @@ export const useHelpDocumentationSidebarStyles = makeStyles({
         ":hover > span": {
             color: tokens.colorBrandForeground1,
             backgroundColor: tokens.colorNeutralBackground1Hover,
+        },
+        ":focus-visible": {
+            outline: `${tokens.strokeWidthThick} solid ${tokens.colorStrokeFocus2}`,
+            outlineOffset: `-${tokens.strokeWidthThick}`,
+        },
+        "@media (max-width: 768px)": {
+            display: "none",
         },
     },
     resizeGrip: {

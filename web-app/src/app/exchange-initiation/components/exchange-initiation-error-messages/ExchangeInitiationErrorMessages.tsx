@@ -31,6 +31,7 @@ const ExchangeInitiationErrorMessages: React.FC<ExchangeInitiationErrorMessagesP
                     <MessageBarActions id={`exchange-initiation-message-bar-actions-${index}`}
                                        containerAction={
                                            <Button id={`exchange-close-message-bar-${index}`}
+                                                   aria-label="Dismiss"
                                                    onClick={() => onDismiss(index)}
                                                    appearance="transparent"
                                                    shape={"circular"}

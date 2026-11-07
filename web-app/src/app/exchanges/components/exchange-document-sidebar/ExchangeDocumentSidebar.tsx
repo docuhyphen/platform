@@ -92,6 +92,7 @@ const ExchangeDocumentSidebar: React.FC<ExchangeDocumentSidebarProps> = (
                     action={
                         <Button
                             id={"exchange-document-sidebar-dismiss-btn"}
+                            aria-label="Close"
                             size={"small"}
                             appearance={"subtle"}
                             shape={"circular"}

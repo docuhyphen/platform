@@ -103,6 +103,7 @@ const ActionRequiredCard = ({ instance, pendingStep, onDecisionMade }: Props) =>
                      className={styles.rejectForm}>
                     <Textarea
                         id={"textarea-action-required-reject-reason"}
+                        aria-label="Reason for rejection (optional)"
                         placeholder="Reason for rejection (optional)"
                         value={rejectReason}
                         onChange={(_, d) => setRejectReason(d.value)}

@@ -31,6 +31,7 @@ const ExchangeDocumentVersionPreviewDialog: React.FC<ExchangeDocumentVersionPrev
             <DialogSurface id={"exchange-document-versions-dialog-surface-1"}
                            className={styles.previewDialogSurface}>
                 <Button id="version-preview-close-btn"
+                        aria-label="Close"
                         appearance="subtle"
                         shape="circular"
                         size="small"

@@ -38,7 +38,7 @@ const DocumentLibraryTagFilter = ({
                  }}>
             <PopoverTrigger disableButtonEnhancement>
                 <Tooltip content="Filter by tag"
-                         relationship="description">
+                         relationship="label">
                     <Button id="doc-filter-btn"
                             icon={<FilterIcon/>}
                             appearance={selectedTags.size > 0 ? 'primary' : 'subtle'}
@@ -48,6 +48,7 @@ const DocumentLibraryTagFilter = ({
             <PopoverSurface id={"document-library-tab-popover-surface-1"}
                             className={styles.filterPopover}>
                 <SearchBox id={"document-library-tab-search-box-1"}
+                           aria-label="Search tags"
                            placeholder="Search tags"
                            size="small"
                            value={filterSearch}

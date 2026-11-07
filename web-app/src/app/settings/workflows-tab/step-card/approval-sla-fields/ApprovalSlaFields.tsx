@@ -34,6 +34,7 @@ const ApprovalSlaFields = ({
                     SLA (minutes)
                 </Text>
                 <Input id={`approval-sla-fields-sla-input-${index}`}
+                       aria-label="SLA (minutes)"
                        size="small"
                        type="number"
                        placeholder="No deadline"
@@ -51,6 +52,7 @@ const ApprovalSlaFields = ({
                             When deadline is missed
                         </Text>
                         <Select id={`approval-sla-fields-escalation-select-${index}`}
+                                aria-label="When deadline is missed"
                                 value={escalationAction}
                                 onChange={(_, d) => patchEscalationAction(d.value as EscalationAction)}
                                 size="small">

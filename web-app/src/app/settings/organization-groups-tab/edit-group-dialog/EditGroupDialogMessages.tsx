@@ -32,6 +32,7 @@ const EditGroupDialogMessages = ({permissionDenied, error, onDismissError}: Edit
                     containerAction={
                         <Button
                             id="edit-group-dialog-dismiss-error"
+                            aria-label="Dismiss"
                             onClick={onDismissError}
                             appearance="transparent"
                             shape={"circular"}

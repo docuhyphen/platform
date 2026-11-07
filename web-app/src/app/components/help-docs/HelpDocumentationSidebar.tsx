@@ -3,6 +3,7 @@ import {Portal} from "@fluentui/react-components";
 import {ReOrderDotsVertical20Regular} from "@fluentui/react-icons";
 import {useHelpDocumentationSidebarStyles} from "./HelpDocumentationSidebarStyles.tsx";
 import {useHelpPanelResize} from "./useHelpPanelResize.ts";
+import {maxHelpPanelWidth, MIN_HELP_PANEL_WIDTH} from "./helpPanelWidth.ts";
 import {useHelpDocumentationNavigation} from "./useHelpDocumentationNavigation.ts";
 import HelpDocumentationHeader from "./help-documentation-header/HelpDocumentationHeader.tsx";
 import HelpDocumentationNav from "./help-documentation-nav/HelpDocumentationNav.tsx";
@@ -30,7 +31,7 @@ const HelpDocumentationSidebar: React.FC<HelpDocumentationSidebarProps> = ({isOp
         selectArticle,
         onContentClick,
     } = useHelpDocumentationNavigation(requestedArticleId);
-    const {spacerRef, panelRef, onResizePointerDown} = useHelpPanelResize();
+    const {spacerRef, panelRef, panelWidth, onResizePointerDown, onResizeKeyDown} = useHelpPanelResize();
 
     if (!isOpen) return null;
 
@@ -52,9 +53,16 @@ const HelpDocumentationSidebar: React.FC<HelpDocumentationSidebarProps> = ({isOp
 
                     <div id={"help-documentation-sidebar-div-2"}
                          className={styles.resizeHandle}
+                         role="separator"
+                         aria-orientation="vertical"
+                         aria-label="Resize help panel"
+                         aria-valuenow={panelWidth}
+                         aria-valuemin={MIN_HELP_PANEL_WIDTH}
+                         aria-valuemax={maxHelpPanelWidth()}
+                         tabIndex={0}
                          onPointerDown={onResizePointerDown}
-                         aria-label="Drag to resize help panel"
-                         title="Drag to resize">
+                         onKeyDown={onResizeKeyDown}
+                         title="Drag or use the arrow keys to resize">
                         <span id={"help-documentation-sidebar-span-1"}
                               className={styles.resizeGrip}
                               aria-hidden>

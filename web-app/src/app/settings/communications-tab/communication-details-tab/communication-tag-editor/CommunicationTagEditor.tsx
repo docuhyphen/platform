@@ -42,6 +42,7 @@ const CommunicationTagEditor = ({tags, tagInput, onTagInputChange, onAddTag, onR
                 />
                 <Button
                     id={"button-comm-add-tag"}
+                    aria-label="Add tag"
                     shape={"circular"}
                     appearance="subtle"
                     size="medium"

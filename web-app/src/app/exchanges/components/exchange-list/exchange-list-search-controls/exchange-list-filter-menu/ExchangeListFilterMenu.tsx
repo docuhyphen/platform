@@ -25,7 +25,7 @@ const ExchangeListFilterMenu: React.FC<ExchangeListFilterMenuProps> = ({selected
         <Menu>
             <MenuTrigger>
                 <Tooltip content="Filter Exchanges"
-                         relationship="description">
+                         relationship="label">
                     <Button
                         icon={<FilterIcon/>}
                         id="exchange-list-filter-menu-trigger"

@@ -31,6 +31,7 @@ const OrganizationGroupCombobox: React.FC<OrganizationGroupComboboxProps> = (
     return (
         <Combobox
             id={"my-org-group-combobox"}
+            aria-label="Group, team or department"
             listbox={{className: styles.groupListbox}}
             onOptionSelect={onOptionSelect}
             placeholder="Select Group/Team/Department"

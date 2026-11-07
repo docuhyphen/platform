@@ -20,6 +20,7 @@ const FieldsSortMenu = ({variant, sortOrder, onChange}: Props) =>
                 <Tooltip content={FIELDS_SORT_LABELS[sortOrder]}
                          relationship="description">
                     <Button id={ids.button}
+                            aria-label="Sort order"
                             icon={sortOrder === 'nameDesc' ? <SortDownIcon/> : <SortUpIcon/>}
                             appearance={sortOrder !== 'default' ? 'primary' : 'subtle'}
                             shape="circular"/>

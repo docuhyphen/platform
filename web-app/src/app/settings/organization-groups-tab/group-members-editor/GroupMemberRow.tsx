@@ -41,6 +41,7 @@ const GroupMemberRow = ({ids, user, role, disabled, onRoleChange, onRemove}: Gro
                        className={styles.roleTableCell}>
                 <Dropdown
                     id={`${ids.rolePrefix}-${uid}`}
+                    aria-label="Group role"
                     size="small"
                     disabled={disabled}
                     className={styles.roleDropdown}
@@ -60,6 +61,7 @@ const GroupMemberRow = ({ids, user, role, disabled, onRoleChange, onRemove}: Gro
                        className={styles.actionsTableCell}>
                 <Button
                     id={`${ids.removePrefix}-${uid}`}
+                    aria-label="Remove member"
                     size="small"
                     appearance="subtle"
                     shape={"circular"}

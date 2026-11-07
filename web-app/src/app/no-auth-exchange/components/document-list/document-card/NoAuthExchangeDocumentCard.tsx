@@ -1,4 +1,4 @@
-import React from "react";
+import React, {useRef} from "react";
 import {Button, Card, CardHeader, MessageBar, MessageBarBody, ProgressBar, Spinner, Text, mergeClasses} from "@fluentui/react-components";
 import {DocumentBasicDto} from "../../../../models/models";
 import {DocumentAddIcon, DownloadIcon, UploadIcon} from "../../../../components/IconBundles";
@@ -26,6 +26,7 @@ const NoAuthExchangeDocumentCard: React.FC<NoAuthExchangeDocumentCardProps> = (p
 {
     const styles = useNoAuthExchangeDocumentCardStyles();
     const documentId = props.document.id;
+    const fileInputRef = useRef<HTMLInputElement>(null);
 
     return (
         <Card id={`no-auth-exchange-document-card-${documentId}`}
@@ -73,14 +74,18 @@ const NoAuthExchangeDocumentCard: React.FC<NoAuthExchangeDocumentCardProps> = (p
                                 icon={<DocumentAddIcon/>}
                                 shape="circular"
                                 disabled={props.uploadsDisabled}
-                                className={mergeClasses(styles.uploadButton1, styles.actionButton)}>
+                                onClick={() => fileInputRef.current?.click()}
+                                className={styles.actionButton}>
                             {props.selectedFileName ? "Choose another file" : "Choose file"}
-                            <input id={"no-auth-exchange-document-card-input-1"}
-                                   type="file"
-                                   onChange={props.onFileSelected}
-                                   className={styles.uploadButton2}
-                                   disabled={props.uploadsDisabled}/>
                         </Button>
+                        <input id={`no-auth-exchange-document-card-file-input-${documentId}`}
+                               ref={fileInputRef}
+                               type="file"
+                               tabIndex={-1}
+                               aria-hidden="true"
+                               onChange={props.onFileSelected}
+                               className={styles.hiddenFileInput}
+                               disabled={props.uploadsDisabled}/>
                         <Button id={`no-auth-exchange-doc-upload-btn-${documentId}`}
                                 appearance="primary"
                                 size={"small"}

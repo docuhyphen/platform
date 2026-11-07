@@ -23,6 +23,7 @@ const PreviewZoomControls = ({variant, leadingDividerId, trailingDividerId, zoom
 
             <Button onClick={zoom.zoomOut}
                     id={`exchange-document-preview-zoom-out-${variant}`}
+                    aria-label="Zoom out"
                     appearance="transparent"
                     shape={"circular"}
                     icon={<ZoomOutIcon/>}/>
@@ -40,6 +41,7 @@ const PreviewZoomControls = ({variant, leadingDividerId, trailingDividerId, zoom
 
             <Button onClick={zoom.zoomIn}
                     id={`exchange-document-preview-zoom-in-${variant}`}
+                    aria-label="Zoom in"
                     appearance="transparent"
                     shape={"circular"}
                     icon={<ZoomInIcon/>}/>

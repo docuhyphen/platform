@@ -15,10 +15,9 @@ export const platformAdministrationOverviewArticle = (
         <p id={"platform-administration-overview-who-can-open-it-paragraph-2"}>
             The workspace uses a navigation menu on the left and displays the
             selected section on the right. Choose <b id={"platform-administration-overview-article-b-2"}>Organizations</b>,{" "}
-            <b id={"platform-administration-overview-article-b-3"}>User Subscriptions</b>, <b id={"platform-administration-overview-article-b-4"}>Trial Requests</b>, <b id={"platform-administration-overview-article-b-5"}>Platform Content</b>, or
-            <b id={"platform-administration-overview-article-b-6"}> App Administrators</b>. On smaller
-            screens, open the navigation menu from the button above the selected
-            section.
+            <b id={"platform-administration-overview-article-b-3"}>User Subscriptions</b>, <b id={"platform-administration-overview-article-b-4"}>Trial Requests</b>, <b id={"platform-administration-overview-article-b-5"}>Platform Content</b>, or{" "}
+            <b id={"platform-administration-overview-article-b-6"}>App Administrators</b>. On smaller screens, open the navigation menu from the button above the
+            selected section.
         </p>
 
         <h3 id={"platform-administration-overview-app-administrators-heading"}>App Administrators</h3>
@@ -102,8 +101,7 @@ export const platformAdministrationOverviewArticle = (
             To manage an eligible organization trial, open the organization editor and select{" "}
             <b id={"platform-administration-overview-article-b-19"}>Start Business trial</b> or <b id={"platform-administration-overview-article-b-20"}>Extend Business trial</b>. Start is unavailable for a
             paid or ineligible lifecycle and otherwise requires a positive duration, seat capacity,
-            and audited reason. Defaults are
-            14 days for Personal and 30 days with five seats for Business. Trial actions
+            and audited reason. Defaults are 14 days for Personal and 30 days with five seats for Business. Trial actions
             require recent step-up authentication. After a successful change, the list and
             current session refresh to show the Trialing status and new period.
         </p>
@@ -123,8 +121,7 @@ export const platformAdministrationOverviewArticle = (
             Use the <b id={"platform-administration-overview-article-b-23"}>Platform Content</b> section to create and manage platform-scoped workflow templates,
             Blueprints, communications, and Document Library entries, fields, and schemas. Platform Information
             Request Templates are authored in Settings, <b id={"platform-administration-overview-article-b-24"}>Content - Information Requests</b>, on
-            the <b id={"platform-administration-overview-article-b-25"}>Platform</b> tab, which is shown only while the
-            active workspace&apos;s plan
+            the <b id={"platform-administration-overview-article-b-25"}>Platform</b> tab, which is shown only while the active workspace&apos;s plan
             includes Information Requests; select such a workspace first.
             All editors are fixed to platform scope. Workflow management does not
             load organization workflows, users, groups, or communications.

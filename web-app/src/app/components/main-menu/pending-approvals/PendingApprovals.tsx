@@ -41,6 +41,7 @@ const PendingApprovals: React.FC = () =>
                      className={styles.triggerContainer}>
                     <Button
                         id={"pending-approvals-trigger-btn"}
+                        aria-label="Pending approvals"
                         icon={<TaskListSquareLtrRegular/>}
                         appearance="subtle"
                         shape="circular"

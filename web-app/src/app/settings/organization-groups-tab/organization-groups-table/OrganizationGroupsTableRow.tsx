@@ -95,6 +95,7 @@ const OrganizationGroupsTableRow = ({group, onEdit, onDelete}: OrganizationGroup
                     <MenuTrigger disableButtonEnhancement>
                         <Button
                             id={`org-groups-row-actions-menu-${group.id}`}
+                            aria-label="More actions"
                             icon={<MoreHorizontalRegular/>}
                             appearance="subtle"
                             shape="circular"

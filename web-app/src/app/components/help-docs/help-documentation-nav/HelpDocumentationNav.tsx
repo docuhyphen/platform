@@ -46,6 +46,7 @@ const HelpDocumentationNav: React.FC<HelpDocumentationNavProps> = (
                  className={styles.searchContainer}>
                 <Input
                     id={"help-documentation-sidebar-input-1"}
+                    aria-label="Search articles"
                     appearance="outline"
                     placeholder="Search articles…"
                     contentBefore={<SearchRegular/>}

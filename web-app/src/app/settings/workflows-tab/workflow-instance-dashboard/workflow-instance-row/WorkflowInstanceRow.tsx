@@ -1,3 +1,4 @@
+import React from "react";
 import {Badge, Text} from "@fluentui/react-components";
 import {WorkflowInstanceSummaryDto} from "../../../../models/models.tsx";
 import {INSTANCE_STATUS_LABELS} from "../../workflowUtils.ts";
@@ -14,11 +15,21 @@ const WorkflowInstanceRow = ({instance, onSelect}: Props) =>
 {
     const styles = useWorkflowInstanceRowStyles();
 
+    const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) =>
+    {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        onSelect?.(instance.id);
+    };
+
     return (
         <div
             id={`workflow-instance-dashboard-div-5-${instance.id}`}
             className={styles.row}
+            role={onSelect ? "button" : undefined}
+            tabIndex={onSelect ? 0 : undefined}
             onClick={() => onSelect?.(instance.id)}
+            onKeyDown={onSelect ? handleKeyDown : undefined}
         >
             <div id={"workflow-instance-dashboard-div-6"}
                  className={styles.rowInfo}>

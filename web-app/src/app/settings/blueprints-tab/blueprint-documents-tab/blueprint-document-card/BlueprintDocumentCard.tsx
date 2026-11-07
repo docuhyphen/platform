@@ -61,6 +61,7 @@ const BlueprintDocumentCard = (
                     </Field>
                     <Button
                         id={`bp-doc-delete-${i}`}
+                        aria-label="Remove document"
                         icon={<DeleteIcon className={styles.iconDeleteFilled}/>}
                         appearance="transparent"
                         shape="circular"

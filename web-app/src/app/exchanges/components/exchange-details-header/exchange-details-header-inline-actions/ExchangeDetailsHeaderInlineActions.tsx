@@ -21,8 +21,8 @@ const ExchangeDetailsHeaderInlineActions: React.FC<ExchangeDetailsHeaderInlineAc
 {
     return (
         <>
-            <Tooltip content="Add Exchange Document"
-                     relationship="description">
+            <Tooltip content="Add document"
+                     relationship="label">
                 <Button id="exchange-details-header-add-document"
                         icon={<DocumentAddIcon/>}
                         appearance="primary"
@@ -31,8 +31,8 @@ const ExchangeDetailsHeaderInlineActions: React.FC<ExchangeDetailsHeaderInlineAc
                         onClick={() => setIsDocumentAddDialogOpen(true)}
                 />
             </Tooltip>
-            <Tooltip content="Edit"
-                     relationship="description">
+            <Tooltip content="Edit Exchange"
+                     relationship="label">
                 <Button id="exchange-details-header-edit-exchange"
                         icon={<EditExchangeIcon/>}
                         disabled={!canEditSharingOptions(exchangeDetails.status, exchangePermissions)}
@@ -41,8 +41,8 @@ const ExchangeDetailsHeaderInlineActions: React.FC<ExchangeDetailsHeaderInlineAc
                         onClick={() => setIsExchangeEditDialogOpen(true)}
                 />
             </Tooltip>
-            <Tooltip content="manage access"
-                     relationship="description">
+            <Tooltip content="Manage access"
+                     relationship="label">
                 <Button id="exchange-details-header-manage-access"
                         icon={<ManageAccessIcon/>}
                         disabled={!canEditSharingOptions(exchangeDetails.status, exchangePermissions)}

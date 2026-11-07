@@ -37,6 +37,7 @@ const BlueprintTagEditor: React.FC<BlueprintTagEditorProps> = ({tags, onAddTag, 
             ))}
             <Input
                 id={"save-blueprint-tag-input"}
+                aria-label="New tag"
                 size="small"
                 appearance="underline"
                 placeholder="Add tag, press Enter"
@@ -46,6 +47,7 @@ const BlueprintTagEditor: React.FC<BlueprintTagEditorProps> = ({tags, onAddTag, 
             />
             <Button
                 id={"save-blueprint-add-tag-btn"}
+                aria-label="Add tag"
                 shape="circular"
                 appearance="subtle"
                 size="medium"

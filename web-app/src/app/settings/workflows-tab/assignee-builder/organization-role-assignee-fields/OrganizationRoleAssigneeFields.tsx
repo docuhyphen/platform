@@ -18,6 +18,7 @@ const OrganizationRoleAssigneeFields = ({index, assignee, organizationRefOptions
     return (
         <>
             <Select id={`assignee-organization-role-name-select-${index}`}
+                    aria-label="Organization role"
                     className={styles.fieldInput}
                     value={assignee.roleName ?? ""}
                     onChange={(_, d) => onUpdate({roleName: d.value})}
@@ -33,6 +34,7 @@ const OrganizationRoleAssigneeFields = ({index, assignee, organizationRefOptions
                 ))}
             </Select>
             <Select id={`assignee-organization-id-ref-select-${index}`}
+                    aria-label="Organization"
                     className={styles.fieldInput}
                     value={assignee.organizationIdRef ?? "$subject.orgId"}
                     onChange={(_, d) => onUpdate({organizationIdRef: d.value})}

@@ -1,23 +1,10 @@
 import {useEffect, useMemo, useState} from "react";
-import {
-    Table,
-    TableBody,
-    TableCell,
-    TableRow,
-    Text,
-} from "@fluentui/react-components";
+import {Table, TableBody, Text} from "@fluentui/react-components";
 import {AuditEventCursorDto, AuditEventDto} from "../../../models/models.tsx";
-import {formatDateTime} from "../../../helpers.ts";
-import {
-    formatAuditActor,
-    formatAuditEntityLabel,
-    formatAuditEventType,
-    formatAuditOutcome,
-} from "../../auditDisplayFormatters.ts";
-import AuditCategoryBadge from "../audit-category-badge/AuditCategoryBadge.tsx";
 import {useAuditEventTableStyles} from "./AuditEventTableStyles.tsx";
 import AuditEventTableHeader from "./AuditEventTableHeader.tsx";
 import AuditEventTableFooter from "./AuditEventTableFooter.tsx";
+import AuditEventTableRow from "./AuditEventTableRow.tsx";
 
 const AUDIT_EVENTS_PAGE_SIZE = 25;
 
@@ -107,21 +94,10 @@ const AuditEventTable = (
                     <AuditEventTableHeader className={styles.tableHeader}/>
                     <TableBody id={"audit-event-table-body"}>
                         {visibleItems.map((event) => (
-                            <TableRow
-                                id={`audit-event-row-${event.eventId}`}
-                                key={event.eventId}
-                                className={styles.row}
-                                onClick={() => onEventClick(event)}
-                            >
-                                <TableCell id={"audit-event-table-table-cell-1"}>{formatDateTime(event.occurredAt)}</TableCell>
-                                <TableCell id={"audit-event-table-table-cell-2"}>
-                                    <AuditCategoryBadge category={event.category}/>
-                                </TableCell>
-                                <TableCell id={"audit-event-table-table-cell-3"}>{formatAuditEventType(event.eventTypeKey)}</TableCell>
-                                <TableCell id={"audit-event-table-table-cell-4"}>{formatAuditOutcome(event.outcome)}</TableCell>
-                                <TableCell id={"audit-event-table-table-cell-5"}>{formatAuditActor(event.actorKind, event.actorLabel)}</TableCell>
-                                <TableCell id={"audit-event-table-table-cell-6"}>{formatAuditEntityLabel(event.targetLabel, event.targetType)}</TableCell>
-                            </TableRow>
+                            <AuditEventTableRow key={event.eventId}
+                                                event={event}
+                                                className={styles.row}
+                                                onEventClick={onEventClick}/>
                         ))}
                     </TableBody>
                 </Table>

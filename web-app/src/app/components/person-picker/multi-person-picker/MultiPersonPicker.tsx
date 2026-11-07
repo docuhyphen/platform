@@ -20,6 +20,7 @@ interface Props
     query: string;
     onQueryChange: (query: string) => void;
     placeholder: string;
+    ariaLabel?: string;
     disabled?: boolean;
     noResultsText?: string;
     requireQuery?: boolean;
@@ -34,6 +35,7 @@ const MultiPersonPicker = ({
     query,
     onQueryChange,
     placeholder,
+    ariaLabel,
     disabled = false,
     noResultsText = "No matching people found",
     requireQuery = false,
@@ -64,6 +66,7 @@ const MultiPersonPicker = ({
                 </TagPickerGroup>
                 <TagPickerInput
                     id={id}
+                    aria-label={ariaLabel}
                     value={query}
                     onChange={event => onQueryChange(event.target.value)}
                     placeholder={placeholder}

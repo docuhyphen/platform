@@ -13,6 +13,7 @@ const FieldDefinitionActionsMenu = ({definition, onRetire}: Props) =>
         <Menu>
             <MenuTrigger disableButtonEnhancement>
                 <Button id={`field-def-menu-${definition.id}`}
+                        aria-label="More actions"
                         appearance="subtle"
                         shape="circular"
                         size="small"

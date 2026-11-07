@@ -22,6 +22,7 @@ const StepQuorumField = ({index, step, onPatch}: StepQuorumFieldProps) =>
             <div id={"step-card-div-10"}
                  className={styles.quorumRow}>
                 <Select id={`step-card-quorum-select-${index}`}
+                        aria-label="Quorum"
                         value={step.quorum.kind}
                         onChange={(_, d) => onPatch({quorum: {kind: d.value as QuorumKind}})}
                         size="small">
@@ -34,6 +35,7 @@ const StepQuorumField = ({index, step, onPatch}: StepQuorumFieldProps) =>
                 </Select>
                 {step.quorum.kind === "N_OF_M" && (
                     <Input id={`step-card-quorum-n-input-${index}`}
+                           aria-label="Required approvals"
                            size="small"
                            type="number"
                            className={styles.quorumNInput}

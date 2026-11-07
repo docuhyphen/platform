@@ -28,6 +28,7 @@ const BlueprintPickerSortMenu: React.FC<BlueprintPickerSortMenuProps> = ({sortOr
                 >
                     <Button
                         id="blueprint-picker-sort-btn"
+                        aria-label="Sort order"
                         icon={sortOrder === 'nameDesc' ? <SortDownIcon/> : <SortUpIcon/>}
                         appearance={sortOrder !== 'default' ? 'primary' : 'subtle'}
                         shape="circular"

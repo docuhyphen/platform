@@ -108,3 +108,50 @@ export const darkTheme: Theme = {
 darkTheme.colorBrandForeground1 = mainBrand[110];
 darkTheme.colorBrandForeground2 = mainBrand[120];
 
+const MIN_TEXT_CONTRAST = 4.5;
+const HEX_COLOR = /^#?[0-9a-f]{6}$/i;
+const LIFTABLE_FOREGROUND = /^color\w*Foreground/;
+const NON_TEXT_SURFACE_FOREGROUND = /Disabled|OnBrand|OnLight|Inverted|Static|Alpha/;
+
+function relativeLuminance(hex: string): number {
+    const n = parseInt(hex.replace("#", ""), 16);
+    const [r, g, b] = [(n >> 16) & 0xff, (n >> 8) & 0xff, n & 0xff].map((channel) => {
+        const value = channel / 255;
+        return value <= 0.03928 ? value / 12.92 : Math.pow((value + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+export function contrastRatio(first: string, second: string): number {
+    const a = relativeLuminance(first);
+    const b = relativeLuminance(second);
+    return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
+const brandSteps = Object.values(mainBrand).map((step) => step.toLowerCase());
+
+function liftToContrast(color: string, background: string): string {
+    const brandIndex = brandSteps.indexOf(color.toLowerCase());
+    if (brandIndex >= 0) {
+        const brandStep = brandSteps
+            .slice(brandIndex)
+            .find((step) => contrastRatio(step, background) >= MIN_TEXT_CONTRAST);
+        if (brandStep) return brandStep;
+    }
+    let candidate = color;
+    for (let ratio = 0.02; contrastRatio(candidate, background) < MIN_TEXT_CONTRAST && ratio <= 1; ratio += 0.02) {
+        candidate = lighten(color, ratio);
+    }
+    return candidate;
+}
+
+const darkTextSurface = darkTheme.colorNeutralBackground1;
+
+for (const key of Object.keys(darkTheme)) {
+    const value = (darkTheme as unknown as Record<string, unknown>)[key];
+    if (!LIFTABLE_FOREGROUND.test(key) || NON_TEXT_SURFACE_FOREGROUND.test(key)) continue;
+    if (typeof value !== "string" || !HEX_COLOR.test(value)) continue;
+    if (contrastRatio(value, darkTextSurface) >= MIN_TEXT_CONTRAST) continue;
+    (darkTheme as unknown as Record<string, string>)[key] = liftToContrast(value, darkTextSurface);
+}
+

@@ -57,7 +57,7 @@ const EnlargedPreviewHeader = (
                                              zoom={zoom}/>
 
                         <Tooltip content={isFullscreen ? "Exit fullscreen" : "Fullscreen"}
-                                 relationship="description">
+                                 relationship="label">
                             <Button onClick={enlargement.toggleFullscreen}
                                     id="exchange-document-preview-fullscreen-enlarged"
                                     appearance="transparent"
@@ -79,8 +79,8 @@ const EnlargedPreviewHeader = (
                          vertical
                          className={styles.dividerFullHeight}/>
 
-                <Tooltip content="Exit"
-                         relationship="description">
+                <Tooltip content="Exit enlarged view"
+                         relationship="label">
                     <Button onClick={enlargement.toggleEnlarge}
                             id="exchange-document-preview-exit-enlarged"
                             appearance="transparent"

@@ -26,6 +26,7 @@ const PreviewPageControls = ({containerId, pageCountTextId, navigation}: Preview
              className={styles.pagesInputContainer}>
             <Button onClick={() => navigation.goToPage(1)}
                     id="exchange-document-preview-page-first"
+                    aria-label="First page"
                     icon={<FirstPageIcon/>}
                     disabled={numPages === 0}
                     appearance="transparent"
@@ -33,12 +34,14 @@ const PreviewPageControls = ({containerId, pageCountTextId, navigation}: Preview
 
             <Button onClick={navigation.goToPreviousPage}
                     id="exchange-document-preview-page-previous"
+                    aria-label="Previous page"
                     appearance="transparent"
                     shape={"circular"}
                     disabled={numPages === 0 || currentPage <= 1}
                     icon={<PreviousPageIcon/>}/>
 
             <Input id="exchange-document-preview-page-input"
+                   aria-label="Current page"
                    type="text"
                    value={pageInput}
                    onChange={navigation.handlePageInputChange}
@@ -58,6 +61,7 @@ const PreviewPageControls = ({containerId, pageCountTextId, navigation}: Preview
 
             <Button onClick={navigation.goToNextPage}
                     id="exchange-document-preview-page-next"
+                    aria-label="Next page"
                     appearance="transparent"
                     shape={"circular"}
                     disabled={numPages === 0 || currentPage >= numPages}
@@ -65,6 +69,7 @@ const PreviewPageControls = ({containerId, pageCountTextId, navigation}: Preview
 
             <Button onClick={() => navigation.goToPage(numPages)}
                     id="exchange-document-preview-page-last"
+                    aria-label="Last page"
                     icon={<LastPageIcon/>}
                     disabled={numPages === 0}
                     appearance="transparent"

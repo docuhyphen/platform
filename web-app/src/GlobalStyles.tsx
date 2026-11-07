@@ -44,7 +44,7 @@ export const useGlobalStyles = makeStyles({
         alignItems: "center",
     },
     mainHeaderOrgTitle: {
-        opacity: 0.3
+        color: tokens.colorNeutralForeground3
     },
 
     mainAppSection: {

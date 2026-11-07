@@ -10,30 +10,24 @@ export const informationRequestsOverviewArticle = (
         <p id={"information-requests-overview-where-help"}>
             Open an Exchange and select the <b id={"information-requests-overview-article-b-1"}>Information Requests tab</b>. It lists only the requests
             you are allowed to see, each with its title, status, due time, how many counted answers are
-            complete (see Progress in the Templates article), and your roles. Its button names your next action: <b id={"information-requests-overview-article-b-2"}>Finish
-            setup</b>,
-            <b id={"information-requests-overview-article-b-3"}> Respond</b>, <b
-            id={"information-requests-overview-article-b-4"}>Review</b>, <b
-            id={"information-requests-overview-article-b-5"}>Manage</b>, or <b
-            id={"information-requests-overview-article-b-6"}>View</b>. When you also manage a request whose next action
-            is
-            <b id={"information-requests-overview-article-b-7"}> Respond</b> or <b id={"information-requests-overview-article-b-8"}>Review</b>, <b id={"information-requests-overview-article-b-9"}>Manage</b> is offered beside it. A reviewer who only reviews opens
+            complete (see Progress in the Templates article), and your roles. Its button names your next action:{" "}
+            <b id={"information-requests-overview-article-b-2"}>Finish setup</b>, <b id={"information-requests-overview-article-b-3"}>Respond</b>, <b id={"information-requests-overview-article-b-4"}>Review</b>,{" "}
+            <b id={"information-requests-overview-article-b-5"}>Manage</b>, or <b id={"information-requests-overview-article-b-6"}>View</b>. When you also manage a request whose next action is{" "}
+            <b id={"information-requests-overview-article-b-7"}>Respond</b> or <b id={"information-requests-overview-article-b-8"}>Review</b>, <b id={"information-requests-overview-article-b-9"}>Manage</b> is offered beside it. A reviewer who only reviews opens
             their latest review with <b id={"information-requests-overview-article-b-10"}>View</b>. The tab shows
-            nothing about requests you cannot see. It appears when the Exchange
-            has a request for you or when you may create one, except in an organization whose plan does not include
-            Information Requests, and it reads its list again when the Exchange starts, ends or is
-            stopped. When you may create requests but the owner cannot right now, the tab says why, and if the list
-            cannot be
-            loaded the tab stays, says so and offers <b id={"information-requests-overview-article-b-11"}>Try again</b>. <b id={"information-requests-overview-article-b-12"}>New Information Request</b>{" "}
+            nothing about requests you cannot see. It appears when the Exchange has a request for you or when you may
+            create one, except in an organization whose plan does not include Information Requests, and it reads its
+            list again when the Exchange starts, ends or is stopped. When you may create requests but the owner cannot
+            right now, the tab says why, and if the list cannot be loaded the tab stays, says so and offers{" "}
+            <b id={"information-requests-overview-article-b-11"}>Try again</b>. <b id={"information-requests-overview-article-b-12"}>New Information Request</b>{" "}
             appears only when you may create one.
         </p>
         <p id={"information-requests-overview-assigned-help"}>
             <b id={"information-requests-overview-article-b-13"}>Assigned to you</b> in the main menu lists every open request in which you hold a role, with its
             Exchange, including requests on Exchanges you cannot open yourself, and below them the reviews waiting for
-            you. Each
-            button opens your respond, review, or manage page. A request leaves the list once it is closed, cancelled,
-            superseded or expired. The menu entry appears while something is assigned to you, except in an organization
-            whose plan does not include Information Requests; your personal workspace still lists that work.
+            you. Each button opens your respond, review, or manage page. A request leaves the list once it is closed,
+            cancelled, superseded or expired. The menu entry appears while something is assigned to you, except in an
+            organization whose plan does not include Information Requests; your personal workspace still lists that work.
         </p>
 
         <h3 id={"information-requests-overview-plans-heading"}>Plans</h3>
@@ -46,8 +40,7 @@ export const informationRequestsOverviewArticle = (
             that owner: an organization&apos;s workspace shows no Information Request menus, tabs, or Blueprint options,
             nobody can open, answer, or review the owner&apos;s requests, their reminders and deadlines wait, and ending
             one of its Exchanges cancels that Exchange&apos;s open requests. When a request cannot continue normally,
-            its
-            page and its row in the Exchange tab show its standing:
+            its page and its row in the Exchange tab show its standing:
         </p>
         <ul id={"information-requests-overview-standing-list"}>
             <li id={"information-requests-overview-article-li-1"}>
