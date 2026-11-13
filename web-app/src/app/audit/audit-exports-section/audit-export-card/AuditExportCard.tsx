@@ -2,6 +2,7 @@ import {Badge, Button, Text} from "@fluentui/react-components";
 import {ArrowDownloadRegular, CheckmarkRegular} from "@fluentui/react-icons";
 import {AuditExportDto} from "../../../models/models.tsx";
 import {useAuditExportCardStyles} from "./AuditExportCardStyles.tsx";
+import {auditExportStatusLabel} from "./auditExportStatusLabels.ts";
 
 interface AuditExportCardProps
 {
@@ -34,7 +35,7 @@ const AuditExportCard = (
                 <Badge id={"audit-export-card-badge-1"}
                        appearance={"tint"}
                        color={exportItem.status === "READY" ? "success" : "informative"}>
-                    {exportItem.status}
+                    {auditExportStatusLabel(exportItem.status)}
                 </Badge>
                 <Text id={"audit-export-card-text-2"}
                       size={200}>

@@ -1,6 +1,7 @@
 import {Field, Input, Select, Textarea} from "@fluentui/react-components";
 import {PlatformUserSubscriptionPolicy} from "../../../services/types/platformUserSubscriptions.ts";
 import {useUserSubscriptionsStyles} from "./UserSubscriptionsStyles.tsx";
+import {subscriptionStatusLabel} from "../platformStatusLabels.ts";
 
 export interface UserSubscriptionFieldValues
 {
@@ -53,7 +54,7 @@ const UserSubscriptionFields = ({values, disabled, onChange}: UserSubscriptionFi
                         {(["TRIALING", "ACTIVE", "PAST_DUE", "SUSPENDED", "CANCELED"] as const)
                             .map((status) => <option id={`user-subscription-fields-option-3-${status}`}
                                                      key={status}
-                                                     value={status}>{status}</option>)}
+                                                     value={status}>{subscriptionStatusLabel(status)}</option>)}
                     </Select>
                 </Field>
                 <Field

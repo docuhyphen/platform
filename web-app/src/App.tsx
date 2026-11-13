@@ -75,6 +75,7 @@ const App: React.FC = () =>
                         <Route path="/settings"
                                element={
                                    <ProtectedRoute path='/sign-in'
+                                                   helpTopic="profile-settings"
                                                    element={<Settings/>}/>
                                }/>
 
@@ -87,12 +88,14 @@ const App: React.FC = () =>
                         <Route path="/onboarding/organization"
                                element={
                                    <ProtectedRoute path='/sign-in'
+                                                   helpTopic="registering-an-organization"
                                                    element={<OrganizationOnboarding/>}/>
                                }/>
 
                         <Route path="/exchanges"
                                element={
                                    <ProtectedRoute path='/sign-in'
+                                                   helpTopic="finding-exchanges"
                                                    element={<Exchanges/>}/>
                                }/>
 

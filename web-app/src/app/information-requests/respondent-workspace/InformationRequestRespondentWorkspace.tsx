@@ -8,6 +8,7 @@ import RespondentLinkNotice from "./respondent-link-notice/RespondentLinkNotice.
 import RespondentLoadError from "./respondent-load-error/RespondentLoadError.tsx";
 import RespondentWorkspaceBody from "./respondent-workspace-body/RespondentWorkspaceBody.tsx";
 import {useInformationRequestRespondentWorkspaceStyles} from "./InformationRequestRespondentWorkspaceStyles.tsx";
+import PublicHelp from "../../components/help-docs/public-help/PublicHelp.tsx";
 import {
     InformationRequestRespondentAccessMode,
     useInformationRequestRespondentWorkspace,
@@ -71,6 +72,7 @@ const InformationRequestRespondentWorkspace = ({accessMode}: Props) =>
                             Provide the requested information.
                         </Text>
                     </div>
+                    {accessMode === "no-auth" && <PublicHelp topic="request-access"/>}
                 </header>
                 <main id={"information-request-respondent-content"}
                       className={styles.content}>
@@ -133,6 +135,7 @@ const InformationRequestRespondentWorkspace = ({accessMode}: Props) =>
         ? (
             <FluentProvider id={"information-request-respondent-theme-provider"}
                             theme={lightTheme}
+                            applyStylesToPortals={false}
                             className={styles.themeProvider}>
                 {page}
             </FluentProvider>

@@ -1,96 +1,90 @@
 import React from "react";
-import {Portal} from "@fluentui/react-components";
-import {ReOrderDotsVertical20Regular} from "@fluentui/react-icons";
+import {mergeClasses, Portal} from "@fluentui/react-components";
+import {ReOrderDotsVerticalRegular} from "@fluentui/react-icons";
+import type {HelpArticleRequest, HelpViewer} from "./model/helpDocModels";
 import {useHelpDocumentationSidebarStyles} from "./HelpDocumentationSidebarStyles.tsx";
 import {useHelpPanelResize} from "./useHelpPanelResize.ts";
-import {maxHelpPanelWidth, MIN_HELP_PANEL_WIDTH} from "./helpPanelWidth.ts";
+import {maxHelpPanelWidth, MIN_HELP_PANEL_WIDTH, TWO_PANE_MIN_HELP_PANEL_WIDTH} from "./helpPanelWidth.ts";
 import {useHelpDocumentationNavigation} from "./useHelpDocumentationNavigation.ts";
+import {useIsMobile} from "../../../utils/useMediaQuery.ts";
 import HelpDocumentationHeader from "./help-documentation-header/HelpDocumentationHeader.tsx";
 import HelpDocumentationNav from "./help-documentation-nav/HelpDocumentationNav.tsx";
+import HelpArticleView from "./help-article-view/HelpArticleView.tsx";
 
 type HelpDocumentationSidebarProps = {
     isOpen: boolean;
     onOpenChange: (isOpen: boolean) => void;
-    requestedArticleId?: string;
+    viewer: HelpViewer;
+    request?: HelpArticleRequest;
+    reserveSpace?: boolean;
 };
 
-const HelpDocumentationSidebar: React.FC<HelpDocumentationSidebarProps> = ({isOpen, onOpenChange, requestedArticleId}) =>
+const HelpDocumentationSidebar: React.FC<HelpDocumentationSidebarProps> = (
+    {
+        isOpen,
+        onOpenChange,
+        viewer,
+        request,
+        reserveSpace = true,
+    }) =>
 {
     const styles = useHelpDocumentationSidebarStyles();
-    const {
-        sections,
-        activeArticle,
-        activeArticleId,
-        showNav,
-        openSection,
-        setOpenSection,
-        searchQuery,
-        setSearchQuery,
-        searchResults,
-        handleNavToggle,
-        selectArticle,
-        onContentClick,
-    } = useHelpDocumentationNavigation(requestedArticleId);
-    const {spacerRef, panelRef, panelWidth, onResizePointerDown, onResizeKeyDown} = useHelpPanelResize();
+    const navigation = useHelpDocumentationNavigation(viewer, request);
+    const {panelWidth, panelStyle, onResizePointerDown, onResizeKeyDown} = useHelpPanelResize();
+    const isMobile = useIsMobile();
+    const isWide = !isMobile && panelWidth >= TWO_PANE_MIN_HELP_PANEL_WIDTH;
 
-    if (!isOpen) return null;
+    if (!isOpen || !navigation.activeArticle) return null;
 
     return (
         <>
-            <div
-                id={"help-documentation-sidebar-div-1"}
-                ref={spacerRef}
-                className={styles.spacer}
-                aria-hidden
-            />
+            {reserveSpace && (
+                <div id="help-documentation-sidebar-spacer"
+                     className={styles.spacer}
+                     style={panelStyle}
+                     aria-hidden/>
+            )}
 
             <Portal>
-                <aside id={"help-documentation-sidebar-aside-1"}
-                       ref={panelRef}
+                <aside id="help-documentation-sidebar-panel"
+                       aria-label="Help"
                        className={styles.panel}
-                       role="dialog"
-                       aria-label="Help documentation">
-
-                    <div id={"help-documentation-sidebar-div-2"}
+                       style={panelStyle}>
+                    <div id="help-documentation-resize-handle"
                          className={styles.resizeHandle}
                          role="separator"
                          aria-orientation="vertical"
-                         aria-label="Resize help panel"
+                         aria-label="Resize Help panel"
                          aria-valuenow={panelWidth}
                          aria-valuemin={MIN_HELP_PANEL_WIDTH}
                          aria-valuemax={maxHelpPanelWidth()}
                          tabIndex={0}
+                         title="Drag or use the arrow keys to resize"
                          onPointerDown={onResizePointerDown}
-                         onKeyDown={onResizeKeyDown}
-                         title="Drag or use the arrow keys to resize">
-                        <span id={"help-documentation-sidebar-span-1"}
+                         onKeyDown={onResizeKeyDown}>
+                        <span id="help-documentation-resize-grip"
                               className={styles.resizeGrip}
                               aria-hidden>
-                            <ReOrderDotsVertical20Regular/>
+                            <ReOrderDotsVerticalRegular/>
                         </span>
                     </div>
 
-                    <HelpDocumentationHeader activeArticle={activeArticle}
-                                             showNav={showNav}
-                                             onNavToggle={handleNavToggle}
+                    <HelpDocumentationHeader navigation={navigation}
+                                             isWide={isWide}
+                                             canCopyLink={!viewer.isPublic}
                                              onClose={() => onOpenChange(false)}/>
 
-                    {showNav ? (
-                        <HelpDocumentationNav sections={sections}
-                                              activeArticleId={activeArticleId}
-                                              openSection={openSection}
-                                              onOpenSectionChange={setOpenSection}
-                                              searchQuery={searchQuery}
-                                              onSearchQueryChange={setSearchQuery}
-                                              searchResults={searchResults}
-                                              onSelectArticle={selectArticle}/>
-                    ) : (
-                        <div id={"help-documentation-sidebar-div-11"}
-                             className={styles.content}
-                             onClick={onContentClick}>
-                            {activeArticle.content}
-                        </div>
-                    )}
+                    <div id="help-documentation-body"
+                         className={mergeClasses(styles.body, isWide && styles.bodyWide)}>
+                        {(isWide || navigation.showNav) && (
+                            <HelpDocumentationNav navigation={navigation}
+                                                  isWide={isWide}/>
+                        )}
+                        {(isWide || !navigation.showNav) && (
+                            <HelpArticleView navigation={navigation}
+                                             viewer={viewer}/>
+                        )}
+                    </div>
                 </aside>
             </Portal>
         </>

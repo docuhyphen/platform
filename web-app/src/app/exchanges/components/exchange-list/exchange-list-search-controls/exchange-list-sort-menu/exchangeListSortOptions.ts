@@ -16,11 +16,11 @@ export const getSortDescription = (field: string, direction: string): string =>
     switch (field)
     {
         case "createdDate":
-            return direction === "DESC" ? "Created Date (Newest First)" : "Created Date (Oldest First)";
+            return direction === "DESC" ? "Date created (newest first)" : "Date created (oldest first)";
         case "name":
-            return direction === "DESC" ? "Exchange Name (Z-A)" : "Exchange Name (A-Z)";
+            return direction === "DESC" ? "Exchange name (Z to A)" : "Exchange name (A to Z)";
         case "lastActivity":
-            return direction === "DESC" ? "Last Activity (Recent First)" : "Last Activity (Oldest First)";
+            return direction === "DESC" ? "Last activity (most recent first)" : "Last activity (oldest first)";
         default:
             return `${field} (${direction})`;
     }

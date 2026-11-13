@@ -1,104 +1,84 @@
-import React from "react";
+import React, {useEffect, useRef} from "react";
 import {
     Accordion,
     AccordionHeader,
     AccordionItem,
     AccordionPanel,
-    Button,
-    Input,
     mergeClasses,
+    SearchBox,
 } from "@fluentui/react-components";
-import {SearchRegular} from "@fluentui/react-icons";
-import type {HelpDocArticle} from "../helpDocTypes.ts";
-import type {HelpDocSections} from "../useHelpDocumentationNavigation.ts";
+import type {HelpDocumentationNavigation} from "../useHelpDocumentationNavigation.ts";
 import HelpDocumentationSearchResults from "./HelpDocumentationSearchResults.tsx";
+import HelpDocumentationNavSection from "./HelpDocumentationNavSection.tsx";
 import {useHelpDocumentationNavStyles} from "./HelpDocumentationNavStyles.tsx";
 
 type HelpDocumentationNavProps = {
-    sections: HelpDocSections;
-    activeArticleId: string;
-    openSection: string;
-    onOpenSectionChange: (update: (previous: string) => string) => void;
-    searchQuery: string;
-    onSearchQueryChange: (value: string) => void;
-    searchResults: HelpDocArticle[] | null;
-    onSelectArticle: (articleId: string) => void;
+    navigation: HelpDocumentationNavigation;
+    isWide: boolean;
 };
 
-const HelpDocumentationNav: React.FC<HelpDocumentationNavProps> = (
-    {
-        sections,
-        activeArticleId,
-        openSection,
-        onOpenSectionChange,
-        searchQuery,
-        onSearchQueryChange,
-        searchResults,
-        onSelectArticle,
-    }) =>
+const HelpDocumentationNav: React.FC<HelpDocumentationNavProps> = ({navigation, isWide}) =>
 {
     const styles = useHelpDocumentationNavStyles();
+    const searchRef = useRef<HTMLInputElement | null>(null);
+    const {
+        sections,
+        activeArticle,
+        openSection,
+        setOpenSection,
+        searchQuery,
+        setSearchQuery,
+        searchResults,
+        navigateTo,
+    } = navigation;
+
+    useEffect(() =>
+    {
+        if (!isWide) searchRef.current?.focus();
+    }, [isWide]);
 
     return (
-        <div id={"help-documentation-sidebar-div-7"}
-             className={styles.nav}>
-            <div id={"help-documentation-sidebar-div-8"}
+        <nav id="help-documentation-nav"
+             aria-label="Help contents"
+             className={mergeClasses(styles.nav, isWide && styles.navWide)}>
+            <div id="help-documentation-search"
                  className={styles.searchContainer}>
-                <Input
-                    id={"help-documentation-sidebar-input-1"}
-                    aria-label="Search articles"
-                    appearance="outline"
-                    placeholder="Search articles…"
-                    contentBefore={<SearchRegular/>}
-                    value={searchQuery}
-                    onChange={(_, data) => onSearchQueryChange(data.value)}
-                    className={styles.searchInput}
-                />
+                <SearchBox id="help-documentation-search-input"
+                           ref={searchRef}
+                           aria-label="Search Help"
+                           placeholder="Search Help"
+                           value={searchQuery}
+                           className={styles.searchInput}
+                           onChange={(_, data) => setSearchQuery(data.value)}/>
             </div>
 
             {searchResults ? (
                 <HelpDocumentationSearchResults results={searchResults}
-                                                activeArticleId={activeArticleId}
-                                                onSelectArticle={onSelectArticle}/>
+                                                activeArticleId={activeArticle?.id ?? ""}
+                                                onSelectArticle={navigateTo}/>
             ) : (
-                <Accordion
-                    id={"help-documentation-sidebar-accordion-1"}
-                    collapsible
-                    openItems={openSection ? [openSection] : []}
-                    onToggle={(_, data) =>
-                        onOpenSectionChange(prev => prev === data.value ? '' : data.value as string)
-                    }
-                >
-                    {sections.map(section => (
-                        <AccordionItem id={`help-documentation-sidebar-accordion-item-1-${section.id}`}
+                <Accordion id="help-documentation-sections"
+                           collapsible
+                           openItems={openSection ? [openSection] : []}
+                           onToggle={(_, data) =>
+                               setOpenSection((previous) => previous === data.value ? "" : String(data.value))}>
+                    {sections.map((section) => (
+                        <AccordionItem id={`help-documentation-section-${section.id}`}
                                        key={section.id}
                                        value={section.id}>
-                            <AccordionHeader id={"help-documentation-sidebar-accordion-header-1"}>{section.title}</AccordionHeader>
-                            <AccordionPanel id={"help-documentation-sidebar-accordion-panel-1"}>
-                                <div id={"help-documentation-sidebar-div-10"}
-                                     className={styles.navArticleList}>
-                                    {section.articles.map(article => (
-                                        <Button
-                                            id={`help-documentation-sidebar-button-2-${article.id}`}
-                                            key={article.id}
-                                            appearance="subtle"
-                                            shape="circular"
-                                            className={mergeClasses(
-                                                styles.navArticleItem,
-                                                article.id === activeArticleId && styles.navArticleItemActive,
-                                            )}
-                                            onClick={() => onSelectArticle(article.id)}
-                                        >
-                                            {article.title}
-                                        </Button>
-                                    ))}
-                                </div>
+                            <AccordionHeader id={`help-documentation-section-header-${section.id}`}>
+                                {section.title}
+                            </AccordionHeader>
+                            <AccordionPanel id={`help-documentation-section-panel-${section.id}`}>
+                                <HelpDocumentationNavSection section={section}
+                                                             activeArticleId={activeArticle?.id ?? ""}
+                                                             onSelectArticle={navigateTo}/>
                             </AccordionPanel>
                         </AccordionItem>
                     ))}
                 </Accordion>
             )}
-        </div>
+        </nav>
     );
 };
 

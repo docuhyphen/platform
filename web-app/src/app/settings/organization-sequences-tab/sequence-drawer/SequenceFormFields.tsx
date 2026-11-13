@@ -1,7 +1,7 @@
 import {Dispatch, SetStateAction} from 'react';
 import {Field, Input, Select} from '@fluentui/react-components';
 import {CreateSequenceRequest, SequenceResetPeriod} from '../../../models/models';
-import {RESET_PERIODS} from '../sequenceForm.ts';
+import {RESET_PERIODS, sequenceResetPeriodLabel} from '../sequenceForm.ts';
 
 interface SequenceFormFieldsProps
 {
@@ -42,7 +42,7 @@ const SequenceFormFields = ({form, setForm, formError, isEditing}: SequenceFormF
         </Field>
         <Field
             id={"organization-sequences-tab-field-3"}
-            label="Pad Width"
+            label="Pad width"
             hint="0 = no padding, 3  to  007"
         >
             <Input
@@ -71,7 +71,7 @@ const SequenceFormFields = ({form, setForm, formError, isEditing}: SequenceFormF
             />
         </Field>
         <Field id={"organization-sequences-tab-field-6"}
-               label="Reset Period">
+               label="Reset period">
             <Select
                 id={"select-seq-reset-period"}
                 value={form.resetPeriod ?? 'NEVER'}
@@ -79,7 +79,7 @@ const SequenceFormFields = ({form, setForm, formError, isEditing}: SequenceFormF
             >
                 {RESET_PERIODS.map(p => <option id={`organization-sequences-tab-option-1-${p}`}
                                                 key={p}
-                                                value={p}>{p}</option>)}
+                                                value={p}>{sequenceResetPeriodLabel(p)}</option>)}
             </Select>
         </Field>
     </>

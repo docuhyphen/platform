@@ -1,6 +1,7 @@
 import {Field, Input, Select} from "@fluentui/react-components";
 import {useOrganizationEditorStyles} from "./OrganizationEditorStyles.tsx";
 import {useOrganizationEditor} from "./useOrganizationEditor.ts";
+import {subscriptionStatusLabel} from "../../platformStatusLabels.ts";
 
 interface OrganizationSubscriptionFieldsProps
 {
@@ -53,7 +54,7 @@ const OrganizationSubscriptionFields = ({editor}: OrganizationSubscriptionFields
                     {(["TRIALING", "ACTIVE", "PAST_DUE", "SUSPENDED", "CANCELED"] as const)
                         .map((status) => <option id={`organization-subscription-fields-option-1-${status}`}
                                                  key={status}
-                                                 value={status}>{status}</option>)}
+                                                 value={status}>{subscriptionStatusLabel(status)}</option>)}
                 </Select>
             </Field>
             <Field

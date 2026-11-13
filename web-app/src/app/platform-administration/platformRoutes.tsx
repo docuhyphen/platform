@@ -10,6 +10,7 @@ export const platformRoutes = (
         <Route path="/platform/administration"
                element={
                    <ProtectedRoute path='/sign-in'
+                                   helpTopic="platform-administration-overview"
                                    element={
                                        <CapabilityProtectedContent
                                            capability={Capability.APP_ADMIN}
@@ -20,6 +21,7 @@ export const platformRoutes = (
         <Route path="/platform/audit"
                element={
                    <ProtectedRoute path='/sign-in'
+                                   helpTopic="platform-audit"
                                    element={
                                        <CapabilityProtectedContent
                                            capability={Capability.APP_AUDIT_READ}

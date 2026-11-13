@@ -1,7 +1,6 @@
 import {Select, Text} from "@fluentui/react-components";
 import {WorkflowStepSpecDraft} from "../../../../models/models.tsx";
-import {formatTriggerName} from "../../workflowUtils.ts";
-import {BUILT_IN_ACTION_KEYS} from "../stepCardOptions.ts";
+import {BUILT_IN_ACTION_KEYS, formatActionName} from "../stepCardOptions.ts";
 import StepCommunicationRow from "../step-communication-row/StepCommunicationRow.tsx";
 import {useStepActionFieldStyles} from "./StepActionFieldStyles.tsx";
 
@@ -39,7 +38,7 @@ const StepActionField = (props: StepActionFieldProps) =>
                     {BUILT_IN_ACTION_KEYS.map(k => (
                         <option id={`step-card-option-10-${k}`}
                                 key={k}
-                                value={k}>{formatTriggerName(k)}</option>
+                                value={k}>{formatActionName(k)}</option>
                     ))}
                 </Select>
             ) : (

@@ -21,24 +21,28 @@ export const informationRequestRoutes = (
         <Route path="/information-requests/:requestId/respond"
                element={
                    <ProtectedRoute path='/sign-in'
+                                   helpTopic="request-submission"
                                    element={<InformationRequestRespondentWorkspace accessMode={"authenticated"}/>}/>
                }/>
 
         <Route path="/information-requests/:requestId/manage"
                element={
                    <ProtectedRoute path='/sign-in'
+                                   helpTopic="request-creating"
                                    element={<InformationRequestAuthorWorkspace/>}/>
                }/>
 
         <Route path="/information-requests/:requestId/reviews/:reviewId"
                element={
                    <ProtectedRoute path='/sign-in'
+                                   helpTopic="request-review"
                                    element={<InformationRequestReviewWorkspace/>}/>
                }/>
 
         <Route path="/information-request-reviews"
                element={
                    <ProtectedRoute path='/sign-in'
+                                   helpTopic="request-review"
                                    element={
                                        <InformationRequestProtectedContent requires={"workspaceEnabled"}
                                                                            element={<InformationRequestReviewQueue/>}/>
@@ -48,6 +52,7 @@ export const informationRequestRoutes = (
         <Route path="/information-request-assignments"
                element={
                    <ProtectedRoute path='/sign-in'
+                                   helpTopic="information-requests-overview"
                                    element={
                                        <InformationRequestProtectedContent requires={"workspaceEnabled"}
                                                                            element={<InformationRequestAssignedWork/>}/>
@@ -57,6 +62,7 @@ export const informationRequestRoutes = (
         <Route path="/information-request-operations"
                element={
                    <ProtectedRoute path='/sign-in'
+                                   helpTopic="request-operations"
                                    element={
                                        <InformationRequestProtectedContent requires={"ownerEnabled"}
                                                                            element={<InformationRequestOperations/>}/>
@@ -66,6 +72,7 @@ export const informationRequestRoutes = (
         <Route path="/information-request-operations/:requestId"
                element={
                    <ProtectedRoute path='/sign-in'
+                                   helpTopic="request-operations-records"
                                    element={
                                        <InformationRequestProtectedContent requires={"ownerEnabled"}
                                                                            element={
@@ -76,6 +83,7 @@ export const informationRequestRoutes = (
         <Route path="/record-preservation"
                element={
                    <ProtectedRoute path='/sign-in'
+                                   helpTopic="record-preservation"
                                    element={<RecordPreservation/>}/>
                }/>
     </>

@@ -49,7 +49,7 @@ const OrganizationVariablesTab = forwardRef<OrganizationVariablesTabHandle, Orga
                                      variables={list.variables}
                                      loading={list.loading}
                                      error={list.error}
-                                     emptyText="No org variables yet."
+                                     emptyText="No organization variables yet."
                                      viewMode={viewMode}
                                      canManage={!!canManage}
                                      copiedToken={copiedToken}
@@ -60,7 +60,7 @@ const OrganizationVariablesTab = forwardRef<OrganizationVariablesTabHandle, Orga
 
             <VariableDrawer ids={organizationVariableIds}
                             editor={editor}
-                            createTitle="New Org Variable"
+                            createTitle="New Organization Variable"
                             keyPlaceholder="e.g. CLIENT_NAME"
                             valuePlaceholder="e.g. Acme Corp"/>
         </>

@@ -28,7 +28,7 @@ const validate = (
     if ((currentPeriodStart && !currentPeriodEnd) || (!currentPeriodStart && currentPeriodEnd))
         return "Current period start and end must be provided together.";
     if ((subscriptionStatus === "TRIALING" || subscriptionStatus === "CANCELED") && !currentPeriodEnd)
-        return `${subscriptionStatus === "TRIALING" ? "Trialing" : "Canceled"} subscriptions require a period end.`;
+        return `${subscriptionStatus === "TRIALING" ? "Trialing" : "Cancelled"} subscriptions require a period end.`;
     if (subscriptionStatus === "PAST_DUE" && !gracePeriodEnd)
         return "Past-due subscriptions require a grace period end.";
     const codes = entitlements.map((item) => item.featureCode.trim().toUpperCase());

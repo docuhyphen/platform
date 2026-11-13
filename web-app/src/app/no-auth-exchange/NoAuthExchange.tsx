@@ -23,6 +23,7 @@ const NoAuthExchange: React.FC = () =>
         <FluentProvider
             id={"no-auth-exchange-light-theme-provider"}
             theme={lightTheme}
+            applyStylesToPortals={false}
             className={styles.themeProvider}
         >
             <section

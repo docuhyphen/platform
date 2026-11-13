@@ -17,10 +17,10 @@ interface PolicyInputDefinition
 }
 
 const policyInputs: PolicyInputDefinition[] = [
-    {key: "accessTokenExpiryMinutes", label: "Access token expiry (minutes)", index: 1},
-    {key: "refreshTokenExpiryMinutes", label: "Refresh token expiry (minutes)", index: 2},
-    {key: "maxSessionDurationHours", label: "Max session duration (hours)", index: 3},
-    {key: "idleTimeoutMinutes", label: "Idle timeout (minutes)", index: 4},
+    {key: "accessTokenExpiryMinutes", label: "Access token lifetime (minutes)", index: 1},
+    {key: "refreshTokenExpiryMinutes", label: "Session renewal window (minutes)", index: 2},
+    {key: "maxSessionDurationHours", label: "Maximum session lifetime (hours)", index: 3},
+    {key: "idleTimeoutMinutes", label: "Inactivity timeout (minutes)", index: 4},
 ];
 
 const IdpSessionPolicyInputs = ({draft, disabled, onValueChange}: IdpSessionPolicyInputsProps) =>

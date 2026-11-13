@@ -57,38 +57,38 @@ export const validateAgainstGuardrails = (
     const session = parseOptionalLong(draft.maxSessionDurationHours);
     const idle = parseOptionalLong(draft.idleTimeoutMinutes);
 
-    if (access === undefined) return "Access token expiry must be a positive integer";
-    if (refresh === undefined) return "Refresh token expiry must be a positive integer";
-    if (session === undefined) return "Max session duration must be a positive integer";
-    if (idle === undefined) return "Idle timeout must be a positive integer";
+    if (access === undefined) return "Access token lifetime must be a positive integer";
+    if (refresh === undefined) return "Session renewal window must be a positive integer";
+    if (session === undefined) return "Maximum session lifetime must be a positive integer";
+    if (idle === undefined) return "Inactivity timeout must be a positive integer";
 
     if (
         access !== null &&
         (access < guardrails.minAccessTokenExpiryMinutes || access > guardrails.maxAccessTokenExpiryMinutes)
     )
     {
-        return `Access token expiry must be between ${guardrails.minAccessTokenExpiryMinutes} and ${guardrails.maxAccessTokenExpiryMinutes} minutes`;
+        return `Access token lifetime must be between ${guardrails.minAccessTokenExpiryMinutes} and ${guardrails.maxAccessTokenExpiryMinutes} minutes`;
     }
     if (
         refresh !== null &&
         (refresh < guardrails.minRefreshTokenExpiryMinutes || refresh > guardrails.maxRefreshTokenExpiryMinutes)
     )
     {
-        return `Refresh token expiry must be between ${guardrails.minRefreshTokenExpiryMinutes} and ${guardrails.maxRefreshTokenExpiryMinutes} minutes`;
+        return `Session renewal window must be between ${guardrails.minRefreshTokenExpiryMinutes} and ${guardrails.maxRefreshTokenExpiryMinutes} minutes`;
     }
     if (
         session !== null &&
         (session < guardrails.minSessionMaxDurationHours || session > guardrails.maxSessionMaxDurationHours)
     )
     {
-        return `Max session duration must be between ${guardrails.minSessionMaxDurationHours} and ${guardrails.maxSessionMaxDurationHours} hours`;
+        return `Maximum session lifetime must be between ${guardrails.minSessionMaxDurationHours} and ${guardrails.maxSessionMaxDurationHours} hours`;
     }
     if (
         idle !== null &&
         (idle < guardrails.minIdleTimeoutMinutes || idle > guardrails.maxIdleTimeoutMinutes)
     )
     {
-        return `Idle timeout must be between ${guardrails.minIdleTimeoutMinutes} and ${guardrails.maxIdleTimeoutMinutes} minutes`;
+        return `Inactivity timeout must be between ${guardrails.minIdleTimeoutMinutes} and ${guardrails.maxIdleTimeoutMinutes} minutes`;
     }
     return null;
 };

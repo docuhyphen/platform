@@ -19,7 +19,7 @@ interface Props
 
 const EMPTY_MESSAGE: Record<WorkflowListTab, string> = {
     PERSONAL: "No personal workflows yet. Create one to get started.",
-    ORG: "No organisation workflows yet. Create one to get started.",
+    ORG: "No organization workflows yet. Create one to get started.",
     APP: "No platform templates available.",
 };
 

@@ -3,7 +3,7 @@ import {WorkflowStepSpecDraft, WorkflowStepType} from "../../../../../models/mod
 import {stepKindIcon} from "../../../workflow-graph/workflowGraphPresentation.tsx";
 import {useStepSummaryCardStyles} from "./StepSummaryCardStyles.tsx";
 import {humanizeConditionExpression} from "../../../step-card/condition-expression/conditionExpression.ts";
-import {formatTriggerName} from "../../../workflowUtils.ts";
+import {formatActionName} from "../../../step-card/stepCardOptions.ts";
 
 const STEP_TYPE_LABELS: Record<WorkflowStepType, string> = {
     APPROVAL: "Approval",
@@ -42,7 +42,7 @@ const getStepDetail = (step: WorkflowStepSpecDraft): string =>
     }
     if (step.type === "ACTION")
     {
-        return step.actionHandlerKey ? formatTriggerName(step.actionHandlerKey) : "Action not configured";
+        return step.actionHandlerKey ? formatActionName(step.actionHandlerKey) : "Action not configured";
     }
     return "Waits for the other party's workflows";
 };

@@ -11,6 +11,8 @@ import {
 } from "../../../components/IconBundles.tsx";
 import {DocumentDetailedDto} from "../../../models/models.tsx";
 import {useExchangeTabsHeaderStyles} from "./ExchangeTabsHeaderStyles.tsx";
+import {useHelpTopic} from "../../../../context/HelpSidebarContext.tsx";
+import {EXCHANGE_TAB_HELP_TOPICS} from "./exchangeTabHelpTopics.ts";
 
 interface ExchangeTabsHeaderProps {
     activeTab: TabValue;
@@ -28,6 +30,7 @@ interface ExchangeTabsHeaderProps {
 
 const ExchangeTabsHeader: React.FC<ExchangeTabsHeaderProps> = (props) => {
     const styles = useExchangeTabsHeaderStyles();
+    useHelpTopic(EXCHANGE_TAB_HELP_TOPICS[String(props.activeTab)]);
     const uploadedCount = props.documents.filter(document => !!document.uploadDate).length;
     const totalCount = props.documents.length;
     const progress = totalCount === 0 ? 0 : uploadedCount / totalCount;

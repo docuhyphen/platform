@@ -1,5 +1,6 @@
 import React from 'react';
-import {Text} from "@fluentui/react-components";
+import {Link, Text} from "@fluentui/react-components";
+import {useHelpSidebar} from "../../../../../context/HelpSidebarContext.tsx";
 import {ExchangeListTab} from "../exchange-list-tabs/ExchangeListTabs.tsx";
 import {InboxRole} from "../exchangeListTypes.ts";
 import {useExchangeListEmptyStateStyles} from "./ExchangeListEmptyStateStyles.tsx";
@@ -22,6 +23,7 @@ const getEmptyStateMessage = (activeTab: ExchangeListTab, inboxRole: InboxRole):
 const ExchangeListEmptyState: React.FC<ExchangeListEmptyStateProps> = ({activeTab, inboxRole}) =>
 {
     const styles = useExchangeListEmptyStateStyles();
+    const {openHelpArticle} = useHelpSidebar();
 
     return (
         <div id={"exchange-list-empty-state"}
@@ -30,6 +32,11 @@ const ExchangeListEmptyState: React.FC<ExchangeListEmptyStateProps> = ({activeTa
                   align={"center"}>
                 {getEmptyStateMessage(activeTab, inboxRole)}
             </Text>
+            <Link id={"exchange-list-empty-state-help-link"}
+                  as="button"
+                  onClick={() => openHelpArticle("finding-exchanges")}>
+                Learn how your Exchanges are organized
+            </Link>
         </div>
     );
 };

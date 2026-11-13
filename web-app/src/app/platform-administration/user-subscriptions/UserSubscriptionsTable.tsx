@@ -2,6 +2,7 @@ import {Button, Table, TableBody, TableCell, TableHeader, TableHeaderCell, Table
 import {EditRegular} from "@fluentui/react-icons";
 import {PlatformUserSubscriptionPolicy} from "../../../services/types/platformUserSubscriptions.ts";
 import {useUserSubscriptionsStyles} from "./UserSubscriptionsStyles.tsx";
+import {subscriptionStatusLabel} from "../platformStatusLabels.ts";
 
 interface UserSubscriptionsTableProps
 {
@@ -57,7 +58,7 @@ const UserSubscriptionsTable = ({
                             key={item.appUserId}>
                             <TableCell id={"user-subscriptions-table-table-cell-1"}>{item.displayName ? `${item.displayName} (${item.email})` : item.email}</TableCell>
                             <TableCell id={"user-subscriptions-table-table-cell-2"}>{item.planCode}</TableCell>
-                            <TableCell id={"user-subscriptions-table-table-cell-3"}>{item.subscriptionStatus}</TableCell>
+                            <TableCell id={"user-subscriptions-table-table-cell-3"}>{subscriptionStatusLabel(item.subscriptionStatus)}</TableCell>
                             <TableCell id={"user-subscriptions-table-table-cell-4"}>{item.currentPeriodEnd ? new Date(item.currentPeriodEnd).toLocaleDateString() : "Not set"}</TableCell>
                             <TableCell id={"user-subscriptions-table-table-cell-5"}
                                        className={styles.actions}>

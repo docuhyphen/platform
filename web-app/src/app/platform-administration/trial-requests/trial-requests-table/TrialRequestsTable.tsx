@@ -11,6 +11,7 @@ import {
 } from "@fluentui/react-components";
 import {SubscriptionTrialRequest} from "../../../../services/types/subscriptionTrialRequests.ts";
 import {useTrialRequestsTableStyles} from "./TrialRequestsTableStyles.tsx";
+import {trialRequestStatusLabel} from "../../platformStatusLabels.ts";
 
 interface Props
 {
@@ -70,7 +71,7 @@ const TrialRequestsTable = ({requests, onDecision}: Props) =>
                             <TableCell id={`platform-trial-request-status-${request.id}`}>
                                 <Badge
                                     id={`platform-trial-request-status-badge-${request.id}`}
-                                    appearance={"tint"}>{request.status}</Badge>
+                                    appearance={"tint"}>{trialRequestStatusLabel(request.status)}</Badge>
                             </TableCell>
                             <TableCell
                                 id={`platform-trial-request-actions-cell-${request.id}`}

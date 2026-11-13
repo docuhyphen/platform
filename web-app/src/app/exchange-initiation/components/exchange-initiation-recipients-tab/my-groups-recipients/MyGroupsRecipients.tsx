@@ -71,7 +71,7 @@ const MyGroupsRecipients: React.FC<MyGroupsRecipientsProps> = ({recipientOrgGrou
             <Text id={"my-groups-recipients-text-1"}
                   size={200}
                   italic>
-                No personal groups yet. Create one in <strong id={"my-groups-recipients-strong-1"}>Settings  to  My Groups</strong> and then come back here.
+                No personal groups yet. Create one in <strong id={"my-groups-recipients-strong-1"}>Settings {">"} Personal {">"} Groups</strong> and then come back here.
             </Text>
         );
     }

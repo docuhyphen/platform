@@ -82,7 +82,7 @@ const ExchangeDocumentActionsMenu: React.FC<DocumentActionsMenuProps> = (
                             icon={<UploadIcon/>}
                             disabled={!canUpload}
                             onClick={onUpload}>
-                            {exchangeDocument.uploadDate ? 'Re upload' : 'Upload'}
+                            {exchangeDocument.uploadDate ? 'Re-upload' : 'Upload'}
                         </MenuItem>
                         <MenuItem icon={<DownloadIcon/>}
                                   id={`exchange-document-action-download-${exchangeDocument.id}`}

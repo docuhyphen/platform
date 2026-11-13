@@ -3,6 +3,7 @@ import {SequenceDefinitionDto} from '../../../models/models';
 import SequenceActionsMenu from '../sequence-actions-menu/SequenceActionsMenu.tsx';
 import {sequenceCardMenuIds} from '../sequenceMenuIds.ts';
 import {useSequenceCardStyles} from './SequenceCardStyles.tsx';
+import {sequenceResetPeriodLabel} from '../sequenceForm.ts';
 
 interface SequenceCardProps
 {
@@ -56,7 +57,7 @@ const SequenceCard = ({sequence, canManage, onEdit, onReset, onDelete}: Sequence
                         appearance="tint"
                         size="small"
                     >
-                        Resets: {sequence.resetPeriod}
+                        Resets: {sequenceResetPeriodLabel(sequence.resetPeriod)}
                     </Badge>
                     <Text
                         id={"organization-sequences-tab-text-6"}

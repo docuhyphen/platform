@@ -1,12 +1,14 @@
-import React, {useCallback, useEffect, useRef, useState} from "react";
+import React, {useCallback, useEffect, useMemo, useRef, useState} from "react";
 import {
     clampHelpPanelWidth,
     DEFAULT_HELP_PANEL_WIDTH,
     maxHelpPanelWidth,
     MIN_HELP_PANEL_WIDTH,
 } from "./helpPanelWidth.ts";
+import {readStoredHelpPanelWidth, storeHelpPanelWidth} from "./helpDocStorage.ts";
 
 const KEYBOARD_RESIZE_STEP = 16;
+const STORE_DELAY_MS = 250;
 
 const keyboardResizeTargets: Record<string, (width: number) => number> = {
     ArrowLeft: (width) => width + KEYBOARD_RESIZE_STEP,
@@ -17,10 +19,9 @@ const keyboardResizeTargets: Record<string, (width: number) => number> = {
 
 export const useHelpPanelResize = () =>
 {
-    const [panelWidth, setPanelWidth] = useState(() => clampHelpPanelWidth(DEFAULT_HELP_PANEL_WIDTH));
+    const [panelWidth, setPanelWidth] = useState(() =>
+        clampHelpPanelWidth(readStoredHelpPanelWidth() ?? DEFAULT_HELP_PANEL_WIDTH));
     const dragStartRef = useRef<{ startX: number; startWidth: number } | null>(null);
-    const spacerRef = useRef<HTMLDivElement | null>(null);
-    const panelRef = useRef<HTMLElement | null>(null);
 
     const onResizePointerMove = useCallback((event: PointerEvent) =>
     {
@@ -65,10 +66,14 @@ export const useHelpPanelResize = () =>
 
     useEffect(() =>
     {
-        const width = `${panelWidth}px`;
-        spacerRef.current?.style.setProperty("--help-doc-panel-width", width);
-        panelRef.current?.style.setProperty("--help-doc-panel-width", width);
+        const timer = window.setTimeout(() => storeHelpPanelWidth(panelWidth), STORE_DELAY_MS);
+        return () => window.clearTimeout(timer);
     }, [panelWidth]);
 
-    return {spacerRef, panelRef, panelWidth, onResizePointerDown, onResizeKeyDown};
+    const panelStyle = useMemo(
+        () => ({"--help-doc-panel-width": `${panelWidth}px`}) as React.CSSProperties,
+        [panelWidth],
+    );
+
+    return {panelWidth, panelStyle, onResizePointerDown, onResizeKeyDown};
 };

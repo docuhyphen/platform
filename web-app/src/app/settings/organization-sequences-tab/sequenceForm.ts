@@ -2,6 +2,14 @@ import {CreateSequenceRequest, SequenceResetPeriod, UpdateSequenceRequest} from 
 
 export const RESET_PERIODS: SequenceResetPeriod[] = ['NEVER', 'YEARLY', 'MONTHLY'];
 
+const RESET_PERIOD_LABELS: Record<SequenceResetPeriod, string> = {
+    NEVER: 'Never',
+    YEARLY: 'Yearly',
+    MONTHLY: 'Monthly',
+};
+
+export const sequenceResetPeriodLabel = (period: SequenceResetPeriod): string => RESET_PERIOD_LABELS[period] ?? period;
+
 export const defaultSequenceForm = (): CreateSequenceRequest => ({
     name: '',
     key: '',

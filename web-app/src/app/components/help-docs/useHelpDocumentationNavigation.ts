@@ -1,78 +1,118 @@
-import React, {useCallback, useEffect, useMemo, useState} from "react";
-import {
-    getDefaultHelpDocArticle,
-    getHelpDocArticleById,
-    getHelpDocSections,
-    HELP_DOC_ARTICLES,
-} from "./helpDocsRegistry.tsx";
+import {useCallback, useEffect, useMemo, useRef, useState} from "react";
+import type {HelpArticle, HelpArticleRequest, HelpSearchResult, HelpViewer} from "./model/helpDocModels";
+import {isHelpArticleVisible, visibleHelpArticles, visibleHelpSections} from "./helpDocVisibility.ts";
+import {getHelpDocArticleById} from "./helpDocsRegistry.ts";
+import {searchHelpArticles} from "./helpDocSearch.ts";
+import {readStoredHelpArticleId, storeHelpArticleId} from "./helpDocStorage.ts";
+import {relatedHelpArticles} from "./helpDocRelations.ts";
 
-export type HelpDocSections = ReturnType<typeof getHelpDocSections>;
+type HelpHistory = { entries: string[]; index: number };
 
-export const useHelpDocumentationNavigation = (requestedArticleId?: string) =>
+const resolveInitialArticleId = (articles: HelpArticle[], request: HelpArticleRequest | undefined): string =>
 {
-    const sections = useMemo(() => getHelpDocSections(), []);
-    const [activeArticleId, setActiveArticleId] = useState(getDefaultHelpDocArticle().id);
+    const visibleIds = new Set(articles.map((article) => article.id));
+    const candidates = [request?.articleId, readStoredHelpArticleId()];
+    return candidates.find((articleId): articleId is string => !!articleId && visibleIds.has(articleId))
+        ?? articles[0]?.id
+        ?? "";
+};
+
+export const useHelpDocumentationNavigation = (viewer: HelpViewer, request?: HelpArticleRequest) =>
+{
+    const sections = useMemo(() => visibleHelpSections(viewer), [viewer]);
+    const articles = useMemo(() => visibleHelpArticles(viewer), [viewer]);
+    const [history, setHistory] = useState<HelpHistory>(() => ({
+        entries: [resolveInitialArticleId(articles, request)],
+        index: 0,
+    }));
     const [showNav, setShowNav] = useState(false);
-    const [openSection, setOpenSection] = useState<string>(sections[0]?.id ?? '');
-    const [searchQuery, setSearchQuery] = useState('');
+    const [openSection, setOpenSection] = useState("");
+    const [searchQuery, setSearchQuery] = useState("");
+    const handledRequestNonce = useRef<number | undefined>(request?.nonce);
+
+    const activeArticle = articles.find((article) => article.id === history.entries[history.index]) ?? articles[0];
+    const activeIndex = activeArticle ? articles.indexOf(activeArticle) : -1;
+
+    const navigateTo = useCallback((articleId: string) =>
+    {
+        const target = getHelpDocArticleById(articleId);
+        if (!target || !isHelpArticleVisible(target, viewer)) return;
+        setHistory((current) => current.entries[current.index] === articleId
+            ? current
+            : {entries: [...current.entries.slice(0, current.index + 1), articleId], index: current.index + 1});
+        setOpenSection(target.sectionId);
+        setShowNav(false);
+    }, [viewer]);
 
     useEffect(() =>
     {
-        if (requestedArticleId && getHelpDocArticleById(requestedArticleId))
-            setActiveArticleId(requestedArticleId);
-    }, [requestedArticleId]);
+        if (!request || request.nonce === handledRequestNonce.current) return;
+        handledRequestNonce.current = request.nonce;
+        navigateTo(request.articleId);
+    }, [request, navigateTo]);
 
-    const activeArticle = getHelpDocArticleById(activeArticleId) ?? getDefaultHelpDocArticle();
-
-    const handleNavToggle = () =>
+    useEffect(() =>
     {
-        if (!showNav)
-        {
-            const currentSection = sections.find(s => s.articles.some(a => a.id === activeArticleId));
-            if (currentSection) setOpenSection(currentSection.id);
-        }
-        setSearchQuery('');
-        setShowNav(prev => !prev);
-    };
+        if (activeArticle) storeHelpArticleId(activeArticle.id);
+    }, [activeArticle]);
 
-    const searchResults = useMemo(() =>
+    const goBack = useCallback(() =>
     {
-        const q = searchQuery.trim().toLowerCase();
-        if (!q) return null;
-        return HELP_DOC_ARTICLES.filter(a =>
-            a.title.toLowerCase().includes(q) || a.sectionTitle.toLowerCase().includes(q),
-        );
-    }, [searchQuery]);
-
-    const selectArticle = (articleId: string) =>
-    {
-        setActiveArticleId(articleId);
+        setHistory((current) => current.index > 0 ? {...current, index: current.index - 1} : current);
         setShowNav(false);
-    };
-
-    const onContentClick = useCallback((event: React.MouseEvent<HTMLDivElement>) =>
-    {
-        const target = event.target as HTMLElement | null;
-        const articleLink = target?.closest?.("[data-help-article]") as HTMLElement | null;
-        const articleId = articleLink?.getAttribute("data-help-article");
-        if (!articleId) return;
-        event.preventDefault();
-        const article = getHelpDocArticleById(articleId);
-        if (article) setActiveArticleId(article.id);
     }, []);
+
+    const goForward = useCallback(() =>
+    {
+        setHistory((current) => current.index < current.entries.length - 1 ? {...current, index: current.index + 1} : current);
+        setShowNav(false);
+    }, []);
+
+    const toggleNav = useCallback(() =>
+    {
+        setOpenSection(activeArticle?.sectionId ?? "");
+        setSearchQuery("");
+        setShowNav((open) => !open);
+    }, [activeArticle]);
+
+    const showSection = useCallback((sectionId: string) =>
+    {
+        setOpenSection(sectionId);
+        setSearchQuery("");
+        setShowNav(true);
+    }, []);
+
+    const searchResults = useMemo<HelpSearchResult[] | null>(
+        () => searchQuery.trim() ? searchHelpArticles(searchQuery, articles) : null,
+        [articles, searchQuery],
+    );
+
+    const related = useMemo(
+        () => activeArticle ? relatedHelpArticles(activeArticle, articles) : [],
+        [activeArticle, articles],
+    );
 
     return {
         sections,
         activeArticle,
-        activeArticleId,
+        previousArticle: activeIndex > 0 ? articles[activeIndex - 1] : undefined,
+        nextArticle: activeIndex >= 0 && activeIndex < articles.length - 1 ? articles[activeIndex + 1] : undefined,
+        related,
+        isArticleVisible: (articleId: string) => articles.some((article) => article.id === articleId),
+        canGoBack: history.index > 0,
+        canGoForward: history.index < history.entries.length - 1,
         showNav,
         openSection,
         setOpenSection,
         searchQuery,
         setSearchQuery,
         searchResults,
-        handleNavToggle,
-        selectArticle,
-        onContentClick,
+        navigateTo,
+        goBack,
+        goForward,
+        toggleNav,
+        showSection,
     };
 };
+
+export type HelpDocumentationNavigation = ReturnType<typeof useHelpDocumentationNavigation>;

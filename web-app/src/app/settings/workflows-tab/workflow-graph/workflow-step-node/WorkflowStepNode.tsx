@@ -31,6 +31,7 @@ export function WorkflowStepNode({data}: WorkflowRFNodeProps)
                  className={styles.headerRow}>
                 <Icon aria-hidden={true} />
                 <span id={"workflow-step-node-span-1"}
+                      title={kindLabel}
                       className={styles.kindLabel}>{kindLabel}</span>
             </div>
 

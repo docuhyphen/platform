@@ -3,9 +3,15 @@ import {makeStyles, tokens} from "@fluentui/react-components";
 export const useHelpDocumentationNavStyles = makeStyles({
     nav: {
         flex: 1,
+        minWidth: 0,
         overflowY: "auto",
         display: "flex",
         flexDirection: "column",
+    },
+    navWide: {
+        flex: "0 0 auto",
+        width: "300px",
+        borderRight: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
     },
     navArticleItem: {
         display: "flex",
@@ -15,9 +21,6 @@ export const useHelpDocumentationNavStyles = makeStyles({
         minWidth: 0,
         textAlign: "left",
         padding: `${tokens.spacingVerticalSNudge} ${tokens.spacingHorizontalL} ${tokens.spacingVerticalSNudge} ${tokens.spacingHorizontalXXXL}`,
-        border: "none",
-        background: "none",
-        cursor: "pointer",
         color: tokens.colorNeutralForeground2,
         fontWeight: tokens.fontWeightRegular,
         lineHeight: tokens.lineHeightBase300,
@@ -30,9 +33,12 @@ export const useHelpDocumentationNavStyles = makeStyles({
         color: tokens.colorBrandForeground1,
         fontWeight: tokens.fontWeightSemibold,
     },
-    searchResultItem: {
-        flexDirection: "column",
-        alignItems: "flex-start",
+    navGroupHeading: {
+        display: "block",
+        padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalL} ${tokens.spacingVerticalXXS} ${tokens.spacingHorizontalXXL}`,
+        fontSize: tokens.fontSizeBase200,
+        fontWeight: tokens.fontWeightSemibold,
+        color: tokens.colorNeutralForeground3,
     },
     navArticleList: {
         display: "flex",
@@ -41,11 +47,17 @@ export const useHelpDocumentationNavStyles = makeStyles({
     },
     searchContainer: {
         padding: `${tokens.spacingVerticalMNudge} ${tokens.spacingHorizontalL}`,
-        borderBottom: `1px solid ${tokens.colorNeutralStroke2}`,
+        borderBottom: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
         flexShrink: 0,
     },
     searchInput: {
         width: "100%",
+        maxWidth: "none",
+    },
+    searchResultItem: {
+        flexDirection: "column",
+        alignItems: "flex-start",
+        paddingLeft: tokens.spacingHorizontalL,
     },
     searchResultTitle: {
         display: "block",
@@ -54,7 +66,14 @@ export const useHelpDocumentationNavStyles = makeStyles({
     searchResultSection: {
         display: "block",
         fontSize: tokens.fontSizeBase200,
-        color: tokens.colorNeutralForeground4,
+        color: tokens.colorNeutralForeground3,
+        marginTop: tokens.spacingVerticalXXS,
+    },
+    searchResultSnippet: {
+        display: "block",
+        fontSize: tokens.fontSizeBase200,
+        fontWeight: tokens.fontWeightRegular,
+        color: tokens.colorNeutralForeground3,
         marginTop: tokens.spacingVerticalXXS,
     },
     searchNoResults: {

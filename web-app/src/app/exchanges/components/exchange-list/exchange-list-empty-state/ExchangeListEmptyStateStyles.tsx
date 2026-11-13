@@ -6,6 +6,8 @@ export const useExchangeListEmptyStateStyles = makeStyles({
         width: "100%",
         height: "100%",
         flex: 1,
+        flexDirection: "column",
+        gap: tokens.spacingVerticalS,
         justifyContent: "center",
         alignItems: "center",
         padding: `calc(${tokens.spacingHorizontalXXXL} + ${tokens.spacingHorizontalXXL} + ${tokens.spacingHorizontalXS})`,

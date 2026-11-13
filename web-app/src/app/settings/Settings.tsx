@@ -18,6 +18,9 @@ import SettingsLeaveDialog from "./settings-leave-guard/SettingsLeaveDialog.tsx"
 import {SettingsLeaveGuardContext} from "./settings-leave-guard/settingsLeaveGuard.ts";
 import {useSettingsTabSelection} from "./settings-leave-guard/useSettingsTabSelection.ts";
 import {settingsTabOrder, tabIds, tabLabels} from "./settingsTabs.ts";
+import {helpTopicForSettingsTab} from "./settingsTabHelpTopics.ts";
+import {useHelpTopic} from "../../context/HelpSidebarContext.tsx";
+import SettingsHelpButton from "./components/settings-help-button/SettingsHelpButton.tsx";
 import {useSettingsPlanAvailability} from "./useSettingsPlanAvailability.ts";
 
 const Settings = () =>
@@ -39,7 +42,11 @@ const Settings = () =>
         setIsMobileDrawerOpen(false);
     };
 
-    const currentTabLabel = tabLabels[selectedValue as string] ?? "Settings";
+    const currentTabLabel = selectedValue === tabIds.organization && planAvailability.registersOrganization
+        ? "Register your org"
+        : tabLabels[selectedValue as string] ?? "Settings";
+    const helpTopic = helpTopicForSettingsTab(selectedValue as string, planAvailability.registersOrganization);
+    useHelpTopic(helpTopic);
     useEffect(() =>
     {
         if (!planAvailability.visibleTabs.has(selectedValue as string)) reset(tabIds.profile);
@@ -81,6 +88,8 @@ const Settings = () =>
                 />
                 <Text id={"settings-current-tab-label-text"}
                       weight="semibold">{currentTabLabel}</Text>
+                <SettingsHelpButton articleId={helpTopic}
+                                    compact/>
             </div>
 
             <OverlayDrawer
@@ -103,6 +112,7 @@ const Settings = () =>
                 <div id={"settings-sidebar-wrapper"}
                      className={styles.sidebarWrapper}>
                     {settingsMenu}
+                    <SettingsHelpButton articleId={helpTopic}/>
                 </div>
 
                 <div className={styles.tabsContainer}

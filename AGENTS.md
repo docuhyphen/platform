@@ -226,26 +226,70 @@ web-app/src/
 
 ---
 
-The help docs live in:
-`web-app/src/app/components/help-docs/sections/` (section files and per-article files)
+The help docs live in `web-app/src/app/components/help-docs/sections/`, one folder per section.
+Each article is a typed data file (`HelpArticleDefinition` in
+`web-app/src/app/components/help-docs/model/helpDocModels.ts`). The help panel renders it and
+generates element ids, search, badges, related links, and previous and next links.
+
+### Help article format
+
+- One article per file: `sections/<section-folder>/<name>Article.ts`, exporting one
+  `HelpArticleDefinition`. Each section folder has a `<name>Section.ts` that lists its articles in
+  reading order, and `sections/helpDocSections.ts` lists the sections in reading order.
+- Fields: `id` (stable kebab-case, used in links and copied URLs), `title`, `summary` (one
+  sentence, shown in search results), `keywords` (words people search for that the text may not
+  use), `audiences` (`everyone`, `respondent`, `organization-admin`, `app-admin`), `plans` (only
+  when the feature is not on every plan), `group` (a subheading inside a long section), `related`
+  (two to four article ids), and `blocks`.
+- Blocks: `paragraph`, `heading`, `steps` (numbered), `list`, `table`, and `note`.
+- Inline markup inside block text: `**UI label**`, `` `token` ``, and `[link text](article-id)`.
+  Nothing else: no HTML and no JSX.
+- The first article of each section is its overview and links to every other article in it.
+- Articles for the `respondent` audience link only to other `respondent` articles, because
+  people who open a link without an account can read only those.
+- A screen opens its article from F1 and **Help** by calling `useHelpTopic("article-id")`.
+  Settings tabs map their articles in `web-app/src/app/settings/settingsTabHelpTopics.ts`.
+
+### Writing help
+
+- Write for the person using the screen. Open with one or two sentences on what the feature is
+  and why to use it, then say where to find it, then give numbered steps, then reference tables.
+- One topic per article, ideally under 400 words. Split by topic, never to fit a size limit.
+- Put every UI label in bold, exactly as the app shows it, and search `web-app/src` to confirm it.
+  Write navigation as **Settings** > **Content** > **Blueprints**.
+- Use "select" for click or tap, "enter" for typing, and "turn on" or "turn off" for switches.
+- Sentence case for titles and headings. Capitalize only Exchange, Information Request,
+  Document Library, Trusted Organization, Platform Administration, DocuHyphen, plan names, role
+  names, status names, and UI labels. Write blueprint, template, workflow, field, schema,
+  variable, sequence, and communication in lowercase.
+- US spelling (organize, customize, color, behavior), except "cancelled", which matches the app.
+- Say "organization", never "org". Exchange statuses are Pending, Active, Ended, Rejected, and
+  Rescinded. An Exchange's owner is the person who started it.
+- Never include implementation details: HTTP methods, headers, endpoints, actions that only the
+  API offers, internal flags, enum codes, database terms, scheduler intervals, retry or
+  race-condition behavior, security-engineering guarantees, or layout details such as widths.
+- Never document a feature that has no screen yet.
+- Plan availability belongs in `plans-and-allowances` and role boundaries in
+  `role-permission-matrix`. Link to them instead of repeating them in every article.
+- Update the existing article when behavior changes. Do not append a paragraph per change.
 
 ### Required steps after any feature change
 
 1. Search for existing coverage of the changed feature area:
-   `grep -r "your-feature-keyword" web-app/src/app/components/help-docs/sections/`
-2. Read every matched article in full. Verify that every statement is still accurate
-   for the new behaviour. Check: UI navigation paths, field names, permission rules,
-   step counts, listed values (token lists, status names, endpoint paths).
-3. Update any article that is inaccurate or out of date.
-4. Size limits (enforce strictly):
-   - Article files: under 150 lines of JSX.
+   `grep -ri "your-feature-keyword" web-app/src/app/components/help-docs/sections/`
+2. Read every matched article in full and correct anything the change made inaccurate:
+   navigation paths, UI labels, permissions, steps, listed values, and status names.
+3. If the change adds a screen or Settings tab, add or extend an article and map the screen to
+   it with `useHelpTopic`.
+4. Size limits (enforced by `helpDocs.test.tsx`):
+   - Article files: under 150 lines.
    - Section files: under 300 lines.
-   - `helpDocsRegistry.tsx`: under 60 lines.
-5. Run `npx tsc --noEmit` inside `web-app/` after any edits to confirm zero type errors.
+   - `helpDocsRegistry.ts`: under 60 lines.
+5. Run `npm test -- help-docs` and `npm run build` inside `web-app/`.
 
 ### What counts as a feature change requiring a docs update
 
-- New entity, endpoint, or UI tab added.
+- New user-visible feature, screen, dialog, or Settings tab added.
 - Existing feature renamed (field names, UI labels, menu paths).
 - Permission model changed (who can do what).
 - Workflow or lifecycle behaviour changed.

@@ -3,6 +3,7 @@ import {SequenceDefinitionDto} from '../../../models/models';
 import SequenceActionsMenu from '../sequence-actions-menu/SequenceActionsMenu.tsx';
 import {sequenceTableMenuIds} from '../sequenceMenuIds.ts';
 import {useSequenceTableStyles} from './SequenceTableStyles.tsx';
+import {sequenceResetPeriodLabel} from '../sequenceForm.ts';
 
 interface SequenceTableProps
 {
@@ -59,7 +60,7 @@ const SequenceTable = ({sequences, canManage, onEdit, onReset, onDelete}: Sequen
                         <td id={"organization-sequences-tab-td-4"}
                             className={styles.td}>
                             <Text id={"organization-sequences-tab-text-9"}
-                                  size={200}>{seq.resetPeriod}</Text>
+                                  size={200}>{sequenceResetPeriodLabel(seq.resetPeriod)}</Text>
                         </td>
                         <td id={"organization-sequences-tab-td-5"}
                             className={styles.td}>

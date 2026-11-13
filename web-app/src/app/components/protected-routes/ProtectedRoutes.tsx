@@ -1,41 +1,31 @@
-import React from 'react';
+import React, {useMemo} from 'react';
 import {Navigate} from 'react-router-dom';
 import {useAuth} from '../../../context/AuthContext';
 import MainMenu from "../main-menu/MainMenu.tsx";
 import AuthBootstrapSplash from "../auth-bootstrap-splash/AuthBootstrapSplash.tsx";
 import HelpDocumentationSidebar from "../help-docs/HelpDocumentationSidebar.tsx";
+import {useHelpHost} from "../help-docs/help-host/useHelpHost.ts";
+import type {HelpViewer} from "../help-docs/model/helpDocModels.ts";
 import {HelpSidebarContext} from "../../../context/HelpSidebarContext.tsx";
+import {Capability} from "../../models/models.tsx";
 import {useProtectedRoutesStyles} from "./ProtectedRoutesStyles.tsx";
 
-const ProtectedRoute: React.FC<{ element: React.ReactElement, path: string }> = ({element, path}) =>
+type ProtectedRouteProps = {
+    element: React.ReactElement;
+    path: string;
+    helpTopic?: string;
+};
+
+const ProtectedRoute: React.FC<ProtectedRouteProps> = ({element, path, helpTopic}) =>
 {
     const styles = useProtectedRoutesStyles();
-    const {token, isBootstrapping} = useAuth();
-    const [isHelpSidebarOpen, setIsHelpSidebarOpen] = React.useState(false);
-    const [requestedArticleId, setRequestedArticleId] = React.useState<string | undefined>();
-    const toggleHelpSidebar = React.useCallback(() =>
-    {
-        setIsHelpSidebarOpen((open) => !open);
-    }, []);
-
-    const openHelpArticle = React.useCallback((articleId: string) =>
-    {
-        setRequestedArticleId(articleId);
-        setIsHelpSidebarOpen(true);
-    }, []);
-
-    React.useEffect(() =>
-    {
-        if (!token || isBootstrapping) return;
-        const onKeyDown = (event: KeyboardEvent) =>
-        {
-            if (event.key !== "F1" || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-            event.preventDefault();
-            toggleHelpSidebar();
-        };
-        window.addEventListener("keydown", onKeyDown);
-        return () => window.removeEventListener("keydown", onKeyDown);
-    }, [isBootstrapping, token, toggleHelpSidebar]);
+    const {token, isBootstrapping, hasCapability} = useAuth();
+    const help = useHelpHost(!!token && !isBootstrapping, helpTopic);
+    const canSeePlatformAdministration = hasCapability(Capability.APP_ADMIN) || hasCapability(Capability.APP_AUDIT_READ);
+    const viewer = useMemo<HelpViewer>(
+        () => ({isPublic: false, canSeePlatformAdministration}),
+        [canSeePlatformAdministration],
+    );
 
     if (isBootstrapping)
     {
@@ -43,18 +33,19 @@ const ProtectedRoute: React.FC<{ element: React.ReactElement, path: string }> = 
     }
 
     return token ? (
-        <HelpSidebarContext.Provider value={{openHelpArticle}}>
+        <HelpSidebarContext.Provider value={help.contextValue}>
             <div id={"protected-routes-div-1"}
                  className={styles.appLayout}>
                 <div id={"protected-routes-div-2"}
                      className={styles.appPane}>
-                    <MainMenu onToggleHelpSidebar={toggleHelpSidebar}/>
+                    <MainMenu onToggleHelpSidebar={help.toggleHelp}/>
                     <div id={"protected-routes-div-3"}
                          className={styles.pageContent}>{element}</div>
                 </div>
-                <HelpDocumentationSidebar isOpen={isHelpSidebarOpen}
-                                          onOpenChange={setIsHelpSidebarOpen}
-                                          requestedArticleId={requestedArticleId}/>
+                <HelpDocumentationSidebar isOpen={help.isOpen}
+                                          onOpenChange={help.setIsOpen}
+                                          viewer={viewer}
+                                          request={help.request}/>
             </div>
         </HelpSidebarContext.Provider>
     ) : (
