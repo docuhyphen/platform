@@ -50,8 +50,6 @@ class ExchangeTrustedSelectionResolver @Inject constructor(
                     "The trusted group selection has no verification evidence"
                 }
             }
-
-            else -> error("Unsupported trusted participant selection")
         }
         return resolved
     }

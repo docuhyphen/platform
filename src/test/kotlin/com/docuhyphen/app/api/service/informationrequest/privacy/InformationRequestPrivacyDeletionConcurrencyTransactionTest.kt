@@ -167,7 +167,6 @@ class InformationRequestPrivacyDeletionConcurrencyTransactionTest {
                             "remind-${UUID.randomUUID()}"
                         )
                     )
-                    Unit
                 },
             ),
         )

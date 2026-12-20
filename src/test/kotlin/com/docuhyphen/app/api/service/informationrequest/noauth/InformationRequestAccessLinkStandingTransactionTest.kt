@@ -63,7 +63,7 @@ class InformationRequestAccessLinkStandingTransactionTest {
             { rotate(linked, issued.shareLink.id, "rotate-after-revocation") },
             { replace(linked, issued.shareLink.id, "replace-after-revocation") },
         ).forEach { attempt ->
-            val refusal = assertThrows(InformationRequestLifecycleException::class.java) { attempt() }
+            val refusal = assertThrows(InformationRequestLifecycleException::class.java) { val _ = attempt() }
             assertEquals(InformationRequestErrorCatalog.EXECUTION_GRANT_REVOKED, refusal.reasonCode)
         }
         assertEquals(
@@ -84,7 +84,7 @@ class InformationRequestAccessLinkStandingTransactionTest {
             { issue(unlinked, "issue-while-suspended") },
             { rotate(linked, issued.shareLink.id, "rotate-while-suspended") },
             { replace(linked, issued.shareLink.id, "replace-while-suspended") },
-        ).forEach { attempt -> assertThrows(SubscriptionDenialException::class.java) { attempt() } }
+        ).forEach { attempt -> assertThrows(SubscriptionDenialException::class.java) { val _ = attempt() } }
         assertEquals(
             ShareLinkStatus.REVOKED,
             revoke(linked, issued.shareLink.id, "revoke-while-suspended").shareLink.status

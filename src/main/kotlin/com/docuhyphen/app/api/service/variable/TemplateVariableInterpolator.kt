@@ -93,17 +93,17 @@ class TemplateVariableInterpolator @Inject constructor(
     @Transactional(Transactional.TxType.MANDATORY)
     fun allocateSequence(organizationId: UUID, key: String): SequenceAllocation?
     {
-        @Suppress("UNCHECKED_CAST")
         val rows = entityManager.createNativeQuery(
             """UPDATE sequence_definition
                SET current_value = current_value + 1
                WHERE organization_id = :orgId AND key = :key AND is_active = TRUE AND is_deleted = FALSE
                RETURNING current_value, pad_width, prefix, suffix"""
         )
+            .ofType(Array<Any?>::class.java)
             .setParameter("orgId", organizationId)
             .setParameter("key", key)
             .resultList
-        val row = rows.firstOrNull() as Array<*>? ?: return null
+        val row = rows.firstOrNull() ?: return null
         val value = (row[0] as Number).toLong()
         return SequenceAllocation(
             key = key,
@@ -134,13 +134,13 @@ class TemplateVariableInterpolator @Inject constructor(
 
         return try
         {
-            @Suppress("UNCHECKED_CAST")
             val rows = entityManager.createNativeQuery(
                 """UPDATE sequence_definition
                    SET current_value = current_value + 1
                    WHERE organization_id = :orgId AND key = :key AND is_active = TRUE AND is_deleted = FALSE
                    RETURNING current_value, pad_width, prefix, suffix"""
             )
+                .ofType(Array<Any?>::class.java)
                 .setParameter("orgId", orgId)
                 .setParameter("key", seqKey)
                 .resultList
@@ -153,7 +153,7 @@ class TemplateVariableInterpolator @Inject constructor(
             }
             else
             {
-                val row = rows[0] as Array<*>
+                val row = rows[0]
                 val value = (row[0] as Number).toLong()
                 val padWidth = (row[1] as Number).toInt()
                 val prefix = row[2] as String?

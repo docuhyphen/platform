@@ -356,7 +356,7 @@ class InformationRequestConfigurationBundleValidator
     private fun compiles(pattern: String): Boolean =
         try
         {
-            Regex(pattern)
+            val _ = Regex(pattern)
             pattern.isNotEmpty()
         }
         catch (_: PatternSyntaxException)

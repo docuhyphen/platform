@@ -38,12 +38,12 @@ class InformationRequestTemplateBindingDispositionRepository :
             .resultList
 
     fun deleteForVersion(templateVersionId: UUID): Int =
-        entityManager.createQuery(
+        entityManager.createStatement(
             """
             DELETE FROM InformationRequestTemplateBindingDisposition permitted
             WHERE permitted.templateVersionId = :versionId
             """.trimIndent(),
         )
             .setParameter("versionId", templateVersionId)
-            .executeUpdate()
+            .execute()
 }

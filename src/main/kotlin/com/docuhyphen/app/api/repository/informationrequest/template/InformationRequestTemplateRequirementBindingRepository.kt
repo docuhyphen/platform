@@ -25,12 +25,12 @@ class InformationRequestTemplateRequirementBindingRepository :
             .resultList
 
     fun deleteForVersion(templateVersionId: UUID): Int =
-        entityManager.createQuery(
+        entityManager.createStatement(
             """
             DELETE FROM InformationRequestTemplateRequirementBinding binding
             WHERE binding.templateVersionId = :versionId
             """.trimIndent(),
         )
             .setParameter("versionId", templateVersionId)
-            .executeUpdate()
+            .execute()
 }

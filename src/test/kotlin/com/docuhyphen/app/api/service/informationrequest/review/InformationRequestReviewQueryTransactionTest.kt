@@ -119,7 +119,7 @@ class InformationRequestReviewQueryTransactionTest
         val settled = QuarkusTransaction.requiringNew()
             .call { services.reviewQueries.results(fixture.requestId, support.contributor(fixture)) }.single()
         assertEquals(listOf(shared.id), settled.visibleFindings.map { it.id })
-        assertEquals(listOf(answered.comment!!.id), settled.visibleComments.map { it.id })
+        assertEquals(listOf(answered.comment.id), settled.visibleComments.map { it.id })
         assertTrue(InformationRequestReviewResultItem(itemId, fixture.documentRequirementId) in settled.visibleItems)
         assertEquals(listOf(fixture.documentRequirementId), settled.correction!!.items.map { it.requirementId })
         assertTrue(settled.canAppeal)

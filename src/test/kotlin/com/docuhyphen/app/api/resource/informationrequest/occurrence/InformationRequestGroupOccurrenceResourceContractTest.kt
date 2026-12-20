@@ -117,7 +117,7 @@ class InformationRequestGroupOccurrenceResourceContractTest
 
         assertEquals(Response.Status.OK.statusCode, response.status)
         assertEquals("\"occurrences-etag\"", response.getHeaderString("ETag"))
-        val body = response.entity as Array<InformationRequestGroupOccurrenceDto>
+        val body = (response.entity as Array<*>).map { it as InformationRequestGroupOccurrenceDto }
         assertEquals("items[0]", body.single().occurrencePath)
         verify(occurrenceService).add(any())
     }

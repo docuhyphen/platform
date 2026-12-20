@@ -18,7 +18,7 @@ class SubscriptionTrialGrantRepository :
                WHERE g.ownerType = :ownerType
                  AND g.ownerId = :ownerId
                  AND g.source = :source""",
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("ownerType", ownerType.name)
             .setParameter("ownerId", ownerId)

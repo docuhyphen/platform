@@ -103,7 +103,7 @@ class ExchangeDocumentNotifier @Inject constructor(
         ).joinToString(" ").ifBlank { appUser.email }
         val model = mapOf(
             "name" to (exchange.name ?: "Exchange"),
-            "documentTitle" to (document.title ?: "Document"),
+            "documentTitle" to document.title,
             "uploaderLabel" to uploaderLabel,
             "uploadedAt" to emailDateFormatter.format(uploadedAtInstant),
             "exchangeId" to exchange.id.toString(),
@@ -112,7 +112,7 @@ class ExchangeDocumentNotifier @Inject constructor(
             "appName" to configurationService.emailSubjectTitle,
         )
 
-        val subject = "Document uploaded: ${document.title ?: "Document"}"
+        val subject = "Document uploaded: ${document.title}"
         val body = emailTemplateService.renderTemplate("exchange-document-uploaded.ftl", model)
         emailService.sendEmail(recipientEmail, subject, body, useHtml = true)
 

@@ -124,11 +124,11 @@ class MfaRecordRepository : BaseRepository<MfaRecord>(MfaRecord::class.java)
             AND m.status = 'PENDING'
         """
 
-        val query = entityManager.createQuery(queryString)
+        val query = entityManager.createStatement(queryString)
         query.setParameter("appUserEmail", email)
         query.setParameter("sessionId", currentSessionId)
 
-        return query.executeUpdate()
+        return query.execute()
     }
 
     fun deletePendingSessionsByEmailExcept(email: String, currentSessionId: String): Int
@@ -142,11 +142,11 @@ class MfaRecordRepository : BaseRepository<MfaRecord>(MfaRecord::class.java)
             AND m.status = 'PENDING'
         """
 
-        val query = entityManager.createQuery(queryString)
+        val query = entityManager.createStatement(queryString)
         query.setParameter("appUserEmail", email)
         query.setParameter("sessionId", currentSessionId)
 
-        return query.executeUpdate()
+        return query.execute()
     }
 
     fun updateStatusForExpiredRecords(expiryThreshold: Timestamp): Int
@@ -158,9 +158,9 @@ class MfaRecordRepository : BaseRepository<MfaRecord>(MfaRecord::class.java)
             AND m.status = 'PENDING'
         """
 
-        val query = entityManager.createQuery(queryString)
+        val query = entityManager.createStatement(queryString)
         query.setParameter("expiryThreshold", expiryThreshold)
 
-        return query.executeUpdate()
+        return query.execute()
     }
 }

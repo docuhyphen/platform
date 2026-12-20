@@ -2,6 +2,7 @@ package com.docuhyphen.app.api.model.workflow
 
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.fields.FieldOperator
+import kotlinx.serialization.ExperimentalSerializationApi
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonClassDiscriminator
 import kotlinx.serialization.json.JsonElement
@@ -59,6 +60,7 @@ data class WorkflowStepSpec(
 )
 
 @Serializable
+@OptIn(ExperimentalSerializationApi::class)
 @JsonClassDiscriminator("kind")
 sealed class AssigneeSpec
 {
@@ -91,6 +93,7 @@ sealed class AssigneeSpec
 }
 
 @Serializable
+@OptIn(ExperimentalSerializationApi::class)
 @JsonClassDiscriminator("kind")
 sealed class QuorumSpec
 {
@@ -129,6 +132,7 @@ data class StepOutcomeSpec(
 )
 
 @Serializable
+@OptIn(ExperimentalSerializationApi::class)
 @JsonClassDiscriminator("kind")
 sealed class StepAddonSpec
 {

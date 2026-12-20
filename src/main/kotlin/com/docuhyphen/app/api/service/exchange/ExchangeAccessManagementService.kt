@@ -78,7 +78,7 @@ class ExchangeAccessManagementService @Inject constructor(
             principalKind = kind,
             principalId = principalUuid,
             roleName = roleName,
-            grantedBy = callerAppUserId?.let(PrincipalRef::user),
+            grantedBy = PrincipalRef.user(actorId),
             constraintsJson = normalizedConstraints,
             expiresAt = expiresAtEpochMillis?.let { Timestamp(it) },
             resourceLabel = session.name,

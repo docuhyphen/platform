@@ -168,9 +168,10 @@ object InformationRequestCommandHttp
     }
 
     fun storageRuleRefused(logger: Logger, message: String, exception: Exception): Response? {
-        generateSequence<Throwable>(exception) { it.cause }
+        val refused = generateSequence<Throwable>(exception) { it.cause }
             .filterIsInstance<SQLException>()
-            .firstOrNull { refusedByStoredRule(it.sqlState) } ?: return null
+            .any { refusedByStoredRule(it.sqlState) }
+        if (!refused) return null
         logger.warn(message, exception)
         return error(
             CONFLICT,

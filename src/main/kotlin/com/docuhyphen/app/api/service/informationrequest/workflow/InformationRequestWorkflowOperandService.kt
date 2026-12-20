@@ -28,8 +28,10 @@ class InformationRequestWorkflowOperandService @Inject constructor(
         occurrencePath: String,
     ): WorkflowRequirementOperand
     {
-        packageRepository.findById(packageId)?.takeIf { it.informationRequestId == requestId }
-            ?: return WorkflowRequirementOperand.Unavailable(PACKAGE_MISMATCH)
+        if (packageRepository.findById(packageId)?.informationRequestId != requestId)
+        {
+            return WorkflowRequirementOperand.Unavailable(PACKAGE_MISMATCH)
+        }
         val matching = itemRepository.findForPackages(listOf(packageId)).filter { item ->
             item.occurrencePath == occurrencePath &&
                     requirementRepository.findById(item.informationRequestRequirementId)?.sourceTemplateRequirementId == templateRequirementId

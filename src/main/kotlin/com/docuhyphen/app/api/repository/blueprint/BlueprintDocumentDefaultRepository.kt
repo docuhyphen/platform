@@ -22,9 +22,9 @@ class BlueprintDocumentDefaultRepository :
 
     @Transactional
     fun deleteAllByBlueprintDefinitionId(blueprintDefinitionId: UUID): Int =
-        entityManager.createQuery(
+        entityManager.createStatement(
             "DELETE FROM BlueprintDocumentDefault d WHERE d.blueprintDefinitionId = :bid"
         )
             .setParameter("bid", blueprintDefinitionId)
-            .executeUpdate()
+            .execute()
 }

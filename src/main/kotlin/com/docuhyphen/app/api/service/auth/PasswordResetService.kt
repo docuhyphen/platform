@@ -46,13 +46,13 @@ class PasswordResetService @Inject constructor(
 
         val appUser = appUserLookupService.findByEmail(email!!)
             ?: throw EmailNotFoundException().also {
-                logger.warn("Password reset request failed. User not found for {}", email!!.maskEmailForLogs())
+                logger.warn("Password reset request failed. User not found for {}", email.maskEmailForLogs())
             }
 
         if (!appUser.isActive || appUser.deprovisionedAt != null)
         {
             throw EmailNotFoundException().also {
-                logger.warn("Password reset blocked: inactive/deprovisioned account for {}", email!!.maskEmailForLogs())
+                logger.warn("Password reset blocked: inactive/deprovisioned account for {}", email.maskEmailForLogs())
             }
         }
 
@@ -83,7 +83,7 @@ class PasswordResetService @Inject constructor(
             useHtml = true,
         )
 
-        logger.info("Password reset OTP sent to {}", email!!.maskEmailForLogs())
+        logger.info("Password reset OTP sent to {}", email.maskEmailForLogs())
     }
 
     fun completePasswordReset(email: String?, otp: String?, newPassword: String?, confirmPassword: String?)
@@ -108,7 +108,7 @@ class PasswordResetService @Inject constructor(
             ?: throw EmailNotFoundException().also {
                 logger.error(
                     "Password reset failed. App user not found for {} after OTP verification",
-                    email!!.maskEmailForLogs()
+                    email.maskEmailForLogs()
                 )
             }
 
@@ -117,7 +117,7 @@ class PasswordResetService @Inject constructor(
             throw EmailNotFoundException().also {
                 logger.warn(
                     "Password reset completion blocked: inactive/deprovisioned account for {}",
-                    email!!.maskEmailForLogs()
+                    email.maskEmailForLogs()
                 )
             }
         }
@@ -158,7 +158,7 @@ class PasswordResetService @Inject constructor(
         }.onFailure { e ->
             logger.error("Password reset succeeded but session revocation failed for user={}", appUser.id, e)
         }
-        logger.info("Password reset successfully for {}", email!!.maskEmailForLogs())
+        logger.info("Password reset successfully for {}", email.maskEmailForLogs())
     }
 
     private fun validateEmail(email: String?)

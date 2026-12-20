@@ -45,9 +45,8 @@ class InformationRequestTransitionRepository :
             FROM InformationRequestTransition transition
             WHERE transition.informationRequestId = :requestId
             """.trimIndent(),
-            java.lang.Integer::class.java,
+            Int::class.javaObjectType,
         )
             .setParameter("requestId", requestId)
             .singleResult
-            .toInt()
 }

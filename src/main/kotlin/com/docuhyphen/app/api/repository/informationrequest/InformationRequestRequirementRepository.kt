@@ -82,9 +82,9 @@ class InformationRequestRequirementRepository :
                              AND binding.confidentiality_compartment_key IS NOT NULL))
             """.trimIndent(),
         )
+            .ofType(UUID::class.java)
             .setParameter("requests", requestIds)
             .resultList
-            .map { it as UUID }
             .toSet()
     }
 

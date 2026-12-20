@@ -38,12 +38,12 @@ class InformationRequestTemplateEvidenceAcceptedValueRepository :
             .resultList
 
     fun deleteForVersion(templateVersionId: UUID): Int =
-        entityManager.createQuery(
+        entityManager.createStatement(
             """
             DELETE FROM InformationRequestTemplateEvidenceAcceptedValue accepted
             WHERE accepted.templateVersionId = :versionId
             """.trimIndent(),
         )
             .setParameter("versionId", templateVersionId)
-            .executeUpdate()
+            .execute()
 }

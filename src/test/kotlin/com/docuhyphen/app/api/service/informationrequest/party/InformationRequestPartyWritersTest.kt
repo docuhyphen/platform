@@ -401,7 +401,7 @@ class InformationRequestPartyWritersTest {
                     ),
                 )
             },
-        ).map { command -> assertThrows(InformationRequestLifecycleException::class.java) { command() } }
+        ).map { command -> assertThrows(InformationRequestLifecycleException::class.java) { val _ = command() } }
 
         assertEquals(
             List(3) { InformationRequestErrorCatalog.PARTY_SHARING_NOT_PERMITTED },

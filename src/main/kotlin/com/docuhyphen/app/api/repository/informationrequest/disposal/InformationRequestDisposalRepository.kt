@@ -71,10 +71,10 @@ class InformationRequestDisposalRepository @Inject constructor(
               AND template_user.request_id IS DISTINCT FROM :request
             """.trimIndent(),
         )
+            .ofType(Array<Any?>::class.java)
             .setParameter("request", requestId)
             .resultList
-            .map { row ->
-                val columns = row as Array<*>
+            .map { columns ->
                 InformationRequestDisposalReference(columns[0].toString(), columns[1] as UUID?)
             }
 
@@ -116,10 +116,10 @@ class InformationRequestDisposalRepository @Inject constructor(
             ORDER BY stored_version.id
             """.trimIndent(),
         )
+            .ofType(Array<Any?>::class.java)
             .setParameter("request", requestId)
             .resultList
-            .map { row ->
-                val columns = row as Array<*>
+            .map { columns ->
                 RecordDisposalObjectCandidate(
                     documentId = columns[0] as UUID,
                     documentVersionId = columns[1] as UUID,
@@ -134,10 +134,10 @@ class InformationRequestDisposalRepository @Inject constructor(
         entityManager.createNativeQuery(
             "SELECT resource_type, resource_id FROM record_preservation_information_request_records(:request)",
         )
+            .ofType(Array<Any?>::class.java)
             .setParameter("request", requestId)
             .resultList
-            .map { row ->
-                val columns = row as Array<*>
+            .map { columns ->
                 columns[0].toString() to columns[1].toString()
             }
 
@@ -152,12 +152,13 @@ class InformationRequestDisposalRepository @Inject constructor(
             ORDER BY other.information_request_id
             """.trimIndent(),
         )
+            .ofType(UUID::class.java)
             .setParameter("request", requestId)
             .resultList
-            .map { it as UUID }
 
     fun lockClaimBoundary(requestId: UUID) {
         entityManager.createNativeQuery("SELECT record_disposal_lock_information_request_objects(:request)")
+            .ofType(Any::class.java)
             .setParameter("request", requestId)
             .singleResult
     }
@@ -171,7 +172,7 @@ class InformationRequestDisposalRepository @Inject constructor(
               AND party.subject_identity_ref_id IS NOT NULL
             """.trimIndent(),
         )
+            .ofType(UUID::class.java)
             .setParameter("request", requestId)
             .resultList
-            .map { it as UUID }
 }

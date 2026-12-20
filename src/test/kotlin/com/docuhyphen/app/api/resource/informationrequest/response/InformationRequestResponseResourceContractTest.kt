@@ -231,7 +231,7 @@ class InformationRequestResponseResourceContractTest
 
         assertEquals(Response.Status.OK.statusCode, response.status)
         assertEquals("\"responses-etag\"", response.getHeaderString("ETag"))
-        val body = response.entity as Array<InformationRequestResponseDto>
+        val body = (response.entity as Array<*>).map { it as InformationRequestResponseDto }
         assertEquals(listOf(requirementId, otherRequirementId), body.map { it.informationRequestRequirementId })
         val own = body.first()
         assertEquals(sourceTemplateRequirementId, own.sourceTemplateRequirementId)

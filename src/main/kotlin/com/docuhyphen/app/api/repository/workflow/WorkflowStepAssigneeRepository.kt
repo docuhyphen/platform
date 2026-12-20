@@ -21,9 +21,9 @@ class WorkflowStepAssigneeRepository :
 
     @Transactional
     fun deleteAllByStepInstanceId(stepInstanceId: UUID): Int =
-        entityManager.createQuery(
+        entityManager.createStatement(
             "DELETE FROM WorkflowStepAssignee a WHERE a.stepInstanceId = :sid"
         )
             .setParameter("sid", stepInstanceId)
-            .executeUpdate()
+            .execute()
 }

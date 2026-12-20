@@ -51,11 +51,11 @@ class RequestAccessSessionRepository :
             WHERE link.id = :shareLinkId AND share.id = link.shareId AND share.resourceType = :type
               AND share.resourceId = request.id AND request.exchangeId = parent.id
             """.trimIndent(),
-            java.lang.Boolean::class.java,
+            Boolean::class.javaObjectType,
         ).setParameter("shareLinkId", shareLinkId)
             .setParameter("type", com.docuhyphen.app.api.model.entity.ResourceType.INFORMATION_REQUEST)
             .resultList
-            .any { it.booleanValue() }
+            .any { it }
 
     fun findSessionByIdForUpdate(id: UUID): RequestAccessSession?
     {

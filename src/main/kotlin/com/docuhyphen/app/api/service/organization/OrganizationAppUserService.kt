@@ -1,4 +1,4 @@
-﻿package com.docuhyphen.app.api.service.organization
+package com.docuhyphen.app.api.service.organization
 
 import com.docuhyphen.app.api.exception.AppUserNotFoundException
 import com.docuhyphen.app.api.exception.OrganizationNotFoundException
@@ -235,7 +235,7 @@ class OrganizationAppUserService @Inject constructor(
             throw IllegalArgumentException("App User ID cannot be null or blank")
         }
 
-        val organization = organizationGroupService.getOrganizationById(UUID.fromString(organizationId.toString()))
+        val organization = organizationGroupService.getOrganizationById(UUID.fromString(organizationId))
             ?: throw OrganizationNotFoundException("Organization not found for id: $organizationId")
 
         val appUser = appUserService.getById(UUID.fromString(appUserId))
@@ -367,10 +367,10 @@ class OrganizationAppUserService @Inject constructor(
             throw IllegalArgumentException("App User ID cannot be null or blank")
         }
 
-        val organization = organizationGroupService.getOrganizationById(UUID.fromString(organizationId.toString()))
+        val organization = organizationGroupService.getOrganizationById(UUID.fromString(organizationId))
             ?: throw OrganizationNotFoundException("Organization not found for id: $organizationId")
 
-        val appUser = appUserService.getById(UUID.fromString(appUserId.toString()))
+        val appUser = appUserService.getById(UUID.fromString(appUserId))
             ?: throw AppUserNotFoundException("App user not found for id: $appUserId")
 
         val beforeSnapshot = appUserSnapshot(appUser)

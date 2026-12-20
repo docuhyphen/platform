@@ -60,9 +60,9 @@ class InformationRequestPartyCapacity @Inject constructor(
             return
         }
         if (consumed) {
-            runCatching { executionUsageReservationService.rollback(reservation.id) }
+            val _ = runCatching { executionUsageReservationService.rollback(reservation.id) }
         } else {
-            runCatching { executionUsageReservationService.release(reservation.id) }
+            val _ = runCatching { executionUsageReservationService.release(reservation.id) }
         }
     }
 

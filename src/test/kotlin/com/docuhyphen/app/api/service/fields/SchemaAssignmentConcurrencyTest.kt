@@ -75,7 +75,7 @@ class SchemaAssignmentConcurrencyTest {
                         firstMayCommit.await(30, TimeUnit.SECONDS)
                         QuarkusTransaction.commit()
                     } catch (failure: Throwable) {
-                        runCatching { QuarkusTransaction.rollback() }
+                        val _ = runCatching { QuarkusTransaction.rollback() }
                         throw failure
                     }
                 }

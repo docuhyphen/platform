@@ -37,47 +37,47 @@ class UserSessionRepository : BaseRepository<UserSession>(UserSession::class.jav
     @Transactional
     fun updateLastSeen(sessionId: UUID, lastSeenAt: Timestamp)
     {
-        entityManager.createQuery(
+        entityManager.createStatement(
             "UPDATE UserSession s SET s.lastSeenAt = :lastSeenAt WHERE s.sessionId = :sessionId",
         )
             .setParameter("lastSeenAt", lastSeenAt)
             .setParameter("sessionId", sessionId)
-            .executeUpdate()
+            .execute()
     }
 
     @Transactional
     fun updateLastAuthTime(sessionId: UUID, lastAuthTime: Timestamp)
     {
-        entityManager.createQuery(
+        entityManager.createStatement(
             "UPDATE UserSession s SET s.lastAuthTime = :lastAuthTime WHERE s.sessionId = :sessionId",
         )
             .setParameter("lastAuthTime", lastAuthTime)
             .setParameter("sessionId", sessionId)
-            .executeUpdate()
+            .execute()
     }
 
     @Transactional
     fun revokeSession(sessionId: UUID, revokedAt: Timestamp, reasonCode: String)
     {
-        entityManager.createQuery(
+        entityManager.createStatement(
             "UPDATE UserSession s SET s.isActive = false, s.revokedAt = :revokedAt, s.revocationReasonCode = :reasonCode WHERE s.sessionId = :sessionId",
         )
             .setParameter("revokedAt", revokedAt)
             .setParameter("reasonCode", reasonCode)
             .setParameter("sessionId", sessionId)
-            .executeUpdate()
+            .execute()
     }
 
     @Transactional
     fun revokeAllActiveForUser(userId: UUID, revokedAt: Timestamp, reasonCode: String)
     {
-        entityManager.createQuery(
+        entityManager.createStatement(
             "UPDATE UserSession s SET s.isActive = false, s.revokedAt = :revokedAt, s.revocationReasonCode = :reasonCode WHERE s.appUser.id = :userId AND s.isActive = true",
         )
             .setParameter("revokedAt", revokedAt)
             .setParameter("reasonCode", reasonCode)
             .setParameter("userId", userId)
-            .executeUpdate()
+            .execute()
     }
 
     fun findActiveSessionsForUser(userId: UUID, now: Timestamp): List<UserSession>
@@ -124,24 +124,24 @@ class UserSessionRepository : BaseRepository<UserSession>(UserSession::class.jav
     @Transactional
     fun deleteInactiveSessionForUser(sessionId: UUID, userId: UUID): Int
     {
-        return entityManager.createQuery(
+        return entityManager.createStatement(
             "DELETE FROM UserSession s WHERE s.sessionId = :sessionId AND s.appUser.id = :userId AND s.isActive = false",
         )
             .setParameter("sessionId", sessionId)
             .setParameter("userId", userId)
-            .executeUpdate()
+            .execute()
     }
 
     @Transactional
     fun updateLastSeenIfBefore(sessionId: UUID, lastSeenAt: Timestamp, cutoff: Timestamp): Int
     {
-        val updated = entityManager.createQuery(
+        val updated = entityManager.createStatement(
             "UPDATE UserSession s SET s.lastSeenAt = :lastSeenAt WHERE s.sessionId = :sessionId AND s.isActive = true AND s.revokedAt IS NULL AND s.lastSeenAt < :cutoff",
         )
             .setParameter("lastSeenAt", lastSeenAt)
             .setParameter("sessionId", sessionId)
             .setParameter("cutoff", cutoff)
-            .executeUpdate()
+            .execute()
         if (updated > 0) entityManager.clear()
         return updated
     }

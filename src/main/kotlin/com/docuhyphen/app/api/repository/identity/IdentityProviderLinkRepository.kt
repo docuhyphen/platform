@@ -33,12 +33,12 @@ class IdentityProviderLinkRepository : BaseRepository<IdentityProviderLink>(Iden
 
     fun deleteByProviderAndAppUserId(provider: IdentityProviderType, userId: UUID)
     {
-        entityManager.createQuery(
+        entityManager.createStatement(
             "DELETE FROM IdentityProviderLink l WHERE l.provider = :provider AND l.appUser.id = :userId"
         )
             .setParameter("provider", provider)
             .setParameter("userId", userId)
-            .executeUpdate()
+            .execute()
     }
 
     fun countByAppUserId(userId: UUID): Long

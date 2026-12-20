@@ -49,7 +49,7 @@ class SubscriptionTrialTransitionServiceTest
         assertEquals(SubscriptionStatus.TRIALING, result.after.status)
         assertEquals(5, result.after.seatCapacity)
         assertTrue(result.after.currentPeriodEnd!!.isBefore(previousEnd))
-        assertTrue(!result.after.currentPeriodEnd!!.isAfter(Instant.now()))
+        assertTrue(!result.after.currentPeriodEnd.isAfter(Instant.now()))
         verify(policyService).updateOrganizationPolicy(policy)
     }
 

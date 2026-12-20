@@ -19,7 +19,7 @@ class AuthenticatorEnrollmentRepository : BaseRepository<AuthenticatorEnrollment
         return query.resultList.firstOrNull()
     }
 
-    fun deleteForUser(appUserId: UUID): Int = entityManager.createQuery(
+    fun deleteForUser(appUserId: UUID): Int = entityManager.createStatement(
         "DELETE FROM AuthenticatorEnrollment e WHERE e.appUser.id = :appUserId",
-    ).setParameter("appUserId", appUserId).executeUpdate()
+    ).setParameter("appUserId", appUserId).execute()
 }

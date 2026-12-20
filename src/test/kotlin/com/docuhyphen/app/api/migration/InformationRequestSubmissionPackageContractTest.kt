@@ -290,7 +290,7 @@ class InformationRequestSubmissionPackageContractTest
                 val fixture = SubmissionRuntimeSqlFixture(connection, staged = true)
                 val packageId = UUID.randomUUID()
                 fixture.insertPackage(packageId, 1, stageKey = "record-stage")
-                val withdraw = {
+                val withdraw: () -> Unit = {
                     execute(
                         connection,
                         """

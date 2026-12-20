@@ -30,11 +30,10 @@ class InformationRequestSubmissionPackageRepository :
                 FROM InformationRequestSubmissionPackage submission
                 WHERE submission.informationRequestId = :requestId
                 """.trimIndent(),
-                    Integer::class.java,
+                    Int::class.javaObjectType,
                 )
                     .setParameter("requestId", requestId)
-                    .singleResult
-                    ?.toInt() ?: 0
+                    .singleResult ?: 0
                 ) + 1
 }
 
@@ -142,11 +141,10 @@ class InformationRequestSubmissionAttestationRepository :
                 FROM InformationRequestSubmissionAttestation attestation
                 WHERE attestation.informationRequestId = :requestId
                 """.trimIndent(),
-                    Integer::class.java,
+                    Int::class.javaObjectType,
                 )
                     .setParameter("requestId", requestId)
-                    .singleResult
-                    ?.toInt() ?: 0
+                    .singleResult ?: 0
                 ) + 1
 }
 

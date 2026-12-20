@@ -22,9 +22,9 @@ class SchemaFieldBindingRepository :
 
     @Transactional
     fun deleteByVersion(schemaVersionId: UUID): Int =
-        entityManager.createQuery(
+        entityManager.createStatement(
             "DELETE FROM SchemaFieldBinding b WHERE b.schemaVersionId = :vid",
         )
             .setParameter("vid", schemaVersionId)
-            .executeUpdate()
+            .execute()
 }

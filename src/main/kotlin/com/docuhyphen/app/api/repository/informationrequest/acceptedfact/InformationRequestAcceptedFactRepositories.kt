@@ -63,8 +63,7 @@ class InformationRequestAcceptedFactRepository :
         if (factIds.isEmpty()) return emptyMap()
         return entityManager.createNativeQuery(
             "SELECT predecessor_fact_id, successor_fact_id FROM information_request_fact_supersession WHERE predecessor_fact_id IN :factIds",
-        ).setParameter("factIds", factIds).resultList.associate { result ->
-            val row = result as Array<*>
+        ).ofType(Array<Any?>::class.java).setParameter("factIds", factIds).resultList.associate { row ->
             row[0] as UUID to row[1] as UUID
         }
     }

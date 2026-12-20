@@ -251,7 +251,7 @@ class InformationRequestEvidenceQueryServiceTest
         val artifact = uploaded("first-upload")
         val version = fixture.versions.single()
         doAnswer {
-            it.getArgument<(RequestAccessContext) -> Any?>(2).invoke(fixture.access)
+            val _ = it.getArgument<(RequestAccessContext) -> Any?>(2).invoke(fixture.access)
             throw InformationRequestLifecycleException(
                 InformationRequestErrorCatalog.ACCESS_SESSION_REVOKED,
                 "This request access session has been revoked",

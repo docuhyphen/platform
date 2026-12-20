@@ -348,10 +348,10 @@ class InformationRequestLifecycleService @Inject constructor(
     )
     {
         val consumedIds = consumed.map { it.id }.toSet()
-        consumed.asReversed().forEach { runCatching { executionUsageReservationService.rollback(it.id) } }
+        consumed.asReversed().forEach { val _ = runCatching { executionUsageReservationService.rollback(it.id) } }
         reservations.asReversed()
             .filterNot { it.id in consumedIds }
-            .forEach { runCatching { executionUsageReservationService.release(it.id) } }
+            .forEach { val _ = runCatching { executionUsageReservationService.release(it.id) } }
     }
 
     private fun InformationRequestParty.isActingParty(): Boolean =

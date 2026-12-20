@@ -68,7 +68,7 @@ class InformationRequestEvidenceFileBehaviorTest
         val listed = queries.list(fixture.request.id, fixture.documentRequirement.id, fixture.access)
         val evaluation = listed.evaluation!!.versions.single()
 
-        assertEquals(InformationRequestEvidenceRequirementState.DEFICIENT, listed.evaluation?.state)
+        assertEquals(InformationRequestEvidenceRequirementState.DEFICIENT, listed.evaluation.state)
         assertTrue(evaluation.findings.any { it.code == InformationRequestEvidenceFindingCode.CONTENT_ENCRYPTED })
     }
 
@@ -80,7 +80,7 @@ class InformationRequestEvidenceFileBehaviorTest
         val listed = queries.list(fixture.request.id, fixture.documentRequirement.id, fixture.access)
 
         assertEquals(InformationRequestEvidenceConformance.CORRUPT, listed.evaluation!!.versions.single().conformance)
-        assertEquals(InformationRequestEvidenceRequirementState.DEFICIENT, listed.evaluation?.state)
+        assertEquals(InformationRequestEvidenceRequirementState.DEFICIENT, listed.evaluation.state)
     }
 
     @Test

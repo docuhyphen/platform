@@ -142,10 +142,6 @@ class OrganizationGroupService @Inject constructor(
         organizationRepository.findByAppUserIdAndPersonId(appUserId, personId)
             ?: throw OrganizationNotFoundException("Organization not found for appUserId: $appUserId and personId: $personId")
 
-    fun getOrganizationByAppUserIdAndAppId(appUserId: UUID, appId: UUID): Organization =
-        organizationRepository.findByAppUserIdAndAppId(appUserId, appId)
-            ?: throw OrganizationNotFoundException("Organization not found for appUserId: $appUserId and appId: $appId")
-
     fun getOrganizationById(uUID: UUID): Organization? =
         organizationRepository.findById(uUID)
             ?: throw OrganizationNotFoundException("Organization not found for id: $uUID")

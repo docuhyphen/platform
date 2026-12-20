@@ -118,7 +118,7 @@ class ExchangeAccessObservabilityPermutationTest
         val fixture = ExchangeRecipientDecisionFixture(
             selectionType = ExchangeRecipientSelectionType.TRUSTED_PERSON,
         )
-        fixture.runCatching {
+        val _ = fixture.runCatching {
             recordPrimary(accepted = true, actorId = UUID.randomUUID())
         }
         verify(fixture.auditService).recordAcceptanceDenied(any(), any(), any(), any())

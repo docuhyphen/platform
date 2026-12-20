@@ -354,7 +354,6 @@ class AuditLedgerEventRepository : BaseRepository<AuditLedgerEvent>(AuditLedgerE
         return query.resultList
     }
 
-    @Suppress("UNCHECKED_CAST")
     fun findUnprojected(limit: Int): List<AuditLedgerEvent>
     {
         return entityManager.createNativeQuery(
@@ -365,7 +364,7 @@ class AuditLedgerEventRepository : BaseRepository<AuditLedgerEvent>(AuditLedgerE
             AuditLedgerEvent::class.java,
         )
             .setParameter("limit", limit)
-            .resultList as List<AuditLedgerEvent>
+            .resultList
     }
 
     fun findAllByOrganization(organizationId: UUID?, platformOnly: Boolean): List<AuditLedgerEvent>

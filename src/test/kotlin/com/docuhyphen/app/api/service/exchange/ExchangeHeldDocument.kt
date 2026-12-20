@@ -19,7 +19,7 @@ internal object ExchangeHeldDocument {
             updateDate = Timestamp.from(Instant.now())
         }
         QuarkusTransaction.requiringNew().run {
-            entityManager.createNativeQuery(
+            entityManager.createNativeStatement(
                 """
                 INSERT INTO app_user
                     (id, is_active, created_date, email, email_verification_completed, is_temporary,
@@ -31,7 +31,7 @@ internal object ExchangeHeldDocument {
                 .setParameter(1, ownerId)
                 .setParameter(2, Timestamp.from(Instant.now()))
                 .setParameter(3, "record-owner-${ownerId.toString().take(8)}@process.test")
-                .executeUpdate()
+                .execute()
             entityManager.persist(
                 Exchange().apply {
                     name = "Process exchange"

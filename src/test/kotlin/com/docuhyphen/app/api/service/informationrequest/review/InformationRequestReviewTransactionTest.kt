@@ -854,7 +854,7 @@ class InformationRequestReviewTransactionTest
         val first = save(CommandPrecondition.ExpectedRevision(assigned.draftETag!!))
         assertTrue(first.draftETag != assigned.draftETag)
         val second = assertThrows(CommandPreconditionException::class.java) {
-            save(CommandPrecondition.ExpectedRevision(assigned.draftETag!!))
+            save(CommandPrecondition.ExpectedRevision(assigned.draftETag))
         }
         assertEquals(CommandPreconditionException.Kind.STALE, second.kind)
     }

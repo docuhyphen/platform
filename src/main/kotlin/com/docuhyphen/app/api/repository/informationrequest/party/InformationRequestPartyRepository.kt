@@ -102,11 +102,10 @@ class InformationRequestPartyRepository :
             FROM InformationRequestParty party
             WHERE party.exchangeRecipientId = :exchangeRecipientId
             """.trimIndent(),
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("exchangeRecipientId", exchangeRecipientId)
-            .singleResult
-            .toLong() > 0
+            .singleResult > 0
 
     fun findByShareId(shareId: UUID): InformationRequestParty? =
         entityManager.createQuery(
@@ -132,13 +131,12 @@ class InformationRequestPartyRepository :
               AND party.id <> :partyId
               AND (party.shareId = :shareId OR party.linkedUserShareId = :shareId)
             """.trimIndent(),
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("requestId", requestId)
             .setParameter("shareId", shareId)
             .setParameter("partyId", partyId)
-            .singleResult
-            .toLong() > 0
+            .singleResult > 0
 
     fun existsActiveAssignment(
         requestId: UUID,
@@ -158,15 +156,14 @@ class InformationRequestPartyRepository :
               AND party.active = TRUE
               AND party.id <> :excludingPartyId
             """.trimIndent(),
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("requestId", requestId)
             .setParameter("roleKey", roleKey)
             .setParameter("principalKind", principalKind)
             .setParameter("principalId", principalId)
             .setParameter("excludingPartyId", excludingPartyId)
-            .singleResult
-            .toLong() > 0
+            .singleResult > 0
 
     fun existsActiveSubject(requestId: UUID, subjectIdentityRefId: UUID): Boolean =
         entityManager.createQuery(
@@ -178,13 +175,12 @@ class InformationRequestPartyRepository :
               AND party.subjectIdentityRefId = :subjectIdentityRefId
               AND party.active = TRUE
             """.trimIndent(),
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("requestId", requestId)
             .setParameter("roleKey", InformationRequestShareRoleKey.SUBJECT)
             .setParameter("subjectIdentityRefId", subjectIdentityRefId)
-            .singleResult
-            .toLong() > 0
+            .singleResult > 0
 
     fun findIdsHeldByGroups(requestIds: Collection<UUID>): Set<UUID> {
         if (requestIds.isEmpty()) return emptySet()

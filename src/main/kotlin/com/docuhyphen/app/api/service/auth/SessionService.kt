@@ -30,7 +30,7 @@ class SessionService @Inject constructor(
         val user = authTokenContext.authToken.appUser
             ?: throw UnauthorizedException("Not authenticated")
 
-        val appRoles = userRoleService.appRoles(user.id!!)
+        val appRoles = userRoleService.appRoles(user.id)
         val activeOrgId = authTokenContext.activeOrganizationId
         val orgRoles = if (activeOrgId != null)
         {

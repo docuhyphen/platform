@@ -73,7 +73,7 @@ class InformationRequestTemplateDraftSaveConcurrencyTransactionTest {
         doAnswer {
             val change = CompletableFuture.runAsync { markDraftOnly(draft.definitionId) }
             concurrent += change
-            runCatching { change.get(2, TimeUnit.SECONDS) }
+            val _ = runCatching { change.get(2, TimeUnit.SECONDS) }
             null
         }.whenever(compatibility).requireUsable(any(), anyOrNull())
         QuarkusMock.installMockForType(compatibility, InformationRequestTemplateSchemaCompatibility::class.java)

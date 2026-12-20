@@ -47,9 +47,10 @@ class InformationRequestHealthRepository @Inject constructor(
                    WHERE failure.notice_intent_id = intent.id) < :maximumRenderAttempts
             """.trimIndent(),
         )
+            .ofType(Number::class.java)
             .setParameter("cutoff", java.sql.Timestamp.from(cutoff))
             .setParameter("maximumRenderAttempts", maximumRenderAttempts)
-            .singleResult.let { (it as Number).toLong() }
+            .singleResult.toLong()
 
     fun countConnectorExchangesFailedSince(cutoff: Instant, failureCodes: Collection<String>): Long =
         entityManager.createNativeQuery(
@@ -60,9 +61,10 @@ class InformationRequestHealthRepository @Inject constructor(
               AND exchange_row.failure_code IN (:codes)
             """.trimIndent(),
         )
+            .ofType(Number::class.java)
             .setParameter("cutoff", java.sql.Timestamp.from(cutoff))
             .setParameter("codes", failureCodes)
-            .singleResult.let { (it as Number).toLong() }
+            .singleResult.toLong()
 
     fun countDisposalClaimsClaimedBefore(cutoff: Instant): Long =
         count(
@@ -87,8 +89,8 @@ class InformationRequestHealthRepository @Inject constructor(
 
     private fun count(sql: String, cutoff: Instant? = null): Long
     {
-        val query = entityManager.createNativeQuery(sql.trimIndent())
+        val query = entityManager.createNativeQuery(sql.trimIndent()).ofType(Number::class.java)
         cutoff?.let { query.setParameter("cutoff", java.sql.Timestamp.from(it)) }
-        return (query.singleResult as Number).toLong()
+        return query.singleResult.toLong()
     }
 }

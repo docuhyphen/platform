@@ -152,9 +152,9 @@ class InformationRequestClockRepository :
             LIMIT :limit
             """.trimIndent(),
         )
+            .ofType(UUID::class.java)
             .setParameter("limit", limit)
             .resultList
-            .map { it as UUID }
 
     fun findForUpdate(clockId: UUID): InformationRequestClock?
     {

@@ -65,7 +65,7 @@ class UserContactRepository : BaseRepository<UserContact>(UserContact::class.jav
     @Transactional
     fun backfillContactAppUserId(contactEmail: String, newContactAppUserId: UUID): Int
     {
-        val updated = entityManager.createQuery(
+        val updated = entityManager.createStatement(
             """
                 UPDATE UserContact c
                 SET c.contactAppUserId = :newId
@@ -75,7 +75,7 @@ class UserContactRepository : BaseRepository<UserContact>(UserContact::class.jav
         )
             .setParameter("newId", newContactAppUserId)
             .setParameter("email", contactEmail)
-            .executeUpdate()
+            .execute()
         return updated
     }
 
@@ -86,12 +86,11 @@ class UserContactRepository : BaseRepository<UserContact>(UserContact::class.jav
                 SELECT COUNT(c) FROM UserContact c
                 WHERE c.ownerAppUserId = :a AND c.contactAppUserId = :b
             """.trimIndent(),
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("a", ownerAppUserId)
             .setParameter("b", contactAppUserId)
             .singleResult
-            .toLong()
         if (count == 0L) return false
 
         val reverseCount = entityManager.createQuery(
@@ -99,12 +98,11 @@ class UserContactRepository : BaseRepository<UserContact>(UserContact::class.jav
                 SELECT COUNT(c) FROM UserContact c
                 WHERE c.ownerAppUserId = :a AND c.contactAppUserId = :b
             """.trimIndent(),
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("a", contactAppUserId)
             .setParameter("b", ownerAppUserId)
             .singleResult
-            .toLong()
         return reverseCount > 0
     }
 }

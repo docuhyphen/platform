@@ -175,7 +175,7 @@ class InformationRequestRecordContinuationTransactionTest {
 
     private fun refusal(block: () -> Any?): String =
         assertThrows(InformationRequestLifecycleException::class.java) {
-            QuarkusTransaction.requiringNew().call { block() }
+            QuarkusTransaction.requiringNew().call { val _ = block() }
         }.reasonCode
 
     private fun fixture(): ContinuationFixture = dataSource.connection.use { connection ->

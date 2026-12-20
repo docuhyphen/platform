@@ -23,19 +23,17 @@ class WorkflowStepTransitionRepository :
         entityManager.createQuery(
             """SELECT COUNT(t) FROM WorkflowStepTransition t
                WHERE t.fromStepInstanceId = :sid""",
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("sid", fromStepInstanceId)
-            .singleResult
-            .toLong() > 0
+            .singleResult > 0
 
     fun existsStartByInstanceId(instanceId: UUID): Boolean =
         entityManager.createQuery(
             """SELECT COUNT(t) FROM WorkflowStepTransition t
                WHERE t.instanceId = :iid AND t.fromStepInstanceId IS NULL""",
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("iid", instanceId)
-            .singleResult
-            .toLong() > 0
+            .singleResult > 0
 }

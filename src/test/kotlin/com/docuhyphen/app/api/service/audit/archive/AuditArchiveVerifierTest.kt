@@ -2,6 +2,8 @@ package com.docuhyphen.app.api.service.audit.archive
 
 import com.docuhyphen.app.api.model.audit.archive.ArchiveCoverageState
 import com.docuhyphen.app.api.model.audit.archive.ArchivedLedgerEventRecord
+import com.docuhyphen.app.api.model.audit.archive.AuditArchiveManifestEnvelope
+import com.docuhyphen.app.api.model.audit.archive.SignedAuditArchiveManifest
 import com.docuhyphen.app.api.model.entity.AuditArchiveSegment
 import com.docuhyphen.app.api.model.entity.AuditLedgerEvent
 import com.docuhyphen.app.api.repository.audit.AuditArchiveSegmentRepository
@@ -231,6 +233,65 @@ class AuditArchiveVerifierTest
         val result = verifier.verifySegment(segment)
 
         assertFalse(result.valid)
+    }
+
+    @Test
+    fun `a signed manifest with sub-microsecond createdAt verifies against the stored timestamp`(@TempDir tempDir: Path)
+    {
+        val storage = InMemoryAuditArchiveStorage()
+        val (segment, segmentRepo, signingProvider) = archiveOneSegment(
+            "00000000-0000-0000-0000-000000000001:2026-01",
+            tempDir,
+            storage
+        )
+        resignManifestCreatedAt(segment, storage, signingProvider, "2026-01-15T10:05:00.686859600Z")
+        segment.createdAt = Timestamp.from(Instant.parse("2026-01-15T10:05:00.686860Z"))
+
+        val result = AuditArchiveVerifier(segmentRepo, storage, signingProvider).verifySegment(segment)
+
+        assertTrue(result.valid, result.note)
+    }
+
+    @Test
+    fun `a stored createdAt beyond the signed manifest's rounded instant breaks verification`(@TempDir tempDir: Path)
+    {
+        val storage = InMemoryAuditArchiveStorage()
+        val (segment, segmentRepo, signingProvider) = archiveOneSegment(
+            "00000000-0000-0000-0000-000000000001:2026-01",
+            tempDir,
+            storage
+        )
+        resignManifestCreatedAt(segment, storage, signingProvider, "2026-01-15T10:05:00.686859600Z")
+        segment.createdAt = Timestamp.from(Instant.parse("2026-01-15T10:05:00.686861Z"))
+
+        val result = AuditArchiveVerifier(segmentRepo, storage, signingProvider).verifySegment(segment)
+
+        assertFalse(result.valid)
+    }
+
+    private fun resignManifestCreatedAt(
+        segment: AuditArchiveSegment,
+        storage: InMemoryAuditArchiveStorage,
+        signingProvider: AuditArchiveSigningKeyProvider,
+        createdAt: String,
+    )
+    {
+        val signed = Json.decodeFromString(
+            SignedAuditArchiveManifest.serializer(),
+            String(storage.objects[segment.manifestObjectKey]!!, StandardCharsets.UTF_8),
+        )
+        val envelope = Json.decodeFromString(AuditArchiveManifestEnvelope.serializer(), signed.manifestJson)
+        val manifestJson = Json.encodeToString(
+            AuditArchiveManifestEnvelope.serializer(),
+            envelope.copy(createdAt = createdAt),
+        )
+        val signature = Base64.getEncoder()
+            .encodeToString(signingProvider.sign(manifestJson.toByteArray(StandardCharsets.UTF_8)))
+        storage.objects[segment.manifestObjectKey] = Json.encodeToString(
+            SignedAuditArchiveManifest.serializer(),
+            signed.copy(manifestJson = manifestJson, signatureBase64 = signature),
+        ).toByteArray(StandardCharsets.UTF_8)
+        segment.manifestSignature = signature
     }
 
     @Test

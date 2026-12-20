@@ -336,7 +336,7 @@ class FieldValueDateTimeInstantContractTest
             statement.setObject(1, valueId)
             statement.executeQuery().use { rows ->
                 if (!rows.next()) null
-                else rows.getObject(1, Integer::class.java)?.toInt()
+                else rows.getObject(1, Int::class.javaObjectType)
             }
         }
 }

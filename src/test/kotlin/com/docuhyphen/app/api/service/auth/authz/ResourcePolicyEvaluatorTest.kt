@@ -164,7 +164,7 @@ class ResourcePolicyEvaluatorTest
         val shareRepository = mock<ShareRepository>()
         whenever(shareRepository.findActiveForPrincipalOnResource(any(), any(), any(), any()))
             .thenReturn(if (shared) listOf(share) else emptyList())
-        whenever(shareRepository.findById(eq(share.id!!))).thenReturn(share)
+        whenever(shareRepository.findById(eq(share.id))).thenReturn(share)
 
         val evaluatorRegistry = mock<ResourcePolicyEvaluatorRegistry>()
         whenever(evaluatorRegistry.evaluatorFor(any())).thenReturn(evaluator)

@@ -24,12 +24,12 @@ class InformationRequestTemplateRequirementGroupRepository :
             .resultList
 
     fun deleteForVersion(templateVersionId: UUID): Int =
-        entityManager.createQuery(
+        entityManager.createStatement(
             """
             DELETE FROM InformationRequestTemplateRequirementGroup requirementGroup
             WHERE requirementGroup.templateVersionId = :versionId
             """.trimIndent(),
         )
             .setParameter("versionId", templateVersionId)
-            .executeUpdate()
+            .execute()
 }

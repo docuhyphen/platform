@@ -38,6 +38,7 @@ class InformationRequestRepository :
 
     private fun sharesRow(sql: String, id: UUID): Boolean =
         entityManager.createNativeQuery(sql)
+            .ofType(Any::class.java)
             .setParameter("id", id)
             .resultList
             .isNotEmpty()
@@ -88,16 +89,18 @@ class InformationRequestRepository :
                      request.id
             """.trimIndent(),
         )
+            .ofType(UUID::class.java)
         bindOperationsQueue(query, criteria)
         query.firstResult = offset
         limit?.let { query.maxResults = it }
-        return query.resultList.map { it as UUID }
+        return query.resultList
     }
 
     fun countOperationsQueue(criteria: InformationRequestOperationsCriteria): Int {
         val query = entityManager.createNativeQuery("SELECT count(*) ${operationsQueueScope(criteria)}")
+            .ofType(Number::class.java)
         bindOperationsQueue(query, criteria)
-        return (query.singleResult as Number).toInt()
+        return query.singleResult.toInt()
     }
 
     private fun operationsQueueScope(criteria: InformationRequestOperationsCriteria): String =
@@ -156,13 +159,12 @@ class InformationRequestRepository :
         return entityManager.createQuery(
             "SELECT COUNT(request) FROM InformationRequest request " +
                     "WHERE request.ownerType = :ownerType AND $ownerClause AND request.state IN :openStates",
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("ownerType", ownerType)
             .setParameter("ownerId", ownerId)
             .setParameter("openStates", InformationRequestState.entries.filterNot { it.isTerminal })
             .singleResult
-            .toLong()
     }
 
     fun findDisposalCandidateIds(
@@ -196,13 +198,14 @@ class InformationRequestRepository :
             LIMIT :limit
             """.trimIndent(),
         )
+            .ofType(UUID::class.java)
             .setParameter("ownerType", ownerType.name)
             .setParameter("ownerId", ownerId)
             .setParameter("finished", InformationRequestState.entries.filter { it.isTerminal }.map { it.name })
             .setParameter("finishedBefore", finishedBefore)
             .setParameter("limit", limit)
         after?.let { query.setParameter("after", it) }
-        return query.resultList.map { it as UUID }
+        return query.resultList
     }
 
     private companion object {

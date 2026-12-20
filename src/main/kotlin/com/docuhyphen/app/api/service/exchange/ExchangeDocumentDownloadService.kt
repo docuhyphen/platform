@@ -85,7 +85,7 @@ class ExchangeDocumentDownloadService @Inject constructor(
                         val file = fileStorageService.downloadDocument(fileKey)
                         tempFiles.add(file)
                         val entryName =
-                            "${document.title ?: document.id}${DocumentType.toFileExtension(document.type!!)}"
+                            "${document.title}${DocumentType.toFileExtension(document.type!!)}"
                         zos.putNextEntry(java.util.zip.ZipEntry(entryName))
                         file.inputStream().use { it.copyTo(zos) }
                         zos.closeEntry()
@@ -94,7 +94,7 @@ class ExchangeDocumentDownloadService @Inject constructor(
                     {
                         val pdfFile = getDocumentFilePreviewAsPdf(exchangeId, document.id.toString())
                         tempFiles.add(pdfFile)
-                        val entryName = "${document.title ?: document.id}.pdf"
+                        val entryName = "${document.title}.pdf"
                         zos.putNextEntry(java.util.zip.ZipEntry(entryName))
                         pdfFile.inputStream().use { it.copyTo(zos) }
                         zos.closeEntry()
@@ -104,7 +104,7 @@ class ExchangeDocumentDownloadService @Inject constructor(
         }
         finally
         {
-            tempFiles.forEach { runCatching { it.delete() } }
+            tempFiles.forEach { it.delete() }
         }
 
         return tempZip

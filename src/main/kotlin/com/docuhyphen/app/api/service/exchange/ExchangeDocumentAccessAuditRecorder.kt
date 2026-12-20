@@ -52,7 +52,7 @@ class ExchangeDocumentAccessAuditRecorder @Inject constructor(
                     targetLabel = document.title,
                     owner = auditOwnerScopeResolver.resolve(ResourceType.EXCHANGE, exchange.id),
                     payload = buildMap {
-                        put("document_title", document.title ?: "")
+                        put("document_title", document.title)
                         put("exchange_id", exchange.id.toString())
                         put("exchange_name", exchange.name ?: "Exchange")
                         putAll(extraPayload)

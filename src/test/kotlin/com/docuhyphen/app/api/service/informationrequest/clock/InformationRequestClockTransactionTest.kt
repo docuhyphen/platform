@@ -772,7 +772,7 @@ class InformationRequestClockTransactionTest
                 fixture.runtime.requestId,
                 List(2) { { processor.process(started.clock.id, processedAt) } })
         assertTrue(raced.overlapped)
-        raced.results.forEach { it.getOrThrow() }
+        raced.results.forEach { val _ = it.getOrThrow() }
         QuarkusTransaction.requiringNew().run {
             assertEquals(
                 1,

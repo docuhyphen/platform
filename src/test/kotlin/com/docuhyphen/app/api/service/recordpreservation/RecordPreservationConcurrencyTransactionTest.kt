@@ -70,7 +70,7 @@ class RecordPreservationConcurrencyTransactionTest {
             { administration.releaseHold(placed.id, "review closed", read, "stale-release") },
         )
 
-        first.getOrThrow()
+        val _ = first.getOrThrow()
         val refusal = second.exceptionOrNull()
         assertTrue(refusal is CommandPreconditionException, refusal.toString())
         assertEquals(CommandPreconditionException.Kind.STALE, (refusal as CommandPreconditionException).kind)

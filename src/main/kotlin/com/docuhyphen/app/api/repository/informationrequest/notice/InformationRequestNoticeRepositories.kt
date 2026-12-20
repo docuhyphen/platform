@@ -11,7 +11,7 @@ class InformationRequestNoticeClaimRepository :
     BaseRepository<InformationRequestNoticeClaim>(InformationRequestNoticeClaim::class.java)
 {
     fun claim(intentId: UUID, requestId: UUID, worker: String, at: Timestamp): Boolean =
-        entityManager.createNativeQuery(
+        entityManager.createNativeStatement(
             """
             INSERT INTO information_request_notice_claim (notice_intent_id, information_request_id, claimed_by, claimed_at)
             VALUES (:intent, :request, :worker, :at)
@@ -22,7 +22,7 @@ class InformationRequestNoticeClaimRepository :
             .setParameter("request", requestId)
             .setParameter("worker", worker)
             .setParameter("at", at)
-            .executeUpdate() == 1
+            .execute() == 1
 
     fun findForRequest(requestId: UUID): List<InformationRequestNoticeClaim> =
         entityManager.createQuery(
@@ -140,7 +140,7 @@ class InformationRequestNoticeSequenceAllocationRepository :
 class InformationRequestNoticeRenderFailureRepository :
     BaseRepository<InformationRequestNoticeRenderFailure>(InformationRequestNoticeRenderFailure::class.java) {
     fun record(intentId: UUID, requestId: UUID, failureCode: String, at: Timestamp): Boolean =
-        entityManager.createNativeQuery(
+        entityManager.createNativeStatement(
             """
             INSERT INTO information_request_notice_render_failure
                 (id, notice_intent_id, information_request_id, attempt_number, failure_code, failed_at)
@@ -155,7 +155,7 @@ class InformationRequestNoticeRenderFailureRepository :
             .setParameter("request", requestId)
             .setParameter("code", failureCode)
             .setParameter("at", at)
-            .executeUpdate() == 1
+            .execute() == 1
 
     fun countsForRequests(requestIds: Collection<UUID>): Map<UUID, Int> {
         if (requestIds.isEmpty()) return emptyMap()

@@ -388,7 +388,7 @@ class InformationRequestClockResourceContractTest {
         failEveryCallWith(denial)
 
         routes().forEach { (name, call) ->
-            assertSame(denial, assertThrows<SubscriptionDenialException>(name) { call() })
+            assertSame(denial, assertThrows<SubscriptionDenialException>(name) { val _ = call() })
         }
     }
 

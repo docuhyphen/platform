@@ -60,7 +60,7 @@ class AppUserAvatarService @Inject constructor(
 
         if (previousKey != null && previousKey != newKey)
         {
-            runCatching { profilePictureStorageService.delete(previousKey) }
+            val _ = runCatching { profilePictureStorageService.delete(previousKey) }
         }
 
         appUser.avatarStorageKey = newKey
@@ -102,7 +102,7 @@ class AppUserAvatarService @Inject constructor(
 
         val key = appUser.avatarStorageKey ?: return
 
-        runCatching { profilePictureStorageService.delete(key) }
+        val _ = runCatching { profilePictureStorageService.delete(key) }
 
         appUser.avatarStorageKey = null
         appUserService.update(appUser)

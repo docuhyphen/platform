@@ -22,9 +22,9 @@ class FieldValueSelectionRepository :
 
     @Transactional
     fun deleteByValue(fieldValueId: UUID): Int =
-        entityManager.createQuery(
+        entityManager.createStatement(
             "DELETE FROM FieldValueSelection s WHERE s.fieldValueId = :vid",
         )
             .setParameter("vid", fieldValueId)
-            .executeUpdate()
+            .execute()
 }

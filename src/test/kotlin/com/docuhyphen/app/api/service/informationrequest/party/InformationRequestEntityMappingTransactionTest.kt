@@ -52,7 +52,7 @@ class InformationRequestEntityMappingTransactionTest {
             try {
                 QuarkusTransaction.requiringNew().call {
                     if (!hold) entityManager.createNativeQuery("SELECT set_config('application_name', :label, true)")
-                        .setParameter("label", label).singleResult
+                        .ofType(Any::class.java).setParameter("label", label).singleResult
                     val participant = participants.findOrCreate(
                         com.docuhyphen.app.api.model.exchange.ExternalParticipantOwner.Organization(owner),
                         email,
@@ -114,7 +114,7 @@ class InformationRequestEntityMappingTransactionTest {
                         try {
                             QuarkusTransaction.requiringNew().call {
                                 entityManager.createNativeQuery("SELECT set_config('application_name', :label, true)")
-                                    .setParameter("label", label).singleResult
+                                    .ofType(Any::class.java).setParameter("label", label).singleResult
                                 requests.findRequestByIdForUpdate(fixture.requestId)
                                 entityManager.find(Exchange::class.java, fixture.exchangeId)!!.requireRecipientSignIn
                             }

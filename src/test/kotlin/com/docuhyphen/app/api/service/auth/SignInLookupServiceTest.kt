@@ -79,7 +79,7 @@ class SignInLookupServiceTest
 
         assertEquals("GOOGLE", response.authMethod)
         assertTrue(response.redirectUrl!!.contains(config.id.toString()))
-        assertFalse(response.redirectUrl!!.contains(organization.id.toString()))
+        assertFalse(response.redirectUrl.contains(organization.id.toString()))
         assertNull(response.fallbackAuthMethod)
     }
 

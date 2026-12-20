@@ -37,11 +37,11 @@ class InformationRequestTemplateAttestationPolicyRepository :
             .firstOrNull()
 
     fun deleteForVersion(templateVersionId: UUID): Int =
-        entityManager.createQuery(
+        entityManager.createStatement(
             "DELETE FROM InformationRequestTemplateAttestationPolicy policy WHERE policy.templateVersionId = :versionId",
         )
             .setParameter("versionId", templateVersionId)
-            .executeUpdate()
+            .execute()
 }
 
 @ApplicationScoped
@@ -75,9 +75,9 @@ class InformationRequestTemplateAttestationRoleRepository :
             .resultList
 
     fun deleteForVersion(templateVersionId: UUID): Int =
-        entityManager.createQuery(
+        entityManager.createStatement(
             "DELETE FROM InformationRequestTemplateAttestationRole role WHERE role.templateVersionId = :versionId",
         )
             .setParameter("versionId", templateVersionId)
-            .executeUpdate()
+            .execute()
 }

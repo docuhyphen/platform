@@ -27,7 +27,10 @@ class DocumentPdfConversionService
 
         val process = try
         {
-            ProcessBuilder(command).redirectErrorStream(true).start()
+            ProcessBuilder(command)
+                .redirectErrorStream(true)
+                .redirectOutput(ProcessBuilder.Redirect.DISCARD)
+                .start()
         }
         catch (_: java.io.IOException)
         {
@@ -37,7 +40,6 @@ class DocumentPdfConversionService
             )
         }
 
-        process.inputStream.bufferedReader().use { it.readText() }
         val exitCode = process.waitFor()
         if (exitCode != 0 || !pdfFile.exists())
         {

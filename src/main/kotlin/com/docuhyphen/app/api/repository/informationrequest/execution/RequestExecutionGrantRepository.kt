@@ -65,9 +65,10 @@ class RequestExecutionGrantRepository :
                   AND COALESCE(grant_row.owner_organization_id, grant_row.owner_user_id) = :ownerId
                 """.trimIndent(),
                 )
+                    .ofType(Number::class.java)
                     .setParameter("ownerType", ownerType.name)
                     .setParameter("ownerId", ownerId)
-                    .singleResult as Number
+                    .singleResult
                 ).toLong()
 
     private companion object

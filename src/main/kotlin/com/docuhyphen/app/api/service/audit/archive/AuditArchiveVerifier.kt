@@ -10,6 +10,7 @@ import kotlinx.serialization.json.Json
 import java.nio.charset.StandardCharsets
 import java.sql.Timestamp
 import java.time.Instant
+import java.time.temporal.ChronoUnit
 import java.util.*
 
 @ApplicationScoped
@@ -189,7 +190,8 @@ class AuditArchiveVerifier @Inject constructor(
                 manifestEnvelope.contentObjectKey == segment.segmentObjectKey &&
                 manifestEnvelope.contentSha256 == expectedContentSha256 &&
                 manifestEnvelope.contentLength == segmentBytes.size.toLong() &&
-                runCatching { Instant.parse(manifestEnvelope.createdAt) }.getOrNull() == segment.createdAt.toInstant() &&
+                runCatching { Instant.parse(manifestEnvelope.createdAt) }.getOrNull()
+                    ?.roundedToStoredPrecision() == segment.createdAt.toInstant() &&
                 signedManifest.signatureAlgorithm == "SHA256withRSA" &&
                 signedManifest.signatureBase64 == segment.manifestSignature
         if (!manifestMatchesRow)
@@ -378,5 +380,11 @@ class AuditArchiveVerifier @Inject constructor(
             auditArchiveSegmentRepository.updateVerification(segment)
             segment to result
         }
+    }
+
+    private fun Instant.roundedToStoredPrecision(): Instant
+    {
+        val micros = truncatedTo(ChronoUnit.MICROS)
+        return if (nano % 1_000 >= 500) micros.plus(1, ChronoUnit.MICROS) else micros
     }
 }

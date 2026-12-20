@@ -22,7 +22,7 @@ class AppUserRepository : BaseRepository<AppUser>(AppUser::class.java)
                 UNION ALL SELECT 1 FROM information_request WHERE owner_user_id = :userId
             )
         """.trimIndent()
-        ).setParameter("userId", appUserId).singleResult as Boolean
+        ).ofType(Boolean::class.javaObjectType).setParameter("userId", appUserId).singleResult
 
     fun findByOrganizationId(organizationId: UUID): List<AppUser>
     {
@@ -138,9 +138,9 @@ class AppUserRepository : BaseRepository<AppUser>(AppUser::class.java)
                 append("AND (LOWER(a.email) LIKE :query OR LOWER(p.firstName) LIKE :query OR LOWER(p.lastName) LIKE :query)")
             }
         }
-        val typed = entityManager.createQuery(jpql, java.lang.Long::class.java)
+        val typed = entityManager.createQuery(jpql, Long::class.javaObjectType)
         normalized?.let { typed.setParameter("query", "%$it%") }
-        return typed.singleResult.toLong()
+        return typed.singleResult
     }
 
     fun detach(user: AppUser)

@@ -79,12 +79,12 @@ class AuditAnalyticsFactRepository : BaseRepository<AuditAnalyticsFact>(AuditAna
         {
             "DELETE FROM AuditAnalyticsFact f WHERE f.ownerType = 'ORGANIZATION' AND f.ownerId = :organizationId"
         }
-        val query = entityManager.createQuery(jpql)
+        val query = entityManager.createStatement(jpql)
         if (!platformOnly)
         {
             query.setParameter("organizationId", organizationId)
         }
-        return query.executeUpdate()
+        return query.execute()
     }
 
     fun insert(fact: AuditAnalyticsFact): AuditAnalyticsFact = save(fact)

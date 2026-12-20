@@ -24,56 +24,56 @@ class RefreshTokenRecordRepository : BaseRepository<RefreshTokenRecord>(RefreshT
     @Transactional
     fun markConsumed(jti: String, consumedAt: Timestamp, graceUntil: Timestamp, successorJti: String)
     {
-        entityManager.createQuery(
+        entityManager.createStatement(
             "UPDATE RefreshTokenRecord r SET r.status = 'CONSUMED', r.consumedAt = :consumedAt, r.graceUntil = :graceUntil WHERE r.jti = :jti",
         )
             .setParameter("consumedAt", consumedAt)
             .setParameter("graceUntil", graceUntil)
             .setParameter("jti", jti)
-            .executeUpdate()
+            .execute()
 
-        entityManager.createQuery(
+        entityManager.createStatement(
             "UPDATE RefreshTokenRecord r SET r.rotatedFromJti = :rotatedFrom WHERE r.jti = :successorJti",
         )
             .setParameter("rotatedFrom", jti)
             .setParameter("successorJti", successorJti)
-            .executeUpdate()
+            .execute()
     }
 
     @Transactional
     fun revokeByFamily(familyId: String, revokedAt: Timestamp, reason: String)
     {
-        entityManager.createQuery(
+        entityManager.createStatement(
             "UPDATE RefreshTokenRecord r SET r.status = 'REVOKED', r.revokedAt = :revokedAt, r.revocationReasonCode = :reason WHERE r.familyId = :familyId AND r.status <> 'REVOKED'",
         )
             .setParameter("revokedAt", revokedAt)
             .setParameter("reason", reason)
             .setParameter("familyId", familyId)
-            .executeUpdate()
+            .execute()
     }
 
     @Transactional
     fun revokeByUser(userId: UUID, revokedAt: Timestamp, reason: String)
     {
-        entityManager.createQuery(
+        entityManager.createStatement(
             "UPDATE RefreshTokenRecord r SET r.status = 'REVOKED', r.revokedAt = :revokedAt, r.revocationReasonCode = :reason WHERE r.userId = :userId AND r.status <> 'REVOKED'",
         )
             .setParameter("revokedAt", revokedAt)
             .setParameter("reason", reason)
             .setParameter("userId", userId)
-            .executeUpdate()
+            .execute()
     }
 
     @Transactional
     fun revokeByJti(jti: String, revokedAt: Timestamp, reason: String)
     {
-        entityManager.createQuery(
+        entityManager.createStatement(
             "UPDATE RefreshTokenRecord r SET r.status = 'REVOKED', r.revokedAt = :revokedAt, r.revocationReasonCode = :reason WHERE r.jti = :jti",
         )
             .setParameter("revokedAt", revokedAt)
             .setParameter("reason", reason)
             .setParameter("jti", jti)
-            .executeUpdate()
+            .execute()
     }
 }
 

@@ -76,8 +76,8 @@ class InformationRequestEvidenceIntakeTest
     {
         val inspection = admit(pdf(pages = 2))
 
-        assertEquals("application/pdf", inspection?.detectedMediaType)
-        assertEquals(2, inspection?.pageCount)
+        assertEquals("application/pdf", inspection.detectedMediaType)
+        assertEquals(2, inspection.pageCount)
     }
 
     @Test

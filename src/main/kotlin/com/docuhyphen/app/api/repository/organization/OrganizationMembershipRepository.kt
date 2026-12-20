@@ -48,13 +48,13 @@ class OrganizationMembershipRepository :
 
     @Transactional
     fun deleteByUserAndOrg(appUserId: UUID, organizationId: UUID): Int =
-        entityManager.createQuery(
+        entityManager.createStatement(
             """DELETE FROM OrganizationMembership m
                WHERE m.appUserId = :uid AND m.organizationId = :oid""",
         )
             .setParameter("uid", appUserId)
             .setParameter("oid", organizationId)
-            .executeUpdate()
+            .execute()
 
     fun findActiveByUser(appUserId: UUID): List<OrganizationMembership> =
         entityManager.createQuery(

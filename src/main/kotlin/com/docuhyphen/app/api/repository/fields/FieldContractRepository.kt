@@ -23,11 +23,10 @@ class FieldContractRepository :
         entityManager.createQuery(
             """SELECT COALESCE(MAX(c.contractVersion), 0) FROM FieldContract c
                WHERE c.fieldDefinitionId = :did""",
-            Integer::class.java,
+            Int::class.javaObjectType,
         )
             .setParameter("did", fieldDefinitionId)
             .singleResult
-            .toInt()
 
     fun findByIds(ids: Collection<UUID>): List<FieldContract>
     {

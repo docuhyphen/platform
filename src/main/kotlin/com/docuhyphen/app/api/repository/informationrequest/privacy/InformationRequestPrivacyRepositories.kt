@@ -46,7 +46,7 @@ class InformationRequestPrivacyRequestRepository :
         claimId: UUID?
     )
     {
-        entityManager.createNativeQuery(
+        entityManager.createNativeStatement(
             """
             INSERT INTO information_request_privacy_target
                 (privacy_request_id, information_request_id, outcome, reason_code, disposal_claim_id)
@@ -58,7 +58,7 @@ class InformationRequestPrivacyRequestRepository :
             .setParameter("outcome", outcome.name)
             .setParameter("reason", reasonCode)
             .setParameter("claim", claimId)
-            .executeUpdate()
+            .execute()
     }
 
     fun targetsOf(privacyRequestId: UUID): List<InformationRequestPrivacyTarget> =
@@ -70,10 +70,10 @@ class InformationRequestPrivacyRequestRepository :
             ORDER BY recorded_at, information_request_id
             """.trimIndent(),
         )
+            .ofType(Array<Any?>::class.java)
             .setParameter("privacy", privacyRequestId)
             .resultList
-            .map { row ->
-                val columns = row as Array<*>
+            .map { columns ->
                 InformationRequestPrivacyTarget(
                     requestId = columns[0] as UUID,
                     outcome = InformationRequestPrivacyTargetOutcome.valueOf(columns[1] as String),
@@ -95,20 +95,21 @@ class InformationRequestPrivacyRequestRepository :
             ORDER BY request.id
             """.trimIndent(),
         )
+            .ofType(UUID::class.java)
             .setParameter("subject", subjectIdentityRefId)
             .setParameter("ownerKind", ownerKind.name)
             .setParameter("ownerId", ownerId)
             .resultList
-            .map { it as UUID }
 
     fun subjectOwnedBy(subjectIdentityRefId: UUID, ownerKind: RecordOwnerKind, ownerId: UUID): Boolean =
-        (entityManager.createNativeQuery(
+        entityManager.createNativeQuery(
             "SELECT COUNT(*) FROM subject_identity_ref WHERE id = :subject AND owner_type = :ownerKind AND owner_id = :ownerId",
         )
+            .ofType(Number::class.java)
             .setParameter("subject", subjectIdentityRefId)
             .setParameter("ownerKind", ownerKind.name)
             .setParameter("ownerId", ownerId)
-            .singleResult as Number).toLong() > 0
+            .singleResult.toLong() > 0
 }
 
 @ApplicationScoped
@@ -117,6 +118,7 @@ class InformationRequestSubjectRestrictionRepository :
 {
     fun lockSubject(ownerKind: RecordOwnerKind, ownerId: UUID, subjectIdentityRefId: UUID) {
         entityManager.createNativeQuery("SELECT pg_advisory_xact_lock(hashtextextended(:subjectKey, 0))")
+            .ofType(Any::class.java)
             .setParameter(
                 "subjectKey",
                 "information_request_subject_restriction:$ownerKind:$ownerId:$subjectIdentityRefId",

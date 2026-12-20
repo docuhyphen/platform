@@ -57,11 +57,10 @@ class UserSubscriptionPolicyRepository :
         return entityManager.createQuery(
             """SELECT COUNT(p) FROM UserSubscriptionPolicy p
                WHERE p.planCode = :planCode""",
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("planCode", planCode)
             .singleResult
-            .toLong()
     }
 }
 

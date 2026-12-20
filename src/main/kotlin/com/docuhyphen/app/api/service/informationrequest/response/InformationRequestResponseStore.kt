@@ -10,7 +10,7 @@ interface InformationRequestResponseStore {
 
     fun findCurrentForUpdate(requestId: UUID, requirementId: UUID): InformationRequestResponse?
 
-    fun save(response: InformationRequestResponse): InformationRequestResponse
+    fun save(entity: InformationRequestResponse): InformationRequestResponse
 
-    fun update(response: InformationRequestResponse): InformationRequestResponse
+    fun update(entity: InformationRequestResponse): InformationRequestResponse
 }

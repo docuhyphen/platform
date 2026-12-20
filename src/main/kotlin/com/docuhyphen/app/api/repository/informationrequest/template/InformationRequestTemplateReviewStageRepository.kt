@@ -24,11 +24,11 @@ class InformationRequestTemplateReviewStageRepository :
             .resultList
 
     fun deleteForVersion(templateVersionId: UUID): Int =
-        entityManager.createQuery(
+        entityManager.createStatement(
             "DELETE FROM InformationRequestTemplateReviewStage stage WHERE stage.templateVersionId = :versionId",
         )
             .setParameter("versionId", templateVersionId)
-            .executeUpdate()
+            .execute()
 }
 
 @ApplicationScoped
@@ -48,9 +48,9 @@ class InformationRequestTemplateReviewStageSectionRepository :
             .resultList
 
     fun deleteForVersion(templateVersionId: UUID): Int =
-        entityManager.createQuery(
+        entityManager.createStatement(
             "DELETE FROM InformationRequestTemplateReviewStageSection covered WHERE covered.templateVersionId = :versionId",
         )
             .setParameter("versionId", templateVersionId)
-            .executeUpdate()
+            .execute()
 }

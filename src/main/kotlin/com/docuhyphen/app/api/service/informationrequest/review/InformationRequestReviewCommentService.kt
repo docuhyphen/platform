@@ -147,14 +147,16 @@ class InformationRequestReviewCommentService @Inject constructor(
             )
         }
         command.findingId?.let { findingId ->
-            snapshot.findings.firstOrNull {
+            val answersFinding = snapshot.findings.any {
                 it.id == findingId && it.submissionItemId == item.id && answerableBy(role, it.visibility)
-            } ?: refuse("A comment answers a finding on its own item")
+            }
+            if (!answersFinding) refuse("A comment answers a finding on its own item")
         }
         command.replyToCommentId?.let { replyId ->
-            commentRepository.findForReviews(listOf(review.id)).firstOrNull {
+            val answersComment = commentRepository.findForReviews(listOf(review.id)).any {
                 it.id == replyId && it.submissionItemId == item.id && answerableBy(role, it.visibility)
-            } ?: refuse("A reply answers a comment on the same review item")
+            }
+            if (!answersComment) refuse("A reply answers a comment on the same review item")
         }
         val now = Timestamp.from(clock.instant())
         val comment = commentRepository.save(

@@ -45,12 +45,6 @@ class OrganizationRepository : BaseRepository<Organization>(Organization::class.
         return query.resultList.firstOrNull()
     }
 
-    fun findByAppUserIdAndAppId(appUserId: UUID, appId: UUID): Organization
-    {
-        TODO("Not implemented")
-
-    }
-
     fun searchDiscoverableForTrustRequests(
         activeOrganizationId: UUID,
         normalizedQuery: String,

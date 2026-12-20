@@ -21,7 +21,7 @@ class RealtimeSessionRegistry
     fun addSocket(userSessionId: UUID, appUserId: UUID, session: Session)
     {
         socketsByUserSessionId.put(userSessionId, session)?.also { stale ->
-            runCatching { if (stale.isOpen) stale.close() }
+            val _ = runCatching { if (stale.isOpen) stale.close() }
         }
         userIdByUserSession[userSessionId] = appUserId
         userSessionIdsByUser.computeIfAbsent(appUserId) { ConcurrentHashMap.newKeySet() }.add(userSessionId)

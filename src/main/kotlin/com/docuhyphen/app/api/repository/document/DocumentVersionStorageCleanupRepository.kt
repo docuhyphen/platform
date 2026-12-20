@@ -14,12 +14,11 @@ class DocumentVersionStorageCleanupRepository :
     }
 
     fun discharge(locator: String): Int =
-        entityManager.createNativeQuery("DELETE FROM document_version_storage_cleanup WHERE locator = :locator")
+        entityManager.createNativeStatement("DELETE FROM document_version_storage_cleanup WHERE locator = :locator")
             .setParameter("locator", locator)
-            .executeUpdate()
+            .execute()
 
     fun claimNextDue(now: Timestamp): DocumentVersionStorageCleanup? {
-        @Suppress("UNCHECKED_CAST")
         val rows = entityManager.createNativeQuery(
             """
             SELECT * FROM document_version_storage_cleanup
@@ -31,12 +30,13 @@ class DocumentVersionStorageCleanupRepository :
             DocumentVersionStorageCleanup::class.java,
         )
             .setParameter("now", now)
-            .resultList as List<DocumentVersionStorageCleanup>
+            .resultList
         return rows.firstOrNull()
     }
 
     fun isReferenced(locator: String): Boolean =
         entityManager.createNativeQuery("SELECT EXISTS (SELECT 1 FROM document_version WHERE storage_locator = :locator)")
+            .ofType(Boolean::class.javaObjectType)
             .setParameter("locator", locator)
-            .singleResult as Boolean
+            .singleResult
 }

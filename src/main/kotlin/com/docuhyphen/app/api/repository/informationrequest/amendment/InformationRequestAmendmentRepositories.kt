@@ -90,10 +90,10 @@ class InformationRequestNoticeIntentRepository :
             LIMIT :limit
             """.trimIndent(),
         )
+            .ofType(UUID::class.java)
             .setParameter("maximum", maximumRenderFailures)
             .setParameter("limit", limit)
             .resultList
-            .map { it as UUID }
 
     fun findUnclaimedIdsForRequest(requestId: UUID, maximumRenderFailures: Int = Int.MAX_VALUE): List<UUID> =
         entityManager.createNativeQuery(
@@ -109,8 +109,8 @@ class InformationRequestNoticeIntentRepository :
             ORDER BY COALESCE(failed.failures, 0), intent.created_at, intent.id
             """.trimIndent(),
         )
+            .ofType(UUID::class.java)
             .setParameter("requestId", requestId)
             .setParameter("maximum", maximumRenderFailures)
             .resultList
-            .map { it as UUID }
 }

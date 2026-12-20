@@ -70,7 +70,7 @@ class InformationRequestConditionEvaluator
             return booleanState(!present)
         if (predicate.operator == FieldOperator.IS_NOT_EMPTY)
             return booleanState(present)
-        if (!present || stored?.type != type)
+        if (!present || stored.type != type)
             return InformationRequestConditionEvaluationState.FALSE
 
         return when (type)

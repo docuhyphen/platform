@@ -25,14 +25,14 @@ class RealtimeSessionDeadlineService(
     fun schedule(sessionId: UUID, socket: Session, deadlines: SessionDeadlines)
     {
         val idleFirst = deadlines.sessionExpiresAt == null || deadlines.idleExpiresAt <= deadlines.sessionExpiresAt
-        val expiresAt = if (idleFirst) deadlines.idleExpiresAt else deadlines.sessionExpiresAt!!
+        val expiresAt = if (idleFirst) deadlines.idleExpiresAt else deadlines.sessionExpiresAt
         val reason = if (idleFirst) RevocationReasonCode.INACTIVITY_TIMEOUT else RevocationReasonCode.SESSION_EXPIRED
         val delayMillis = Duration.between(Instant.now(), expiresAt).toMillis().coerceAtLeast(0)
         val future = scheduler.schedule(
             {
                 if (registry.getSocket(sessionId) === socket && socket.isOpen)
                 {
-                    runCatching {
+                    val _ = runCatching {
                         socket.close(
                             CloseReason(
                                 { RealtimeEventService.CLOSE_CODE_SESSION_REVOKED },

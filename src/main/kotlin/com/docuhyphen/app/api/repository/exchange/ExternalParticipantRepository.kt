@@ -13,6 +13,7 @@ class ExternalParticipantRepository :
         val owner = ownerOrganizationId?.let { "organization:$it" }
             ?: "user:${requireNotNull(ownerAppUserId)}"
         entityManager.createNativeQuery("SELECT pg_advisory_xact_lock(hashtextextended(:key, 0))")
+            .ofType(Any::class.java)
             .setParameter("key", "external-participant:$owner:${email.trim().lowercase()}")
             .singleResult
     }

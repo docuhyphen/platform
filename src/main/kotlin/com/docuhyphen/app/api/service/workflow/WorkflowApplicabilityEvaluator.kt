@@ -53,9 +53,8 @@ class WorkflowApplicabilityEvaluator @Inject constructor(
             throw IllegalArgumentException("Applicability: Exchange field conditions apply only to Exchange triggers")
         for (condition in conditions)
         {
-            runCatching { UUID.fromString(condition.fieldDefinitionId) }.getOrElse {
+            if (runCatching { UUID.fromString(condition.fieldDefinitionId) }.isFailure)
                 throw IllegalArgumentException("Applicability: invalid fieldDefinitionId '${condition.fieldDefinitionId}'")
-            }
             validateOperator(condition.valueType, condition.operator, condition.value)
         }
         val requirementConditions = applicability?.requirementConditions.orEmpty()
@@ -68,9 +67,8 @@ class WorkflowApplicabilityEvaluator @Inject constructor(
             )
         for (condition in requirementConditions)
         {
-            runCatching { UUID.fromString(condition.templateRequirementId) }.getOrElse {
+            if (runCatching { UUID.fromString(condition.templateRequirementId) }.isFailure)
                 throw IllegalArgumentException("Applicability: invalid templateRequirementId '${condition.templateRequirementId}'")
-            }
             if (condition.occurrencePath.isBlank())
                 throw IllegalArgumentException("Applicability: a requirement condition names its occurrence path")
             validateOperator(condition.valueType, condition.operator, condition.value)

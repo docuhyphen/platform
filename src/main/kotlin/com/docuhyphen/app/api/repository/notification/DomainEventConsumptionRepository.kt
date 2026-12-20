@@ -15,6 +15,7 @@ class DomainEventConsumptionRepository @Inject constructor(
         entityManager.createNativeQuery(
             "SELECT outcome FROM domain_event_consumption WHERE consumer_key = :consumer AND event_id = :event",
         )
+            .ofType(Any::class.java)
             .setParameter("consumer", consumerKey)
             .setParameter("event", eventId)
             .resultList
@@ -23,7 +24,7 @@ class DomainEventConsumptionRepository @Inject constructor(
 
     fun record(consumerKey: String, eventId: UUID, outcome: DomainEventConsumptionOutcome, detail: String?)
     {
-        entityManager.createNativeQuery(
+        entityManager.createNativeStatement(
             """
             INSERT INTO domain_event_consumption (consumer_key, event_id, outcome, detail, consumed_at)
             VALUES (:consumer, :event, :outcome, :detail, CURRENT_TIMESTAMP)
@@ -33,7 +34,7 @@ class DomainEventConsumptionRepository @Inject constructor(
             .setParameter("event", eventId)
             .setParameter("outcome", outcome.name)
             .setParameter("detail", detail?.take(DETAIL_LENGTH))
-            .executeUpdate()
+            .execute()
     }
 
     fun skippedCounts(orderingKeys: Collection<String>): Map<String, Int>
@@ -49,9 +50,10 @@ class DomainEventConsumptionRepository @Inject constructor(
             GROUP BY outbox.ordering_key
             """.trimIndent(),
         )
+            .ofType(Array<Any?>::class.java)
             .setParameter("keys", orderingKeys)
             .resultList
-            .associate { row -> (row as Array<*>)[0] as String to (row[1] as Number).toInt() }
+            .associate { row -> row[0] as String to (row[1] as Number).toInt() }
     }
 
     private companion object

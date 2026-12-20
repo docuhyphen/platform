@@ -66,7 +66,7 @@ class RealtimeEventService @Inject constructor(
     fun closeSessionSocket(userSessionId: UUID)
     {
         registry.getSocket(userSessionId)?.let { socket ->
-            runCatching {
+            val _ = runCatching {
                 if (socket.isOpen)
                 {
                     socket.close(CloseReason({ CLOSE_CODE_SESSION_REVOKED }, "signed out"))
@@ -82,7 +82,7 @@ class RealtimeEventService @Inject constructor(
             RealtimeMessage(type = RealtimeMessageType.SESSION_REVOKED, reason = reason)
         )
         registry.getSocket(userSessionId)?.let { socket ->
-            runCatching {
+            val _ = runCatching {
                 if (socket.isOpen)
                 {
                     socket.close(

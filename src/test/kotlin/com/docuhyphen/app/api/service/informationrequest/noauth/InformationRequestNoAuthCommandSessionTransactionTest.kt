@@ -138,7 +138,7 @@ class InformationRequestNoAuthCommandSessionTransactionTest {
         }
         val authorizedWith = recordAuthorizationContexts()
 
-        runCatching { commands().getValue(command)(scenario, access) }
+        val _ = runCatching { commands().getValue(command)(scenario, access) }
 
         assertTrue(authorizedWith.none { it.mfaSatisfied }, "$command authorized with $authorizedWith")
     }

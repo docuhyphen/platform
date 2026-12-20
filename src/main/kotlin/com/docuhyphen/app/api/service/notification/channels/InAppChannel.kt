@@ -1,4 +1,4 @@
-﻿package com.docuhyphen.app.api.service.notification.channels
+package com.docuhyphen.app.api.service.notification.channels
 
 import com.docuhyphen.app.api.model.InAppNotificationMapper
 import com.docuhyphen.app.api.model.entity.InAppNotification
@@ -41,7 +41,7 @@ class InAppChannel : NotificationChannel
             val payload = task.event.payload.toMutableMap().apply {
                 task.event.subject?.let { subject ->
                     putIfAbsent("subjectType", subject.type)
-                    putIfAbsent("subjectId", subject.id.toString())
+                    putIfAbsent("subjectId", subject.id)
                 }
             }
             val notification = InAppNotification().apply {

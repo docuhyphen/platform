@@ -45,7 +45,7 @@ class AuthSecurityStartupValidator @Inject constructor(
             )
         }
 
-        logger.warn(
+        logger.info(
             "Using the built-in development JWT signing key. This is acceptable only for local " +
                     "development and must never reach a shared environment."
         )

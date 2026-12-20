@@ -14,6 +14,7 @@ class InformationRequestRecordExportRepository :
 {
     fun lockOwnerAllowance(ownerKind: RecordOwnerKind, ownerId: UUID) {
         entityManager.createNativeQuery("SELECT pg_advisory_xact_lock(hashtextextended(:allowanceKey, 0))")
+            .ofType(Any::class.java)
             .setParameter("allowanceKey", "information_request_record_export_allowance:$ownerKind:$ownerId")
             .singleResult
     }
@@ -60,12 +61,12 @@ class InformationRequestRecordExportRepository :
     fun insertSource(exportId: UUID, requestId: UUID)
     {
         entityManager.flush()
-        entityManager.createNativeQuery(
+        entityManager.createNativeStatement(
             "INSERT INTO information_request_record_export_source (export_id, information_request_id) VALUES (:export, :request)",
         )
             .setParameter("export", exportId)
             .setParameter("request", requestId)
-            .executeUpdate()
+            .execute()
     }
 
     fun existing(exportIds: Collection<UUID>): Set<UUID> =
@@ -82,7 +83,7 @@ class InformationRequestRecordExportRepository :
         entityManager.createNativeQuery(
             "SELECT information_request_id FROM information_request_record_export_source WHERE export_id = :export ORDER BY information_request_id",
         )
+            .ofType(UUID::class.java)
             .setParameter("export", exportId)
             .resultList
-            .map { it as UUID }
 }

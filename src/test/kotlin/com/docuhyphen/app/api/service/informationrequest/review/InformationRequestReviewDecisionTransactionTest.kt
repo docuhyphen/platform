@@ -446,7 +446,7 @@ class InformationRequestReviewDecisionTransactionTest {
     }
 
     private fun refusal(block: () -> Any?): String =
-        assertThrows(InformationRequestLifecycleException::class.java) { block() }.reasonCode
+        assertThrows(InformationRequestLifecycleException::class.java) { val _ = block() }.reasonCode
 
     private class Worksheet(
         private val services: InformationRequestRuntimeServices,

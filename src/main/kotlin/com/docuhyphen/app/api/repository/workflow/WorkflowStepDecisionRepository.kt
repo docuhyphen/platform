@@ -42,9 +42,8 @@ class WorkflowStepDecisionRepository :
         entityManager.createQuery(
             """SELECT COUNT(d) FROM WorkflowStepDecision d
                WHERE d.stepInstanceId = :sid""",
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("sid", stepInstanceId)
             .singleResult
-            .toLong()
 }

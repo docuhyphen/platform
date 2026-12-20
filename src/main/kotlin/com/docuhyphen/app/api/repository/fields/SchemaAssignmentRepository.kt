@@ -11,6 +11,7 @@ class SchemaAssignmentRepository :
 {
     fun lockResource(resourceType: String, resourceId: UUID) {
         entityManager.createNativeQuery("SELECT pg_advisory_xact_lock(hashtextextended(:resourceKey, 0))")
+            .ofType(Any::class.java)
             .setParameter("resourceKey", "schema_assignment:$resourceType:$resourceId")
             .singleResult
     }
@@ -29,9 +30,8 @@ class SchemaAssignmentRepository :
     fun countByVersion(schemaVersionId: UUID): Long =
         entityManager.createQuery(
             "SELECT COUNT(a) FROM SchemaAssignment a WHERE a.schemaVersionId = :vid",
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("vid", schemaVersionId)
             .singleResult
-            .toLong()
 }

@@ -630,7 +630,7 @@ class DefaultAuthorizationService @Inject constructor(
             {
                 formatRestricted = true
                 allowedFormats = if (allowedFormats == null) formats.toSet()
-                else allowedFormats!!.intersect(formats.toSet())
+                else allowedFormats.intersect(formats.toSet())
             }
         }
 

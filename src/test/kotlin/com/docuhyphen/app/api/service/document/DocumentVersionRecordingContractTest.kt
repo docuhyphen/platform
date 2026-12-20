@@ -181,9 +181,10 @@ class DocumentVersionRecordingContractTest
     }
 
     private fun belongsToAnyExchange(documentId: UUID): Boolean =
-        (entityManager.createNativeQuery("SELECT COUNT(*) FROM exchange_document WHERE documents_id = ?1")
+        entityManager.createNativeQuery("SELECT COUNT(*) FROM exchange_document WHERE documents_id = ?1")
+            .ofType(Number::class.java)
             .setParameter(1, documentId)
-            .singleResult as Number).toLong() > 0
+            .singleResult.toLong() > 0
 
     private fun upload(content: String): File =
         File.createTempFile("evidence-upload", ".pdf").apply {

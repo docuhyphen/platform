@@ -112,7 +112,7 @@ class InformationRequestNoAuthReadAccessServiceTest
         val second = issue()
         assertNotEquals(first.sessionToken, second.sessionToken)
         assertNotEquals(first.sessionToken.substringAfter('.'), first.session.credentialHash)
-        assertEquals(64, first.session.credentialHash?.length)
+        assertEquals(64, first.session.credentialHash.length)
         assertEquals(link.expiresAt, first.session.expiresAt)
         link.expiresAt = null
         assertNotNull(issue().session.expiresAt)
@@ -302,7 +302,7 @@ class InformationRequestNoAuthReadAccessServiceTest
 
             for (check in listOf(service::requireCurrent, service::confirmCurrent)) {
                 val refusal =
-                    assertThrows(InformationRequestLifecycleException::class.java) { check(requestId, access) }
+                    assertThrows(InformationRequestLifecycleException::class.java) { val _ = check(requestId, access) }
                 assertEquals(expected, refusal.reasonCode)
             }
         }

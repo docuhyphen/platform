@@ -15,6 +15,7 @@ class OrganizationTrustRelationshipRepository :
     fun lockOrganizations(organizationAId: UUID, organizationBId: UUID)
     {
         entityManager.createNativeQuery("SELECT pg_advisory_xact_lock(hashtextextended(:organizationKey, 0))")
+            .ofType(Any::class.java)
             .setParameter("organizationKey", "$organizationAId:$organizationBId")
             .singleResult
     }

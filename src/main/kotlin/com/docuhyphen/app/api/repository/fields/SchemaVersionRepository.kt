@@ -47,9 +47,8 @@ class SchemaVersionRepository :
         entityManager.createQuery(
             """SELECT COALESCE(MAX(v.versionNumber), 0) FROM SchemaVersion v
                WHERE v.schemaDefinitionId = :did""",
-            Integer::class.java,
+            Int::class.javaObjectType,
         )
             .setParameter("did", schemaDefinitionId)
             .singleResult
-            .toInt()
 }

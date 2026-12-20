@@ -16,9 +16,10 @@ class RecordPreservationTargetRepository @Inject constructor(
         val ownerId = owner.id ?: return false
         val statement = statementFor(owner.kind, resourceType) ?: return false
         return entityManager.createNativeQuery(statement)
+            .ofType(Boolean::class.javaObjectType)
             .setParameter("id", resourceId)
             .setParameter("owner", ownerId)
-            .singleResult as Boolean
+            .singleResult
     }
 
     private fun statementFor(kind: RecordOwnerKind, resourceType: String): String? {

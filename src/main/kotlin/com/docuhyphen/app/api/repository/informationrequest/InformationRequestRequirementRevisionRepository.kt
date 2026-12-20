@@ -43,7 +43,7 @@ class InformationRequestRequirementRevisionRepository :
 
     fun closeOpen(requirementIds: Collection<UUID>, closedAt: Timestamp): Int {
         if (requirementIds.isEmpty()) return 0
-        return entityManager.createQuery(
+        return entityManager.createStatement(
             """
             UPDATE InformationRequestRequirementRevision revision
             SET revision.effectiveTo = CASE
@@ -56,7 +56,7 @@ class InformationRequestRequirementRevisionRepository :
         )
             .setParameter("closedAt", closedAt)
             .setParameter("requirementIds", requirementIds)
-            .executeUpdate()
+            .execute()
     }
 
     fun findCurrentForRequest(requestId: UUID): List<InformationRequestRequirementRevision> =

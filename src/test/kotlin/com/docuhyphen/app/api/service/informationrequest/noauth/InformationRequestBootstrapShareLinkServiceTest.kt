@@ -772,7 +772,7 @@ class InformationRequestBootstrapShareLinkServiceTest
                 )
             },
         ).forEach { command ->
-            val refusal = assertThrows(InformationRequestCommandRequestException::class.java) { command() }
+            val refusal = assertThrows(InformationRequestCommandRequestException::class.java) { val _ = command() }
             assertEquals(InformationRequestErrorCatalog.ACCESS_LINK_LIMITS_INVALID, refusal.reasonCode)
         }
         assertEquals(listOf(link), fixture.savedShareLinks)

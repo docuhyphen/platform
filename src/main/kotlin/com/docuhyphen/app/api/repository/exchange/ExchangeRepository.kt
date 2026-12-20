@@ -141,23 +141,23 @@ class ExchangeRepository : BaseRepository<Exchange>(Exchange::class.java)
     @Transactional
     fun updateSessionName(exchangeId: UUID, name: String)
     {
-        val query = entityManager.createQuery(
+        val query = entityManager.createStatement(
             "UPDATE Exchange s SET s.name = :name WHERE s.id = :exchangeId"
         )
         query.setParameter("name", name)
         query.setParameter("exchangeId", exchangeId)
-        query.executeUpdate()
+        query.execute()
     }
 
     @Transactional
     fun updateDescription(exchangeId: UUID, description: String)
     {
-        val query = entityManager.createQuery(
+        val query = entityManager.createStatement(
             "UPDATE Exchange s SET s.description = :description WHERE s.id = :exchangeId"
         )
         query.setParameter("description", description)
         query.setParameter("exchangeId", exchangeId)
-        query.executeUpdate()
+        query.execute()
     }
 
     fun refresh(exchange: Exchange) = entityManager.refresh(exchange)
@@ -165,78 +165,78 @@ class ExchangeRepository : BaseRepository<Exchange>(Exchange::class.java)
     @Transactional
     fun updateStatus(exchangeId: UUID, status: ExchangeStatus)
     {
-        val query = entityManager.createQuery(
+        val query = entityManager.createStatement(
             "UPDATE Exchange s SET s.status = :status WHERE s.id = :exchangeId"
         )
         query.setParameter("status", status)
         query.setParameter("exchangeId", exchangeId)
-        query.executeUpdate()
+        query.execute()
     }
 
     @Transactional
     fun updateEndDate(exchangeId: UUID, timestamp: Timestamp)
     {
-        val query = entityManager.createQuery(
+        val query = entityManager.createStatement(
             "UPDATE Exchange s SET s.endDate = :timestamp WHERE s.id = :exchangeId"
         )
         query.setParameter("timestamp", timestamp)
         query.setParameter("exchangeId", exchangeId)
-        query.executeUpdate()
+        query.execute()
     }
 
     @Transactional
     fun updateRejectionReason(exchangeId: UUID, rejectionReason: String?)
     {
-        val query = entityManager.createQuery(
+        val query = entityManager.createStatement(
             "UPDATE Exchange s SET s.rejectionReason = :rejectionReason WHERE s.id = :exchangeId"
         )
         query.setParameter("rejectionReason", rejectionReason)
         query.setParameter("exchangeId", exchangeId)
-        query.executeUpdate()
+        query.execute()
     }
 
     @Transactional
     fun updateLastActivity(exchangeId: UUID, lastActivity: Timestamp)
     {
-        val query = entityManager.createQuery(
+        val query = entityManager.createStatement(
             "UPDATE Exchange s SET s.lastActivity = :lastActivity WHERE s.id = :exchangeId"
         )
         query.setParameter("lastActivity", lastActivity)
         query.setParameter("exchangeId", exchangeId)
-        query.executeUpdate()
+        query.execute()
     }
 
     @Transactional
     fun updateRequireRecipientSignIn(exchangeId: UUID, requestRecipientSignIn: Boolean)
     {
-        val query = entityManager.createQuery(
+        val query = entityManager.createStatement(
             "UPDATE Exchange s SET s.requireRecipientSignIn = :requestRecipientSignIn WHERE s.id = :exchangeId"
         )
         query.setParameter("requestRecipientSignIn", requestRecipientSignIn)
         query.setParameter("exchangeId", exchangeId)
-        query.executeUpdate()
+        query.execute()
     }
 
     @Transactional
     fun updateNoAuthAccessValidityDays(exchangeId: UUID, noAuthAccessValidityDays: Int)
     {
-        val query = entityManager.createQuery(
+        val query = entityManager.createStatement(
             "UPDATE Exchange s SET s.noAuthAccessValidityDays = :noAuthAccessValidityDays WHERE s.id = :exchangeId"
         )
         query.setParameter("noAuthAccessValidityDays", noAuthAccessValidityDays)
         query.setParameter("exchangeId", exchangeId)
-        query.executeUpdate()
+        query.execute()
     }
 
     @Transactional
     fun updateNoAuthAccessVerifiedAt(exchangeId: UUID, verifiedAt: Timestamp?)
     {
-        val query = entityManager.createQuery(
+        val query = entityManager.createStatement(
             "UPDATE Exchange s SET s.noAuthAccessVerifiedAt = :verifiedAt WHERE s.id = :exchangeId"
         )
         query.setParameter("verifiedAt", verifiedAt)
         query.setParameter("exchangeId", exchangeId)
-        query.executeUpdate()
+        query.execute()
     }
 
     fun searchSessions(
@@ -487,13 +487,12 @@ class ExchangeRepository : BaseRepository<Exchange>(Exchange::class.java)
                   AND s.createdDate >= :fromInclusive
                   AND s.createdDate < :toExclusive
             """.trimIndent(),
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("ownerUserId", ownerUserId)
             .setParameter("fromInclusive", fromInclusive)
             .setParameter("toExclusive", toExclusive)
             .singleResult
-            .toLong()
     }
 
     fun countCreatedByOwnerOrganizationBetween(
@@ -511,13 +510,12 @@ class ExchangeRepository : BaseRepository<Exchange>(Exchange::class.java)
                   AND s.createdDate >= :fromInclusive
                   AND s.createdDate < :toExclusive
             """.trimIndent(),
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("ownerOrganizationId", ownerOrganizationId)
             .setParameter("fromInclusive", fromInclusive)
             .setParameter("toExclusive", toExclusive)
             .singleResult
-            .toLong()
     }
 
     fun countByOwnerUserAndStatuses(
@@ -539,12 +537,11 @@ class ExchangeRepository : BaseRepository<Exchange>(Exchange::class.java)
                   AND s.isDeleted = false
                   AND s.status IN :statuses
             """.trimIndent(),
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("ownerUserId", ownerUserId)
             .setParameter("statuses", statuses)
             .singleResult
-            .toLong()
     }
 
     fun countByOwnerOrganizationAndStatuses(
@@ -565,11 +562,10 @@ class ExchangeRepository : BaseRepository<Exchange>(Exchange::class.java)
                   AND s.isDeleted = false
                   AND s.status IN :statuses
             """.trimIndent(),
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("ownerOrganizationId", ownerOrganizationId)
             .setParameter("statuses", statuses)
             .singleResult
-            .toLong()
     }
 }

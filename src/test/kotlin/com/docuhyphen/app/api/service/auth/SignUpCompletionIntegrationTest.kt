@@ -100,7 +100,7 @@ class SignUpCompletionIntegrationTest
         val email = uniqueEmail()
         insertSignUp(email)
 
-        repeat(maxAttempts) { runCatching { complete(email, WRONG_CODE) } }
+        repeat(maxAttempts) { val _ = runCatching { complete(email, WRONG_CODE) } }
 
         assertThrows<SignUpVerificationRejectedException> { complete(email, CODE) }
         assertEquals(maxAttempts, storedAttempts(email))
@@ -112,7 +112,7 @@ class SignUpCompletionIntegrationTest
     {
         val email = uniqueEmail()
         insertSignUp(email)
-        runCatching { complete(email, WRONG_CODE) }
+        val _ = runCatching { complete(email, WRONG_CODE) }
 
         val account = complete(email, CODE)
 
@@ -193,7 +193,7 @@ class SignUpCompletionIntegrationTest
     {
         val email = uniqueEmail()
         insertSignUp(email)
-        repeat(maxAttempts) { runCatching { complete(email, WRONG_CODE) } }
+        repeat(maxAttempts) { val _ = runCatching { complete(email, WRONG_CODE) } }
         expireCode(email)
 
         signUpService.initiateSignUp(email, CLIENT_IP, null)

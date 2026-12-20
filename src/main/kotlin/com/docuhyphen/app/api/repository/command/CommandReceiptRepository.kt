@@ -14,6 +14,7 @@ class CommandReceiptRepository :
 {
     override fun lockCommand(request: CommandReceiptRequest) {
         entityManager.createNativeQuery("SELECT pg_advisory_xact_lock(hashtextextended(:commandKey, 0))")
+            .ofType(Any::class.java)
             .setParameter(
                 "commandKey",
                 listOf(

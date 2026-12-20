@@ -118,8 +118,10 @@ class PlatformSubscriptionTrialTransitionService @Inject constructor(
     private fun requireOrganizationId(value: String): UUID
     {
         val id = parseId(value, "organization ID")
-        runCatching { organizationService.getOrganizationById(id) }
-            .getOrElse { throw IllegalArgumentException("Organization not found") }
+        if (runCatching { organizationService.getOrganizationById(id) }.isFailure)
+        {
+            throw IllegalArgumentException("Organization not found")
+        }
         return id
     }
 

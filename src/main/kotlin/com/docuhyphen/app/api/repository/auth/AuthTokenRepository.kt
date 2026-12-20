@@ -28,17 +28,17 @@ class AuthTokenRepository : BaseRepository<AuthToken>(AuthToken::class.java)
 
     fun deleteAllByUserId(userId: UUID)
     {
-        entityManager.createQuery(
+        entityManager.createStatement(
             "DELETE FROM AuthToken s WHERE s.appUser.id = :userId"
         ).setParameter("userId", userId)
-            .executeUpdate()
+            .execute()
     }
 
     fun deleteByJti(jti: String)
     {
-        entityManager.createQuery(
+        entityManager.createStatement(
             "DELETE FROM AuthToken s WHERE s.jti = :jti"
         ).setParameter("jti", jti)
-            .executeUpdate()
+            .execute()
     }
 }

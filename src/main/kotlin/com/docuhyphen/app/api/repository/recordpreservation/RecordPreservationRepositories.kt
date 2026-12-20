@@ -36,6 +36,7 @@ class RecordPreservationHoldRepository : BaseRepository<RecordPreservationHold>(
 
     fun lockPlacements(owner: RecordOwnerRef) {
         entityManager.createNativeQuery("SELECT pg_advisory_xact_lock(hashtextextended(:ownerKey, 0))")
+            .ofType(Any::class.java)
             .setParameter("ownerKey", "record_preservation_hold_placement:${owner.kind}:${owner.id}")
             .singleResult
     }
@@ -97,6 +98,7 @@ class RecordRetentionScheduleRepository : BaseRepository<RecordRetentionSchedule
 {
     fun lockSeries(owner: RecordOwnerRef, resourceType: String) {
         entityManager.createNativeQuery("SELECT pg_advisory_xact_lock(hashtextextended(:seriesKey, 0))")
+            .ofType(Any::class.java)
             .setParameter("seriesKey", "record_retention_schedule:${owner.kind}:${owner.id}:$resourceType")
             .singleResult
     }
@@ -211,6 +213,7 @@ class RecordDisposalClaimRepository : BaseRepository<RecordDisposalClaim>(Record
                                       AND owned.resource_id = :resourceId)))
             """.trimIndent(),
         )
+            .ofType(Number::class.java)
             .setParameter("resourceType", hold.resourceType)
             .setParameter("resourceId", hold.resourceId)
             .setParameter("descendants", hold.scope == RecordPreservationScope.DESCENDANTS_AND_REFERENCES)
@@ -218,35 +221,36 @@ class RecordDisposalClaimRepository : BaseRepository<RecordDisposalClaim>(Record
             .setParameter("ownerKind", hold.ownerKind.name)
             .setParameter("ownerId", hold.ownerId ?: UUID(0, 0))
             .singleResult
-            .let { (it as Number).toLong() > 0 }
+            .let { it.toLong() > 0 }
 
     fun insertScope(claimId: UUID, key: RecordPreservationKey)
     {
-        entityManager.createNativeQuery(
+        entityManager.createNativeStatement(
             "INSERT INTO record_disposal_claim_scope (claim_id, resource_type, resource_id, direct) VALUES (:claim, :type, :id, :direct)",
         )
             .setParameter("claim", claimId)
             .setParameter("type", key.resourceType)
             .setParameter("id", key.resourceId)
             .setParameter("direct", key.direct)
-            .executeUpdate()
+            .execute()
     }
 
     fun scopeOf(claimId: UUID): List<RecordPreservationKey> =
         entityManager.createNativeQuery(
             "SELECT resource_type, resource_id, direct FROM record_disposal_claim_scope WHERE claim_id = :claim ORDER BY resource_type, resource_id",
         )
+            .ofType(Array<Any?>::class.java)
             .setParameter("claim", claimId)
             .resultList
-            .map { row ->
-                val columns = row as Array<*>
+            .map { columns ->
                 RecordPreservationKey(columns[0] as String, columns[1] as String, columns[2] as Boolean)
             }
 
     fun disposeInformationRequest(claimId: UUID): String =
         entityManager.createNativeQuery("SELECT record_dispose_information_request(:claim)")
+            .ofType(String::class.java)
             .setParameter("claim", claimId)
-            .singleResult as String
+            .singleResult
 }
 
 @ApplicationScoped

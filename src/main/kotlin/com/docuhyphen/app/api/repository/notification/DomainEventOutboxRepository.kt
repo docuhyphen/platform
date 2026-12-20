@@ -30,7 +30,6 @@ class DomainEventOutboxRepository :
 
     fun claimNextPending(now: Timestamp): DomainEventOutboxEntry?
     {
-        @Suppress("UNCHECKED_CAST")
         val rows = entityManager.createNativeQuery(
             """SELECT * FROM workflow_event_outbox candidate
                WHERE candidate.status = 'PENDING' AND candidate.next_attempt_at <= :now
@@ -45,7 +44,7 @@ class DomainEventOutboxRepository :
             DomainEventOutboxEntry::class.java,
         )
             .setParameter("now", now)
-            .resultList as List<DomainEventOutboxEntry>
+            .resultList
         return rows.firstOrNull()
     }
 

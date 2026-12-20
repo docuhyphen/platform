@@ -435,7 +435,7 @@ class InformationRequestNoAuthRequestResourceContractTest
 
         assertEquals(Response.Status.OK.statusCode, response.status)
         assertEquals("\"responses-etag\"", response.getHeaderString("ETag"))
-        val body = response.entity as Array<InformationRequestResponseDto>
+        val body = (response.entity as Array<*>).map { it as InformationRequestResponseDto }
         assertEquals(1, body.size)
         assertEquals(requirementId, body.single().informationRequestRequirementId)
         assertEquals(sourceTemplateRequirementId, body.single().sourceTemplateRequirementId)
@@ -492,7 +492,7 @@ class InformationRequestNoAuthRequestResourceContractTest
         )
 
         assertEquals(Response.Status.OK.statusCode, response.status)
-        val body = response.entity as Array<InformationRequestResponseDto>
+        val body = (response.entity as Array<*>).map { it as InformationRequestResponseDto }
         assertEquals(listOf(requirementId, otherRequirementId), body.map { it.informationRequestRequirementId })
     }
 
@@ -659,7 +659,7 @@ class InformationRequestNoAuthRequestResourceContractTest
 
         assertEquals(Response.Status.OK.statusCode, response.status)
         assertEquals("\"occurrences-etag\"", response.getHeaderString("ETag"))
-        val body = response.entity as Array<InformationRequestGroupOccurrenceDto>
+        val body = (response.entity as Array<*>).map { it as InformationRequestGroupOccurrenceDto }
         assertEquals("items[0]", body.single().occurrencePath)
         verify(occurrenceService).add(any())
     }

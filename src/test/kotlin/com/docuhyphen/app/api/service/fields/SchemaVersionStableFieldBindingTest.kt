@@ -162,7 +162,7 @@ class SchemaVersionStableFieldBindingTest
         }
 
         assertTrue(
-            refused.message?.contains("process:reference-code") == true,
+            refused.message.contains("process:reference-code"),
             "The refusal must name the field bound twice: ${refused.message}",
         )
     }

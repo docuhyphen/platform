@@ -43,12 +43,11 @@ class InformationRequestReviewRepository :
             WHERE review.informationRequestId = :requestId
               AND review.packageId = :packageId
             """.trimIndent(),
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("requestId", requestId)
             .setParameter("packageId", packageId)
-            .singleResult
-            .toLong() > 0
+            .singleResult > 0
 }
 
 @ApplicationScoped

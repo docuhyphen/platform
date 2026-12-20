@@ -52,7 +52,8 @@ data class ShareConstraints(
         {
             for (format in allowedDownloadFormats)
             {
-                runCatching { DocumentType.valueOf(format) }.getOrElse {
+                if (DocumentType.entries.none { it.name == format })
+                {
                     throw IllegalArgumentException("Invalid download format: '$format'. Must be one of ${DocumentType.entries.map { it.name }}")
                 }
             }

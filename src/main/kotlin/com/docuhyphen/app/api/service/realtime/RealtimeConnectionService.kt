@@ -189,7 +189,7 @@ class RealtimeConnectionService @Inject constructor(
     private fun close(session: Session, code: Int, reason: String)
     {
         logger.warn("Realtime authentication failed: {}", reason)
-        runCatching { session.close(CloseReason({ code }, reason)) }
+        val _ = runCatching { session.close(CloseReason({ code }, reason)) }
     }
 
     private fun parseUuid(value: String?): UUID? = runCatching { UUID.fromString(value) }.getOrNull()

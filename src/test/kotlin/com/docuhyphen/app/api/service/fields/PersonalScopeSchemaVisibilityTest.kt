@@ -119,7 +119,7 @@ class PersonalScopeSchemaVisibilityTest
         )
 
         listOf({ foreign.assign() }, { foreign.assignForCreation() }).forEach { attempt ->
-            val refusal = assertThrows<FieldValidationException> { attempt() }.message.orEmpty()
+            val refusal = assertThrows<FieldValidationException> { val _ = attempt() }.message.orEmpty()
             assertTrue(refusal.contains("different owner"), refusal)
             assertFalse(refusal.contains("retired"), refusal)
         }

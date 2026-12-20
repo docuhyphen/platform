@@ -20,6 +20,7 @@ class InformationRequestTemplateVersionCapabilityRepository :
             ORDER BY capability_key
             """.trimIndent(),
         )
+            .ofType(Any::class.java)
             .setParameter(1, templateVersionId)
             .resultList
             .map { result ->

@@ -17,6 +17,7 @@
         <quarkus.platform.version>4.0.2.1</quarkus.platform.version>
         <skipITs>true</skipITs>
         <surefire-plugin.version>3.7.0</surefire-plugin.version>
+        <jvm.args>--enable-native-access=ALL-UNNAMED</jvm.args>
          <!-- fast-jar: production package type (optimised startup, layered structure).    -->
         <!-- mutable-jar was for Quarkus dev-mode hot reload only – do not use in prod. -->
         <quarkus.package.jar.type>fast-jar</quarkus.package.jar.type>

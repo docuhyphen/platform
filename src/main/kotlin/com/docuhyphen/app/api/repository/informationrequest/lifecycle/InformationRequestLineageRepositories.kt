@@ -49,13 +49,12 @@ class InformationRequestLineageRepository :
               AND lineage.refreshRuleId = :refreshRuleId
               AND lineage.sourcePackageId = :sourcePackageId
             """.trimIndent(),
-            java.lang.Long::class.java,
+            Long::class.javaObjectType,
         )
             .setParameter("kind", InformationRequestLineageKind.REFRESH)
             .setParameter("refreshRuleId", refreshRuleId)
             .setParameter("sourcePackageId", sourcePackageId)
-            .singleResult
-            .toLong() > 0
+            .singleResult > 0
 
     fun findForRecurrence(recurrenceId: UUID): List<InformationRequestLineage> =
         entityManager.createQuery(
@@ -137,9 +136,9 @@ class InformationRequestRefreshRuleRepository :
             WHERE requirement.information_request_id = :requestId
             """.trimIndent(),
         )
+            .ofType(Array<Any?>::class.java)
             .setParameter("requestId", requestId)
             .resultList
-            .map { it as Array<*> }
             .groupBy({ it[0] as String }, { it[1] as UUID })
 
     fun findRefreshSource(requestId: UUID, requirementKey: String): InformationRequestRefreshSource? =
@@ -163,12 +162,12 @@ class InformationRequestRefreshRuleRepository :
             LIMIT 1
             """.trimIndent(),
         )
+            .ofType(Array<Any?>::class.java)
             .setParameter("requestId", requestId)
             .setParameter("requirementKey", requirementKey)
             .resultList
             .firstOrNull()
-            ?.let { row ->
-                val columns = row as Array<*>
+            ?.let { columns ->
                 InformationRequestRefreshSource(columns[0] as UUID, localDateOf(requireNotNull(columns[1])))
             }
 
@@ -216,13 +215,13 @@ class InformationRequestRefreshRuleRepository :
             LIMIT :limit
             """.trimIndent(),
         )
+            .ofType(UUID::class.java)
             .setParameter("today", today)
             .setParameter("now", Timestamp.from(now))
             .setParameter("limit", limit)
             .setParameter("sourceStates", sourceStates.map { it.name })
             .setParameter("parentStatuses", parentStatuses.map { it.name })
             .resultList
-            .map { it as UUID }
 
     fun clearRetry(rule: InformationRequestRefreshRule) {
         if (rule.attemptCount == 0 && rule.nextAttemptAt == null) return

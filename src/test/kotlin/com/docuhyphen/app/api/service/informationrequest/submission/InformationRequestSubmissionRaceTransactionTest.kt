@@ -145,7 +145,7 @@ class InformationRequestSubmissionRaceTransactionTest {
             },
         )
 
-        saved.getOrThrow()
+        val _ = saved.getOrThrow()
         val refusal = submitted.exceptionOrNull() as CommandPreconditionException
         assertEquals(CommandPreconditionException.Kind.STALE, refusal.kind)
         assertNotEquals(reviewed, refusal.currentETag)
@@ -190,7 +190,7 @@ class InformationRequestSubmissionRaceTransactionTest {
             },
         )
 
-        submitted.getOrThrow()
+        val _ = submitted.getOrThrow()
         val refusal = saved.exceptionOrNull() as CommandPreconditionException
         assertEquals(CommandPreconditionException.Kind.STALE, refusal.kind)
         QuarkusTransaction.requiringNew().run {
@@ -223,7 +223,7 @@ class InformationRequestSubmissionRaceTransactionTest {
             },
         )
 
-        uploaded.getOrThrow()
+        val _ = uploaded.getOrThrow()
         val refusal = submitted.exceptionOrNull() as CommandPreconditionException
         assertEquals(CommandPreconditionException.Kind.STALE, refusal.kind)
         assertEquals(submissionETag(fixture), refusal.currentETag)
@@ -254,7 +254,7 @@ class InformationRequestSubmissionRaceTransactionTest {
             second = { uploads(fixture, mock()).upload(upload(fixture, evidence, "upload-behind-submit")) },
         )
 
-        submitted.getOrThrow()
+        val _ = submitted.getOrThrow()
         val refusal = uploaded.exceptionOrNull() as InformationRequestLifecycleException
         assertEquals(InformationRequestErrorCatalog.SUBMISSION_LOCKED, refusal.reasonCode)
         QuarkusTransaction.requiringNew().run {
