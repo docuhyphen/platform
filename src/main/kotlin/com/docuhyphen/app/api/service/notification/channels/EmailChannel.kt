@@ -1,12 +1,12 @@
 package com.docuhyphen.app.api.service.notification.channels
 
 import com.docuhyphen.app.api.model.entity.NotificationChannelType
-import com.docuhyphen.app.api.repository.user.AppUserRepository
+import com.docuhyphen.app.api.model.notification.ChannelSendResult
+import com.docuhyphen.app.api.model.notification.DeliveryTask
 import com.docuhyphen.app.api.service.communication.EmailService
 import com.docuhyphen.app.api.service.communication.MarkdownRenderer
 import com.docuhyphen.app.api.service.communication.templates.EmailTemplateRenderer
-import com.docuhyphen.app.api.model.notification.ChannelSendResult
-import com.docuhyphen.app.api.model.notification.DeliveryTask
+import com.docuhyphen.app.api.service.user.AppUserLookupService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import org.eclipse.microprofile.config.inject.ConfigProperty
@@ -18,7 +18,7 @@ class EmailChannel : NotificationChannel
     private val logger = LoggerFactory.getLogger(EmailChannel::class.java)
 
     @Inject
-    private lateinit var appUserRepository: AppUserRepository
+    private lateinit var appUserLookupService: AppUserLookupService
     @Inject
     private lateinit var emailService: EmailService
     @Inject
@@ -36,7 +36,7 @@ class EmailChannel : NotificationChannel
 
     override fun send(task: DeliveryTask): ChannelSendResult
     {
-        val user = appUserRepository.findById(task.recipientUserId)
+        val user = appUserLookupService.findById(task.recipientUserId)
             ?: return ChannelSendResult.Failed("recipient user ${task.recipientUserId} not found")
         val to = runCatching { user.email }.getOrNull()
         if (to.isNullOrBlank())

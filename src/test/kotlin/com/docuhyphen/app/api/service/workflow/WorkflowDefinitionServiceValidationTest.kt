@@ -1,16 +1,19 @@
 package com.docuhyphen.app.api.service.workflow
 
+import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.workflow.*
 import com.docuhyphen.app.api.repository.workflow.WorkflowDefinitionRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowInstanceRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowTriggerEventRepository
 import com.docuhyphen.app.api.service.auth.UserRoleService
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
+import com.docuhyphen.app.api.service.communication.CommunicationLookupService
+import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
 import com.docuhyphen.app.api.service.fields.ExchangeFieldQueryService
 import com.docuhyphen.app.api.service.fields.FieldTypeRegistry
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
 import org.junit.jupiter.api.Assertions.assertDoesNotThrow
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
@@ -40,9 +43,9 @@ class WorkflowDefinitionServiceValidationTest
         decisionRepository = mock(),
         triggerEventRepository = triggerRepository,
         userContactService = mock(),
-        principalGroupRepository = mock(),
+        principalGroupLookupService = PrincipalGroupLookupService(mock()),
         appUserService = mock(),
-        exchangeRepository = mock(),
+        exchangeLookupService = ExchangeLookupService(mock()),
         authorizationService = mock(),
         authorizationContextFactory = authorizationContextFactory,
         userRoleService = userRoleService,
@@ -51,7 +54,7 @@ class WorkflowDefinitionServiceValidationTest
             triggerRepository,
             ConditionPredicateService(),
             actionHandlerCatalog,
-            communicationRepository,
+            CommunicationLookupService(communicationRepository),
         ),
         auditRecorder = mock(),
         subscriptionGuard = mock(),

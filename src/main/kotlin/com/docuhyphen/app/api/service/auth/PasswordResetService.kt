@@ -5,12 +5,12 @@ import com.docuhyphen.app.api.extension.maskEmailForLogs
 import com.docuhyphen.app.api.model.entity.MfaRecord
 import com.docuhyphen.app.api.model.entity.MultifactorAuthenticationStatus
 import com.docuhyphen.app.api.model.entity.MultifactorAuthenticationType
-import com.docuhyphen.app.api.repository.user.AppUserRepository
 import com.docuhyphen.app.api.service.communication.EmailService
 import com.docuhyphen.app.api.service.communication.EmailTemplateService
-import com.docuhyphen.app.api.service.communication.MfaService
 import com.docuhyphen.app.api.service.communication.OtpService
 import com.docuhyphen.app.api.service.config.ConfigurationService
+import com.docuhyphen.app.api.service.user.AppUserLookupService
+import com.docuhyphen.app.api.service.user.AppUserRecordService
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
 import org.slf4j.LoggerFactory
@@ -23,7 +23,8 @@ import java.util.concurrent.TimeUnit
 
 @RequestScoped
 class PasswordResetService @Inject constructor(
-    private val appUserRepository: AppUserRepository,
+    private val appUserLookupService: AppUserLookupService,
+    private val appUserRecordService: AppUserRecordService,
     private val mfaService: MfaService,
     private val otpService: OtpService,
     private val authenticationService: AuthenticationService,
@@ -43,7 +44,7 @@ class PasswordResetService @Inject constructor(
     {
         validateEmail(email)
 
-        val appUser = appUserRepository.findByEmail(email!!)
+        val appUser = appUserLookupService.findByEmail(email!!)
             ?: throw EmailNotFoundException().also {
                 logger.warn("Password reset request failed. User not found for {}", email!!.maskEmailForLogs())
             }
@@ -103,7 +104,7 @@ class PasswordResetService @Inject constructor(
             }
         }
 
-        val appUser = appUserRepository.findByEmail(email!!)
+        val appUser = appUserLookupService.findByEmail(email!!)
             ?: throw EmailNotFoundException().also {
                 logger.error(
                     "Password reset failed. App user not found for {} after OTP verification",
@@ -131,7 +132,7 @@ class PasswordResetService @Inject constructor(
             this.temporaryPasswordExpiresAt = null
         }
 
-        appUserRepository.update(appUser)
+        appUserRecordService.update(appUser)
         mfaService.removeMfaRecord(mfaRecord)
 
         try

@@ -1,16 +1,17 @@
 package com.docuhyphen.app.api.service.organization
 
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
+import com.docuhyphen.app.api.model.auth.AdminApprovalContext
+import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.exchange.ShareRepository
 import com.docuhyphen.app.api.repository.organization.OrganizationRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupRepository
-import com.docuhyphen.app.api.model.auth.AdminApprovalContext
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
+import com.docuhyphen.app.api.service.exchange.ShareLookupService
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
@@ -46,7 +47,7 @@ class OrganizationGroupDeletionTest {
             whenever(it.findById(group.id)).thenReturn(group)
         },
         principalGroupMemberRepository = mock(),
-        shareRepository = shareRepository,
+        shareLookupService = ShareLookupService(shareRepository),
         organizationMembershipService = mock(),
         authorizationService = mock<AuthorizationService>().also {
             whenever(it.authorize(any(), any(), any(), any())).thenReturn(Decision.Allow())

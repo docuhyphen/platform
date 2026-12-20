@@ -1,15 +1,14 @@
 package com.docuhyphen.app.api.service.exchange.permutation
 
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
+import com.docuhyphen.app.api.model.audit.AuditCaptureResult
+import com.docuhyphen.app.api.model.audit.AuditOwnerScope
 import com.docuhyphen.app.api.model.dto.NoAuthExchangeBasicDto
 import com.docuhyphen.app.api.model.entity.Document
 import com.docuhyphen.app.api.model.entity.DocumentType
 import com.docuhyphen.app.api.model.entity.Exchange
 import com.docuhyphen.app.api.model.entity.ExchangeStatus
-import com.docuhyphen.app.api.service.realtime.RealtimeEventService
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
-import com.docuhyphen.app.api.model.audit.AuditCaptureResult
-import com.docuhyphen.app.api.model.audit.AuditOwnerScope
 import com.docuhyphen.app.api.service.audit.AuditOwnerScopeResolver
 import com.docuhyphen.app.api.service.audit.AuditRecorder
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
@@ -21,8 +20,12 @@ import com.docuhyphen.app.api.service.config.ConfigurationService
 import com.docuhyphen.app.api.service.contactdetails.UserContactService
 import com.docuhyphen.app.api.service.exchange.*
 import com.docuhyphen.app.api.service.notification.InAppNotificationService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
+import com.docuhyphen.app.api.service.realtime.RealtimeEventService
 import com.docuhyphen.app.api.service.storage.FileStorageService
 import com.docuhyphen.app.api.service.user.AppUserService
+import com.docuhyphen.app.api.service.workflow.WorkflowInstanceLookupService
+import com.docuhyphen.app.api.service.workflow.WorkflowStepInstanceLookupService
 import org.mockito.kotlin.any
 import org.mockito.kotlin.eq
 import org.mockito.kotlin.mock
@@ -92,7 +95,7 @@ internal class NoAuthOtpVerificationFixture(
         whenever(repository.findByIdForUpdate(exchange.id)).thenReturn(exchange)
         whenever(otpService.verifyEmailOtp(eq("123456"), eq("stored-hash"))).thenReturn(true)
         whenever(shareService.recipientConstraintsJson(exchange.id)).thenReturn("{}")
-        service = ExchangeUpdateService(
+        service = assembleExchangeUpdateService(
             exchangeRepository = repository,
             emailService = mock<EmailService>(),
             emailTemplateService = mock<EmailTemplateService>(),
@@ -102,11 +105,11 @@ internal class NoAuthOtpVerificationFixture(
             shareService = shareService,
             exchangeRecipientService = mock<ExchangeRecipientService>(),
             externalParticipantRepository = mock(),
-            principalGroupRepository = mock(),
+            principalGroupLookupService = PrincipalGroupLookupService(mock()),
             shareRepository = mock(),
             appUserService = mock<AppUserService>(),
-            workflowInstanceRepository = mock(),
-            workflowStepRepository = mock(),
+            workflowInstanceLookupService = WorkflowInstanceLookupService(mock()),
+            workflowStepInstanceLookupService = WorkflowStepInstanceLookupService(mock()),
             workflowEngineService = mock(),
             authTokenContext = mock<AuthTokenContext>(),
             authorizationService = mock<AuthorizationService>(),
@@ -166,7 +169,7 @@ internal class NoAuthDocumentAccessFixture(
         val auditRecorder = mock<AuditRecorder>()
         whenever(auditRecorder.record(any()))
             .thenReturn(AuditCaptureResult.Captured(UUID.randomUUID(), UUID.randomUUID()))
-        service = ExchangeDocumentService(
+        service = assembleExchangeDocumentService(
             sessionRepo = repository,
             auditService = mock<ExchangeDocumentAuditService>(),
             authTokenContext = mock<AuthTokenContext>(),

@@ -39,7 +39,7 @@ interface OAuthResourceOperations
     fun exchangeTokenHandoff(payload: OAuthTokenExchangeRequest): Response
 
     @POST
-    @Path("/link-confirm")
+    @Path("/link-confirmations")
     fun linkConfirm(
         payload: OAuthLinkConfirmRequest,
         @HeaderParam(REQUEST_ID) requestId: String?,

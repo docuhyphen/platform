@@ -1,26 +1,20 @@
 package com.docuhyphen.app.api.service.workflow
 
-import com.docuhyphen.app.api.model.entity.PrincipalKind
-import com.docuhyphen.app.api.model.entity.WorkflowDefinition
-import com.docuhyphen.app.api.model.entity.WorkflowInstance
-import com.docuhyphen.app.api.model.entity.WorkflowInstanceStatus
-import com.docuhyphen.app.api.model.entity.WorkflowScope
+import com.docuhyphen.app.api.model.auth.AdminApprovalContext
+import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
+import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.workflow.UpdateWorkflowDefinitionRequest
 import com.docuhyphen.app.api.repository.workflow.WorkflowDefinitionRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowInstanceRepository
-import com.docuhyphen.app.api.model.auth.AdminApprovalContext
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
-import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.auth.UserRoleService
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
+import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
-import org.mockito.kotlin.any
-import org.mockito.kotlin.mock
-import org.mockito.kotlin.never
-import org.mockito.kotlin.verify
-import org.mockito.kotlin.whenever
-import java.util.UUID
+import org.mockito.kotlin.*
+import java.util.*
 
 class WorkflowDefinitionServiceActiveBlockingTest
 {
@@ -41,9 +35,9 @@ class WorkflowDefinitionServiceActiveBlockingTest
         decisionRepository = mock(),
         triggerEventRepository = mock(),
         userContactService = mock(),
-        principalGroupRepository = mock(),
+        principalGroupLookupService = PrincipalGroupLookupService(mock()),
         appUserService = mock(),
-        exchangeRepository = mock(),
+        exchangeLookupService = ExchangeLookupService(mock()),
         authorizationService = mock(),
         authorizationContextFactory = authorizationContextFactory,
         userRoleService = userRoleService,

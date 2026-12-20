@@ -1,15 +1,15 @@
 package com.docuhyphen.app.api.service.notification
 
 import com.docuhyphen.app.api.model.InAppNotificationMapper
+import com.docuhyphen.app.api.model.NotificationPageCursorDtoMapper
 import com.docuhyphen.app.api.model.dto.NotificationDto
 import com.docuhyphen.app.api.model.dto.NotificationListResponse
-import com.docuhyphen.app.api.model.dto.NotificationPageCursorDto
 import com.docuhyphen.app.api.model.entity.InAppNotification
 import com.docuhyphen.app.api.model.entity.NotificationChannelType
 import com.docuhyphen.app.api.model.notification.NotificationReadCriteria
 import com.docuhyphen.app.api.model.notification.NotificationReadResult
-import com.docuhyphen.app.api.service.realtime.RealtimeEventService
 import com.docuhyphen.app.api.repository.notification.InAppNotificationRepository
+import com.docuhyphen.app.api.service.realtime.RealtimeEventService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import jakarta.transaction.Transactional
@@ -46,12 +46,7 @@ class InAppNotificationService @Inject constructor(
         val lastNotification = page.lastOrNull()
         return NotificationListResponse(
             notifications = page.map(mapper::toDto),
-            nextCursor = lastNotification?.takeIf { hasMore }?.let {
-                NotificationPageCursorDto(
-                    timestamp = it.createdAt.time,
-                    id = it.id.toString(),
-                )
-            },
+            nextCursor = lastNotification?.takeIf { hasMore }?.let(NotificationPageCursorDtoMapper::toDto),
             hasMore = hasMore,
             unreadCount = repository.countUnread(appUserId),
         )

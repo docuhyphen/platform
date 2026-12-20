@@ -4,14 +4,15 @@ import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.OrganizationMembership
 import com.docuhyphen.app.api.model.entity.OrganizationMembershipStatus
 import com.docuhyphen.app.api.model.entity.OrganizationRoleName
-import com.docuhyphen.app.api.repository.user.AppUserRepository
 import com.docuhyphen.app.api.repository.organization.OrganizationMembershipRepository
+import com.docuhyphen.app.api.repository.user.AppUserRepository
+import com.docuhyphen.app.api.service.user.AppUserLookupService
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
-import java.util.UUID
+import java.util.*
 
 class OrganizationMembershipSeatEnforcementTest
 {
@@ -20,7 +21,13 @@ class OrganizationMembershipSeatEnforcementTest
     private val membershipRepository = mock<OrganizationMembershipRepository>()
     private val appUserRepository = mock<AppUserRepository>()
     private val seatGuard = mock<OrganizationSeatGuard>()
-    private val service = OrganizationMembershipService(membershipRepository, appUserRepository, seatGuard, mock(), mock())
+    private val service = OrganizationMembershipService(
+        membershipRepository,
+        AppUserLookupService(appUserRepository),
+        seatGuard,
+        mock(),
+        mock()
+    )
 
     @Test
     fun `activating an invited provisioned membership reserves a seat`()

@@ -8,11 +8,11 @@ import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.messaging.OrganizationVerificationProducer
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.organization.OrganizationRepository
-import com.docuhyphen.app.api.repository.user.PersonRepository
 import com.docuhyphen.app.api.service.communication.EmailService
 import com.docuhyphen.app.api.service.communication.EmailTemplateService
 import com.docuhyphen.app.api.service.notification.AppAdminNotificationService
 import com.docuhyphen.app.api.service.user.AppUserService
+import com.docuhyphen.app.api.service.user.PersonRecordService
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
 import jakarta.persistence.EntityManager
@@ -22,7 +22,7 @@ import org.slf4j.LoggerFactory
 
 @RequestScoped
 class EntityRegistrationService @Inject constructor(
-    private val personRepository: PersonRepository,
+    private val personRecordService: PersonRecordService,
     private val organizationRepository: OrganizationRepository,
     private val appUserService: AppUserService,
     private var emailService: EmailService,
@@ -64,7 +64,7 @@ class EntityRegistrationService @Inject constructor(
 
         if (!identificationNumber.isNullOrBlank())
         {
-            if (personRepository.existsByIdentificationNumber(identificationNumber))
+            if (personRecordService.existsByIdentificationNumber(identificationNumber))
             {
                 logger.warn("Person registration failed: Identification number $identificationNumber already exists.")
                 throw PersonAlreadyExistsException()
@@ -86,7 +86,7 @@ class EntityRegistrationService @Inject constructor(
             this.contactDetails = ContactDetails()
         }
 
-        personRepository.save(person)
+        personRecordService.create(person)
         appUserService.updatePerson(authTokenContext.authToken.appUser!!, person)
 
         logger.info("Person registration successful for identification number $identificationNumber.")

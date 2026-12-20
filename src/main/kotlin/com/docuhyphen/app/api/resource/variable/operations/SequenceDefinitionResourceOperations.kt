@@ -39,7 +39,7 @@ interface SequenceDefinitionResourceOperations {
         @HeaderParam(RequestHeaders.REQUEST_ID) requestId: String?,
     ): Response
 
-    @PATCH
+    @POST
     @Path("/{id}/reset")
     fun resetCounter(
         @PathParam("id") id: String,

@@ -5,10 +5,10 @@ import com.docuhyphen.app.api.model.entity.OrganizationMembership
 import com.docuhyphen.app.api.model.entity.OrganizationMembershipStatus
 import com.docuhyphen.app.api.model.entity.OrganizationRoleName
 import com.docuhyphen.app.api.repository.organization.OrganizationMembershipRepository
-import com.docuhyphen.app.api.repository.user.AppUserRepository
 import com.docuhyphen.app.api.service.informationrequest.lifecycle.InformationRequestOwnershipChangeService
 import com.docuhyphen.app.api.service.subscription.OrganizationFeatureSubscriptionGuard
 import com.docuhyphen.app.api.service.subscription.PlanFeature
+import com.docuhyphen.app.api.service.user.AppUserLookupService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import jakarta.transaction.Transactional
@@ -17,14 +17,14 @@ import java.util.*
 @ApplicationScoped
 class OrganizationMembershipService @Inject constructor(
     private val membershipRepository: OrganizationMembershipRepository,
-    private val appUserRepository: AppUserRepository,
+    private val appUserLookupService: AppUserLookupService,
     private val organizationSeatGuard: OrganizationSeatGuard,
     private val subscriptionGuard: OrganizationFeatureSubscriptionGuard,
     private val requestOwnershipChanges: InformationRequestOwnershipChangeService,
 )
 {
     fun membersOf(organizationId: UUID): List<AppUser> =
-        appUserRepository.findByOrganizationId(organizationId)
+        appUserLookupService.findByOrganizationId(organizationId)
 
     fun isMember(appUserId: UUID, organizationId: UUID): Boolean =
         membershipRepository.findActiveByUserAndOrg(appUserId, organizationId) != null
@@ -106,7 +106,7 @@ class OrganizationMembershipService @Inject constructor(
     {
         subscriptionGuard.requireMutation(organizationId, PlanFeature.ORGANIZATION_ADMINISTRATION)
         val existing = membershipRepository.findByUserAndOrg(appUserId, organizationId)
-        val appUser = appUserRepository.findById(appUserId)
+        val appUser = appUserLookupService.findById(appUserId)
             ?: throw IllegalArgumentException("App user not found")
         val consumesNewSeat = existing?.status != OrganizationMembershipStatus.ACTIVE &&
                 appUser.isActive && appUser.deprovisionedAt == null && !appUser.isTemporary

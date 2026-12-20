@@ -7,12 +7,16 @@ import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.auth.authz.ResourceRef
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.exchange.ShareRepository
-import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberRepository
-import com.docuhyphen.app.api.service.audit.*
+import com.docuhyphen.app.api.service.audit.AuditCaptureFailedException
+import com.docuhyphen.app.api.service.audit.AuditDraftInvalidException
+import com.docuhyphen.app.api.service.audit.AuditRecorder
 import com.docuhyphen.app.api.service.audit.catalog.AuditActorKind
 import com.docuhyphen.app.api.service.audit.catalog.AuditEventType
 import com.docuhyphen.app.api.service.audit.catalog.AuditOutcome
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.GroupShareExpansionPolicy
+import com.docuhyphen.app.api.service.auth.authz.ResourceAuthorizationContextRegistry
+import com.docuhyphen.app.api.service.auth.authz.RoleCapabilities
+import com.docuhyphen.app.api.service.organization.PrincipalGroupMemberLookupService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import jakarta.inject.Provider
@@ -24,7 +28,7 @@ import java.util.*
 @ApplicationScoped
 class ShareService @Inject constructor(
     private val shareRepository: ShareRepository,
-    private val groupMemberRepository: PrincipalGroupMemberRepository,
+    private val principalGroupMemberLookupService: PrincipalGroupMemberLookupService,
     private val auditRecorder: AuditRecorder,
     private val resourceAuthorizationContextRegistry: ResourceAuthorizationContextRegistry,
     private val groupShareExpansionPolicy: GroupShareExpansionPolicy,
@@ -205,7 +209,7 @@ class ShareService @Inject constructor(
 
     private fun materialiseGroupInheritance(parentShare: Share)
     {
-        val members = groupMemberRepository.findActiveMembers(parentShare.principalId)
+        val members = principalGroupMemberLookupService.findActiveMembers(parentShare.principalId)
         for (member in members)
         {
             if (member.principalKind != PrincipalKind.USER && member.principalKind != PrincipalKind.PARTICIPANT)

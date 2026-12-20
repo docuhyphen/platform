@@ -10,10 +10,14 @@ import com.docuhyphen.app.api.repository.communication.CommunicationRepository
 import com.docuhyphen.app.api.repository.organization.OrganizationRepository
 import com.docuhyphen.app.api.repository.user.AppUserRepository
 import com.docuhyphen.app.api.service.auth.UserRoleService
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
 import com.docuhyphen.app.api.service.communication.model.CommunicationTenantFixture
+import com.docuhyphen.app.api.service.organization.OrganizationLookupService
 import com.docuhyphen.app.api.service.subscription.OrganizationFeatureSubscriptionGuard
 import com.docuhyphen.app.api.service.subscription.PlanFeature
+import com.docuhyphen.app.api.service.user.AppUserLookupService
 import com.docuhyphen.app.api.service.variable.TemplateVariableInterpolator
 import io.quarkus.security.ForbiddenException
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -70,8 +74,8 @@ class CommunicationTenantBoundaryTest
         return CommunicationTenantFixture(
             service = CommunicationService(
                 repository = repository,
-                appUserRepository = mock<AppUserRepository>(),
-                organizationRepository = mock<OrganizationRepository>(),
+                appUserLookupService = AppUserLookupService(mock<AppUserRepository>()),
+                organizationLookupService = OrganizationLookupService(mock<OrganizationRepository>()),
                 interpolator = mock<TemplateVariableInterpolator>(),
                 authorizationService = authorizationService(*allowedActions),
                 authorizationContextFactory = contextFactory(context),

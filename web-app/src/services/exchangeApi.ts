@@ -3,24 +3,24 @@ import {requestFailureOf} from './requestFailure';
 import {
     DocumentDetailedDto,
     DownloadDocumentsZipRequest,
-    ExchangeClearanceStatusDto,
-    NoAuthExchangeBasicDto,
-    ResponseError,
     ExchangeBasicDto,
+    ExchangeClearanceStatusDto,
     ExchangeDetailedDto,
-    ExchangeStatus,
     ExchangeInitiationRequest,
     ExchangeRecipientInvitationDto,
     ExchangeRecipientSelection,
     ExchangeRequestDocumentRequest,
-    UpdateNoAuthExchangeRequest,
+    ExchangeStatus,
+    NoAuthExchangeBasicDto,
+    ResponseError,
     UpdateExchangeRequest,
+    UpdateNoAuthExchangeRequest,
     WorkflowInstanceSummaryDto,
 } from "../app/models/models.tsx";
 import axios, {AxiosProgressEvent, AxiosRequestConfig} from "axios";
 import {
-    GrantExchangeShareRequest,
     ExchangeAccessEntryDto,
+    GrantExchangeShareRequest,
     InviteTrustedParticipantRequest,
     UpdateExchangeShareRoleRequest,
 } from './types/dtos';
@@ -251,7 +251,7 @@ export const requestNoAuthExchangeOtp = (exchangeId: string) =>
     }));
 
 export const verifyNoAuthExchangeAccessCode = (exchangeId: string, otp: string) =>
-    executeRequest(() => apiClient.post(`no-auth/exchanges/${exchangeId}/verify-access-code`, {otp}, {
+    executeRequest(() => apiClient.post(`no-auth/exchanges/${exchangeId}/access-code-verifications`, {otp}, {
         headers: getNoAuthAccessHeaders(exchangeId),
     }));
 
@@ -277,7 +277,7 @@ export const searchExchanges = (
     pageSize: number
 } | ResponseError> =>
     executeRequest(() =>
-        apiClient.get(`/exchanges/search`, {
+        apiClient.get(`/exchanges/search-results`, {
             params: {
                 query,
                 status,

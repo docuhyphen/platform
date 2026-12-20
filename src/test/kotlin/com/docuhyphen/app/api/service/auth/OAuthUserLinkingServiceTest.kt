@@ -1,27 +1,19 @@
 package com.docuhyphen.app.api.service.auth
 
 import com.docuhyphen.app.api.exception.InactiveAccountException
-import com.docuhyphen.app.api.model.entity.AppUser
-import com.docuhyphen.app.api.model.entity.IdentityProviderLink
-import com.docuhyphen.app.api.model.entity.IdentityProviderType
-import com.docuhyphen.app.api.model.entity.Organization
-import com.docuhyphen.app.api.model.entity.OrganizationRoleName
-import com.docuhyphen.app.api.repository.identity.IdentityProviderLinkRepository
-import com.docuhyphen.app.api.service.user.AppUserService
 import com.docuhyphen.app.api.model.auth.idp.OAuthUserInfo
-import com.docuhyphen.app.api.service.organization.OrganizationMembershipService
+import com.docuhyphen.app.api.model.entity.*
+import com.docuhyphen.app.api.repository.identity.IdentityProviderLinkRepository
+import com.docuhyphen.app.api.service.identity.IdentityProviderLinkService
 import com.docuhyphen.app.api.service.notification.AppAdminNotificationService
+import com.docuhyphen.app.api.service.organization.OrganizationMembershipService
+import com.docuhyphen.app.api.service.user.AppUserService
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
-import org.mockito.kotlin.any
-import org.mockito.kotlin.anyOrNull
-import org.mockito.kotlin.mock
-import org.mockito.kotlin.never
-import org.mockito.kotlin.verify
-import org.mockito.kotlin.whenever
-import java.util.UUID
+import org.mockito.kotlin.*
+import java.util.*
 
 class OAuthUserLinkingServiceTest
 {
@@ -32,7 +24,7 @@ class OAuthUserLinkingServiceTest
     private val appAdminNotificationService = mock<AppAdminNotificationService>()
     private val service = OAuthUserLinkingService(
         appUserService,
-        linkRepository,
+        IdentityProviderLinkService(linkRepository),
         authenticationService,
         membershipService,
         appAdminNotificationService,

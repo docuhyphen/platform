@@ -1,9 +1,10 @@
 ﻿package com.docuhyphen.app.api.service.auth
 
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
-import com.docuhyphen.app.api.service.realtime.RealtimeEventService
-import com.docuhyphen.app.api.repository.user.AppUserRepository
 import com.docuhyphen.app.api.service.config.ConfigurationService
+import com.docuhyphen.app.api.service.realtime.RealtimeEventService
+import com.docuhyphen.app.api.service.user.AppUserLookupService
+import com.docuhyphen.app.api.service.user.AppUserRecordService
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
 import org.slf4j.LoggerFactory
@@ -12,7 +13,8 @@ import java.util.*
 @RequestScoped
 class SignOutService @Inject constructor(
     private val authTokenContext: AuthTokenContext,
-    private val appUserRepository: AppUserRepository,
+    private val appUserRecordService: AppUserRecordService,
+    private val appUserLookupService: AppUserLookupService,
     private val authAuditService: AuthAuditService,
     private val authenticationService: AuthenticationService,
     private val userSessionService: UserSessionService,
@@ -49,7 +51,7 @@ class SignOutService @Inject constructor(
             if (configurationService.isAuthSessionVersionEnabled())
             {
                 appUser.sessionVersion += 1
-                appUserRepository.update(appUser)
+                appUserRecordService.update(appUser)
             }
             authAuditService.emit(
                 action = "SIGN_OUT",
@@ -88,11 +90,11 @@ class SignOutService @Inject constructor(
         userSessionService.revokeAllUserSessions(appUserId, reason, sendNotifications = false)
         if (configurationService.isAuthSessionVersionEnabled())
         {
-            val user = appUserRepository.findById(appUserId)
+            val user = appUserLookupService.findById(appUserId)
             if (user != null)
             {
                 user.sessionVersion += 1
-                appUserRepository.update(user)
+                appUserRecordService.update(user)
             }
         }
         authAuditService.emit(

@@ -99,16 +99,8 @@ class WorkflowActiveStatusTest
         createdAt = Timestamp.from(java.time.Instant.now())
     }
 
-    private fun newEngine(): DefaultWorkflowEngineService = DefaultWorkflowEngineService().also { engine ->
-        inject(engine, "instanceRepository", instanceRepository)
-        inject(engine, "stepRepository", stepRepository)
-    }
-
-    private fun inject(engine: DefaultWorkflowEngineService, fieldName: String, value: Any)
-    {
-        DefaultWorkflowEngineService::class.java.getDeclaredField(fieldName).apply {
-            isAccessible = true
-            set(engine, value)
-        }
-    }
+    private fun newEngine(): DefaultWorkflowEngineService = WorkflowEngineFixture(
+        instanceRepository = instanceRepository,
+        stepRepository = stepRepository,
+    ).engine
 }

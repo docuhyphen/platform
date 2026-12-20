@@ -30,7 +30,7 @@ interface NoAuthExchangeResourceOperations {
     ): Response
 
     @POST
-    @Path("/{exchangeId}/verify-access-code")
+    @Path("/{exchangeId}/access-code-verifications")
     fun verifyNoAuthAccessCode(
         @PathParam("exchangeId") exchangeId: String,
         @HeaderParam(NoAuthExchangeHttp.ACCESS_TOKEN_HEADER) noAuthAccessToken: String?,

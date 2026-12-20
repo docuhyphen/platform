@@ -2,6 +2,8 @@ package com.docuhyphen.app.api.service.exchange
 
 import com.docuhyphen.app.api.exception.WorkflowConflictException
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
+import com.docuhyphen.app.api.model.audit.AuditCaptureResult
+import com.docuhyphen.app.api.model.audit.AuditOwnerScope
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
@@ -12,16 +14,19 @@ import com.docuhyphen.app.api.model.workflow.TriggerResult
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowInstanceRepository
 import com.docuhyphen.app.api.resource.model.UpdateExchangeRequest
-import com.docuhyphen.app.api.model.audit.AuditCaptureResult
-import com.docuhyphen.app.api.model.audit.AuditOwnerScope
 import com.docuhyphen.app.api.service.audit.AuditOwnerScopeResolver
 import com.docuhyphen.app.api.service.audit.AuditRecorder
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog
 import com.docuhyphen.app.api.service.informationrequest.parent.InformationRequestExchangeCompletionException
 import com.docuhyphen.app.api.service.informationrequest.parent.InformationRequestExchangeCompletionService
 import com.docuhyphen.app.api.service.informationrequest.parent.InformationRequestParentLifecycleService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
 import com.docuhyphen.app.api.service.workflow.WorkflowEngineService
+import com.docuhyphen.app.api.service.workflow.WorkflowInstanceLookupService
+import com.docuhyphen.app.api.service.workflow.WorkflowStepInstanceLookupService
 import io.quarkus.security.ForbiddenException
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -240,7 +245,7 @@ class ExchangeTerminationInformationRequestEffectsTest
                 }
             }
 
-            service = ExchangeUpdateService(
+            service = assembleExchangeUpdateService(
                 exchangeRepository = exchangeRepository,
                 emailService = mock(),
                 emailTemplateService = mock(),
@@ -250,11 +255,11 @@ class ExchangeTerminationInformationRequestEffectsTest
                 shareService = shareService,
                 exchangeRecipientService = mock<ExchangeRecipientService>(),
                 externalParticipantRepository = mock(),
-                principalGroupRepository = mock(),
+                principalGroupLookupService = PrincipalGroupLookupService(mock()),
                 shareRepository = mock(),
                 appUserService = mock(),
-                workflowInstanceRepository = workflowInstanceRepository,
-                workflowStepRepository = mock(),
+                workflowInstanceLookupService = WorkflowInstanceLookupService(workflowInstanceRepository),
+                workflowStepInstanceLookupService = WorkflowStepInstanceLookupService(mock()),
                 workflowEngineService = workflowEngine,
                 authTokenContext = tokenContext,
                 authorizationService = authorizationService,

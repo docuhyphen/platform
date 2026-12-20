@@ -1,5 +1,6 @@
 package com.docuhyphen.app.api.service.workflow
 
+import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
@@ -11,9 +12,12 @@ import com.docuhyphen.app.api.model.workflow.UpdateWorkflowDefinitionRequest
 import com.docuhyphen.app.api.model.workflow.WorkflowSpec
 import com.docuhyphen.app.api.repository.workflow.WorkflowDefinitionRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowInstanceRepository
-import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.auth.UserRoleService
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
+import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
 import com.docuhyphen.app.api.service.workflow.model.WorkflowTenantFixture
 import io.quarkus.security.ForbiddenException
 import org.junit.jupiter.api.Assertions.*
@@ -77,9 +81,9 @@ class WorkflowTenantBoundaryTest
                 decisionRepository = mock(),
                 triggerEventRepository = mock(),
                 userContactService = mock(),
-                principalGroupRepository = mock(),
+                principalGroupLookupService = PrincipalGroupLookupService(mock()),
                 appUserService = mock(),
-                exchangeRepository = mock(),
+                exchangeLookupService = ExchangeLookupService(mock()),
                 authorizationService = authorizationService(*allowedActions),
                 authorizationContextFactory = contextFactory(context),
                 userRoleService = roleService(appAdmin, orgAdmin),

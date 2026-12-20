@@ -4,33 +4,31 @@ import com.docuhyphen.app.api.interceptor.EnforceAdminAction
 import com.docuhyphen.app.api.model.WorkflowDefinitionDtoMapper
 import com.docuhyphen.app.api.model.audit.AuditEventDraft
 import com.docuhyphen.app.api.model.audit.AuditOwnerScope
+import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.auth.authz.ResourceRef
 import com.docuhyphen.app.api.model.dto.*
 import com.docuhyphen.app.api.model.entity.*
-import com.docuhyphen.app.api.model.workflow.AssigneeSpec
-import com.docuhyphen.app.api.model.workflow.CreateWorkflowDefinitionRequest
-import com.docuhyphen.app.api.model.workflow.StepAddonSpec
-import com.docuhyphen.app.api.model.workflow.SubjectFieldEntry
-import com.docuhyphen.app.api.model.workflow.UpdateWorkflowDefinitionRequest
-import com.docuhyphen.app.api.model.workflow.WorkflowDefinitionScope
-import com.docuhyphen.app.api.model.workflow.WorkflowTriggerSubject
-import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
-import com.docuhyphen.app.api.repository.organization.PrincipalGroupRepository
+import com.docuhyphen.app.api.model.workflow.*
 import com.docuhyphen.app.api.repository.workflow.WorkflowDefinitionRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowInstanceRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowStepInstanceRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowTriggerEventRepository
-import com.docuhyphen.app.api.service.audit.*
+import com.docuhyphen.app.api.service.audit.AuditCaptureFailedException
+import com.docuhyphen.app.api.service.audit.AuditDraftInvalidException
+import com.docuhyphen.app.api.service.audit.AuditRecorder
 import com.docuhyphen.app.api.service.audit.catalog.AuditActorKind
 import com.docuhyphen.app.api.service.audit.catalog.AuditEventType
 import com.docuhyphen.app.api.service.audit.catalog.AuditOutcome
-import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.auth.UserRoleService
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
 import com.docuhyphen.app.api.service.contactdetails.UserContactService
+import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
 import com.docuhyphen.app.api.service.user.AppUserService
 import io.quarkus.security.ForbiddenException
 import jakarta.enterprise.context.ApplicationScoped
@@ -51,9 +49,9 @@ class WorkflowDefinitionService @Inject constructor(
     private val decisionRepository: com.docuhyphen.app.api.repository.workflow.WorkflowStepDecisionRepository,
     private val triggerEventRepository: WorkflowTriggerEventRepository,
     private val userContactService: UserContactService,
-    private val principalGroupRepository: PrincipalGroupRepository,
+    private val principalGroupLookupService: PrincipalGroupLookupService,
     private val appUserService: AppUserService,
-    private val exchangeRepository: ExchangeRepository,
+    private val exchangeLookupService: ExchangeLookupService,
     private val authorizationService: AuthorizationService,
     private val authorizationContextFactory: AuthorizationContextFactory,
     private val userRoleService: UserRoleService,
@@ -606,7 +604,7 @@ class WorkflowDefinitionService @Inject constructor(
         }
 
         val exchangeId = instance.subjectResourceId ?: return false
-        val exchange = exchangeRepository.findById(exchangeId)
+        val exchange = exchangeLookupService.findExchange(exchangeId)
         return exchange?.isDeleted == true
     }
 
@@ -640,7 +638,7 @@ class WorkflowDefinitionService @Inject constructor(
     private fun resolveExchangeName(instance: WorkflowInstance): String? =
         instance.subjectResourceId
             ?.takeIf { instance.subjectResourceType == ResourceType.EXCHANGE.name }
-            ?.let { exchangeRepository.findById(it) }
+            ?.let { exchangeLookupService.findExchange(it) }
             ?.takeIf { !it.isDeleted }
             ?.name
             ?.trim()
@@ -657,7 +655,7 @@ class WorkflowDefinitionService @Inject constructor(
                     .map { WorkflowDefinitionDtoMapper.toEntityRefDto(it) }
 
             "GROUP" ->
-                principalGroupRepository.findByOwnerUser(actor.id)
+                principalGroupLookupService.findByOwnerUser(actor.id)
                     .filter { it.name.contains(q, ignoreCase = true) }
                     .map { WorkflowDefinitionDtoMapper.toEntityRefDto(it) }
 

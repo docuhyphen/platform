@@ -6,6 +6,7 @@ import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberReposi
 import com.docuhyphen.app.api.service.audit.AuditRecorder
 import com.docuhyphen.app.api.service.auth.authz.GroupShareExpansionPolicy
 import com.docuhyphen.app.api.service.auth.authz.ResourceAuthorizationContextRegistry
+import com.docuhyphen.app.api.service.organization.PrincipalGroupMemberLookupService
 import jakarta.inject.Provider
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -16,7 +17,7 @@ class ShareServiceRetainedOwnerReadTest {
     private val shareRepository = mock<ShareRepository>()
     private val service = ShareService(
         shareRepository = shareRepository,
-        groupMemberRepository = mock<PrincipalGroupMemberRepository>(),
+        principalGroupMemberLookupService = PrincipalGroupMemberLookupService(mock<PrincipalGroupMemberRepository>()),
         auditRecorder = mock<AuditRecorder>(),
         resourceAuthorizationContextRegistry = mock<ResourceAuthorizationContextRegistry>(),
         groupShareExpansionPolicy = GroupShareExpansionPolicy.UNRESTRICTED,

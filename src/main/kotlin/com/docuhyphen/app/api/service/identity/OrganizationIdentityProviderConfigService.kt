@@ -2,16 +2,16 @@ package com.docuhyphen.app.api.service.identity
 
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.interceptor.EnforceAdminAction
+import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.entity.Organization
 import com.docuhyphen.app.api.model.entity.OrganizationIdentityProviderConfig
 import com.docuhyphen.app.api.repository.identity.OrganizationIdentityProviderConfigRepository
-import com.docuhyphen.app.api.repository.organization.OrganizationRepository
 import com.docuhyphen.app.api.resource.model.OrganizationAuthSessionPolicyUpdateRequest
 import com.docuhyphen.app.api.resource.model.OrganizationIdpConfigRequest
-import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.auth.AuthAuditService
 import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.service.config.ConfigurationService
+import com.docuhyphen.app.api.service.organization.OrganizationLookupService
 import com.docuhyphen.app.api.service.subscription.OrganizationFeatureSubscriptionGuard
 import com.docuhyphen.app.api.service.subscription.PlanFeature
 import io.quarkus.security.UnauthorizedException
@@ -25,7 +25,7 @@ import java.util.*
 @RequestScoped
 class OrganizationIdentityProviderConfigService @Inject constructor(
     private val organizationIdentityProviderConfigRepository: OrganizationIdentityProviderConfigRepository,
-    private val organizationRepository: OrganizationRepository,
+    private val organizationLookupService: OrganizationLookupService,
     private val authTokenContext: AuthTokenContext,
     private val authAuditService: AuthAuditService,
     private val configurationService: ConfigurationService,
@@ -335,7 +335,7 @@ class OrganizationIdentityProviderConfigService @Inject constructor(
             .firstOrNull { it.provider.trim().equals(INTERNAL_PROVIDER, ignoreCase = true) }
         if (priorInactive != null) return priorInactive
 
-        val organization = organizationRepository.findById(organizationId)
+        val organization = organizationLookupService.findById(organizationId)
             ?: throw IllegalArgumentException("Organization not found")
 
         val entity = OrganizationIdentityProviderConfig().apply {
@@ -369,7 +369,7 @@ class OrganizationIdentityProviderConfigService @Inject constructor(
     private fun requireOrganization(organizationId: String): Organization
     {
         val orgId = requireUuid(organizationId, "organization ID")
-        return organizationRepository.findById(orgId)
+        return organizationLookupService.findById(orgId)
             ?: throw IllegalArgumentException("Organization not found")
     }
 

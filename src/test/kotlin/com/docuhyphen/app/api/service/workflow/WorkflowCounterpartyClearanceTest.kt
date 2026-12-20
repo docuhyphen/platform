@@ -43,7 +43,7 @@ class WorkflowCounterpartyClearanceTest
         whenever(stepRepository.findCurrent(other.id, other.currentStepIndex)).thenReturn(otherWait)
         whenever(transitionRepository.existsByFromStepInstanceId(ownWait.id)).thenReturn(false)
 
-        newEngine().unblockWaitingCounterpartySteps("EXCHANGE", resourceId)
+        newClearance().unblockWaitingCounterpartySteps("EXCHANGE", resourceId)
 
         assertEquals(WorkflowStepStatus.COMPLETED, ownWait.status)
         assertEquals(WorkflowInstanceStatus.COMPLETED, own.status)
@@ -78,7 +78,7 @@ class WorkflowCounterpartyClearanceTest
             .thenReturn(listOf(other))
         whenever(stepRepository.findCurrent(other.id, other.currentStepIndex)).thenReturn(otherApproval)
 
-        newEngine().unblockWaitingCounterpartySteps("EXCHANGE", resourceId)
+        newClearance().unblockWaitingCounterpartySteps("EXCHANGE", resourceId)
 
         assertEquals(WorkflowStepStatus.AWAITING_COUNTERPARTY, ownWait.status)
         assertEquals(WorkflowInstanceStatus.RUNNING, own.status)
@@ -114,18 +114,10 @@ class WorkflowCounterpartyClearanceTest
         onApprove = StepOutcomeSpec("END"),
     )
 
-    private fun newEngine(): DefaultWorkflowEngineService = DefaultWorkflowEngineService().also { engine ->
-        inject(engine, "instanceRepository", instanceRepository)
-        inject(engine, "stepRepository", stepRepository)
-        inject(engine, "transitionRepository", transitionRepository)
-        inject(engine, "eventPublisher", eventPublisher)
-    }
-
-    private fun inject(target: Any, field: String, value: Any)
-    {
-        DefaultWorkflowEngineService::class.java.getDeclaredField(field).apply {
-            isAccessible = true
-            set(target, value)
-        }
-    }
+    private fun newClearance(): WorkflowCounterpartyClearance = WorkflowEngineFixture(
+        instanceRepository = instanceRepository,
+        stepRepository = stepRepository,
+        transitionRepository = transitionRepository,
+        eventPublisher = eventPublisher,
+    ).counterpartyClearance
 }

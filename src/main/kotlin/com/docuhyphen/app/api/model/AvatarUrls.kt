@@ -4,6 +4,6 @@ import java.util.*
 
 object AvatarUrls
 {
-    fun forUser(userId: UUID): String = "/app-user/$userId/avatar"
+    fun forUser(userId: UUID): String = "/app-users/$userId/avatar"
 }
 

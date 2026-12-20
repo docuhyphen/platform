@@ -3,9 +3,9 @@ package com.docuhyphen.app.api.service.organization
 import com.docuhyphen.app.api.interceptor.EnforceAdminAction
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.organization.PrincipalGroupMemberSpec
-import com.docuhyphen.app.api.repository.contactdetails.UserContactRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupRepository
+import com.docuhyphen.app.api.service.contactdetails.UserContactService
 import com.docuhyphen.app.api.service.exchange.ShareService
 import com.docuhyphen.app.api.service.informationrequest.party.InformationRequestGroupRemovalService
 import jakarta.enterprise.context.ApplicationScoped
@@ -18,7 +18,7 @@ import java.util.*
 class PrincipalGroupService @Inject constructor(
     private val groupRepository: PrincipalGroupRepository,
     private val memberRepository: PrincipalGroupMemberRepository,
-    private val userContactRepository: UserContactRepository,
+    private val userContactService: UserContactService,
     private val shareService: ShareService,
     private val requestGroupRemoval: InformationRequestGroupRemovalService,
 )
@@ -190,7 +190,7 @@ class PrincipalGroupService @Inject constructor(
         {
             if (spec.principalKind == PrincipalKind.USER)
             {
-                require(userContactRepository.isMutualContact(actorId, spec.principalId)) {
+                require(userContactService.isMutualContact(actorId, spec.principalId)) {
                     "Cannot add user ${spec.principalId}: not a mutual contact"
                 }
             }

@@ -8,15 +8,15 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response
 
-@Path("/entity-registration")
+@Path("/entity-registrations")
 interface EntityRegistrationResourceOperations {
     @POST
-    @Path("/person")
+    @Path("/persons")
     @Produces(APPLICATION_JSON)
     fun registerPerson(personRegistrationRequest: PersonRegistrationRequest?): Response
 
     @POST
-    @Path("/organization")
+    @Path("/organizations")
     @Produces(APPLICATION_JSON)
     fun registerOrganization(organizationRegistrationRequest: OrganizationRegistrationRequest?): Response
 }

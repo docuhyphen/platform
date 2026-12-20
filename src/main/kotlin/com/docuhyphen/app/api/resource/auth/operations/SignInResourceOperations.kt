@@ -1,11 +1,7 @@
 package com.docuhyphen.app.api.resource.auth.operations
 
 import com.docuhyphen.app.api.resource.RequestHeaders.REQUEST_ID
-import com.docuhyphen.app.api.resource.model.EmailFallbackChallengeRequest
-import com.docuhyphen.app.api.resource.model.ResendOtpRequest
-import com.docuhyphen.app.api.resource.model.SignInCompletionRequest
-import com.docuhyphen.app.api.resource.model.SignInLookupRequest
-import com.docuhyphen.app.api.resource.model.SignInRequest
+import com.docuhyphen.app.api.resource.model.*
 import io.vertx.core.http.HttpServerRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.Context
@@ -18,7 +14,7 @@ import jakarta.ws.rs.core.Response
 interface SignInResourceOperations
 {
     @POST
-    @Path("/lookup")
+    @Path("/method-lookup")
     fun lookupSignInMethod(
         @Context request: HttpServerRequest,
         @HeaderParam(REQUEST_ID) requestId: String?,
@@ -26,7 +22,7 @@ interface SignInResourceOperations
     ): Response
 
     @POST
-    @Path("/initiate")
+    @Path("/initiation")
     fun signIn(
         @Context request: HttpServerRequest,
         @HeaderParam(REQUEST_ID) requestId: String?,

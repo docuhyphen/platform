@@ -73,7 +73,7 @@ class WorkflowConditionRoutingTest
             onFalse = StepOutcomeSpec("END"),
         )
 
-        executeCondition(newEngine(), instance, step, spec)
+        newFixture().progression.activateStep(instance, step, spec, emptyList())
 
         val transition = argumentCaptor<com.docuhyphen.app.api.model.entity.WorkflowStepTransition>()
         org.mockito.kotlin.verify(transitionRepository).save(transition.capture())
@@ -82,38 +82,12 @@ class WorkflowConditionRoutingTest
         assertEquals(WorkflowInstanceStatus.COMPLETED, instance.status)
     }
 
-    private fun newEngine(): DefaultWorkflowEngineService = DefaultWorkflowEngineService().also { engine ->
-        inject(engine, "definitionRepository", definitionRepository)
-        inject(engine, "transitionRepository", transitionRepository)
-        inject(engine, "triggerEventRepository", triggerRepository)
-        inject(engine, "conditionPredicateService", ConditionPredicateService())
-    }
-
-    private fun inject(engine: DefaultWorkflowEngineService, fieldName: String, value: Any)
-    {
-        DefaultWorkflowEngineService::class.java.getDeclaredField(fieldName).apply {
-            isAccessible = true
-            set(engine, value)
-        }
-    }
-
-    private fun executeCondition(
-        engine: DefaultWorkflowEngineService,
-        instance: WorkflowInstance,
-        step: WorkflowStepInstance,
-        spec: WorkflowStepSpec,
+    private fun newFixture(): WorkflowEngineFixture = WorkflowEngineFixture(
+        definitionRepository = definitionRepository,
+        transitionRepository = transitionRepository,
+        triggerEventRepository = triggerRepository,
+        conditionPredicateService = ConditionPredicateService(),
     )
-    {
-        DefaultWorkflowEngineService::class.java.getDeclaredMethod(
-            "executeConditionStep",
-            WorkflowInstance::class.java,
-            WorkflowStepInstance::class.java,
-            WorkflowStepSpec::class.java,
-        ).apply {
-            isAccessible = true
-            invoke(engine, instance, step, spec)
-        }
-    }
 
     private companion object
     {

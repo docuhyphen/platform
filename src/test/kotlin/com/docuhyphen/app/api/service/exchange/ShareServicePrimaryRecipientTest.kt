@@ -1,12 +1,13 @@
 package com.docuhyphen.app.api.service.exchange
 
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.exchange.ShareRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberRepository
 import com.docuhyphen.app.api.service.audit.AuditRecorder
 import com.docuhyphen.app.api.service.auth.authz.GroupShareExpansionPolicy
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.auth.authz.ResourceAuthorizationContextRegistry
+import com.docuhyphen.app.api.service.organization.PrincipalGroupMemberLookupService
 import jakarta.inject.Provider
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
@@ -22,7 +23,7 @@ class ShareServicePrimaryRecipientTest
     private val recipientServiceProvider = mock<Provider<ExchangeRecipientService>>()
     private val service = ShareService(
         shareRepository = shareRepository,
-        groupMemberRepository = mock<PrincipalGroupMemberRepository>(),
+        principalGroupMemberLookupService = PrincipalGroupMemberLookupService(mock<PrincipalGroupMemberRepository>()),
         auditRecorder = mock<AuditRecorder>(),
         resourceAuthorizationContextRegistry = mock<ResourceAuthorizationContextRegistry>(),
         groupShareExpansionPolicy = GroupShareExpansionPolicy.UNRESTRICTED,

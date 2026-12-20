@@ -6,16 +6,18 @@ import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.application.AppRoleAssignmentRepository
 import com.docuhyphen.app.api.repository.organization.OrganizationMembershipRepository
 import com.docuhyphen.app.api.repository.organization.OrganizationRepository
-import com.docuhyphen.app.api.repository.subscription.OrganizationSubscriptionPolicyRepository
 import com.docuhyphen.app.api.repository.subscription.SubscriptionFeatureEntitlementRepository
 import com.docuhyphen.app.api.resource.organization.model.PlatformOrganizationHarness
 import com.docuhyphen.app.api.resource.organization.model.PrincipalCase
+import com.docuhyphen.app.api.service.application.AppRoleAssignmentLookupService
 import com.docuhyphen.app.api.service.auth.AuthAuditService
 import com.docuhyphen.app.api.service.auth.UserRoleService
+import com.docuhyphen.app.api.service.organization.OrganizationMembershipLookupService
 import com.docuhyphen.app.api.service.organization.OrganizationMembershipService
-import com.docuhyphen.app.api.service.platform.PlatformOrganizationService
-import com.docuhyphen.app.api.service.platform.PlatformOrganizationStatusService
+import com.docuhyphen.app.api.service.organization.PlatformOrganizationService
+import com.docuhyphen.app.api.service.organization.PlatformOrganizationStatusService
 import com.docuhyphen.app.api.service.subscription.SubscriptionFeatureEntitlementAdminService
+import com.docuhyphen.app.api.service.subscription.SubscriptionPolicyService
 import jakarta.ws.rs.core.Response
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -153,7 +155,10 @@ class PlatformOrganizationAuthorizationMatrixTest
             organizationRepository.countForPlatformAdministration(null, null, null),
         ).thenReturn(0)
 
-        val userRoleService = UserRoleService(membershipRepository, appRoleRepository)
+        val userRoleService = UserRoleService(
+            OrganizationMembershipLookupService(membershipRepository),
+            AppRoleAssignmentLookupService(appRoleRepository)
+        )
         val authTokenContext = AuthTokenContext().apply {
             authToken = AuthToken().apply { appUser = actor }
         }
@@ -161,7 +166,7 @@ class PlatformOrganizationAuthorizationMatrixTest
             authTokenContext = authTokenContext,
             userRoleService = userRoleService,
             organizationRepository = organizationRepository,
-            organizationSubscriptionPolicyRepository = mock<OrganizationSubscriptionPolicyRepository>(),
+            subscriptionPolicyService = mock<SubscriptionPolicyService>(),
             featureEntitlementAdminService = SubscriptionFeatureEntitlementAdminService(
                 mock<SubscriptionFeatureEntitlementRepository>(),
             ),

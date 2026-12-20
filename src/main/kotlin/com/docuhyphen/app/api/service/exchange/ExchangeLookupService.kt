@@ -13,4 +13,6 @@ class ExchangeLookupService @Inject constructor(
     fun findExchange(exchangeId: UUID): Exchange? = exchangeRepository.findById(exchangeId)
 
     fun lockExchangeForUpdate(exchangeId: UUID): Exchange? = exchangeRepository.findByIdForUpdate(exchangeId)
+
+    fun findByRecipientId(recipientId: UUID): List<Exchange> = exchangeRepository.findByRecipientId(recipientId)
 }

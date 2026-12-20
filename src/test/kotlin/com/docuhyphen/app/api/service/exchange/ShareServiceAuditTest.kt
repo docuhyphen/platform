@@ -10,10 +10,13 @@ import com.docuhyphen.app.api.model.auth.authz.ResourceRef
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.exchange.ShareRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberRepository
-import com.docuhyphen.app.api.service.audit.*
+import com.docuhyphen.app.api.service.audit.AuditCaptureFailedException
+import com.docuhyphen.app.api.service.audit.AuditRecorder
 import com.docuhyphen.app.api.service.audit.catalog.AuditActorKind
 import com.docuhyphen.app.api.service.audit.catalog.AuditEventType
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.GroupShareExpansionPolicy
+import com.docuhyphen.app.api.service.auth.authz.ResourceAuthorizationContextRegistry
+import com.docuhyphen.app.api.service.organization.PrincipalGroupMemberLookupService
 import jakarta.inject.Provider
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -44,7 +47,7 @@ class ShareServiceAuditTest
         contextRegistry: ResourceAuthorizationContextRegistry = mock(),
     ): ShareService = ShareService(
         shareRepository = shareRepository,
-        groupMemberRepository = mock<PrincipalGroupMemberRepository>(),
+        principalGroupMemberLookupService = PrincipalGroupMemberLookupService(mock<PrincipalGroupMemberRepository>()),
         auditRecorder = auditRecorder,
         resourceAuthorizationContextRegistry = contextRegistry,
         groupShareExpansionPolicy = GroupShareExpansionPolicy.UNRESTRICTED,

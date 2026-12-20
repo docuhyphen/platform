@@ -182,7 +182,7 @@ describe("file reads through the API client", () => {
         expect(requestStepUp).toHaveBeenCalledWith({action: STEP_UP.action, message: STEP_UP.errorMessage});
         expect(server.served).toEqual([
             `GET ${evidencePath}/artifact-a/versions/version-a/content`,
-            "POST /auth/token/refresh",
+            "POST /auth/token/refreshes",
             `GET ${evidencePath}/artifact-a/versions/version-a/content`,
             `GET ${evidencePath}/artifact-a/versions/version-a/content`,
         ]);

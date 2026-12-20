@@ -1,5 +1,6 @@
 package com.docuhyphen.app.api.service.content
 
+import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
@@ -15,12 +16,16 @@ import com.docuhyphen.app.api.repository.communication.CommunicationRepository
 import com.docuhyphen.app.api.repository.documentlibrary.DocumentLibraryRepository
 import com.docuhyphen.app.api.repository.variable.SequenceDefinitionRepository
 import com.docuhyphen.app.api.repository.variable.VariableDefinitionRepository
-import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.auth.UserRoleService
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
 import com.docuhyphen.app.api.service.blueprint.BlueprintDefinitionService
 import com.docuhyphen.app.api.service.communication.CommunicationService
+import com.docuhyphen.app.api.service.documentlibrary.DocumentLibraryEntryService
+import com.docuhyphen.app.api.service.organization.OrganizationLookupService
 import com.docuhyphen.app.api.service.subscription.OrganizationFeatureSubscriptionGuard
+import com.docuhyphen.app.api.service.user.AppUserLookupService
 import com.docuhyphen.app.api.service.variable.SequenceDefinitionService
 import com.docuhyphen.app.api.service.variable.VariableDefinitionService
 import com.docuhyphen.app.api.service.variable.VariableSubscriptionGuard
@@ -93,8 +98,8 @@ class ResourceAuthorizationTest
         repo: CommunicationRepository = mock(),
     ): CommunicationService = CommunicationService(
         repository = repo,
-        appUserRepository = mock(),
-        organizationRepository = mock(),
+        appUserLookupService = AppUserLookupService(mock()),
+        organizationLookupService = OrganizationLookupService(mock()),
         interpolator = mock(),
         authorizationService = authSvc,
         authorizationContextFactory = factory,
@@ -401,7 +406,7 @@ class ResourceAuthorizationTest
         documentDefaultRepository = docDefaultRepo,
         participantDefaultRepository = participantDefaultRepo,
         fieldDefaultRepository = mock(),
-        documentLibraryRepository = mock<DocumentLibraryRepository>(),
+        documentLibraryEntryService = DocumentLibraryEntryService(mock<DocumentLibraryRepository>()),
         schemaDefinitionService = mock(),
         adminActionGuardService = mock(),
         authorizationService = authSvc,

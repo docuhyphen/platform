@@ -7,8 +7,8 @@ import com.docuhyphen.app.api.resource.model.RegisterWebhookRequestBody
 import com.docuhyphen.app.api.resource.model.ResponseError
 import com.docuhyphen.app.api.resource.workflow.handler.WorkflowWebhookEndpointRequestHandler
 import com.docuhyphen.app.api.resource.workflow.operations.WorkflowWebhookEndpointResourceOperations
-import com.docuhyphen.app.api.service.application.WorkflowWebhookEndpointManagementService
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
+import com.docuhyphen.app.api.service.workflow.WorkflowWebhookEndpointManagementService
 import jakarta.inject.Inject
 import jakarta.ws.rs.core.Response
 import jakarta.ws.rs.core.Response.Status.*

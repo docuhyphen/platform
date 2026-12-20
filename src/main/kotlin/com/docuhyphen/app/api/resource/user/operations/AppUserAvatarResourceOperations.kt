@@ -7,12 +7,12 @@ import org.jboss.resteasy.reactive.RestForm
 import java.io.File
 import java.util.*
 
-@Path("/app-user")
+@Path("/app-users")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 interface AppUserAvatarResourceOperations {
     @POST
-    @Path("/avatar")
+    @Path("/current/avatar")
     @Consumes(MediaType.MULTIPART_FORM_DATA)
     fun uploadAvatar(
         @RestForm("file") file: File?,
@@ -20,7 +20,7 @@ interface AppUserAvatarResourceOperations {
     ): Response
 
     @GET
-    @Path("/avatar")
+    @Path("/current/avatar")
     @Produces(MediaType.APPLICATION_OCTET_STREAM)
     fun getAvatar(): Response
 
@@ -30,6 +30,6 @@ interface AppUserAvatarResourceOperations {
     fun getUserAvatar(@PathParam("id") id: UUID): Response
 
     @DELETE
-    @Path("/avatar")
+    @Path("/current/avatar")
     fun deleteAvatar(): Response
 }

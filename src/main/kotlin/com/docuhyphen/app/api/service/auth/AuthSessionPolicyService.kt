@@ -2,16 +2,16 @@ package com.docuhyphen.app.api.service.auth
 
 import com.docuhyphen.app.api.model.auth.AuthSessionPolicy
 import com.docuhyphen.app.api.model.entity.AppUser
-import com.docuhyphen.app.api.repository.identity.OrganizationIdentityProviderConfigRepository
-import com.docuhyphen.app.api.repository.organization.OrganizationRepository
 import com.docuhyphen.app.api.service.config.ConfigurationService
+import com.docuhyphen.app.api.service.identity.OrganizationIdentityProviderConfigLookupService
+import com.docuhyphen.app.api.service.organization.OrganizationLookupService
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
 
 @RequestScoped
 class AuthSessionPolicyService @Inject constructor(
-    private val organizationRepository: OrganizationRepository,
-    private val organizationIdentityProviderConfigRepository: OrganizationIdentityProviderConfigRepository,
+    private val organizationLookupService: OrganizationLookupService,
+    private val organizationIdentityProviderConfigLookupService: OrganizationIdentityProviderConfigLookupService,
     private val configurationService: ConfigurationService,
 )
 {
@@ -24,7 +24,7 @@ class AuthSessionPolicyService @Inject constructor(
             idleTimeoutMinutes = configurationService.getIdleTimeoutMinutes(),
         )
 
-        val activeConfigs = organizationIdentityProviderConfigRepository.findActiveByOrganizationId(organizationId)
+        val activeConfigs = organizationIdentityProviderConfigLookupService.findActiveByOrganizationId(organizationId)
         if (activeConfigs.isEmpty())
         {
             return applyGuardrails(defaults)
@@ -47,7 +47,7 @@ class AuthSessionPolicyService @Inject constructor(
     fun resolveForAppUser(appUser: AppUser): AuthSessionPolicy
     {
         val personId = appUser.person?.id ?: return resolveForFallbackDefaults()
-        val organization = organizationRepository.findByAppUserIdAndPersonId(appUser.id, personId)
+        val organization = organizationLookupService.findByAppUserIdAndPersonId(appUser.id, personId)
             ?: return resolveForFallbackDefaults()
         return resolveForOrganization(organization.id)
     }

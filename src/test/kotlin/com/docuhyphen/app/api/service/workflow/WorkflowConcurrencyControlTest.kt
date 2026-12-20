@@ -1,10 +1,10 @@
 package com.docuhyphen.app.api.service.workflow
 
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.*
+import com.docuhyphen.app.api.model.notification.DomainEvent
 import com.docuhyphen.app.api.model.workflow.*
 import com.docuhyphen.app.api.repository.workflow.*
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
-import com.docuhyphen.app.api.model.notification.DomainEvent
 import com.docuhyphen.app.api.service.notification.DomainEventPublisher
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotNull
@@ -269,22 +269,14 @@ class WorkflowConcurrencyControlTest
 
     private fun now(): Timestamp = Timestamp.from(Instant.now())
 
-    private fun newEngine(): DefaultWorkflowEngineService = DefaultWorkflowEngineService().also { engine ->
-        inject(engine, "definitionRepository", definitionRepository)
-        inject(engine, "instanceRepository", instanceRepository)
-        inject(engine, "stepRepository", stepRepository)
-        inject(engine, "transitionRepository", transitionRepository)
-        inject(engine, "assigneeRepository", assigneeRepository)
-        inject(engine, "decisionRepository", decisionRepository)
-        inject(engine, "assigneeResolver", assigneeResolver)
-        inject(engine, "eventPublisher", eventPublisher)
-    }
-
-    private fun inject(target: Any, field: String, value: Any)
-    {
-        DefaultWorkflowEngineService::class.java.getDeclaredField(field).apply {
-            isAccessible = true
-            set(target, value)
-        }
-    }
+    private fun newEngine(): DefaultWorkflowEngineService = WorkflowEngineFixture(
+        definitionRepository = definitionRepository,
+        instanceRepository = instanceRepository,
+        stepRepository = stepRepository,
+        transitionRepository = transitionRepository,
+        assigneeRepository = assigneeRepository,
+        decisionRepository = decisionRepository,
+        assigneeResolver = assigneeResolver,
+        eventPublisher = eventPublisher,
+    ).engine
 }

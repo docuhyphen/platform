@@ -25,14 +25,14 @@ interface PhoneContactDetailsResourceOperations {
     ): Response
 
     @POST
-    @Path("/{contactDetailsId}/phone/initiate-update")
+    @Path("/{contactDetailsId}/phone/update-initiation")
     fun initiatePhoneNumberUpdate(
         @PathParam("contactDetailsId") contactDetailsId: String,
         request: InitiateAddOrUpdatePhoneNumberRequest,
     ): Response
 
     @POST
-    @Path("/{contactDetailsId}/phone/complete-update")
+    @Path("/{contactDetailsId}/phone/update-completion")
     fun completePhoneNumberUpdate(
         @PathParam("contactDetailsId") contactDetailsId: String,
         request: CompleteAddOrUpdatePhoneNumberRequest,

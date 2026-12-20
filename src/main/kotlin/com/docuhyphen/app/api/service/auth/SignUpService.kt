@@ -5,17 +5,18 @@ import com.docuhyphen.app.api.extension.maskEmailForLogs
 import com.docuhyphen.app.api.extension.normalizeEmailOrNull
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.auth.SignUpRepository
-import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
-import com.docuhyphen.app.api.repository.identity.IdentityProviderLinkRepository
-import com.docuhyphen.app.api.repository.user.AppUserRepository
 import com.docuhyphen.app.api.service.communication.EmailService
 import com.docuhyphen.app.api.service.communication.EmailTemplateService
 import com.docuhyphen.app.api.service.communication.OtpService
 import com.docuhyphen.app.api.service.config.ConfigurationService
 import com.docuhyphen.app.api.service.contactdetails.UserContactService
+import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
+import com.docuhyphen.app.api.service.identity.IdentityProviderLinkService
 import com.docuhyphen.app.api.service.notification.AppAdminNotificationService
 import com.docuhyphen.app.api.service.organization.OrganizationMembershipService
 import com.docuhyphen.app.api.service.subscription.SubscriptionPolicyService
+import com.docuhyphen.app.api.service.user.AppUserLookupService
+import com.docuhyphen.app.api.service.user.AppUserRecordService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import jakarta.persistence.LockTimeoutException
@@ -27,8 +28,9 @@ import java.time.LocalDateTime
 @ApplicationScoped
 class SignUpService @Inject constructor(
     private val signUpRepository: SignUpRepository,
-    private val appUserRepository: AppUserRepository,
-    private val identityProviderLinkRepository: IdentityProviderLinkRepository,
+    private val appUserLookupService: AppUserLookupService,
+    private val appUserRecordService: AppUserRecordService,
+    private val identityProviderLinkService: IdentityProviderLinkService,
     private val emailService: EmailService,
     private val emailTemplateService: EmailTemplateService,
     private val otpService: OtpService,
@@ -36,7 +38,7 @@ class SignUpService @Inject constructor(
     private val authenticationService: AuthenticationService,
     private val signUpEmailConfirmationTokenService: SignUpEmailConfirmationTokenService,
     private val userContactService: UserContactService,
-    private val exchangeRepository: ExchangeRepository,
+    private val exchangeLookupService: ExchangeLookupService,
     private val disposableEmailDomainService: DisposableEmailDomainService,
     private val subscriptionPolicyService: SubscriptionPolicyService,
     private val organizationMembershipService: OrganizationMembershipService,
@@ -63,7 +65,7 @@ class SignUpService @Inject constructor(
 
         signUpRequestGuard.enforceInitiationAddressBudget(clientIp, sanitized, requestId)
 
-        if (appUserRepository.findActiveByEmail(sanitized) != null)
+        if (appUserLookupService.findActiveByEmail(sanitized) != null)
         {
             logger.info("Sign up initiation skipped: an account already exists for {}", sanitized.maskEmailForLogs())
             return
@@ -108,7 +110,7 @@ class SignUpService @Inject constructor(
         val sanitizedEmail = requireValidEmail(email, "Sign up OTP regeneration")
         signUpRequestGuard.enforceResendAddressBudget(clientIp, sanitizedEmail, requestId)
 
-        if (appUserRepository.findActiveByEmail(sanitizedEmail) != null)
+        if (appUserLookupService.findActiveByEmail(sanitizedEmail) != null)
         {
             logger.info(
                 "Sign up OTP regeneration skipped: an account already exists for {}",
@@ -275,7 +277,7 @@ class SignUpService @Inject constructor(
 
     private fun ensureNoRegisteredAccount(email: String)
     {
-        appUserRepository.findActiveByEmail(email)?.let {
+        appUserLookupService.findActiveByEmail(email)?.let {
             logger.warn("Sign up completion failed: an account already exists for {}", email.maskEmailForLogs())
             throw AppUserExistsException()
         }
@@ -365,7 +367,7 @@ class SignUpService @Inject constructor(
         val passwordSalt = authenticationService.generatePasswordSalt()
         val hashedPassword = authenticationService.hashPassword(password, passwordSalt)
 
-        val existingTemp = appUserRepository.findTemporaryByEmail(email)
+        val existingTemp = appUserLookupService.findTemporaryByEmail(email)
         val savedUser = if (existingTemp != null)
         {
             organizationMembershipService.enforceSeatsForAccountActivation(existingTemp.id)
@@ -377,7 +379,7 @@ class SignUpService @Inject constructor(
                 this.isActive = true
                 this.isTemporary = false
             }.also {
-                appUserRepository.update(it)
+                appUserRecordService.update(it)
                 logger.info("Successfully upgraded temp AppUser on sign-up")
             }
         }
@@ -390,7 +392,7 @@ class SignUpService @Inject constructor(
                 this.emailVerificationComplete = true
                 this.isActive = true
             }.also {
-                appUserRepository.save(it)
+                appUserRecordService.create(it)
                 logger.info("Successfully signed up new AppUser")
             }
         }
@@ -438,7 +440,7 @@ class SignUpService @Inject constructor(
             logger.info("Backfilled contactAppUserId on {} rows for new user", updatedRows)
         }
 
-        val pastSessions = exchangeRepository.findByRecipientId(newUser.id)
+        val pastSessions = exchangeLookupService.findByRecipientId(newUser.id)
         pastSessions
             .filter { it.status == ExchangeStatus.ACCEPTED_STARTED || it.status == ExchangeStatus.ENDED }
             .forEach { session ->
@@ -449,7 +451,7 @@ class SignUpService @Inject constructor(
 
     private fun createInternalIdpLink(appUser: AppUser)
     {
-        val existing = identityProviderLinkRepository.findByProviderAndExternalSubjectId(
+        val existing = identityProviderLinkService.findByProviderAndExternalSubjectId(
             IdentityProviderType.INTERNAL, appUser.id.toString()
         )
         if (existing != null) return
@@ -460,7 +462,7 @@ class SignUpService @Inject constructor(
             this.externalSubjectId = appUser.id.toString()
             this.externalEmail = appUser.email
         }
-        identityProviderLinkRepository.save(link)
+        identityProviderLinkService.create(link)
         logger.info("Created INTERNAL IDP link for user={}", appUser.id)
     }
 

@@ -18,7 +18,7 @@ interface OrganizationIdentityProviderRotationRunbookResourceOperations {
     fun previewEmergencyRotation(@PathParam("organizationId") organizationId: String): Response
 
     @POST
-    @Path("/run")
+    @Path("/runs")
     fun runEmergencyRotation(
         @PathParam("organizationId") organizationId: String,
         @HeaderParam(RequestHeaders.REQUEST_ID) requestId: String?,

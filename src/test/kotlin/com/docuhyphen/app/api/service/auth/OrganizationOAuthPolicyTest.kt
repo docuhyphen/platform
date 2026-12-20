@@ -8,6 +8,7 @@ import com.docuhyphen.app.api.repository.identity.OrganizationIdentityProviderCo
 import com.docuhyphen.app.api.repository.organization.OrganizationRepository
 import com.docuhyphen.app.api.service.identity.IdentityProviderNotAllowedException
 import com.docuhyphen.app.api.service.identity.OrganizationIdentityPolicyService
+import com.docuhyphen.app.api.service.organization.OrganizationLookupService
 import com.docuhyphen.app.api.service.organization.OrganizationSeatGuard
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
@@ -15,7 +16,7 @@ import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
-import java.util.UUID
+import java.util.*
 
 class OrganizationOAuthPolicyTest
 {
@@ -24,7 +25,7 @@ class OrganizationOAuthPolicyTest
     private val idpConfigRepository = mock<OrganizationIdentityProviderConfigRepository>()
     private val identityDomainRepository = mock<OrganizationIdentityDomainRepository>()
     private val service = OrganizationIdentityPolicyService(
-        organizationRepository,
+        OrganizationLookupService(organizationRepository),
         organizationSeatGuard,
         idpConfigRepository,
         identityDomainRepository,

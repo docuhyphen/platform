@@ -1,11 +1,11 @@
 package com.docuhyphen.app.api.resource.organization
 
 import com.docuhyphen.app.api.exception.OrganizationNotFoundException
+import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.dto.PlatformOrganizationFeatureEntitlementsUpdateRequest
 import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.resource.organization.operations.PlatformOrganizationFeatureEntitlementResourceOperations
-import com.docuhyphen.app.api.service.platform.PlatformOrganizationService
+import com.docuhyphen.app.api.service.organization.PlatformOrganizationService
 import io.quarkus.security.UnauthorizedException
 import jakarta.inject.Inject
 import jakarta.ws.rs.WebApplicationException

@@ -26,12 +26,15 @@ import com.docuhyphen.app.api.repository.informationrequest.template.Information
 import com.docuhyphen.app.api.repository.organization.OrganizationMembershipRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupRepository
+import com.docuhyphen.app.api.service.application.AppRoleAssignmentLookupService
 import com.docuhyphen.app.api.service.application.ApplicationService
 import com.docuhyphen.app.api.service.auth.authz.*
 import com.docuhyphen.app.api.service.command.CommandReceiptScope
 import com.docuhyphen.app.api.service.command.CommandReceiptService
 import com.docuhyphen.app.api.service.command.CommandReceiptStore
 import com.docuhyphen.app.api.service.exchange.ExchangeLifecycleStateService
+import com.docuhyphen.app.api.service.exchange.ShareLinkService
+import com.docuhyphen.app.api.service.exchange.ShareLookupService
 import com.docuhyphen.app.api.service.exchange.ShareService
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestETag
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestMutationGate
@@ -42,6 +45,9 @@ import com.docuhyphen.app.api.service.informationrequest.access.InformationReque
 import com.docuhyphen.app.api.service.informationrequest.attestation.InformationRequestAttestationPolicyLoader
 import com.docuhyphen.app.api.service.informationrequest.parent.InformationRequestRequirementParentGrantInheritancePolicy
 import com.docuhyphen.app.api.service.informationrequest.submission.InformationRequestSubmissionLockService
+import com.docuhyphen.app.api.service.organization.OrganizationMembershipLookupService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupMemberLookupService
 import com.docuhyphen.app.api.service.organization.PrincipalGroupService
 import org.mockito.kotlin.any
 import org.mockito.kotlin.eq
@@ -150,12 +156,12 @@ internal class InformationRequestDelegatedAuthorityAuthorizationFixture {
         shareService = mock<ShareService>(),
     )
     private val centralAuthorization = DefaultAuthorizationService(
-        shareRepository = shareRepository,
-        shareLinkRepository = mock<ShareLinkRepository>(),
-        appRoleAssignmentRepository = mock<AppRoleAssignmentRepository>().also {
+        shareLookupService = ShareLookupService(shareRepository),
+        shareLinkService = ShareLinkService(mock<ShareLinkRepository>()),
+        appRoleAssignmentLookupService = AppRoleAssignmentLookupService(mock<AppRoleAssignmentRepository>().also {
             whenever(it.findActiveForUser(any())).thenReturn(emptyList())
-        },
-        principalGroupMemberRepository = mock<PrincipalGroupMemberRepository>().also {
+        }),
+        principalGroupMemberLookupService = PrincipalGroupMemberLookupService(mock<PrincipalGroupMemberRepository>().also {
             whenever(it.findGroupsForPrincipal(any(), any())).thenAnswer { invocation ->
                 memberships.filter { membership ->
                     membership.isActive &&
@@ -163,11 +169,11 @@ internal class InformationRequestDelegatedAuthorityAuthorizationFixture {
                             membership.principalId == invocation.getArgument<UUID>(1)
                 }
             }
-        },
-        organizationMembershipRepository = mock<OrganizationMembershipRepository>().also {
+        }),
+        organizationMembershipLookupService = OrganizationMembershipLookupService(mock<OrganizationMembershipRepository>().also {
             whenever(it.findActiveByUserAndOrg(any(), any())).thenReturn(null)
-        },
-        principalGroupRepository = mock<PrincipalGroupRepository>(),
+        }),
+        principalGroupLookupService = PrincipalGroupLookupService(mock<PrincipalGroupRepository>()),
         applicationService = mock<ApplicationService>(),
         resourceContextRegistry = contextRegistry,
         parentGrantInheritanceResolver = ParentGrantInheritanceResolver(policyRegistry, contextRegistry),

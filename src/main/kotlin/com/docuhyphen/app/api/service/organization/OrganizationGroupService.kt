@@ -5,25 +5,25 @@ import com.docuhyphen.app.api.exception.OrganizationNotFoundException
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.interceptor.EnforceAdminAction
 import com.docuhyphen.app.api.model.OrganizationGroupDtoMapper
+import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
+import com.docuhyphen.app.api.model.auth.authz.ResourceRef
 import com.docuhyphen.app.api.model.dto.PrincipalGroupDto
 import com.docuhyphen.app.api.model.dto.PrincipalGroupMemberDto
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.organization.PrincipalGroupMemberSpec
 import com.docuhyphen.app.api.model.resourceservice.OrganizationGroupMemberModel
-import com.docuhyphen.app.api.repository.exchange.ShareRepository
 import com.docuhyphen.app.api.repository.organization.OrganizationRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupRepository
-import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.auth.AuthAuditService
 import com.docuhyphen.app.api.service.auth.authz.Action
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
-import com.docuhyphen.app.api.model.auth.authz.ResourceRef
 import com.docuhyphen.app.api.service.communication.EmailService
 import com.docuhyphen.app.api.service.communication.EmailTemplateService
 import com.docuhyphen.app.api.service.config.ConfigurationService
+import com.docuhyphen.app.api.service.exchange.ShareLookupService
 import com.docuhyphen.app.api.service.subscription.OrganizationFeatureSubscriptionGuard
 import com.docuhyphen.app.api.service.subscription.PlanFeature
 import com.docuhyphen.app.api.service.user.AppUserService
@@ -46,7 +46,7 @@ class OrganizationGroupService @Inject constructor(
     private val principalGroupService: PrincipalGroupService,
     private val principalGroupRepository: PrincipalGroupRepository,
     private val principalGroupMemberRepository: PrincipalGroupMemberRepository,
-    private val shareRepository: ShareRepository,
+    private val shareLookupService: ShareLookupService,
     private val organizationMembershipService: OrganizationMembershipService,
     private val authorizationService: AuthorizationService,
     private val authorizationContextFactory: AuthorizationContextFactory,
@@ -325,7 +325,7 @@ class OrganizationGroupService @Inject constructor(
             ?: throw OrganizationGroupNotFoundException("Group not found for id: $groupId")
         val beforeSnapshot = groupSnapshot(gid, group.name, group.isActive, currentMemberSpecs(gid))
 
-        val linkedToActiveShares = shareRepository.findActiveForPrincipal(PrincipalKind.PRINCIPAL_GROUP, gid)
+        val linkedToActiveShares = shareLookupService.findActiveForPrincipal(PrincipalKind.PRINCIPAL_GROUP, gid)
             .any { it.resourceType == ResourceType.EXCHANGE || it.resourceType == ResourceType.INFORMATION_REQUEST }
 
         if (linkedToActiveShares)

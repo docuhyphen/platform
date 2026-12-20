@@ -37,7 +37,7 @@ export const completePhoneAddition = (contactDetailsId: string, phoneNumber: str
 
 export const initiatePhoneUpdate = (contactDetailsId: string, phoneNumber: string, token: string | null): Promise<void | ResponseError> =>
     executeRequest(() =>
-        apiClient.post(`/contact-details/${contactDetailsId}/phone/initiate-update`,
+        apiClient.post(`/contact-details/${contactDetailsId}/phone/update-initiation`,
             {phoneNumber},
             {headers: getAuthHeaders(token)}
         )
@@ -45,7 +45,7 @@ export const initiatePhoneUpdate = (contactDetailsId: string, phoneNumber: strin
 
 export const completePhoneUpdate = (contactDetailsId: string, phoneNumber: string, verificationCode: string, token: string | null): Promise<void | ResponseError> =>
     executeRequest(() =>
-        apiClient.post(`/contact-details/${contactDetailsId}/phone/complete-update`,
+        apiClient.post(`/contact-details/${contactDetailsId}/phone/update-completion`,
             {phoneNumber, verificationCode},
             {headers: getAuthHeaders(token)}
         )
@@ -69,7 +69,7 @@ export const completeEmailAddition = (contactDetailsId: string, email: string, v
 
 export const initiateEmailUpdate = (contactDetailsId: string, email: string, token: string | null): Promise<void | ResponseError> =>
     executeRequest(() =>
-        apiClient.post(`/contact-details/${contactDetailsId}/email/initiate-update`,
+        apiClient.post(`/contact-details/${contactDetailsId}/email/update-initiation`,
             {email},
             {headers: getAuthHeaders(token)}
         )
@@ -77,7 +77,7 @@ export const initiateEmailUpdate = (contactDetailsId: string, email: string, tok
 
 export const completeEmailUpdate = (contactDetailsId: string, email: string, verificationCode: string, token: string | null): Promise<void | ResponseError> =>
     executeRequest(() =>
-        apiClient.post(`/contact-details/${contactDetailsId}/email/complete-update`,
+        apiClient.post(`/contact-details/${contactDetailsId}/email/update-completion`,
             {email, verificationCode},
             {headers: getAuthHeaders(token)}
         )

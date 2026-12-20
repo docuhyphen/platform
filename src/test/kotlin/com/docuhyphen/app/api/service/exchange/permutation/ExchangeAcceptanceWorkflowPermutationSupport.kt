@@ -1,28 +1,33 @@
 package com.docuhyphen.app.api.service.exchange.permutation
 
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
+import com.docuhyphen.app.api.model.audit.AuditOwnerScope
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.*
-import com.docuhyphen.app.api.service.realtime.RealtimeEventService
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
 import com.docuhyphen.app.api.repository.exchange.ExternalParticipantRepository
 import com.docuhyphen.app.api.repository.exchange.ShareRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowInstanceRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowStepInstanceRepository
-import com.docuhyphen.app.api.model.audit.AuditOwnerScope
 import com.docuhyphen.app.api.service.audit.AuditOwnerScopeResolver
 import com.docuhyphen.app.api.service.audit.AuditRecorder
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
 import com.docuhyphen.app.api.service.communication.EmailService
 import com.docuhyphen.app.api.service.communication.EmailTemplateService
 import com.docuhyphen.app.api.service.communication.OtpService
 import com.docuhyphen.app.api.service.contactdetails.UserContactService
 import com.docuhyphen.app.api.service.exchange.*
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
+import com.docuhyphen.app.api.service.realtime.RealtimeEventService
 import com.docuhyphen.app.api.service.user.AppUserService
 import com.docuhyphen.app.api.service.workflow.Decision
 import com.docuhyphen.app.api.service.workflow.WorkflowEngineService
+import com.docuhyphen.app.api.service.workflow.WorkflowInstanceLookupService
+import com.docuhyphen.app.api.service.workflow.WorkflowStepInstanceLookupService
 import org.mockito.kotlin.*
 import java.util.*
 import com.docuhyphen.app.api.model.auth.authz.Decision as AuthorizationDecision
@@ -93,7 +98,7 @@ internal class ExchangeAcceptanceWorkflowFixture
             ),
         ).thenReturn(workflowStep)
 
-        service = ExchangeUpdateService(
+        service = assembleExchangeUpdateService(
             exchangeRepository = exchangeRepository,
             emailService = mock<EmailService>(),
             emailTemplateService = mock<EmailTemplateService>(),
@@ -103,11 +108,11 @@ internal class ExchangeAcceptanceWorkflowFixture
             shareService = shareService,
             exchangeRecipientService = exchangeRecipientService,
             externalParticipantRepository = mock<ExternalParticipantRepository>(),
-            principalGroupRepository = mock<PrincipalGroupRepository>(),
+            principalGroupLookupService = PrincipalGroupLookupService(mock<PrincipalGroupRepository>()),
             shareRepository = mock<ShareRepository>(),
             appUserService = mock<AppUserService>(),
-            workflowInstanceRepository = workflowInstanceRepository,
-            workflowStepRepository = workflowStepRepository,
+            workflowInstanceLookupService = WorkflowInstanceLookupService(workflowInstanceRepository),
+            workflowStepInstanceLookupService = WorkflowStepInstanceLookupService(workflowStepRepository),
             workflowEngineService = workflowEngineService,
             authTokenContext = authTokenContext,
             authorizationService = authorizationService,

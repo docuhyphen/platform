@@ -1,16 +1,17 @@
 package com.docuhyphen.app.api.service.workflow.actions
 
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.exchange.ExchangeLifecycleActor
 import com.docuhyphen.app.api.model.informationrequest.InformationRequestAuditActor
-import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
+import com.docuhyphen.app.api.model.notification.DomainEvent
+import com.docuhyphen.app.api.model.workflow.ActionResult
 import com.docuhyphen.app.api.service.exchange.ExchangeLifecycleAudit
+import com.docuhyphen.app.api.service.exchange.ExchangeLifecycleStateService
+import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
 import com.docuhyphen.app.api.service.exchange.ExchangeStatusTransitions
 import com.docuhyphen.app.api.service.informationrequest.parent.InformationRequestParentLifecycleService
-import com.docuhyphen.app.api.model.notification.DomainEvent
 import com.docuhyphen.app.api.service.notification.DomainEventPublisher
-import com.docuhyphen.app.api.model.workflow.ActionResult
 import com.docuhyphen.app.api.service.workflow.WorkflowActionHandler
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
@@ -27,7 +28,10 @@ class ExchangeAutoAcceptActionHandler : WorkflowActionHandler
     private val json = Json { ignoreUnknownKeys = true }
 
     @Inject
-    private lateinit var exchangeRepository: ExchangeRepository
+    private lateinit var exchangeLookupService: ExchangeLookupService
+
+    @Inject
+    private lateinit var exchangeLifecycleStateService: ExchangeLifecycleStateService
     @Inject
     private lateinit var eventPublisher: DomainEventPublisher
 
@@ -44,7 +48,7 @@ class ExchangeAutoAcceptActionHandler : WorkflowActionHandler
         val exchangeId = instance.subjectResourceId
             ?: return ActionResult(false, "No subjectResourceId on workflow instance ${instance.id}")
 
-        val exchange = exchangeRepository.findById(exchangeId)
+        val exchange = exchangeLookupService.findExchange(exchangeId)
             ?: return ActionResult(false, "Exchange $exchangeId not found")
 
         if (exchange.status == ExchangeStatus.ACCEPTED_STARTED)
@@ -63,7 +67,7 @@ class ExchangeAutoAcceptActionHandler : WorkflowActionHandler
 
         val previousStatus = exchange.status
         exchange.status = ExchangeStatus.ACCEPTED_STARTED
-        exchangeRepository.update(exchange)
+        exchangeLifecycleStateService.update(exchange)
         lifecycleAudit.recordTransition(
             exchangeId,
             exchange.name,

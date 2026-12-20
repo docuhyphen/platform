@@ -8,7 +8,6 @@ import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.Document
 import com.docuhyphen.app.api.model.entity.DocumentAuditAction
 import com.docuhyphen.app.api.model.entity.ResourceType
-import com.docuhyphen.app.api.repository.audit.AuditLedgerEventRepository
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
 import com.docuhyphen.app.api.service.audit.*
 import com.docuhyphen.app.api.service.audit.catalog.AuditEventType
@@ -23,7 +22,7 @@ class ExchangeDocumentAuditService @Inject constructor(
     private val exchangeRepository: ExchangeRepository,
     private val auditRecorder: AuditRecorder,
     private val auditOwnerScopeResolver: AuditOwnerScopeResolver,
-    private val auditLedgerEventRepository: AuditLedgerEventRepository,
+    private val auditTargetHistoryService: AuditTargetHistoryService,
 )
 {
     companion object
@@ -67,7 +66,7 @@ class ExchangeDocumentAuditService @Inject constructor(
         }
 
         val ledgerEvents =
-            auditLedgerEventRepository.findByTargetTypeAndTargetIds("Document", documentsById.keys.toList())
+            auditTargetHistoryService.ledgerEventsForTargets("Document", documentsById.keys.toList())
 
         return ledgerEvents.map { event ->
             ExchangeDocumentAuditDtoMapper.toDto(

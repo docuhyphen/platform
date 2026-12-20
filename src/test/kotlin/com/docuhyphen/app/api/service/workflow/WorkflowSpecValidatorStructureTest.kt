@@ -2,10 +2,9 @@ package com.docuhyphen.app.api.service.workflow
 
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.workflow.*
-import com.docuhyphen.app.api.model.workflow.WorkflowDefinitionScope
-import com.docuhyphen.app.api.model.workflow.WorkflowValidationError
 import com.docuhyphen.app.api.repository.communication.CommunicationRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowTriggerEventRepository
+import com.docuhyphen.app.api.service.communication.CommunicationLookupService
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.any
@@ -22,7 +21,7 @@ class WorkflowSpecValidatorStructureTest
         triggerRepository,
         ConditionPredicateService(),
         actionHandlerCatalog,
-        communicationRepository,
+        CommunicationLookupService(communicationRepository),
     )
 
     private val creatorId = UUID.randomUUID()

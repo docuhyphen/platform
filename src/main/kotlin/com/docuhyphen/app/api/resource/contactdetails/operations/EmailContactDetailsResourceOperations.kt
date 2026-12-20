@@ -25,14 +25,14 @@ interface EmailContactDetailsResourceOperations {
     ): Response
 
     @POST
-    @Path("/{contactDetailsId}/email/initiate-update")
+    @Path("/{contactDetailsId}/email/update-initiation")
     fun initiateEmailUpdate(
         @PathParam("contactDetailsId") contactDetailsId: String,
         request: InitiateAddOrUpdateEmailRequest,
     ): Response
 
     @POST
-    @Path("/{contactDetailsId}/email/complete-update")
+    @Path("/{contactDetailsId}/email/update-completion")
     fun completeEmailUpdate(
         @PathParam("contactDetailsId") contactDetailsId: String,
         request: CompleteAddOrUpdateEmailRequest,

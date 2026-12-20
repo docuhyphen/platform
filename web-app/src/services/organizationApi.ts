@@ -342,11 +342,11 @@ const fetchCurrentUserOrganization = async (token?: string): Promise<Organizatio
 {
     try
     {
-        const appUser = await apiClient.get('/app-user', {
+        const appUser = await apiClient.get('/app-users/current', {
             headers: token ? {Authorization: addBearerToHeaderToken(token)} : undefined
         });
 
-        const response = await apiClient.get(`/app-user/${appUser.data.id}/person/${appUser.data.person.id}/organization`, {
+        const response = await apiClient.get(`/app-users/${appUser.data.id}/persons/${appUser.data.person.id}/organization`, {
             headers: token ? {Authorization: addBearerToHeaderToken(token)} : undefined
         });
 

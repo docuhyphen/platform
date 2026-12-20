@@ -15,7 +15,7 @@ interface IdentityProviderResourceOperations
     fun getLinkedProviders(): Response
 
     @POST
-    @Path("/link/initiate")
+    @Path("/link/initiation")
     fun initiateLinking(payload: LinkProviderInitiateRequest): Response
 
     @DELETE
@@ -23,6 +23,6 @@ interface IdentityProviderResourceOperations
     fun unlinkProvider(@PathParam("provider") providerName: String): Response
 
     @POST
-    @Path("/internal/setup-password")
+    @Path("/internal/password-setup")
     fun setupPassword(payload: SetupPasswordRequest): Response
 }

@@ -88,7 +88,7 @@ interface ExchangeResourceOperations {
     fun deleteExchange(@PathParam("exchangeId") exchangeId: String): Response
 
     @GET
-    @Path("/search")
+    @Path("/search-results")
     fun searchExchanges(
         @QueryParam("query") query: String?,
         @QueryParam("status") status: String?,

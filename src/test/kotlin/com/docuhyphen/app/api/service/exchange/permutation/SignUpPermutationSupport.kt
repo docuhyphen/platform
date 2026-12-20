@@ -2,23 +2,22 @@ package com.docuhyphen.app.api.service.exchange.permutation
 
 import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.SignUpEntity
-import com.docuhyphen.app.api.repository.user.AppUserRepository
+import com.docuhyphen.app.api.repository.auth.SignUpRepository
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
 import com.docuhyphen.app.api.repository.identity.IdentityProviderLinkRepository
-import com.docuhyphen.app.api.repository.auth.SignUpRepository
-import com.docuhyphen.app.api.service.contactdetails.UserContactService
-import com.docuhyphen.app.api.service.auth.AuthenticationService
-import com.docuhyphen.app.api.service.auth.DisposableEmailDomainService
-import com.docuhyphen.app.api.service.auth.SignUpCompletionFollowUpService
-import com.docuhyphen.app.api.service.auth.SignUpEmailConfirmationTokenService
-import com.docuhyphen.app.api.service.auth.SignUpRequestGuard
-import com.docuhyphen.app.api.service.auth.SignUpService
+import com.docuhyphen.app.api.repository.user.AppUserRepository
+import com.docuhyphen.app.api.service.auth.*
 import com.docuhyphen.app.api.service.communication.EmailService
 import com.docuhyphen.app.api.service.communication.EmailTemplateService
 import com.docuhyphen.app.api.service.communication.OtpService
 import com.docuhyphen.app.api.service.config.ConfigurationService
-import com.docuhyphen.app.api.service.subscription.SubscriptionPolicyService
+import com.docuhyphen.app.api.service.contactdetails.UserContactService
+import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
+import com.docuhyphen.app.api.service.identity.IdentityProviderLinkService
 import com.docuhyphen.app.api.service.notification.AppAdminNotificationService
+import com.docuhyphen.app.api.service.subscription.SubscriptionPolicyService
+import com.docuhyphen.app.api.service.user.AppUserLookupService
+import com.docuhyphen.app.api.service.user.AppUserRecordService
 import org.mindrot.jbcrypt.BCrypt
 import org.mockito.kotlin.any
 import org.mockito.kotlin.mock
@@ -48,8 +47,9 @@ internal class SignUpPermutationFixture(
     private val password = "StrongPass!42"
     private val service: SignUpService = SignUpService(
         signUpRepository,
-        appUserRepository,
-        identityProviderLinkRepository,
+        AppUserLookupService(appUserRepository),
+        AppUserRecordService(appUserRepository),
+        IdentityProviderLinkService(identityProviderLinkRepository),
         emailService,
         emailTemplateService,
         OtpService(),
@@ -57,7 +57,7 @@ internal class SignUpPermutationFixture(
         authenticationService,
         mock<SignUpEmailConfirmationTokenService>(),
         userContactService,
-        exchangeRepository,
+        ExchangeLookupService(exchangeRepository),
         mock<DisposableEmailDomainService>(),
         mock<SubscriptionPolicyService>(),
         mock<com.docuhyphen.app.api.service.organization.OrganizationMembershipService>(),

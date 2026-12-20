@@ -4,9 +4,9 @@ import com.docuhyphen.app.api.exception.InactiveAccountException
 import com.docuhyphen.app.api.exception.SignUpRequiredException
 import com.docuhyphen.app.api.extension.maskEmailForLogs
 import com.docuhyphen.app.api.model.auth.LinkOrCreateResult
-import com.docuhyphen.app.api.model.entity.*
-import com.docuhyphen.app.api.repository.identity.IdentityProviderLinkRepository
 import com.docuhyphen.app.api.model.auth.idp.OAuthUserInfo
+import com.docuhyphen.app.api.model.entity.*
+import com.docuhyphen.app.api.service.identity.IdentityProviderLinkService
 import com.docuhyphen.app.api.service.notification.AppAdminNotificationService
 import com.docuhyphen.app.api.service.organization.OrganizationMembershipService
 import com.docuhyphen.app.api.service.user.AppUserService
@@ -19,7 +19,7 @@ import java.util.*
 @RequestScoped
 class OAuthUserLinkingService @Inject constructor(
     private val appUserService: AppUserService,
-    private val identityProviderLinkRepository: IdentityProviderLinkRepository,
+    private val identityProviderLinkService: IdentityProviderLinkService,
     private val authenticationService: AuthenticationService,
     private val organizationMembershipService: OrganizationMembershipService,
     private val appAdminNotificationService: AppAdminNotificationService,
@@ -37,20 +37,20 @@ class OAuthUserLinkingService @Inject constructor(
         trustedOrganization: Organization? = null,
     ): LinkOrCreateResult
     {
-        var existingLink = identityProviderLinkRepository.findByProviderAndExternalSubjectId(
+        var existingLink = identityProviderLinkService.findByProviderAndExternalSubjectId(
             provider, userInfo.subjectId
         )
 
         if (existingLink == null && !userInfo.legacySubjectId.isNullOrBlank())
         {
-            existingLink = identityProviderLinkRepository.findByProviderAndExternalSubjectId(
+            existingLink = identityProviderLinkService.findByProviderAndExternalSubjectId(
                 provider,
                 userInfo.legacySubjectId,
             )
             if (existingLink != null)
             {
                 existingLink.externalSubjectId = userInfo.subjectId
-                identityProviderLinkRepository.update(existingLink)
+                identityProviderLinkService.update(existingLink)
             }
         }
 
@@ -141,7 +141,7 @@ class OAuthUserLinkingService @Inject constructor(
             this.externalSubjectId = userInfo.subjectId
             this.externalEmail = userInfo.email
         }
-        identityProviderLinkRepository.save(link)
+        identityProviderLinkService.create(link)
 
         runCatching {
             appAdminNotificationService.notifyNewUserRegistration(
@@ -163,7 +163,7 @@ class OAuthUserLinkingService @Inject constructor(
     fun createLink(appUser: AppUser, provider: IdentityProviderType, externalSubjectId: String, externalEmail: String)
     {
         val existingLink =
-            identityProviderLinkRepository.findByProviderAndExternalSubjectId(provider, externalSubjectId)
+            identityProviderLinkService.findByProviderAndExternalSubjectId(provider, externalSubjectId)
         if (existingLink != null)
         {
             logger.warn("IDP link already exists for provider={}", provider)
@@ -189,20 +189,20 @@ class OAuthUserLinkingService @Inject constructor(
             this.externalSubjectId = externalSubjectId
             this.externalEmail = externalEmail
         }
-        identityProviderLinkRepository.save(link)
+        identityProviderLinkService.create(link)
 
         logger.info("Created IDP link for user={} provider={}", appUser.id, provider)
     }
 
     fun getLinksForUser(userId: UUID): List<IdentityProviderLink>
     {
-        return identityProviderLinkRepository.findAllByAppUserId(userId)
+        return identityProviderLinkService.findAllByAppUserId(userId)
     }
 
     @Transactional
     fun ensureInternalLink(appUser: AppUser)
     {
-        val existing = identityProviderLinkRepository.findByProviderAndExternalSubjectId(
+        val existing = identityProviderLinkService.findByProviderAndExternalSubjectId(
             IdentityProviderType.INTERNAL, appUser.id.toString()
         )
         if (existing != null) return
@@ -213,14 +213,14 @@ class OAuthUserLinkingService @Inject constructor(
             this.externalSubjectId = appUser.id.toString()
             this.externalEmail = appUser.email
         }
-        identityProviderLinkRepository.save(link)
+        identityProviderLinkService.create(link)
         logger.info("Backfilled INTERNAL IDP link for existing user={}", appUser.id)
     }
 
     @Transactional
     fun unlinkProvider(userId: UUID, provider: IdentityProviderType, appUser: AppUser)
     {
-        val links = identityProviderLinkRepository.findAllByAppUserId(userId)
+        val links = identityProviderLinkService.findAllByAppUserId(userId)
 
         if (links.size <= 1)
         {
@@ -234,7 +234,7 @@ class OAuthUserLinkingService @Inject constructor(
             if (!hasInternal && appUser.password.isNullOrBlank())
             {
                 throw IllegalStateException(
-                    "Set up a password via /auth/identity-providers/internal/setup-password before unlinking your external provider."
+                    "Set up a password via /auth/identity-providers/internal/password-setup before unlinking your external provider."
                 )
             }
 
@@ -244,7 +244,7 @@ class OAuthUserLinkingService @Inject constructor(
             }
         }
 
-        identityProviderLinkRepository.deleteByProviderAndAppUserId(provider, userId)
+        identityProviderLinkService.deleteByProviderAndAppUserId(provider, userId)
 
         if (provider == IdentityProviderType.INTERNAL)
         {
@@ -258,7 +258,7 @@ class OAuthUserLinkingService @Inject constructor(
 
     private fun findExternalLink(userId: UUID): IdentityProviderLink?
     {
-        return identityProviderLinkRepository.findAllByAppUserId(userId)
+        return identityProviderLinkService.findAllByAppUserId(userId)
             .firstOrNull { it.provider != IdentityProviderType.INTERNAL }
     }
 

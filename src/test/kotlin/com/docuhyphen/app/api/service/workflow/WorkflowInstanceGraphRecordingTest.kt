@@ -1,12 +1,12 @@
 package com.docuhyphen.app.api.service.workflow
 
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.workflow.StepOutcomeSpec
 import com.docuhyphen.app.api.model.workflow.TriggerRequest
 import com.docuhyphen.app.api.model.workflow.WorkflowSpec
 import com.docuhyphen.app.api.model.workflow.WorkflowStepSpec
 import com.docuhyphen.app.api.repository.workflow.*
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.notification.DomainEventPublisher
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
@@ -28,28 +28,18 @@ class WorkflowInstanceGraphRecordingTest
     private val definitionId = UUID.randomUUID()
     private val instanceId = UUID.randomUUID()
 
-    private fun newEngine(): DefaultWorkflowEngineService
-    {
-        val engine = DefaultWorkflowEngineService()
-        inject(engine, "definitionRepository", definitionRepository)
-        inject(engine, "instanceRepository", instanceRepository)
-        inject(engine, "stepRepository", stepRepository)
-        inject(engine, "transitionRepository", transitionRepository)
-        inject(engine, "assigneeRepository", assigneeRepository)
-        inject(engine, "decisionRepository", decisionRepository)
-        inject(engine, "assigneeResolver", assigneeResolver)
-        inject(engine, "eventPublisher", eventPublisher)
-        inject(engine, "applicabilityEvaluator", applicabilityEvaluator)
-        inject(engine, "subscriptionGuard", mock<WorkflowSubscriptionGuard>())
-        return engine
-    }
-
-    private fun inject(target: Any, field: String, value: Any)
-    {
-        val f = DefaultWorkflowEngineService::class.java.getDeclaredField(field)
-        f.isAccessible = true
-        f.set(target, value)
-    }
+    private fun newEngine(): DefaultWorkflowEngineService = WorkflowEngineFixture(
+        definitionRepository = definitionRepository,
+        instanceRepository = instanceRepository,
+        stepRepository = stepRepository,
+        transitionRepository = transitionRepository,
+        assigneeRepository = assigneeRepository,
+        decisionRepository = decisionRepository,
+        assigneeResolver = assigneeResolver,
+        eventPublisher = eventPublisher,
+        applicabilityEvaluator = applicabilityEvaluator,
+        subscriptionGuard = mock<WorkflowSubscriptionGuard>(),
+    ).engine
 
     private fun approvalStep(nextStep: String): WorkflowStepSpec =
         WorkflowStepSpec(type = WorkflowStepType.APPROVAL, onApprove = StepOutcomeSpec(nextStep))

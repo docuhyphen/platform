@@ -40,7 +40,7 @@ export const deleteSequence = (id: string): Promise<void> =>
     executeRequest(() => apiClient.delete(`/sequences/${id}`));
 
 export const resetSequenceCounter = (id: string): Promise<SequenceDefinitionDto> =>
-    executeRequest(() => apiClient.patch(`/sequences/${id}/reset`));
+    executeRequest(() => apiClient.post(`/sequences/${id}/reset`));
 
 export const listVariables = (scope: VariableScope): Promise<VariableDefinitionDto[]> =>
     executeRequest(() => apiClient.get('/variables', {params: {scope}}));

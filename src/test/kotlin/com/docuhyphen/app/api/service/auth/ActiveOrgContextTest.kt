@@ -2,28 +2,20 @@ package com.docuhyphen.app.api.service.auth
 
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.auth.AuthSessionPolicy
-import com.docuhyphen.app.api.model.entity.AppRoleName
-import com.docuhyphen.app.api.model.entity.AppUser
-import com.docuhyphen.app.api.model.entity.AuthToken
-import com.docuhyphen.app.api.model.entity.Organization
-import com.docuhyphen.app.api.model.entity.OrganizationMembership
-import com.docuhyphen.app.api.model.entity.OrganizationMembershipStatus
-import com.docuhyphen.app.api.model.entity.OrganizationRoleName
+import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.organization.OrganizationMembershipRepository
 import com.docuhyphen.app.api.repository.organization.OrganizationRepository
 import com.docuhyphen.app.api.service.auth.authz.Capability
+import com.docuhyphen.app.api.service.organization.OrganizationLookupService
+import com.docuhyphen.app.api.service.organization.OrganizationMembershipLookupService
 import com.docuhyphen.app.api.service.subscription.SessionSubscriptionService
-import io.quarkus.security.UnauthorizedException
-import org.junit.jupiter.api.Assertions.assertEquals
-import org.junit.jupiter.api.Assertions.assertFalse
-import org.junit.jupiter.api.Assertions.assertNull
-import org.junit.jupiter.api.Assertions.assertTrue
+import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.mockito.kotlin.any
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.whenever
-import java.util.UUID
+import java.util.*
 
 class ActiveOrgContextTest
 {
@@ -116,8 +108,8 @@ class ActiveOrgContextTest
             ctx,
             userRoleService,
             makeAuthSessionPolicyService(),
-            membershipRepo,
-            orgRepo,
+            OrganizationMembershipLookupService(membershipRepo),
+            OrganizationLookupService(orgRepo),
             mock<SessionSubscriptionService>(),
             mock<UserSessionService>(),
         )
@@ -491,8 +483,8 @@ class ActiveOrgContextTest
             ctx,
             makeUserRoleService(appRoles = setOf(AppRoleName.APP_USER)),
             makeAuthSessionPolicyService(),
-            membershipRepo,
-            orgRepo,
+            OrganizationMembershipLookupService(membershipRepo),
+            OrganizationLookupService(orgRepo),
             mock<SessionSubscriptionService>(),
             mock<UserSessionService>(),
         )

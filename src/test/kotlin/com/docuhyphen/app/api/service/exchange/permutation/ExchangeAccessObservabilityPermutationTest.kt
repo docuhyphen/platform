@@ -13,6 +13,7 @@ import com.docuhyphen.app.api.service.organization.OrganizationExchangePolicySer
 import com.docuhyphen.app.api.service.organization.OrganizationMembershipService
 import com.docuhyphen.app.api.service.organization.OrganizationService
 import com.docuhyphen.app.api.service.organization.OrganizationTrustExchangePolicyService
+import com.docuhyphen.app.api.service.user.AppUserLookupService
 import jakarta.inject.Provider
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -60,7 +61,7 @@ class ExchangeAccessObservabilityPermutationTest
     fun `EX-OBS-04 primary acceptance creates mutual contacts`()
     {
         val repository = mock<UserContactRepository>()
-        val service = UserContactService(repository, mock<AppUserRepository>())
+        val service = UserContactService(repository, AppUserLookupService(mock<AppUserRepository>()))
         val initiator = user("initiator@example.test")
         val recipient = user("recipient@example.test")
         service.recordMutualOnAccept(initiator, recipient, UUID.randomUUID())
@@ -71,7 +72,7 @@ class ExchangeAccessObservabilityPermutationTest
     fun `EX-OBS-05 temporary recipient contact is completed after registration`()
     {
         val repository = mock<UserContactRepository>()
-        val service = UserContactService(repository, mock<AppUserRepository>())
+        val service = UserContactService(repository, AppUserLookupService(mock<AppUserRepository>()))
         service.recordOneWayFromSignupMerge(
             user("recipient@example.test"),
             user("initiator@example.test"),
@@ -84,7 +85,7 @@ class ExchangeAccessObservabilityPermutationTest
     fun `EX-OBS-06 initiation without acceptance creates no mutual contacts`()
     {
         val repository = mock<UserContactRepository>()
-        UserContactService(repository, mock<AppUserRepository>())
+        UserContactService(repository, AppUserLookupService(mock<AppUserRepository>()))
         verifyNoInteractions(repository)
     }
 
@@ -92,7 +93,7 @@ class ExchangeAccessObservabilityPermutationTest
     fun `EX-OBS-07 additional participant receives no primary-decision contact effects`()
     {
         val repository = mock<UserContactRepository>()
-        UserContactService(repository, mock<AppUserRepository>())
+        UserContactService(repository, AppUserLookupService(mock<AppUserRepository>()))
         verifyNoInteractions(repository)
     }
 

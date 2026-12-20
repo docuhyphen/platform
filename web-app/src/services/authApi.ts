@@ -24,7 +24,7 @@ export const lookupSignInMethod = async (request: SignInLookupRequest) =>
 {
     try
     {
-        const response = await apiClient.post(`/auth/sign-in/lookup`, request);
+        const response = await apiClient.post(`/auth/sign-in/method-lookup`, request);
         return response.data;
     }
     catch (error: unknown)
@@ -37,7 +37,7 @@ export const refreshTokens = async () =>
 {
     try
     {
-        const response = await apiClient.post(`/auth/token/refresh`);
+        const response = await apiClient.post(`/auth/token/refreshes`);
         return response.data;
     }
     catch (error: unknown)
@@ -50,7 +50,7 @@ export const confirmOAuthLink = async (request: OAuthLinkConfirmRequest) =>
 {
     try
     {
-        const response = await apiClient.post(`/auth/oauth/link-confirm`, request);
+        const response = await apiClient.post(`/auth/oauth/link-confirmations`, request);
         return response.data;
     }
     catch (error: unknown)
@@ -76,7 +76,7 @@ export const initiateLinkProvider = async (provider: string) =>
 {
     try
     {
-        const response = await apiClient.post(`/auth/identity-providers/link/initiate`, {provider});
+        const response = await apiClient.post(`/auth/identity-providers/link/initiation`, {provider});
         return response.data;
     }
     catch (error: unknown)
@@ -102,7 +102,7 @@ export const setupPassword = async (request: SetupPasswordRequest) =>
 {
     try
     {
-        const response = await apiClient.post(`/auth/identity-providers/internal/setup-password`, request);
+        const response = await apiClient.post(`/auth/identity-providers/internal/password-setup`, request);
         return response.data;
     }
     catch (error: unknown)
@@ -141,7 +141,7 @@ export const checkSignUpEmailConfirmToken = async (token: string): Promise<SignU
 {
     try
     {
-        const response = await apiClient.get(`/auth/sign-up/email-confirm/${encodeURIComponent(token)}`);
+        const response = await apiClient.get(`/auth/sign-up/email-confirmations/${encodeURIComponent(token)}`);
         return response.data;
     }
     catch (error: unknown)
@@ -154,7 +154,7 @@ export const confirmSignUpEmail = async (request: SignUpEmailConfirmRequest): Pr
 {
     try
     {
-        const response = await apiClient.post(`/auth/sign-up/email-confirm`, request);
+        const response = await apiClient.post(`/auth/sign-up/email-confirmations`, request);
         return response.data;
     }
     catch (error: unknown)
@@ -232,7 +232,7 @@ export const initiateSignIn = async (request: SignInInitiationRequest) =>
 {
     try
     {
-        const response = await apiClient.post(`/auth/sign-in/initiate`, request);
+        const response = await apiClient.post(`/auth/sign-in/initiation`, request);
         return response.data;
     }
     catch (error: unknown)
@@ -374,7 +374,7 @@ export const initiateStepUp = async (returnTo: string, action?: string | null): 
 {
     try
     {
-        const response = await apiClient.post(`/auth/step-up/initiate`, {returnTo, action: action ?? undefined});
+        const response = await apiClient.post(`/auth/step-up/initiation`, {returnTo, action: action ?? undefined});
         return response.data;
     }
     catch (error)
@@ -388,7 +388,7 @@ export const completeStepUpWithOtp = async (mfaSessionId: string, otp: string): 
 {
     try
     {
-        const response = await apiClient.post(`/auth/step-up/complete`, {mfaSessionId, otp});
+        const response = await apiClient.post(`/auth/step-up/completion`, {mfaSessionId, otp});
         return response.data;
     }
     catch (error)

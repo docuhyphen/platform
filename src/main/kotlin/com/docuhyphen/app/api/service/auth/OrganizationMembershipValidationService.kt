@@ -2,13 +2,13 @@ package com.docuhyphen.app.api.service.auth
 
 import com.docuhyphen.app.api.model.auth.OrganizationMembershipValidationResult
 import com.docuhyphen.app.api.model.entity.AppUser
-import com.docuhyphen.app.api.repository.organization.OrganizationRepository
+import com.docuhyphen.app.api.service.organization.OrganizationLookupService
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
 
 @RequestScoped
 class OrganizationMembershipValidationService @Inject constructor(
-    private val organizationRepository: OrganizationRepository,
+    private val organizationLookupService: OrganizationLookupService,
     private val userRoleService: UserRoleService,
 )
 {
@@ -29,7 +29,7 @@ class OrganizationMembershipValidationService @Inject constructor(
                 orgActive = false,
             )
 
-        val organization = organizationRepository.findByAppUserIdAndPersonId(appUser.id, personId)
+        val organization = organizationLookupService.findByAppUserIdAndPersonId(appUser.id, personId)
             ?: return OrganizationMembershipValidationResult(
                 valid = false,
                 reasonCode = RevocationReasonCode.MEMBERSHIP_INACTIVE,

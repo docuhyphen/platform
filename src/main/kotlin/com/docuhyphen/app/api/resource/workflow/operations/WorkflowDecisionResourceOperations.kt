@@ -10,7 +10,7 @@ import jakarta.ws.rs.core.Response
 @Consumes(MediaType.APPLICATION_JSON)
 interface WorkflowDecisionResourceOperations {
     @POST
-    @Path("/{stepInstanceId}/decision")
+    @Path("/{stepInstanceId}/decisions")
     fun decide(
         @PathParam("stepInstanceId") stepInstanceId: String,
         payload: WorkflowDecisionRequest,

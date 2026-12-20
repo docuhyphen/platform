@@ -2,19 +2,33 @@ package com.docuhyphen.app.api.model
 
 import com.docuhyphen.app.api.model.dto.PlatformOrganizationFeatureEntitlementDto
 import com.docuhyphen.app.api.model.dto.PlatformOrganizationFeatureEntitlementsDto
+import com.docuhyphen.app.api.model.dto.PlatformOrganizationListDto
 import com.docuhyphen.app.api.model.dto.PlatformOrganizationSummaryDto
 import com.docuhyphen.app.api.model.entity.Organization
 import com.docuhyphen.app.api.model.entity.OrganizationSubscriptionPolicy
 import com.docuhyphen.app.api.model.entity.SubscriptionFeatureEntitlement
+import com.docuhyphen.app.api.model.subscription.PolicyResult
 import com.docuhyphen.app.api.resource.model.PlatformOrganizationSubscriptionPolicyResponse
 import com.docuhyphen.app.api.service.subscription.PlatformOrganizationSubscriptionPolicyService
-import com.docuhyphen.app.api.model.subscription.PolicyResult
 import jakarta.enterprise.context.ApplicationScoped
 import java.util.*
 
 @ApplicationScoped
 class PlatformOrganizationDtoMapper
 {
+    fun toList(
+        total: Long,
+        limit: Int,
+        offset: Int,
+        items: List<PlatformOrganizationSummaryDto>,
+    ): PlatformOrganizationListDto =
+        PlatformOrganizationListDto(
+            total = total,
+            limit = limit,
+            offset = offset,
+            items = items,
+        )
+
     fun toSummary(
         organization: Organization,
         policy: OrganizationSubscriptionPolicy?,

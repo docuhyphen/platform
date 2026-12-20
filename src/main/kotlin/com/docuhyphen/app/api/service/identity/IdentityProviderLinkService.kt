@@ -1,0 +1,28 @@
+package com.docuhyphen.app.api.service.identity
+
+import com.docuhyphen.app.api.model.entity.IdentityProviderLink
+import com.docuhyphen.app.api.model.entity.IdentityProviderType
+import com.docuhyphen.app.api.repository.identity.IdentityProviderLinkRepository
+import jakarta.enterprise.context.ApplicationScoped
+import jakarta.inject.Inject
+import java.util.*
+
+@ApplicationScoped
+class IdentityProviderLinkService @Inject constructor(
+    private val identityProviderLinkRepository: IdentityProviderLinkRepository,
+) {
+    fun findByProviderAndExternalSubjectId(provider: IdentityProviderType, subjectId: String): IdentityProviderLink? =
+        identityProviderLinkRepository.findByProviderAndExternalSubjectId(provider, subjectId)
+
+    fun findAllByAppUserId(appUserId: UUID): List<IdentityProviderLink> =
+        identityProviderLinkRepository.findAllByAppUserId(appUserId)
+
+    fun create(link: IdentityProviderLink): IdentityProviderLink = identityProviderLinkRepository.save(link)
+
+    fun update(link: IdentityProviderLink): IdentityProviderLink = identityProviderLinkRepository.update(link)
+
+    fun deleteByProviderAndAppUserId(provider: IdentityProviderType, appUserId: UUID)
+    {
+        identityProviderLinkRepository.deleteByProviderAndAppUserId(provider, appUserId)
+    }
+}

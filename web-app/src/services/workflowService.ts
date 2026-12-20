@@ -121,7 +121,7 @@ export const lookupWorkflowEntities = (
     lookupType: string,
     q: string,
 ): Promise<WorkflowEntityRefDto[]> =>
-    executeRequest(() => apiClient.get('/workflows/entity-lookup', {params: {lookupType, q}}));
+    executeRequest(() => apiClient.get('/workflows/entity-lookup-results', {params: {lookupType, q}}));
 
 export const listWorkflowInstances = (
     params?: ListInstancesParams,

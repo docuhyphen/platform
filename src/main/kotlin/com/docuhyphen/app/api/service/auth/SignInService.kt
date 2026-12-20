@@ -3,6 +3,7 @@
 import com.docuhyphen.app.api.exception.*
 import com.docuhyphen.app.api.extension.maskEmailForLogs
 import com.docuhyphen.app.api.extension.normalizeEmailOrNull
+import com.docuhyphen.app.api.model.MfaSessionDtoMapper
 import com.docuhyphen.app.api.model.auth.TokenTriple
 import com.docuhyphen.app.api.model.dto.MfaSessionDto
 import com.docuhyphen.app.api.model.entity.MultifactorAuthenticationStatus
@@ -10,7 +11,6 @@ import com.docuhyphen.app.api.model.entity.MultifactorAuthenticationType
 import com.docuhyphen.app.api.model.entity.MultifactorAuthenticationType.EMAIL
 import com.docuhyphen.app.api.service.communication.EmailService
 import com.docuhyphen.app.api.service.communication.EmailTemplateService
-import com.docuhyphen.app.api.service.communication.MfaService
 import com.docuhyphen.app.api.service.communication.OtpService
 import com.docuhyphen.app.api.service.config.ConfigurationService
 import com.docuhyphen.app.api.service.identity.OrganizationIdentityPolicyService
@@ -21,7 +21,6 @@ import jakarta.transaction.Transactional
 import org.slf4j.LoggerFactory
 import java.sql.Timestamp
 import java.time.Instant
-import java.util.*
 
 @ApplicationScoped
 class SignInService @Inject constructor(
@@ -372,11 +371,7 @@ class SignInService @Inject constructor(
 
         logger.info("Redo MFA initiated for {}", sanitizedEmail.maskEmailForLogs())
 
-        return MfaSessionDto().apply {
-            this.id = UUID.fromString(mfaRecord.sessionId)
-            this.mfaTokenHashed = mfaRecord.mfaToken
-            this.mfaType = mfaRecord.mfaType?.name
-        }
+        return MfaSessionDtoMapper.toPendingDto(mfaRecord)
     }
 
     @Transactional
@@ -403,11 +398,7 @@ class SignInService @Inject constructor(
         mfaRecord.mfaType = EMAIL
         val otp = mfaService.regenerateOtp(mfaRecord)
         mfaService.doEmailMFA(appUser, otp)
-        return MfaSessionDto().apply {
-            id = UUID.fromString(mfaRecord.sessionId)
-            mfaType = EMAIL.name
-            emailFallbackEnabled = true
-        }
+        return MfaSessionDtoMapper.toEmailFallbackDto(mfaRecord)
     }
 
 }

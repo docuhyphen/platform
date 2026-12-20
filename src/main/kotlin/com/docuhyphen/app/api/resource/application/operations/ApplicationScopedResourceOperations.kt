@@ -6,15 +6,15 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 
-@Path("/auth/application")
+@Path("/auth/applications")
 @Produces(MediaType.APPLICATION_JSON)
 interface ApplicationScopedResourceOperations
 {
     @GET
-    @Path("/integration/ping")
+    @Path("/integration/pings")
     fun integrationPing(): Response
 
     @GET
-    @Path("/service/ping")
+    @Path("/service/pings")
     fun servicePing(): Response
 }

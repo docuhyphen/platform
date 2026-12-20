@@ -12,7 +12,6 @@ import jakarta.ws.rs.core.Response
 interface AdminApprovalResourceOperations
 {
     @POST
-    @Path("/initiate")
     fun initiate(
         payload: AdminApprovalInitiateRequest,
         @HeaderParam(RequestHeaders.REQUEST_ID) requestId: String?,

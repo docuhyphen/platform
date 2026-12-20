@@ -8,12 +8,12 @@ import jakarta.ws.rs.Produces
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 
-@Path("/auth/application")
+@Path("/auth/applications")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 interface ApplicationAuthResourceOperations
 {
     @POST
-    @Path("/token")
+    @Path("/tokens")
     fun getApplicationToken(payload: ApplicationTokenRequest): Response
 }

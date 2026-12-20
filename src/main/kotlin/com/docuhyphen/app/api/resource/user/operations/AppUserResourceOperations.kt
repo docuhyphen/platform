@@ -6,26 +6,27 @@ import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
 
-@Path("/app-user")
+@Path("/app-users")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 interface AppUserResourceOperations {
     @GET
+    @Path("/current")
     fun getSignInAppUser(): Response
 
     @GET
-    @Path("/session")
+    @Path("/current/session")
     fun getCurrentSession(): Response
 
     @GET
-    @Path("{appUserId}/person/{personId}/organization")
+    @Path("/{appUserId}/persons/{personId}/organization")
     fun getAppUserPersonOrganization(
         @PathParam("appUserId") appUserId: String,
         @PathParam("personId") personId: String,
     ): Response
 
     @PUT
-    @Path("/settings")
+    @Path("/current/settings")
     fun updateCurrentUserSettings(settingsDto: AppUserSettingsDto): Response
 
     @PUT
@@ -36,6 +37,6 @@ interface AppUserResourceOperations {
     ): Response
 
     @PUT
-    @Path("/person")
+    @Path("/current/person")
     fun updatePerson(personDto: PersonBasicDto): Response
 }

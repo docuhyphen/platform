@@ -1,19 +1,19 @@
 package com.docuhyphen.app.api.service.exchange.permutation
 
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
+import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.exchange.ResolvedExchangeRecipientSelection
+import com.docuhyphen.app.api.model.variable.InterpolationResult
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
-import com.docuhyphen.app.api.repository.user.AppUserRepository
 import com.docuhyphen.app.api.resource.model.*
 import com.docuhyphen.app.api.service.auth.AuthAuditService
 import com.docuhyphen.app.api.service.auth.AuthRateLimitService
 import com.docuhyphen.app.api.service.auth.AuthenticationService
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.communication.EmailTemplateService
 import com.docuhyphen.app.api.service.communication.OtpService
 import com.docuhyphen.app.api.service.config.ConfigurationService
@@ -26,7 +26,6 @@ import com.docuhyphen.app.api.service.organization.OrganizationGroupService
 import com.docuhyphen.app.api.service.organization.OrganizationService
 import com.docuhyphen.app.api.service.storage.FileStorageService
 import com.docuhyphen.app.api.service.user.AppUserService
-import com.docuhyphen.app.api.model.variable.InterpolationResult
 import com.docuhyphen.app.api.service.variable.TemplateVariableInterpolator
 import com.docuhyphen.app.api.service.workflow.WorkflowEngineService
 import jakarta.persistence.EntityManager
@@ -137,9 +136,8 @@ internal class ExchangeInitiationAutoAcceptFixture
             )
         ).thenReturn("Initiator message")
 
-        service = ExchangeInitiationService(
+        service = assembleExchangeInitiationService(
             exchangeRepository = exchangeRepository,
-            appUserRepository = mock<AppUserRepository>(),
             appUserService = appUserService,
             emailTemplateService = emailTemplateService,
             otpService = mock<OtpService>(),

@@ -9,6 +9,7 @@ import com.docuhyphen.app.api.service.exchange.ExchangeRecipientAttestationServi
 import com.docuhyphen.app.api.service.exchange.ExchangeRecipientService
 import com.docuhyphen.app.api.service.exchange.ShareService
 import com.docuhyphen.app.api.service.exchange.TrustedGroupShareExpansionPolicy
+import com.docuhyphen.app.api.service.organization.PrincipalGroupMemberLookupService
 import com.docuhyphen.app.api.service.organization.TrustedRecipientValidationService
 import jakarta.inject.Provider
 import org.mockito.kotlin.any
@@ -45,7 +46,7 @@ internal class TrustedGroupShareFixture(
     val validationService: TrustedRecipientValidationService = mock()
     val service: ShareService = ShareService(
         repository,
-        memberRepository,
+        PrincipalGroupMemberLookupService(memberRepository),
         mock<AuditRecorder>(),
         mock<ResourceAuthorizationContextRegistry>(),
         TrustedGroupShareExpansionPolicy(attestationService, validationService),

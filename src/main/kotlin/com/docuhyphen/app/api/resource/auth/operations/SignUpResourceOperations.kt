@@ -33,11 +33,11 @@ interface SignUpResourceOperations
     ): Response
 
     @GET
-    @Path("/email-confirm/{token}")
+    @Path("/email-confirmations/{token}")
     fun checkEmailConfirmToken(@PathParam("token") token: String?): Response
 
     @POST
-    @Path("/email-confirm")
+    @Path("/email-confirmations")
     fun confirmEmailWithToken(
         @Context request: HttpServerRequest,
         @HeaderParam(REQUEST_ID) requestId: String?,

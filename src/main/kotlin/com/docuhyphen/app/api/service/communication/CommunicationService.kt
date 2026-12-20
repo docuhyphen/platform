@@ -9,15 +9,17 @@ import com.docuhyphen.app.api.model.communication.RenderedCommunication
 import com.docuhyphen.app.api.model.dto.*
 import com.docuhyphen.app.api.model.entity.Communication
 import com.docuhyphen.app.api.model.entity.CommunicationScope
+import com.docuhyphen.app.api.model.variable.VariableResolutionContext
 import com.docuhyphen.app.api.repository.communication.CommunicationRepository
-import com.docuhyphen.app.api.repository.organization.OrganizationRepository
-import com.docuhyphen.app.api.repository.user.AppUserRepository
 import com.docuhyphen.app.api.service.auth.UserRoleService
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
+import com.docuhyphen.app.api.service.organization.OrganizationLookupService
 import com.docuhyphen.app.api.service.subscription.OrganizationFeatureSubscriptionGuard
 import com.docuhyphen.app.api.service.subscription.PlanFeature
+import com.docuhyphen.app.api.service.user.AppUserLookupService
 import com.docuhyphen.app.api.service.variable.TemplateVariableInterpolator
-import com.docuhyphen.app.api.model.variable.VariableResolutionContext
 import io.quarkus.security.ForbiddenException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
@@ -33,8 +35,8 @@ import java.util.*
 @ApplicationScoped
 class CommunicationService @Inject constructor(
     private val repository: CommunicationRepository,
-    private val appUserRepository: AppUserRepository,
-    private val organizationRepository: OrganizationRepository,
+    private val appUserLookupService: AppUserLookupService,
+    private val organizationLookupService: OrganizationLookupService,
     private val interpolator: TemplateVariableInterpolator,
     private val authorizationService: AuthorizationService,
     private val authorizationContextFactory: AuthorizationContextFactory,
@@ -204,9 +206,9 @@ class CommunicationService @Inject constructor(
             ?: throw IllegalArgumentException("Communication not found: $id")
         checkReadAccess(communication, principal, context)
 
-        val user = appUserRepository.findById(principal.id)
+        val user = appUserLookupService.findById(principal.id)
             ?: throw IllegalArgumentException("User not found: ${principal.id}")
-        val org = context.activeOrgId?.let { organizationRepository.findById(it) }
+        val org = context.activeOrgId?.let { organizationLookupService.findById(it) }
 
         val ctx = VariableResolutionContext(
             user = user,

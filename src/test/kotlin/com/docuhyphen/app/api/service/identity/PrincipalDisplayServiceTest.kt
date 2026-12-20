@@ -1,5 +1,6 @@
 package com.docuhyphen.app.api.service.identity
 
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.ExternalParticipant
 import com.docuhyphen.app.api.model.entity.Person
@@ -8,7 +9,7 @@ import com.docuhyphen.app.api.model.identity.PrincipalDisplay
 import com.docuhyphen.app.api.repository.exchange.ExternalParticipantRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupRepository
 import com.docuhyphen.app.api.repository.user.AppUserRepository
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
+import com.docuhyphen.app.api.service.contactdetails.UserContactService
 import com.docuhyphen.app.api.service.exchange.ExternalParticipantService
 import com.docuhyphen.app.api.service.organization.PrincipalGroupService
 import com.docuhyphen.app.api.service.user.AppUserLookupService
@@ -27,7 +28,7 @@ class PrincipalDisplayServiceTest
 
     private val service = PrincipalDisplayService(
         AppUserLookupService(appUserRepository),
-        PrincipalGroupService(principalGroupRepository, mock(), mock(), mock(), mock()),
+        PrincipalGroupService(principalGroupRepository, mock(), UserContactService(mock(), mock()), mock(), mock()),
         ExternalParticipantService(externalParticipantRepository),
     )
 

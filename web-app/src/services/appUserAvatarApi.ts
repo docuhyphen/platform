@@ -9,7 +9,7 @@ export const uploadAppUserAvatar = async (file: File, token: string | null): Pro
         formData.append('file', file);
         formData.append('extension', extension);
 
-        await apiClient.post(`/app-user/avatar`, formData, {
+        await apiClient.post(`/app-users/current/avatar`, formData, {
             headers: {
                 Authorization: addBearerToHeaderToken(token)
             }
@@ -26,7 +26,7 @@ export const deleteAppUserAvatar = async (token: string | null): Promise<void> =
 {
     try
     {
-        await apiClient.delete(`/app-user/avatar`, {
+        await apiClient.delete(`/app-users/current/avatar`, {
             headers: {
                 Authorization: addBearerToHeaderToken(token)
             }
@@ -43,7 +43,7 @@ export const fetchAppUserAvatarObjectUrl = async (token: string | null): Promise
 {
     try
     {
-        const response = await apiClient.get(`/app-user/avatar`, {
+        const response = await apiClient.get(`/app-users/current/avatar`, {
             responseType: 'blob',
             headers: {
                 Authorization: addBearerToHeaderToken(token)

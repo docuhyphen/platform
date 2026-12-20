@@ -1,6 +1,7 @@
 package com.docuhyphen.app.api.service.blueprint
 
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
+import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
@@ -22,15 +23,20 @@ import com.docuhyphen.app.api.repository.blueprint.BlueprintFieldDefaultReposito
 import com.docuhyphen.app.api.repository.blueprint.BlueprintParticipantDefaultRepository
 import com.docuhyphen.app.api.repository.documentlibrary.DocumentLibraryRepository
 import com.docuhyphen.app.api.service.auth.AdminActionGuardService
-import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.auth.UserRoleService
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
 import com.docuhyphen.app.api.service.blueprint.model.BlueprintTemplateReferenceFixture
+import com.docuhyphen.app.api.service.documentlibrary.DocumentLibraryEntryService
 import com.docuhyphen.app.api.service.fields.SchemaDefinitionService
 import com.docuhyphen.app.api.service.informationrequest.template.ForeignTemplateVersionFixture
 import com.docuhyphen.app.api.service.informationrequest.template.InformationRequestTemplateReferenceService
 import com.docuhyphen.app.api.service.informationrequest.template.InformationRequestTemplateVersionUnavailableException
-import com.docuhyphen.app.api.service.subscription.*
+import com.docuhyphen.app.api.service.subscription.PlanCode
+import com.docuhyphen.app.api.service.subscription.PlanFeature
+import com.docuhyphen.app.api.service.subscription.SubscriptionDenialReason
+import com.docuhyphen.app.api.service.subscription.SubscriptionOwnerType
 import io.quarkus.security.ForbiddenException
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
@@ -88,7 +94,7 @@ class BlueprintTemplateVersionReferenceTest
                 documentDefaultRepository = documentDefaults,
                 participantDefaultRepository = participantDefaults,
                 fieldDefaultRepository = fieldDefaults,
-                documentLibraryRepository = mock<DocumentLibraryRepository>(),
+                documentLibraryEntryService = DocumentLibraryEntryService(mock<DocumentLibraryRepository>()),
                 schemaDefinitionService = mock<SchemaDefinitionService>(),
                 adminActionGuardService = mock<AdminActionGuardService>(),
                 authorizationService = authorizationService,

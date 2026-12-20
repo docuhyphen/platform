@@ -6,7 +6,7 @@ import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.resource.RequestGuards
 import com.docuhyphen.app.api.resource.model.RegisterWebhookRequestBody
-import com.docuhyphen.app.api.service.application.WorkflowWebhookEndpointManagementService
+import com.docuhyphen.app.api.service.workflow.WorkflowWebhookEndpointManagementService
 import jakarta.ws.rs.core.Response
 import java.util.*
 

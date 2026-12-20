@@ -5,8 +5,8 @@ import com.docuhyphen.app.api.model.AdminApprovalDtoMapper
 import com.docuhyphen.app.api.resource.model.AdminApprovalApproveResponse
 import com.docuhyphen.app.api.resource.model.AdminApprovalInitiateRequest
 import com.docuhyphen.app.api.resource.model.AdminApprovalInitiateResponse
-import com.docuhyphen.app.api.service.auth.AdminApprovalWorkflowService
 import com.docuhyphen.app.api.service.auth.UserRoleService
+import com.docuhyphen.app.api.service.workflow.AdminApprovalWorkflowService
 import io.quarkus.security.ForbiddenException
 import io.quarkus.security.UnauthorizedException
 import jakarta.enterprise.context.ApplicationScoped

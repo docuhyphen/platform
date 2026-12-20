@@ -10,9 +10,16 @@ import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowInstanceRepository
-import com.docuhyphen.app.api.service.audit.*
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.audit.AuditCaptureFailedException
+import com.docuhyphen.app.api.service.audit.AuditOwnerScopeResolver
+import com.docuhyphen.app.api.service.audit.AuditRecorder
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
 import com.docuhyphen.app.api.service.workflow.WorkflowEngineService
+import com.docuhyphen.app.api.service.workflow.WorkflowInstanceLookupService
+import com.docuhyphen.app.api.service.workflow.WorkflowStepInstanceLookupService
 import io.quarkus.security.ForbiddenException
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
@@ -77,7 +84,7 @@ class RescindSideEffectsTest
         auditOwnerScopeResolver: AuditOwnerScopeResolver = mock<AuditOwnerScopeResolver>().also {
             whenever(it.resolve(any(), any())).thenReturn(AuditOwnerScope.Platform)
         },
-    ): ExchangeUpdateService = ExchangeUpdateService(
+    ): ExchangeUpdateService = assembleExchangeUpdateService(
         exchangeRepository = exchangeRepo,
         emailService = mock(),
         emailTemplateService = mock(),
@@ -87,11 +94,11 @@ class RescindSideEffectsTest
         shareService = shareService,
         exchangeRecipientService = mock(),
         externalParticipantRepository = mock(),
-        principalGroupRepository = mock(),
+        principalGroupLookupService = PrincipalGroupLookupService(mock()),
         shareRepository = mock(),
         appUserService = mock(),
-        workflowInstanceRepository = workflowInstanceRepo,
-        workflowStepRepository = mock(),
+        workflowInstanceLookupService = WorkflowInstanceLookupService(workflowInstanceRepo),
+        workflowStepInstanceLookupService = WorkflowStepInstanceLookupService(mock()),
         workflowEngineService = workflowEngineService,
         authTokenContext = makeTokenContext(makeUser()),
         authorizationService = authSvc,
@@ -305,7 +312,7 @@ class RescindSideEffectsTest
         val ctx = AuthTokenContext()
         ctx.authToken = AuthToken().apply { appUser = user }
 
-        val svc = ExchangeDocumentService(
+        val svc = assembleExchangeDocumentService(
             sessionRepo = repo,
             auditService = mock(),
             authTokenContext = ctx,

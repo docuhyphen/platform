@@ -1,10 +1,11 @@
 package com.docuhyphen.app.api.service.organization
 
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
+import com.docuhyphen.app.api.model.OrganizationMemberCapacityDtoMapper
 import com.docuhyphen.app.api.model.dto.OrgMemberCapacityDto
+import com.docuhyphen.app.api.model.subscription.SubscriptionContext
 import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.service.subscription.SubscriptionAccessService
-import com.docuhyphen.app.api.model.subscription.SubscriptionContext
 import io.quarkus.security.UnauthorizedException
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
@@ -41,11 +42,6 @@ class OrganizationMemberCapacityService @Inject constructor(
         val subscription = subscriptionAccessService.resolve(SubscriptionContext.forOrganization(organizationId))
         val usage = subscriptionAccessService.measureUsage(subscription)
 
-        return OrgMemberCapacityDto(
-            organizationId = organizationId,
-            tierCode = subscription.planCode.name,
-            maxUsers = subscription.effectiveSeatCapacity(),
-            activeUsers = usage.activeSeats ?: 0,
-        )
+        return OrganizationMemberCapacityDtoMapper.toDto(organizationId, subscription, usage)
     }
 }

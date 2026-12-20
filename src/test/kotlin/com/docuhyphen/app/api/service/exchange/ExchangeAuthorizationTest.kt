@@ -2,22 +2,27 @@ package com.docuhyphen.app.api.service.exchange
 
 import com.docuhyphen.app.api.exception.ExchangeNotFoundException
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
+import com.docuhyphen.app.api.model.audit.AuditOwnerScope
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
+import com.docuhyphen.app.api.model.communication.RenderedEmailTemplate
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowInstanceRepository
 import com.docuhyphen.app.api.resource.model.UpdateExchangeRequest
-import com.docuhyphen.app.api.model.audit.AuditOwnerScope
 import com.docuhyphen.app.api.service.audit.AuditOwnerScopeResolver
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
 import com.docuhyphen.app.api.service.communication.EmailService
 import com.docuhyphen.app.api.service.communication.EmailTemplateService
 import com.docuhyphen.app.api.service.communication.OtpService
-import com.docuhyphen.app.api.model.communication.RenderedEmailTemplate
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
 import com.docuhyphen.app.api.service.user.AppUserService
 import com.docuhyphen.app.api.service.workflow.WorkflowEngineService
+import com.docuhyphen.app.api.service.workflow.WorkflowInstanceLookupService
+import com.docuhyphen.app.api.service.workflow.WorkflowStepInstanceLookupService
 import io.quarkus.security.ForbiddenException
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -97,7 +102,7 @@ class ExchangeAuthorizationTest
         auditOwnerScopeResolver: AuditOwnerScopeResolver = mock<AuditOwnerScopeResolver>().also {
             whenever(it.resolve(any(), any())).thenReturn(AuditOwnerScope.Platform)
         },
-    ): ExchangeUpdateService = ExchangeUpdateService(
+    ): ExchangeUpdateService = assembleExchangeUpdateService(
         exchangeRepository = exchangeRepo,
         emailService = emailService,
         emailTemplateService = emailTemplateService,
@@ -107,11 +112,11 @@ class ExchangeAuthorizationTest
         shareService = shareService,
         exchangeRecipientService = exchangeRecipientService,
         externalParticipantRepository = mock(),
-        principalGroupRepository = mock(),
+        principalGroupLookupService = PrincipalGroupLookupService(mock()),
         shareRepository = mock(),
         appUserService = appUserService,
-        workflowInstanceRepository = workflowInstanceRepo,
-        workflowStepRepository = mock(),
+        workflowInstanceLookupService = WorkflowInstanceLookupService(workflowInstanceRepo),
+        workflowStepInstanceLookupService = WorkflowStepInstanceLookupService(mock()),
         workflowEngineService = workflowEngine,
         authTokenContext = makeTokenContext(makeUser()),
         authorizationService = authSvc,

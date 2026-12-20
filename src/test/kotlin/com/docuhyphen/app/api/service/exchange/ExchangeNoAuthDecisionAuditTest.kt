@@ -4,15 +4,19 @@ import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.audit.AuditCaptureResult
 import com.docuhyphen.app.api.model.audit.AuditEventDraft
 import com.docuhyphen.app.api.model.audit.AuditOwnerScope
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.Exchange
 import com.docuhyphen.app.api.model.entity.ExchangeStatus
 import com.docuhyphen.app.api.model.informationrequest.InformationRequestAuditActor
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
-import com.docuhyphen.app.api.service.audit.*
+import com.docuhyphen.app.api.service.audit.AuditOwnerScopeResolver
+import com.docuhyphen.app.api.service.audit.AuditRecorder
 import com.docuhyphen.app.api.service.audit.catalog.AuditActorKind
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.communication.OtpService
 import com.docuhyphen.app.api.service.informationrequest.parent.InformationRequestParentLifecycleService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
+import com.docuhyphen.app.api.service.workflow.WorkflowInstanceLookupService
+import com.docuhyphen.app.api.service.workflow.WorkflowStepInstanceLookupService
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.params.ParameterizedTest
 import org.junit.jupiter.params.provider.EnumSource
@@ -90,7 +94,7 @@ class ExchangeNoAuthDecisionAuditTest {
         )
     }
 
-    private fun service() = ExchangeUpdateService(
+    private fun service() = assembleExchangeUpdateService(
         exchangeRepository = repository,
         emailService = mock(),
         emailTemplateService = mock(),
@@ -100,11 +104,11 @@ class ExchangeNoAuthDecisionAuditTest {
         shareService = shareService,
         exchangeRecipientService = mock(),
         externalParticipantRepository = mock(),
-        principalGroupRepository = mock(),
+        principalGroupLookupService = PrincipalGroupLookupService(mock()),
         shareRepository = mock(),
         appUserService = mock(),
-        workflowInstanceRepository = mock(),
-        workflowStepRepository = mock(),
+        workflowInstanceLookupService = WorkflowInstanceLookupService(mock()),
+        workflowStepInstanceLookupService = WorkflowStepInstanceLookupService(mock()),
         workflowEngineService = mock(),
         authTokenContext = mock<AuthTokenContext>(),
         authorizationService = mock(),

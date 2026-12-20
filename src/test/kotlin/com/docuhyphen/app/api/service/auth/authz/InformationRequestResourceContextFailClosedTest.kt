@@ -1,13 +1,6 @@
 package com.docuhyphen.app.api.service.auth.authz
 
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.Decision
-import com.docuhyphen.app.api.model.auth.authz.Grant
-import com.docuhyphen.app.api.model.auth.authz.OwnerContext
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
-import com.docuhyphen.app.api.model.auth.authz.ResourceAuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.ResourceContextResolution
-import com.docuhyphen.app.api.model.auth.authz.ResourceRef
+import com.docuhyphen.app.api.model.auth.authz.*
 import com.docuhyphen.app.api.model.entity.OrganizationMembership
 import com.docuhyphen.app.api.model.entity.OrganizationRoleName
 import com.docuhyphen.app.api.model.entity.ResourceType
@@ -17,7 +10,13 @@ import com.docuhyphen.app.api.repository.exchange.ShareRepository
 import com.docuhyphen.app.api.repository.organization.OrganizationMembershipRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupRepository
+import com.docuhyphen.app.api.service.application.AppRoleAssignmentLookupService
 import com.docuhyphen.app.api.service.application.ApplicationService
+import com.docuhyphen.app.api.service.exchange.ShareLinkService
+import com.docuhyphen.app.api.service.exchange.ShareLookupService
+import com.docuhyphen.app.api.service.organization.OrganizationMembershipLookupService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupMemberLookupService
 import jakarta.enterprise.inject.Instance
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
@@ -149,12 +148,12 @@ class InformationRequestResourceContextFailClosedTest
         whenever(membershipRepository.findActiveByUserAndOrg(eq(userId), eq(orgId))).thenReturn(membership)
 
         return DefaultAuthorizationService(
-            shareRepository = mock<ShareRepository>(),
-            shareLinkRepository = mock<ShareLinkRepository>(),
-            appRoleAssignmentRepository = mock<AppRoleAssignmentRepository>(),
-            principalGroupMemberRepository = mock<PrincipalGroupMemberRepository>(),
-            organizationMembershipRepository = membershipRepository,
-            principalGroupRepository = mock<PrincipalGroupRepository>(),
+            shareLookupService = ShareLookupService(mock<ShareRepository>()),
+            shareLinkService = ShareLinkService(mock<ShareLinkRepository>()),
+            appRoleAssignmentLookupService = AppRoleAssignmentLookupService(mock<AppRoleAssignmentRepository>()),
+            principalGroupMemberLookupService = PrincipalGroupMemberLookupService(mock<PrincipalGroupMemberRepository>()),
+            organizationMembershipLookupService = OrganizationMembershipLookupService(membershipRepository),
+            principalGroupLookupService = PrincipalGroupLookupService(mock<PrincipalGroupRepository>()),
             applicationService = mock<ApplicationService>(),
             resourceContextRegistry = registry,
         )

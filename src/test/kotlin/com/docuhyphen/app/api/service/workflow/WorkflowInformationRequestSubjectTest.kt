@@ -2,18 +2,24 @@ package com.docuhyphen.app.api.service.workflow
 
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.exception.WorkflowStartRefusedException
+import com.docuhyphen.app.api.model.audit.AuditOwnerScope
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.*
+import com.docuhyphen.app.api.model.notification.DomainEvent
 import com.docuhyphen.app.api.model.subscription.SubscriptionDenial
 import com.docuhyphen.app.api.model.workflow.*
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberRepository
 import com.docuhyphen.app.api.repository.user.AppUserRepository
 import com.docuhyphen.app.api.repository.workflow.*
-import com.docuhyphen.app.api.model.audit.AuditOwnerScope
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
-import com.docuhyphen.app.api.model.notification.DomainEvent
+import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
 import com.docuhyphen.app.api.service.notification.DomainEventPublisher
-import com.docuhyphen.app.api.service.subscription.*
+import com.docuhyphen.app.api.service.organization.PrincipalGroupMemberLookupService
+import com.docuhyphen.app.api.service.subscription.PlanCode
+import com.docuhyphen.app.api.service.subscription.PlanFeature
+import com.docuhyphen.app.api.service.subscription.SubscriptionDenialReason
+import com.docuhyphen.app.api.service.subscription.SubscriptionOwnerType
+import com.docuhyphen.app.api.service.user.AppUserLookupService
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
@@ -421,29 +427,21 @@ class WorkflowInformationRequestSubjectTest
         ),
     )
 
-    private fun newEngine(): DefaultWorkflowEngineService = DefaultWorkflowEngineService().also { engine ->
-        inject(engine, "definitionRepository", definitionRepository)
-        inject(engine, "instanceRepository", instanceRepository)
-        inject(engine, "stepRepository", stepRepository)
-        inject(engine, "transitionRepository", transitionRepository)
-        inject(engine, "assigneeRepository", assigneeRepository)
-        inject(engine, "decisionRepository", decisionRepository)
-        inject(engine, "assigneeResolver", assigneeResolver)
-        inject(engine, "applicabilityEvaluator", applicabilityEvaluator)
-        inject(engine, "subscriptionGuard", subscriptionGuard)
-        inject(engine, "eventPublisher", eventPublisher)
-        inject(engine, "principalGroupMemberRepository", principalGroupMemberRepository)
-        inject(engine, "exchangeRepository", exchangeRepository)
-        inject(engine, "appUserRepository", appUserRepository)
-    }
-
-    private fun inject(target: Any, field: String, value: Any)
-    {
-        DefaultWorkflowEngineService::class.java.getDeclaredField(field).apply {
-            isAccessible = true
-            set(target, value)
-        }
-    }
+    private fun newEngine(): DefaultWorkflowEngineService = WorkflowEngineFixture(
+        definitionRepository = definitionRepository,
+        instanceRepository = instanceRepository,
+        stepRepository = stepRepository,
+        transitionRepository = transitionRepository,
+        assigneeRepository = assigneeRepository,
+        decisionRepository = decisionRepository,
+        assigneeResolver = assigneeResolver,
+        applicabilityEvaluator = applicabilityEvaluator,
+        subscriptionGuard = subscriptionGuard,
+        eventPublisher = eventPublisher,
+        principalGroupMemberLookupService = PrincipalGroupMemberLookupService(principalGroupMemberRepository),
+        exchangeLookupService = ExchangeLookupService(exchangeRepository),
+        appUserLookupService = AppUserLookupService(appUserRepository),
+    ).engine
 
     private companion object
     {

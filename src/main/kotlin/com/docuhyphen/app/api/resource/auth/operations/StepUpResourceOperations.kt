@@ -16,7 +16,7 @@ import jakarta.ws.rs.core.Response
 interface StepUpResourceOperations
 {
     @POST
-    @Path("/initiate")
+    @Path("/initiation")
     fun initiate(
         @HeaderParam(REQUEST_ID) requestId: String?,
         @Context request: HttpServerRequest,
@@ -24,7 +24,7 @@ interface StepUpResourceOperations
     ): Response
 
     @POST
-    @Path("/complete")
+    @Path("/completion")
     fun complete(
         @HeaderParam(REQUEST_ID) requestId: String?,
         @Context request: HttpServerRequest,

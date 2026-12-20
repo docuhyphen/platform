@@ -1,21 +1,14 @@
 package com.docuhyphen.app.api.service.auth.authz
 
 import com.docuhyphen.app.api.model.auth.authz.*
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
-import com.docuhyphen.app.api.model.auth.authz.ResourceAuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.ResourcePolicyOutcome
-import com.docuhyphen.app.api.model.auth.authz.ResourcePolicyRequest
-import com.docuhyphen.app.api.model.auth.authz.ResourceRef
-import com.docuhyphen.app.api.model.auth.authz.ShareConstraints
 import com.docuhyphen.app.api.model.entity.*
-import com.docuhyphen.app.api.repository.application.AppRoleAssignmentRepository
-import com.docuhyphen.app.api.repository.exchange.ShareLinkRepository
-import com.docuhyphen.app.api.repository.exchange.ShareRepository
-import com.docuhyphen.app.api.repository.organization.OrganizationMembershipRepository
-import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberRepository
-import com.docuhyphen.app.api.repository.organization.PrincipalGroupRepository
+import com.docuhyphen.app.api.service.application.AppRoleAssignmentLookupService
 import com.docuhyphen.app.api.service.application.ApplicationService
+import com.docuhyphen.app.api.service.exchange.ShareLinkService
+import com.docuhyphen.app.api.service.exchange.ShareLookupService
+import com.docuhyphen.app.api.service.organization.OrganizationMembershipLookupService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupMemberLookupService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import java.sql.Timestamp
@@ -24,12 +17,12 @@ import java.util.*
 
 @ApplicationScoped
 class DefaultAuthorizationService @Inject constructor(
-    private val shareRepository: ShareRepository,
-    private val shareLinkRepository: ShareLinkRepository,
-    private val appRoleAssignmentRepository: AppRoleAssignmentRepository,
-    private val principalGroupMemberRepository: PrincipalGroupMemberRepository,
-    private val organizationMembershipRepository: OrganizationMembershipRepository,
-    private val principalGroupRepository: PrincipalGroupRepository,
+    private val shareLookupService: ShareLookupService,
+    private val shareLinkService: ShareLinkService,
+    private val appRoleAssignmentLookupService: AppRoleAssignmentLookupService,
+    private val principalGroupMemberLookupService: PrincipalGroupMemberLookupService,
+    private val organizationMembershipLookupService: OrganizationMembershipLookupService,
+    private val principalGroupLookupService: PrincipalGroupLookupService,
     private val applicationService: ApplicationService,
     private val resourceContextRegistry: ResourceAuthorizationContextRegistry,
     private val parentGrantInheritanceResolver: ParentGrantInheritanceResolver =
@@ -73,7 +66,7 @@ class DefaultAuthorizationService @Inject constructor(
         val grants = grantsOn(principal, resource, context, resolution, inheritance).toMutableList()
         if (action == Action.EXCHANGE_ACCEPT)
         {
-            shareRepository.findDirectForPrincipalOnResource(
+            shareLookupService.findDirectForPrincipalOnResource(
                 principal.kind,
                 principal.id,
                 resource.type,
@@ -83,13 +76,13 @@ class DefaultAuthorizationService @Inject constructor(
                 .mapTo(grants) { it.toGrant(Grant.SourceKind.DIRECT_SHARE) }
             if (principal.kind == PrincipalKind.USER || principal.kind == PrincipalKind.PARTICIPANT)
             {
-                principalGroupMemberRepository.findGroupsForPrincipal(principal.kind, principal.id)
+                principalGroupMemberLookupService.findGroupsForPrincipal(principal.kind, principal.id)
                     .filter {
                         it.groupRole == PrincipalGroupRoleName.OWNER ||
                                 it.groupRole == PrincipalGroupRoleName.MANAGER
                     }
                     .forEach { membership ->
-                        shareRepository.findDirectForPrincipalOnResource(
+                        shareLookupService.findDirectForPrincipalOnResource(
                             PrincipalKind.PRINCIPAL_GROUP,
                             membership.principalGroupId,
                             resource.type,
@@ -126,13 +119,14 @@ class DefaultAuthorizationService @Inject constructor(
             .map { it.sourceId }
             .toSet()
         val candidateShares = mutableListOf<Share>()
-        candidateShares += shareRepository.findActiveForPrincipalOnResource(
+        candidateShares += shareLookupService.findActiveForPrincipalOnResource(
             principal.kind, principal.id, resource.type, resource.id,
         )
         if (principal.kind == PrincipalKind.USER || principal.kind == PrincipalKind.PARTICIPANT)
         {
-            principalGroupMemberRepository.findGroupsForPrincipal(principal.kind, principal.id).forEach { membership ->
-                candidateShares += shareRepository.findActiveForPrincipalOnResource(
+            principalGroupMemberLookupService.findGroupsForPrincipal(principal.kind, principal.id)
+                .forEach { membership ->
+                    candidateShares += shareLookupService.findActiveForPrincipalOnResource(
                     PrincipalKind.PRINCIPAL_GROUP,
                     membership.principalGroupId,
                     resource.type,
@@ -146,7 +140,7 @@ class DefaultAuthorizationService @Inject constructor(
             .toMutableList()
         capableShareIds
             .filter { shareId -> capableShares.none { it.id == shareId } }
-            .mapNotNullTo(capableShares) { shareRepository.findById(it) }
+            .mapNotNullTo(capableShares) { shareLookupService.findById(it) }
         val validCapableShares = capableShares.filter {
             evaluateShareConstraints(
                 share = it,
@@ -309,7 +303,7 @@ class DefaultAuthorizationService @Inject constructor(
             grants += collectGroupMembershipGrants(principal, resource)
         }
 
-        val directShares = shareRepository.findActiveForPrincipalOnResource(
+        val directShares = shareLookupService.findActiveForPrincipalOnResource(
             principal.kind, principal.id, resource.type, resource.id,
         )
         for (share in directShares)
@@ -317,8 +311,8 @@ class DefaultAuthorizationService @Inject constructor(
             if (!isShareCurrentlyEffective(share, now)) continue
             if (share.source == com.docuhyphen.app.api.model.entity.ShareSource.INHERITED_FROM_GROUP)
             {
-                val parent = share.sourceShareId?.let(shareRepository::findById) ?: continue
-                val membership = principalGroupMemberRepository.findMembership(
+                val parent = share.sourceShareId?.let(shareLookupService::findById) ?: continue
+                val membership = principalGroupMemberLookupService.findMembership(
                     parent.principalId,
                     principal.kind,
                     principal.id,
@@ -336,10 +330,10 @@ class DefaultAuthorizationService @Inject constructor(
 
         if (principal.kind == PrincipalKind.USER || principal.kind == PrincipalKind.PARTICIPANT)
         {
-            val groups = principalGroupMemberRepository.findGroupsForPrincipal(principal.kind, principal.id)
+            val groups = principalGroupMemberLookupService.findGroupsForPrincipal(principal.kind, principal.id)
             for (gm in groups)
             {
-                val groupShares = shareRepository.findActiveForPrincipalOnResource(
+                val groupShares = shareLookupService.findActiveForPrincipalOnResource(
                     PrincipalKind.PRINCIPAL_GROUP, gm.principalGroupId, resource.type, resource.id,
                 )
                 for (share in groupShares)
@@ -404,7 +398,7 @@ class DefaultAuthorizationService @Inject constructor(
         val userId = principal.id.takeIf { principal.kind == PrincipalKind.USER } ?: return emptyList()
 
         val results = mutableListOf<Grant>()
-        val assignments = appRoleAssignmentRepository.findActiveForUser(userId)
+        val assignments = appRoleAssignmentLookupService.findActiveForUser(userId)
 
         for (ra in assignments)
         {
@@ -499,7 +493,7 @@ class DefaultAuthorizationService @Inject constructor(
         val orgId = when (resource.type)
         {
             ResourceType.PRINCIPAL_GROUP ->
-                principalGroupRepository.findById(resource.id)?.ownerOrganizationId
+                principalGroupLookupService.findById(resource.id)?.ownerOrganizationId
 
             else -> when (resolution)
             {
@@ -511,7 +505,7 @@ class DefaultAuthorizationService @Inject constructor(
             }
         } ?: return emptyList()
 
-        val membership = organizationMembershipRepository.findActiveByUserAndOrg(principal.id, orgId)
+        val membership = organizationMembershipLookupService.findActiveByUserAndOrg(principal.id, orgId)
             ?: return emptyList()
         return membership.roles.map { role ->
             Grant(
@@ -529,7 +523,7 @@ class DefaultAuthorizationService @Inject constructor(
         resource: ResourceRef,
     ): List<Grant>
     {
-        val member = principalGroupMemberRepository
+        val member = principalGroupMemberLookupService
             .findMembership(resource.id, PrincipalKind.USER, principal.id)
             ?.takeIf { it.isActive }
             ?: return emptyList()
@@ -554,7 +548,7 @@ class DefaultAuthorizationService @Inject constructor(
         now: Timestamp,
     ): Grant?
     {
-        val shareLink = shareLinkRepository.findByTokenHash(tokenHash) ?: return null
+        val shareLink = shareLinkService.findByTokenHash(tokenHash) ?: return null
 
         if (shareLink.linkMode == ShareLinkMode.VERIFICATION_BOOTSTRAP) return null
 
@@ -567,7 +561,7 @@ class DefaultAuthorizationService @Inject constructor(
 
         if (shareLink.requireMfa && !context.mfaSatisfied) return null
 
-        val share = shareRepository.findById(shareLink.shareId) ?: return null
+        val share = shareLookupService.findById(shareLink.shareId) ?: return null
         if (!isShareCurrentlyEffective(share, now)) return null
         if (share.resourceType != resource.type || share.resourceId != resource.id) return null
 

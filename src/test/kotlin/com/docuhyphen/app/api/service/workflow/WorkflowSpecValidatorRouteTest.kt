@@ -5,6 +5,7 @@ import com.docuhyphen.app.api.model.workflow.StepOutcomeSpec
 import com.docuhyphen.app.api.model.workflow.WorkflowSpec
 import com.docuhyphen.app.api.model.workflow.WorkflowStepSpec
 import com.docuhyphen.app.api.repository.workflow.WorkflowTriggerEventRepository
+import com.docuhyphen.app.api.service.communication.CommunicationLookupService
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.params.ParameterizedTest
@@ -18,7 +19,7 @@ class WorkflowSpecValidatorRouteTest
         triggerRepository,
         ConditionPredicateService(),
         mock(),
-        mock(),
+        CommunicationLookupService(mock()),
     )
 
     @Test

@@ -88,7 +88,7 @@ apiClient.interceptors.response.use(
         if (
             error.response?.status === 401 &&
             !originalRequest._retry &&
-            !originalRequest.url?.includes('/auth/token/refresh') &&
+            !originalRequest.url?.includes('/auth/token/refreshes') &&
             !originalRequest.url?.includes('/auth/sign-in') &&
             !originalRequest.url?.includes('/auth/sign-up')
         )
@@ -99,7 +99,7 @@ apiClient.interceptors.response.use(
             {
                 if (!refreshPromise)
                 {
-                    refreshPromise = apiClient.post('/auth/token/refresh').finally(() =>
+                    refreshPromise = apiClient.post('/auth/token/refreshes').finally(() =>
                     {
                         refreshPromise = null;
                     });

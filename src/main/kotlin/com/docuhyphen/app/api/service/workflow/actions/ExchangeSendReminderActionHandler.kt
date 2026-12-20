@@ -2,10 +2,10 @@ package com.docuhyphen.app.api.service.workflow.actions
 
 import com.docuhyphen.app.api.model.entity.WorkflowInstance
 import com.docuhyphen.app.api.model.entity.WorkflowStepInstance
-import com.docuhyphen.app.api.repository.user.AppUserRepository
+import com.docuhyphen.app.api.model.workflow.ActionResult
 import com.docuhyphen.app.api.service.communication.AppNotificationService
 import com.docuhyphen.app.api.service.communication.EmailService
-import com.docuhyphen.app.api.model.workflow.ActionResult
+import com.docuhyphen.app.api.service.user.AppUserLookupService
 import com.docuhyphen.app.api.service.workflow.WorkflowActionHandler
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
@@ -22,7 +22,7 @@ class ExchangeSendReminderActionHandler : WorkflowActionHandler
     private val json = Json { ignoreUnknownKeys = true }
 
     @Inject
-    private lateinit var appUserRepository: AppUserRepository
+    private lateinit var appUserLookupService: AppUserLookupService
     @Inject
     private lateinit var appNotificationService: AppNotificationService
     @Inject
@@ -39,7 +39,7 @@ class ExchangeSendReminderActionHandler : WorkflowActionHandler
         val recipientId = runCatching { UUID.fromString(recipientIdStr) }.getOrNull()
             ?: return ActionResult(false, "recipientId '$recipientIdStr' is not a valid UUID")
 
-        val user = appUserRepository.findById(recipientId)
+        val user = appUserLookupService.findById(recipientId)
             ?: return ActionResult(false, "Recipient user $recipientId not found")
 
         val subject = "Reminder: Your action is required"

@@ -60,8 +60,8 @@ class ApplicationTokenBoundaryService @Inject constructor(
         val normalizedPath = normalizePath(path)
         val requiredScope = when
         {
-            normalizedPath.startsWith("/auth/application/integration") -> configurationService.getApplicationTokenIntegrationScope()
-            normalizedPath.startsWith("/auth/application/service") -> configurationService.getApplicationTokenServiceScope()
+            normalizedPath.startsWith("/auth/applications/integration") -> configurationService.getApplicationTokenIntegrationScope()
+            normalizedPath.startsWith("/auth/applications/service") -> configurationService.getApplicationTokenServiceScope()
             else -> configurationService.getApplicationTokenRequiredScope()
         }
 

@@ -43,7 +43,7 @@ export const useBasicDetailsForm = (onDismiss: () => void) =>
                 lastName
             };
 
-            await apiClient.put('/app-user/person', updatedPersonRequest, {
+            await apiClient.put('/app-users/current/person', updatedPersonRequest, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }

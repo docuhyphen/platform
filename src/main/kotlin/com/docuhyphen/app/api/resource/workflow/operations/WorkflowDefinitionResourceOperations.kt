@@ -1,10 +1,6 @@
 package com.docuhyphen.app.api.resource.workflow.operations
 
-import com.docuhyphen.app.api.model.workflow.CloneWorkflowRequest
-import com.docuhyphen.app.api.model.workflow.CreateWorkflowDefinitionRequest
-import com.docuhyphen.app.api.model.workflow.PatchWorkflowPublishedRequest
-import com.docuhyphen.app.api.model.workflow.PatchWorkflowStatusRequest
-import com.docuhyphen.app.api.model.workflow.UpdateWorkflowDefinitionRequest
+import com.docuhyphen.app.api.model.workflow.*
 import com.docuhyphen.app.api.resource.RequestHeaders
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
@@ -71,7 +67,7 @@ interface WorkflowDefinitionResourceOperations {
     fun listTriggers(): Response
 
     @GET
-    @Path("/entity-lookup")
+    @Path("/entity-lookup-results")
     fun entityLookup(
         @QueryParam("lookupType") lookupType: String?,
         @QueryParam("q") q: String?,

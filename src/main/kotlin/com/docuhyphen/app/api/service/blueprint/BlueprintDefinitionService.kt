@@ -1,6 +1,7 @@
 package com.docuhyphen.app.api.service.blueprint
 
 import com.docuhyphen.app.api.model.BlueprintDefinitionDtoMapper
+import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
@@ -15,11 +16,12 @@ import com.docuhyphen.app.api.repository.blueprint.BlueprintDefinitionRepository
 import com.docuhyphen.app.api.repository.blueprint.BlueprintDocumentDefaultRepository
 import com.docuhyphen.app.api.repository.blueprint.BlueprintFieldDefaultRepository
 import com.docuhyphen.app.api.repository.blueprint.BlueprintParticipantDefaultRepository
-import com.docuhyphen.app.api.repository.documentlibrary.DocumentLibraryRepository
 import com.docuhyphen.app.api.service.auth.AdminActionGuardService
-import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.auth.UserRoleService
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
+import com.docuhyphen.app.api.service.documentlibrary.DocumentLibraryEntryService
 import com.docuhyphen.app.api.service.fields.SchemaDefinitionService
 import com.docuhyphen.app.api.service.informationrequest.template.InformationRequestTemplateReferenceService
 import com.docuhyphen.app.api.service.informationrequest.template.InformationRequestTemplateVersionUnavailableException
@@ -43,7 +45,7 @@ class BlueprintDefinitionService @Inject constructor(
     private val documentDefaultRepository: BlueprintDocumentDefaultRepository,
     private val participantDefaultRepository: BlueprintParticipantDefaultRepository,
     private val fieldDefaultRepository: BlueprintFieldDefaultRepository,
-    private val documentLibraryRepository: DocumentLibraryRepository,
+    private val documentLibraryEntryService: DocumentLibraryEntryService,
     private val schemaDefinitionService: SchemaDefinitionService,
     private val adminActionGuardService: AdminActionGuardService,
     private val authorizationService: AuthorizationService,
@@ -114,7 +116,7 @@ class BlueprintDefinitionService @Inject constructor(
             documentDefaults = documentDefaultRepository.findAllByBlueprintDefinitionId(bp.id).map { default ->
                 BlueprintDocumentInstantiationDefault(
                     default,
-                    default.libraryDocumentId?.let(documentLibraryRepository::findById)
+                    default.libraryDocumentId?.let(documentLibraryEntryService::findById)
                 )
             },
             fieldDefaults = fieldDefaultRepository.findAllByBlueprintDefinitionId(bp.id),
@@ -581,10 +583,10 @@ class BlueprintDefinitionService @Inject constructor(
     {
         documentDefaultRepository.findAllByBlueprintDefinitionId(sourceId).forEach { src ->
             val resolvedLibraryDocumentId = src.libraryDocumentId?.let { libId ->
-                val libEntry = documentLibraryRepository.findById(libId)
+                val libEntry = documentLibraryEntryService.findById(libId)
                 if (libEntry != null && libEntry.scope == BlueprintScope.APP)
                 {
-                    documentLibraryRepository.save(
+                    documentLibraryEntryService.create(
                         DocumentLibraryEntry().apply {
                             title = libEntry.title
                             description = libEntry.description

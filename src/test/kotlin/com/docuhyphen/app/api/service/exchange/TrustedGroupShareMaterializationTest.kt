@@ -1,11 +1,12 @@
 package com.docuhyphen.app.api.service.exchange
 
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.exchange.ShareRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberRepository
 import com.docuhyphen.app.api.service.audit.AuditRecorder
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.auth.authz.ResourceAuthorizationContextRegistry
+import com.docuhyphen.app.api.service.organization.PrincipalGroupMemberLookupService
 import com.docuhyphen.app.api.service.organization.TrustedRecipientValidationService
 import jakarta.inject.Provider
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -22,7 +23,7 @@ class TrustedGroupShareMaterializationTest
     private val validationService = mock<TrustedRecipientValidationService>()
     private val service = ShareService(
         repository,
-        memberRepository,
+        PrincipalGroupMemberLookupService(memberRepository),
         mock<AuditRecorder>(),
         mock<ResourceAuthorizationContextRegistry>(),
         TrustedGroupShareExpansionPolicy(attestationService, validationService),

@@ -6,9 +6,9 @@ import com.docuhyphen.app.api.model.audit.AuditEventDraft
 import com.docuhyphen.app.api.model.audit.AuditOwnerScope
 import com.docuhyphen.app.api.model.auth.authz.Decision
 import com.docuhyphen.app.api.model.entity.*
-import com.docuhyphen.app.api.service.realtime.RealtimeEventService
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
-import com.docuhyphen.app.api.service.audit.*
+import com.docuhyphen.app.api.service.audit.AuditOwnerScopeResolver
+import com.docuhyphen.app.api.service.audit.AuditRecorder
 import com.docuhyphen.app.api.service.audit.catalog.AuditActorKind
 import com.docuhyphen.app.api.service.audit.catalog.AuditEventType
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
@@ -16,6 +16,7 @@ import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
 import com.docuhyphen.app.api.service.communication.EmailService
 import com.docuhyphen.app.api.service.communication.EmailTemplateService
 import com.docuhyphen.app.api.service.config.ConfigurationService
+import com.docuhyphen.app.api.service.realtime.RealtimeEventService
 import com.docuhyphen.app.api.service.storage.FileStorageService
 import com.docuhyphen.app.api.service.user.AppUserService
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -61,7 +62,7 @@ class ExchangeDocumentServiceAuditTest
         whenever(authorizationService.authorize(any(), any(), any(), any())).thenReturn(Decision.Allow())
         val authorizationContextFactory = mock<AuthorizationContextFactory>()
 
-        return ExchangeDocumentService(
+        return assembleExchangeDocumentService(
             sessionRepo = exchangeRepository,
             auditService = mock(),
             authTokenContext = authTokenContext,

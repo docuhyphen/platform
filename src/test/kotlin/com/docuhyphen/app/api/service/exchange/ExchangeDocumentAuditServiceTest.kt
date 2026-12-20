@@ -6,7 +6,9 @@ import com.docuhyphen.app.api.model.audit.AuditOwnerScope
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.audit.AuditLedgerEventRepository
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
-import com.docuhyphen.app.api.service.audit.*
+import com.docuhyphen.app.api.service.audit.AuditOwnerScopeResolver
+import com.docuhyphen.app.api.service.audit.AuditRecorder
+import com.docuhyphen.app.api.service.audit.AuditTargetHistoryService
 import com.docuhyphen.app.api.service.audit.catalog.AuditEventType
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -43,7 +45,7 @@ class ExchangeDocumentAuditServiceTest
             exchangeRepository,
             auditRecorder,
             auditOwnerScopeResolver,
-            auditLedgerEventRepository,
+            AuditTargetHistoryService(mock(), auditLedgerEventRepository),
         )
     }
 

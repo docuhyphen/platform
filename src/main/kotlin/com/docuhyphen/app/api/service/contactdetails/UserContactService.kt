@@ -4,7 +4,7 @@ import com.docuhyphen.app.api.extension.normalizeEmailOrNull
 import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.UserContact
 import com.docuhyphen.app.api.repository.contactdetails.UserContactRepository
-import com.docuhyphen.app.api.repository.user.AppUserRepository
+import com.docuhyphen.app.api.service.user.AppUserLookupService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import jakarta.transaction.Transactional
@@ -16,7 +16,7 @@ import java.util.*
 @ApplicationScoped
 class UserContactService @Inject constructor(
     private val userContactRepository: UserContactRepository,
-    private val appUserRepository: AppUserRepository,
+    private val appUserLookupService: AppUserLookupService,
 )
 {
     companion object
@@ -29,7 +29,7 @@ class UserContactService @Inject constructor(
     {
         val effectiveRecipient = if (!recipient.isTemporary) recipient
         else recipient.email.normalizeEmailOrNull()
-            ?.let { appUserRepository.findActiveByEmail(it) }
+            ?.let { appUserLookupService.findActiveByEmail(it) }
             ?: recipient
 
         runCatching { recordOneWay(initiator, effectiveRecipient, exchangeId) }
@@ -101,8 +101,11 @@ class UserContactService @Inject constructor(
 
     fun findContactIdsWithAvatar(contactAppUserIds: Collection<UUID>): Set<UUID>
     {
-        return appUserRepository.findIdsWithAvatar(contactAppUserIds)
+        return appUserLookupService.findIdsWithAvatar(contactAppUserIds)
     }
+
+    fun isMutualContact(ownerAppUserId: UUID, contactAppUserId: UUID): Boolean =
+        userContactRepository.isMutualContact(ownerAppUserId, contactAppUserId)
 
     fun backfillContactAppUserIdForEmail(contactEmail: String, newContactAppUserId: UUID): Int
     {

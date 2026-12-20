@@ -11,7 +11,7 @@ class DetailedEntityToDtoTransformer
 {
     companion object
     {
-        private const val AVATAR_ENDPOINT_PATH = "/app-user/avatar"
+        private const val AVATAR_ENDPOINT_PATH = "/app-users/current/avatar"
 
         fun toDto(document: Document?): DocumentDetailedDto?
         {

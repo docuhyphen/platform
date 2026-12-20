@@ -6,6 +6,7 @@ import com.docuhyphen.app.api.model.entity.Person
 import com.docuhyphen.app.api.model.entity.ResourceType
 import com.docuhyphen.app.api.model.workflow.TriggerRequest
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
+import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.mock
@@ -73,23 +74,6 @@ class WorkflowSubjectDataEnrichmentTest
         assertEquals("Explicit value", enriched.subjectData["exchangeName"])
     }
 
-    private fun enrich(request: TriggerRequest): TriggerRequest
-    {
-        val engine = DefaultWorkflowEngineService()
-        inject(engine, "exchangeRepository", exchangeRepository)
-        return DefaultWorkflowEngineService::class.java.getDeclaredMethod(
-            "enrichSubjectData",
-            TriggerRequest::class.java,
-        ).apply {
-            isAccessible = true
-        }.invoke(engine, request) as TriggerRequest
-    }
-
-    private fun inject(engine: DefaultWorkflowEngineService, fieldName: String, value: Any)
-    {
-        DefaultWorkflowEngineService::class.java.getDeclaredField(fieldName).apply {
-            isAccessible = true
-            set(engine, value)
-        }
-    }
+    private fun enrich(request: TriggerRequest): TriggerRequest =
+        WorkflowSubjectDataEnricher(ExchangeLookupService(exchangeRepository)).enrichSubjectData(request)
 }

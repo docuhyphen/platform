@@ -6,6 +6,7 @@ import com.docuhyphen.app.api.model.entity.PrincipalGroupScope
 import com.docuhyphen.app.api.model.entity.PrincipalKind
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupRepository
+import com.docuhyphen.app.api.service.contactdetails.UserContactService
 import com.docuhyphen.app.api.service.exchange.ShareService
 import com.docuhyphen.app.api.service.informationrequest.party.InformationRequestGroupRemovalService
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -22,7 +23,13 @@ class PrincipalGroupServiceTest {
     private val shareService = mock<ShareService>()
     private val requestGroupRemoval = mock<InformationRequestGroupRemovalService>()
     private val service =
-        PrincipalGroupService(groupRepository, memberRepository, mock(), shareService, requestGroupRemoval)
+        PrincipalGroupService(
+            groupRepository,
+            memberRepository,
+            UserContactService(mock(), mock()),
+            shareService,
+            requestGroupRemoval
+        )
 
     @Test
     fun `removing a group revokes the request parties it holds before the Shares it still holds`() {

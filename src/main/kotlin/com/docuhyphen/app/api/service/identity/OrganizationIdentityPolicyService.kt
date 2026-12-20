@@ -5,7 +5,7 @@ import com.docuhyphen.app.api.model.entity.Organization
 import com.docuhyphen.app.api.model.entity.OrganizationIdentityProviderConfig
 import com.docuhyphen.app.api.repository.identity.OrganizationIdentityDomainRepository
 import com.docuhyphen.app.api.repository.identity.OrganizationIdentityProviderConfigRepository
-import com.docuhyphen.app.api.repository.organization.OrganizationRepository
+import com.docuhyphen.app.api.service.organization.OrganizationLookupService
 import com.docuhyphen.app.api.service.organization.OrganizationSeatGuard
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
@@ -15,7 +15,7 @@ class IdentityProviderNotAllowedException(message: String) : RuntimeException(me
 
 @RequestScoped
 class OrganizationIdentityPolicyService @Inject constructor(
-    private val organizationRepository: OrganizationRepository,
+    private val organizationLookupService: OrganizationLookupService,
     private val organizationSeatGuard: OrganizationSeatGuard,
     private val organizationIdentityProviderConfigRepository: OrganizationIdentityProviderConfigRepository,
     private val organizationIdentityDomainRepository: OrganizationIdentityDomainRepository,
@@ -116,7 +116,7 @@ class OrganizationIdentityPolicyService @Inject constructor(
 
     fun findOrganizationById(organizationId: UUID): Organization?
     {
-        return organizationRepository.findById(organizationId)
+        return organizationLookupService.findById(organizationId)
     }
 }
 

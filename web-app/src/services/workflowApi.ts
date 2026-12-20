@@ -20,7 +20,7 @@ export const recordWorkflowDecision = (
     request: WorkflowDecisionRequest,
 ): Promise<WorkflowDecisionResponse> =>
     executeRequest(() =>
-        apiClient.post(`/workflows/steps/${stepInstanceId}/decision`, request),
+        apiClient.post(`/workflows/steps/${stepInstanceId}/decisions`, request),
     );
 
 export const getMyPendingDecisions = (): Promise<PendingWorkflowStep[]> =>

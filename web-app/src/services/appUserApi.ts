@@ -14,7 +14,7 @@ export const fetchAppUser = async (token: string | null) =>
 {
     try
     {
-        const response = await apiClient.get(`/app-user`, {
+        const response = await apiClient.get(`/app-users/current`, {
             headers: {
                 Authorization: addBearerToHeaderToken(token)
             }
@@ -29,7 +29,7 @@ export const fetchAppUser = async (token: string | null) =>
 
 export const fetchCurrentSession = async (): Promise<CurrentSessionDto> =>
 {
-    const response = await apiClient.get('/app-user/session');
+    const response = await apiClient.get('/app-users/current/session');
     return response.data;
 };
 
@@ -43,7 +43,7 @@ export const fetchAppUserPersonOrganization = async (appUserId?: string, personI
 {
     try
     {
-        const response = await apiClient.get(`/app-user/${appUserId}/person/${personId}/organization`, {
+        const response = await apiClient.get(`/app-users/${appUserId}/persons/${personId}/organization`, {
             headers: {
                 Authorization: addBearerToHeaderToken(token)
             }
@@ -60,7 +60,7 @@ export const registerIndividual = async (request: PersonRegistrationRequest, tok
 {
     try
     {
-        const response = await apiClient.post(`/entity-registration/person`, request, {
+        const response = await apiClient.post(`/entity-registrations/persons`, request, {
             headers: {
                 Authorization: addBearerToHeaderToken(token)
             }
@@ -77,7 +77,7 @@ export const registerOrganization = async (request: OrganizationRegistrationRequ
 {
     try
     {
-        const response = await apiClient.post(`/entity-registration/organization`, request, {
+        const response = await apiClient.post(`/entity-registrations/organizations`, request, {
             headers: {
                 Authorization: addBearerToHeaderToken(token)
             }
@@ -94,7 +94,7 @@ export const updateAppUserSettings = async (request: AppUserSettingsDto, token: 
 {
     try
     {
-        const response = await apiClient.put(`/app-user/settings`, request, {
+        const response = await apiClient.put(`/app-users/current/settings`, request, {
             headers: {
                 Authorization: addBearerToHeaderToken(token)
             }
@@ -150,8 +150,8 @@ export const initiateAppUserEmailUpdate = async (email: string, token: string | 
 {
     try
     {
-        const response = await apiClient.put(
-            `/app-user/email/update-initiation`,
+        const response = await apiClient.post(
+            `/app-users/current/email/update-initiation`,
             {email},
             {
                 headers: {
@@ -172,7 +172,7 @@ export const confirmOldAppUserEmailForUpdate = async (verificationCode: string, 
     try
     {
         const response = await apiClient.post(
-            `/app-user/email/update-confirm-old`,
+            `/app-users/current/email/update-old-email-confirmation`,
             {verificationCode},
             {
                 headers: {
@@ -193,7 +193,7 @@ export const completeAppUserEmailUpdate = async (email: string, verificationCode
     try
     {
         const response = await apiClient.post(
-            `/app-user/email/update-completion`,
+            `/app-users/current/email/update-completion`,
             {email, verificationCode},
             {
                 headers: {

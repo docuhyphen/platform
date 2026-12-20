@@ -142,6 +142,8 @@ const closeDialog = () => {
     fireEvent.click(document.getElementById("create-information-request-dialog-cancel") as HTMLElement);
 };
 
+const includingModalHidden = {hidden: true} as const;
+
 describe("Creating a request across a workspace switch from the account menu", () => {
     beforeAll(() => {
         vi.stubGlobal("ResizeObserver", class {
@@ -168,7 +170,7 @@ describe("Creating a request across a workspace switch from the account menu", (
     it("offers only the Exchange's own workspace's sources after the account menu switches workspace and back", {timeout: 20000}, async () => {
         renderPage();
         await openDialog();
-        expect(await screen.findByRole("option", {name: "organization-a records"})).toBeTruthy();
+        expect(await screen.findByRole("option", {name: "organization-a records", ...includingModalHidden})).toBeTruthy();
         closeDialog();
 
         await switchTo("Review team");
@@ -179,7 +181,7 @@ describe("Creating a request across a workspace switch from the account menu", (
 
         expect(await screen.findByText(/This Exchange belongs to another workspace/)).toBeTruthy();
         expect(screen.queryByLabelText("Template")).toBeNull();
-        expect(screen.queryByRole("option", {name: "organization-b records"})).toBeNull();
+        expect(screen.queryByRole("option", {name: "organization-b records", ...includingModalHidden})).toBeNull();
         expect(templates.listInformationRequestTemplates).toHaveBeenCalledTimes(1);
         closeDialog();
 
@@ -187,7 +189,7 @@ describe("Creating a request across a workspace switch from the account menu", (
         await act(async () => auth.finishRefresh());
         await openDialog();
 
-        expect(await screen.findByRole("option", {name: "organization-a records"})).toBeTruthy();
+        expect(await screen.findByRole("option", {name: "organization-a records", ...includingModalHidden})).toBeTruthy();
         expect(screen.queryByText(/This Exchange belongs to another workspace/)).toBeNull();
         expect(templates.listInformationRequestTemplates).toHaveBeenCalledTimes(2);
     });
@@ -195,10 +197,10 @@ describe("Creating a request across a workspace switch from the account menu", (
     it("drops the earlier workspace's sources while the dialog stays open across a session change made elsewhere", async () => {
         renderPage();
         await openDialog();
-        expect(await screen.findByRole("option", {name: "organization-a records"})).toBeTruthy();
+        expect(await screen.findByRole("option", {name: "organization-a records", ...includingModalHidden})).toBeTruthy();
 
         act(() => auth.set(null));
-        expect(screen.queryByRole("option", {name: "organization-a records"})).toBeNull();
+        expect(screen.queryByRole("option", {name: "organization-a records", ...includingModalHidden})).toBeNull();
         act(() => auth.set(auth.sessionFor("organization-b")));
 
         expect(await screen.findByText(/This Exchange belongs to another workspace/)).toBeTruthy();

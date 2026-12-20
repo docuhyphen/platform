@@ -1,15 +1,6 @@
 package com.docuhyphen.app.api.service.auth.authz
 
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.Decision
-import com.docuhyphen.app.api.model.auth.authz.OwnerContext
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
-import com.docuhyphen.app.api.model.auth.authz.ResourceAuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.ResourceContextResolution
-import com.docuhyphen.app.api.model.auth.authz.ResourcePolicyOutcome
-import com.docuhyphen.app.api.model.auth.authz.ResourcePolicyRequest
-import com.docuhyphen.app.api.model.auth.authz.ResourceRef
-import com.docuhyphen.app.api.model.auth.authz.ShareObligations
+import com.docuhyphen.app.api.model.auth.authz.*
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.application.AppRoleAssignmentRepository
 import com.docuhyphen.app.api.repository.exchange.ShareLinkRepository
@@ -17,7 +8,13 @@ import com.docuhyphen.app.api.repository.exchange.ShareRepository
 import com.docuhyphen.app.api.repository.organization.OrganizationMembershipRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupRepository
+import com.docuhyphen.app.api.service.application.AppRoleAssignmentLookupService
 import com.docuhyphen.app.api.service.application.ApplicationService
+import com.docuhyphen.app.api.service.exchange.ShareLinkService
+import com.docuhyphen.app.api.service.exchange.ShareLookupService
+import com.docuhyphen.app.api.service.organization.OrganizationMembershipLookupService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupMemberLookupService
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
@@ -173,18 +170,18 @@ class ResourcePolicyEvaluatorTest
         whenever(evaluatorRegistry.evaluatorFor(any())).thenReturn(evaluator)
 
         return DefaultAuthorizationService(
-            shareRepository = shareRepository,
-            shareLinkRepository = mock<ShareLinkRepository>(),
-            appRoleAssignmentRepository = mock<AppRoleAssignmentRepository>().also {
+            shareLookupService = ShareLookupService(shareRepository),
+            shareLinkService = ShareLinkService(mock<ShareLinkRepository>()),
+            appRoleAssignmentLookupService = AppRoleAssignmentLookupService(mock<AppRoleAssignmentRepository>().also {
                 whenever(it.findActiveForUser(any())).thenReturn(emptyList())
-            },
-            principalGroupMemberRepository = mock<PrincipalGroupMemberRepository>().also {
+            }),
+            principalGroupMemberLookupService = PrincipalGroupMemberLookupService(mock<PrincipalGroupMemberRepository>().also {
                 whenever(it.findGroupsForPrincipal(any(), any())).thenReturn(emptyList())
-            },
-            organizationMembershipRepository = mock<OrganizationMembershipRepository>().also {
+            }),
+            organizationMembershipLookupService = OrganizationMembershipLookupService(mock<OrganizationMembershipRepository>().also {
                 whenever(it.findActiveByUserAndOrg(any(), any())).thenReturn(null)
-            },
-            principalGroupRepository = mock<PrincipalGroupRepository>(),
+            }),
+            principalGroupLookupService = PrincipalGroupLookupService(mock<PrincipalGroupRepository>()),
             applicationService = mock<ApplicationService>(),
             resourceContextRegistry = contextRegistry,
             parentGrantInheritanceResolver = ParentGrantInheritanceResolver(

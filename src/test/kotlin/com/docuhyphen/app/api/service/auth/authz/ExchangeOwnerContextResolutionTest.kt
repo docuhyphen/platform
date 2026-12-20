@@ -1,12 +1,6 @@
 package com.docuhyphen.app.api.service.auth.authz
 
-import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.Grant
-import com.docuhyphen.app.api.model.auth.authz.OwnerContext
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
-import com.docuhyphen.app.api.model.auth.authz.ResourceAuthorizationContext
-import com.docuhyphen.app.api.model.auth.authz.ResourceContextResolution
-import com.docuhyphen.app.api.model.auth.authz.ResourceRef
+import com.docuhyphen.app.api.model.auth.authz.*
 import com.docuhyphen.app.api.model.entity.OrganizationMembership
 import com.docuhyphen.app.api.model.entity.OrganizationRoleName
 import com.docuhyphen.app.api.model.entity.PrincipalKind
@@ -17,7 +11,13 @@ import com.docuhyphen.app.api.repository.exchange.ShareRepository
 import com.docuhyphen.app.api.repository.organization.OrganizationMembershipRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberRepository
 import com.docuhyphen.app.api.repository.organization.PrincipalGroupRepository
+import com.docuhyphen.app.api.service.application.AppRoleAssignmentLookupService
 import com.docuhyphen.app.api.service.application.ApplicationService
+import com.docuhyphen.app.api.service.exchange.ShareLinkService
+import com.docuhyphen.app.api.service.exchange.ShareLookupService
+import com.docuhyphen.app.api.service.organization.OrganizationMembershipLookupService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupMemberLookupService
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
@@ -53,12 +53,12 @@ class ExchangeOwnerContextResolutionTest
     fun setup()
     {
         service = DefaultAuthorizationService(
-            shareRepository = shareRepository,
-            shareLinkRepository = shareLinkRepository,
-            appRoleAssignmentRepository = appRoleAssignmentRepository,
-            principalGroupMemberRepository = principalGroupMemberRepository,
-            organizationMembershipRepository = organizationMembershipRepository,
-            principalGroupRepository = principalGroupRepository,
+            shareLookupService = ShareLookupService(shareRepository),
+            shareLinkService = ShareLinkService(shareLinkRepository),
+            appRoleAssignmentLookupService = AppRoleAssignmentLookupService(appRoleAssignmentRepository),
+            principalGroupMemberLookupService = PrincipalGroupMemberLookupService(principalGroupMemberRepository),
+            organizationMembershipLookupService = OrganizationMembershipLookupService(organizationMembershipRepository),
+            principalGroupLookupService = PrincipalGroupLookupService(principalGroupRepository),
             applicationService = applicationService,
             resourceContextRegistry = resourceContextRegistry,
         )

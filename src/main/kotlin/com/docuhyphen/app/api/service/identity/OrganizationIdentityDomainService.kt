@@ -6,9 +6,9 @@ import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.OrganizationIdentityDomain
 import com.docuhyphen.app.api.model.entity.OrganizationIdentityDomainStatus
 import com.docuhyphen.app.api.repository.identity.OrganizationIdentityDomainRepository
-import com.docuhyphen.app.api.repository.organization.OrganizationRepository
 import com.docuhyphen.app.api.service.auth.AuthAuditService
 import com.docuhyphen.app.api.service.auth.UserRoleService
+import com.docuhyphen.app.api.service.organization.OrganizationLookupService
 import com.docuhyphen.app.api.service.subscription.OrganizationFeatureSubscriptionGuard
 import com.docuhyphen.app.api.service.subscription.PlanFeature
 import io.quarkus.security.UnauthorizedException
@@ -24,7 +24,7 @@ import java.util.*
 @RequestScoped
 class OrganizationIdentityDomainService @Inject constructor(
     private val domainRepository: OrganizationIdentityDomainRepository,
-    private val organizationRepository: OrganizationRepository,
+    private val organizationLookupService: OrganizationLookupService,
     private val authTokenContext: AuthTokenContext,
     private val userRoleService: UserRoleService,
     private val subscriptionGuard: OrganizationFeatureSubscriptionGuard,
@@ -52,7 +52,7 @@ class OrganizationIdentityDomainService @Inject constructor(
     {
         val (actor, orgId) = requireOrgAdmin(organizationId)
         subscriptionGuard.requireMutation(orgId, PlanFeature.IDENTITY_AND_INTEGRATIONS)
-        val organization = organizationRepository.findById(orgId)
+        val organization = organizationLookupService.findById(orgId)
             ?: throw IllegalArgumentException("Organization not found")
         val domain = normalizeAndValidate(requestedDomain)
 

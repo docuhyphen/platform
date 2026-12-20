@@ -4,6 +4,7 @@ import com.docuhyphen.app.api.model.audit.AuditOwnerScope
 import com.docuhyphen.app.api.model.audit.AuditTargetQuery
 import com.docuhyphen.app.api.model.audit.AuditTargetRecord
 import com.docuhyphen.app.api.model.audit.AuditTargetRecordPage
+import com.docuhyphen.app.api.model.entity.AuditLedgerEvent
 import com.docuhyphen.app.api.model.entity.AuditOutboxEntry
 import com.docuhyphen.app.api.repository.audit.AuditLedgerEventRepository
 import com.docuhyphen.app.api.repository.audit.AuditOutboxRepository
@@ -24,6 +25,9 @@ class AuditTargetHistoryService @Inject constructor(
             outboxRepository.findForTargets(null, setOf(targetType), setOf(targetId), query),
             outboxRepository.countForTargets(null, setOf(targetType), setOf(targetId), query),
         )
+
+    fun ledgerEventsForTargets(targetType: String, targetIds: List<String>): List<AuditLedgerEvent> =
+        ledgerRepository.findByTargetTypeAndTargetIds(targetType, targetIds)
 
     fun recordsForOwner(
         owner: AuditOwnerScope,

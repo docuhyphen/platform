@@ -20,7 +20,7 @@ import jakarta.ws.rs.core.Response
 interface TokenRefreshResourceOperations
 {
     @POST
-    @Path("/refresh")
+    @Path("/refreshes")
     fun refreshToken(
         @CookieParam(REFRESH_TOKEN_COOKIE) refreshTokenCookie: Cookie?,
         @CookieParam(CSRF_TOKEN_COOKIE) csrfCookie: Cookie?,

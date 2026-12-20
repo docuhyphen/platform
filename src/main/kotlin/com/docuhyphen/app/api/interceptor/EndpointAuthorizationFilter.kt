@@ -2,7 +2,6 @@
 
 import com.docuhyphen.app.api.model.entity.AuthToken
 import com.docuhyphen.app.api.model.entity.AuthTokenType.ACCESS
-import com.docuhyphen.app.api.repository.organization.OrganizationMembershipRepository
 import com.docuhyphen.app.api.resource.model.ResponseError
 import com.docuhyphen.app.api.service.application.ApplicationService
 import com.docuhyphen.app.api.service.auth.ApplicationTokenBoundaryService
@@ -10,6 +9,7 @@ import com.docuhyphen.app.api.service.auth.AuthenticationService
 import com.docuhyphen.app.api.service.auth.OrganizationMembershipValidationService
 import com.docuhyphen.app.api.service.auth.RevocationReasonCode
 import com.docuhyphen.app.api.service.config.ConfigurationService
+import com.docuhyphen.app.api.service.organization.OrganizationMembershipLookupService
 import com.docuhyphen.app.api.service.user.AppUserService
 import jakarta.enterprise.context.RequestScoped
 import jakarta.enterprise.inject.Produces
@@ -84,7 +84,7 @@ class EndpointVerificationFilter @Inject constructor(
     private val sessionRevocationCache: com.docuhyphen.app.api.service.auth.SessionRevocationCache,
     private val dpopValidationService: com.docuhyphen.app.api.service.auth.DpopValidationService,
     private val organizationMembershipValidationService: OrganizationMembershipValidationService,
-    private val organizationMembershipRepository: OrganizationMembershipRepository,
+    private val organizationMembershipLookupService: OrganizationMembershipLookupService,
     private val configurationService: ConfigurationService,
     private val authSessionPolicyService: com.docuhyphen.app.api.service.auth.AuthSessionPolicyService,
     private val authAuditService: com.docuhyphen.app.api.service.auth.AuthAuditService,
@@ -96,17 +96,17 @@ class EndpointVerificationFilter @Inject constructor(
         "/auth/sign-up/initiation",
         "/auth/sign-up/completion",
         "/auth/sign-up/otp-regeneration",
-        "/auth/sign-up/email-confirm",
-        "/auth/sign-in/initiate",
+        "/auth/sign-up/email-confirmations",
+        "/auth/sign-in/initiation",
         "/auth/sign-in/otp-regeneration",
         "/auth/sign-in/completion",
-        "/auth/sign-in/lookup",
+        "/auth/sign-in/method-lookup",
         "/auth/sign-in/mfa-sessions/",
         "/auth/password-reset/initiation",
         "/auth/password-reset/completion",
-        "/auth/token/refresh",
+        "/auth/token/refreshes",
         "/auth/oauth/",
-        "/auth/application/token",
+        "/auth/applications/tokens",
         "/no-auth/exchanges",
         "/no-auth/sales-enquiries",
         "/no-auth/information-request-access-links/",
@@ -393,7 +393,7 @@ class EndpointVerificationFilter @Inject constructor(
                 return
             }
 
-            val membership = organizationMembershipRepository.findActiveByUserAndOrg(userId, requestedOrgId)
+            val membership = organizationMembershipLookupService.findActiveByUserAndOrg(userId, requestedOrgId)
             if (membership == null)
             {
                 logger.warn(

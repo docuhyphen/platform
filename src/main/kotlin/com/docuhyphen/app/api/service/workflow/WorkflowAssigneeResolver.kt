@@ -1,11 +1,11 @@
 package com.docuhyphen.app.api.service.workflow
 
+import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.PrincipalKind
 import com.docuhyphen.app.api.model.workflow.AssigneeSpec
-import com.docuhyphen.app.api.repository.application.AppRoleAssignmentRepository
-import com.docuhyphen.app.api.repository.organization.OrganizationMembershipRepository
-import com.docuhyphen.app.api.repository.organization.PrincipalGroupMemberRepository
-import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
+import com.docuhyphen.app.api.service.application.AppRoleAssignmentLookupService
+import com.docuhyphen.app.api.service.organization.OrganizationMembershipLookupService
+import com.docuhyphen.app.api.service.organization.PrincipalGroupMemberLookupService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import kotlinx.serialization.json.Json
@@ -17,11 +17,11 @@ import java.util.*
 class WorkflowAssigneeResolver
 {
     @Inject
-    private lateinit var groupMemberRepository: PrincipalGroupMemberRepository
+    private lateinit var principalGroupMemberLookupService: PrincipalGroupMemberLookupService
     @Inject
-    private lateinit var appRoleAssignmentRepository: AppRoleAssignmentRepository
+    private lateinit var appRoleAssignmentLookupService: AppRoleAssignmentLookupService
     @Inject
-    private lateinit var membershipRepository: OrganizationMembershipRepository
+    private lateinit var organizationMembershipLookupService: OrganizationMembershipLookupService
 
     private val json: Json = WorkflowSpecJson.instance
 
@@ -42,19 +42,19 @@ class WorkflowAssigneeResolver
             {
                 val groupId = resolveRef(spec.groupIdRef, subjectFields)
                 if (groupId == null) emptyList()
-                else groupMemberRepository.findActiveMembers(groupId)
+                else principalGroupMemberLookupService.findActiveMembers(groupId)
                     .filter { it.groupRole == spec.groupRole }
                     .map { PrincipalRef(it.principalKind, it.principalId) }
             }
 
             is AssigneeSpec.AppRoleAssignees ->
-                appRoleAssignmentRepository.findAll()
+                appRoleAssignmentLookupService.findAll()
                     .filter { it.isActive && it.roleName == spec.roleName }
                     .map { PrincipalRef(PrincipalKind.USER, it.appUserId) }
 
             is AssigneeSpec.OrganizationRoleAssignees ->
                 resolveRef(spec.organizationIdRef, subjectFields)?.let { organizationId ->
-                    membershipRepository.findActiveMembersOfOrg(organizationId)
+                    organizationMembershipLookupService.findActiveMembersOfOrg(organizationId)
                         .filter { spec.roleName in it.roles }
                         .map { PrincipalRef(PrincipalKind.USER, it.appUserId) }
                 }.orEmpty()

@@ -1,5 +1,6 @@
 package com.docuhyphen.app.api.service.blueprint
 
+import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
@@ -12,10 +13,12 @@ import com.docuhyphen.app.api.repository.blueprint.BlueprintFieldDefaultReposito
 import com.docuhyphen.app.api.repository.blueprint.BlueprintParticipantDefaultRepository
 import com.docuhyphen.app.api.repository.documentlibrary.DocumentLibraryRepository
 import com.docuhyphen.app.api.service.auth.AdminActionGuardService
-import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.auth.UserRoleService
-import com.docuhyphen.app.api.service.auth.authz.*
+import com.docuhyphen.app.api.service.auth.authz.Action
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
+import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
 import com.docuhyphen.app.api.service.blueprint.model.BlueprintTenantFixture
+import com.docuhyphen.app.api.service.documentlibrary.DocumentLibraryEntryService
 import com.docuhyphen.app.api.service.fields.SchemaDefinitionService
 import com.docuhyphen.app.api.service.informationrequest.template.InformationRequestTemplateReferenceService
 import io.quarkus.security.ForbiddenException
@@ -83,7 +86,7 @@ class BlueprintTenantBoundaryTest
                 documentDefaultRepository = documentDefaults,
                 participantDefaultRepository = participantDefaults,
                 fieldDefaultRepository = fieldDefaults,
-                documentLibraryRepository = mock<DocumentLibraryRepository>(),
+                documentLibraryEntryService = DocumentLibraryEntryService(mock<DocumentLibraryRepository>()),
                 schemaDefinitionService = mock<SchemaDefinitionService>(),
                 adminActionGuardService = mock<AdminActionGuardService>(),
                 authorizationService = authorizationService(*allowedActions),

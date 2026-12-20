@@ -6,7 +6,6 @@ import com.docuhyphen.app.api.model.dto.PersonBasicDto
 import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.AppUserSettings
 import com.docuhyphen.app.api.model.entity.Person
-import com.docuhyphen.app.api.repository.organization.OrganizationRepository
 import com.docuhyphen.app.api.repository.user.AppUserRepository
 import com.docuhyphen.app.api.service.application.SettingsService
 import com.docuhyphen.app.api.service.auth.ServiceActionAuthorizationService
@@ -16,6 +15,7 @@ import com.docuhyphen.app.api.service.communication.EmailTemplateService
 import com.docuhyphen.app.api.service.communication.OtpService
 import com.docuhyphen.app.api.service.config.ConfigurationService
 import com.docuhyphen.app.api.service.exchange.ExchangeRetrievalService
+import com.docuhyphen.app.api.service.organization.OrganizationLookupService
 import com.docuhyphen.app.api.service.subscription.SubscriptionPolicyService
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
@@ -29,7 +29,7 @@ import java.util.*
 @RequestScoped
 class AppUserService @Inject constructor(
     val appUserRepository: AppUserRepository,
-    val organizationRepository: OrganizationRepository,
+    val organizationLookupService: OrganizationLookupService,
     val settingsService: SettingsService,
     val authTokenContext: AuthTokenContext,
     val otpService: OtpService,
@@ -147,7 +147,7 @@ class AppUserService @Inject constructor(
         }
 
         appUser.person?.id?.let { personId ->
-            organizationRepository.findByAppUserIdAndPersonId(appUser.id, personId)?.let { org ->
+            organizationLookupService.findByAppUserIdAndPersonId(appUser.id, personId)?.let { org ->
                 serviceActionAuthorizationService.validateUserProfileUpdate(appUser, org)
             }
         }
@@ -185,7 +185,7 @@ class AppUserService @Inject constructor(
         val appUser = authTokenContext.authToken.appUser!!
 
         appUser.person?.id?.let { personId ->
-            organizationRepository.findByAppUserIdAndPersonId(appUser.id, personId)?.let { org ->
+            organizationLookupService.findByAppUserIdAndPersonId(appUser.id, personId)?.let { org ->
                 serviceActionAuthorizationService.validateUserEmailUpdate(appUser, org)
             }
         }
