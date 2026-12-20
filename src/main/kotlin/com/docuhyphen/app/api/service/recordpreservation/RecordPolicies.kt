@@ -4,8 +4,9 @@ import com.docuhyphen.app.api.model.recordpreservation.RecordOwnerRef
 import com.docuhyphen.app.api.model.recordpreservation.RecordOwnershipChange
 import com.docuhyphen.app.api.model.recordpreservation.RecordOwnershipChangeDecision
 import com.docuhyphen.app.api.model.recordpreservation.RecordTransferVerdict
-import io.quarkus.arc.DefaultBean
+import jakarta.annotation.Priority
 import jakarta.enterprise.context.ApplicationScoped
+import jakarta.enterprise.inject.Reserve
 import jakarta.inject.Inject
 import org.eclipse.microprofile.config.inject.ConfigProperty
 
@@ -24,8 +25,9 @@ interface RecordOwnershipChangePolicy
     fun decide(change: RecordOwnershipChange): RecordOwnershipChangeDecision
 }
 
-@DefaultBean
+@Reserve
 @ApplicationScoped
+@Priority(0)
 class ConfiguredRecordStorageLocationPolicy @Inject constructor(
     @ConfigProperty(name = "app.records.storage-location", defaultValue = "primary")
     private val location: String,
@@ -35,8 +37,9 @@ class ConfiguredRecordStorageLocationPolicy @Inject constructor(
         location.trim().ifBlank { "primary" }
 }
 
-@DefaultBean
+@Reserve
 @ApplicationScoped
+@Priority(0)
 class ConfiguredRecordTransferPolicy @Inject constructor(
     @ConfigProperty(name = "app.records.permitted-transfer-regions", defaultValue = "*")
     private val permittedRegions: String,
@@ -55,8 +58,9 @@ class ConfiguredRecordTransferPolicy @Inject constructor(
     }
 }
 
-@DefaultBean
+@Reserve
 @ApplicationScoped
+@Priority(0)
 class ConfiguredRecordOwnershipChangePolicy @Inject constructor(
     @ConfigProperty(name = "app.records.member-removal-party-decision", defaultValue = "RETAIN")
     private val decision: String,

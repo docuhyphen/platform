@@ -4,7 +4,7 @@ import com.docuhyphen.app.api.model.entity.IdentityProviderType
 import com.docuhyphen.app.api.service.config.ConfigurationService
 import io.smallrye.mutiny.Uni
 import io.vertx.mutiny.redis.client.Redis
-import io.vertx.mutiny.redis.client.Response
+import io.vertx.redis.client.Response
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNotEquals
 import org.junit.jupiter.api.Assertions.assertNotNull

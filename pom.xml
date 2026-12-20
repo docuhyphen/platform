@@ -7,22 +7,29 @@
     <version>1.0-SNAPSHOT</version>
     <properties>
         <compiler-plugin.version>3.16.0</compiler-plugin.version>
-        <aws.sdk.version>2.57.8</aws.sdk.version>
-        <kotlin.version>2.4.10</kotlin.version>
+        <aws.sdk.version>2.61.4</aws.sdk.version>
+        <kotlin.version>2.5.0</kotlin.version>
         <maven.compiler.release>25</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
-        <quarkus.platform.version>3.40.1.1</quarkus.platform.version>
+        <quarkus.platform.version>4.0.2.1</quarkus.platform.version>
         <skipITs>true</skipITs>
-        <surefire-plugin.version>3.6.1</surefire-plugin.version>
+        <surefire-plugin.version>3.7.0</surefire-plugin.version>
          <!-- fast-jar: production package type (optimised startup, layered structure).    -->
         <!-- mutable-jar was for Quarkus dev-mode hot reload only – do not use in prod. -->
         <quarkus.package.jar.type>fast-jar</quarkus.package.jar.type>
     </properties>
     <dependencyManagement>
         <dependencies>
+            <dependency>
+                <groupId>org.jetbrains.kotlin</groupId>
+                <artifactId>kotlin-bom</artifactId>
+                <version>${kotlin.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
             <dependency>
                 <groupId>software.amazon.awssdk</groupId>
                 <artifactId>bom</artifactId>
@@ -109,7 +116,7 @@
             <artifactId>quarkus-mailer</artifactId>
         </dependency>
         <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
+            <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
         </dependency>
         <dependency>
@@ -172,7 +179,7 @@
         <dependency>
             <groupId>org.commonmark</groupId>
             <artifactId>commonmark</artifactId>
-            <version>0.32.0</version>
+            <version>0.33.0</version>
         </dependency>
         <dependency>
             <groupId>software.amazon.awssdk</groupId>
@@ -197,7 +204,7 @@
         <dependency>
             <groupId>org.apache.tika</groupId>
             <artifactId>tika-core</artifactId>
-            <version>4.2.0</version>
+            <version>4.3.0</version>
         </dependency>
         <dependency>
             <groupId>org.apache.commons</groupId>

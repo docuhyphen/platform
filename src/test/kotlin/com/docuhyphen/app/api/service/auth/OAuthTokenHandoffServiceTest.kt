@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.service.auth
 
 import io.smallrye.mutiny.Uni
 import io.vertx.mutiny.redis.client.Redis
-import io.vertx.mutiny.redis.client.Response
+import io.vertx.redis.client.Response
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertNotNull

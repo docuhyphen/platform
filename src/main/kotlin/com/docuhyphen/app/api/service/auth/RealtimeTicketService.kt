@@ -4,9 +4,9 @@ import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.auth.RealtimeTicketIdentity
 import com.docuhyphen.app.api.model.dto.RealtimeTicketDto
 import io.quarkus.security.UnauthorizedException
-import io.vertx.mutiny.redis.client.Command
 import io.vertx.mutiny.redis.client.Redis
-import io.vertx.mutiny.redis.client.Request
+import io.vertx.redis.client.Command
+import io.vertx.redis.client.Request
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import java.security.MessageDigest

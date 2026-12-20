@@ -5,9 +5,9 @@ import com.docuhyphen.app.api.model.auth.VerifiedOAuthState
 import com.docuhyphen.app.api.model.entity.IdentityProviderType
 import com.docuhyphen.app.api.service.config.ConfigurationService
 import io.jsonwebtoken.Jwts
-import io.vertx.mutiny.redis.client.Command
 import io.vertx.mutiny.redis.client.Redis
-import io.vertx.mutiny.redis.client.Request
+import io.vertx.redis.client.Command
+import io.vertx.redis.client.Request
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
 import java.security.MessageDigest

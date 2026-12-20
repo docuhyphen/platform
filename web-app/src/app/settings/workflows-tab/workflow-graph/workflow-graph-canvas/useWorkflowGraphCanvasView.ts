@@ -1,7 +1,7 @@
 import {useCallback, useEffect, useRef, useState} from "react";
-import {ReactFlowInstance} from "@xyflow/react";
+import {FitViewOptions, ReactFlowInstance} from "@xyflow/react";
 
-export function useWorkflowGraphCanvasView()
+export function useWorkflowGraphCanvasView(fitViewOptions: FitViewOptions)
 {
     const canvasContainerRef = useRef<HTMLDivElement | null>(null);
     const reactFlowInstanceRef = useRef<ReactFlowInstance | null>(null);
@@ -14,10 +14,10 @@ export function useWorkflowGraphCanvasView()
         {
             requestAnimationFrame(() =>
             {
-                reactFlowInstanceRef.current?.fitView();
+                reactFlowInstanceRef.current?.fitView(fitViewOptions);
             });
         });
-    }, []);
+    }, [fitViewOptions]);
 
     useEffect(() =>
     {

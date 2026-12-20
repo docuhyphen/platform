@@ -1,11 +1,11 @@
 package com.docuhyphen.app.api.service.auth.idp
 
-import com.fasterxml.jackson.core.type.TypeReference
-import com.fasterxml.jackson.databind.ObjectMapper
+import tools.jackson.core.type.TypeReference
+import tools.jackson.databind.json.JsonMapper
 
 object OAuthJsonParser
 {
-    private val objectMapper = ObjectMapper()
+    private val objectMapper = JsonMapper()
 
     private val mapTypeRef = object : TypeReference<Map<String, Any?>>()
     {}

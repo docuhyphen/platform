@@ -1,6 +1,6 @@
-import "@xyflow/react/dist/style.css";
+import "@xyflow/react/style.css";
 
-import {Background, ReactFlow} from "@xyflow/react";
+import {Background, FitViewOptions, ReactFlow} from "@xyflow/react";
 import {mergeClasses} from "@fluentui/react-components";
 import {WorkflowGraph, WorkflowGraphDirection, WorkflowGraphMode} from "../workflowGraphModels.ts";
 import {WorkflowStepNode} from "../workflow-step-node/WorkflowStepNode.tsx";
@@ -26,9 +26,11 @@ const EDGE_TYPES = {
 };
 
 const READ_ONLY_ARIA_LABEL_CONFIG = {
-    "node.a11yDescription.default": "Workflow step. Drag to reposition it in the diagram, or use the arrow keys to pan and the diagram controls to zoom.",
+    "node.a11yDescription.keyboardDisabled": "Workflow step. Drag to reposition it in the diagram, or use the arrow keys to pan and the diagram controls to zoom.",
     "edge.a11yDescription.default": "Read only workflow connection.",
 } as const;
+
+const FIT_VIEW_OPTIONS: FitViewOptions = {padding: "4.5%"};
 
 const LARGE_NODE_COUNT = 50;
 const LARGE_EDGE_COUNT = 100;
@@ -60,7 +62,7 @@ export default function WorkflowGraphCanvas(props: WorkflowGraphCanvasProps)
         onDirectionToggle,
     } = props;
     const styles = useWorkflowGraphCanvasStyles();
-    const view = useWorkflowGraphCanvasView();
+    const view = useWorkflowGraphCanvasView(FIT_VIEW_OPTIONS);
     const {nodes, edges} = useWorkflowGraphFlowElements(graph, direction, view.scheduleFitView);
 
     const isEmpty = !graph.nodes.some(n => n.kind === "STEP");
@@ -88,6 +90,7 @@ export default function WorkflowGraphCanvas(props: WorkflowGraphCanvasProps)
                            nodeTypes={NODE_TYPES}
                            edgeTypes={EDGE_TYPES}
                            fitView={true}
+                           fitViewOptions={FIT_VIEW_OPTIONS}
                            onInit={view.registerInstance}
                            minZoom={0.2}
                            maxZoom={1.75}
@@ -96,10 +99,12 @@ export default function WorkflowGraphCanvas(props: WorkflowGraphCanvasProps)
                            nodesFocusable={true}
                            edgesFocusable={true}
                            elementsSelectable={true}
+                           elevateEdgesOnSelect={false}
                            deleteKeyCode={null}
                            selectionKeyCode={null}
                            multiSelectionKeyCode={null}
                            disableKeyboardA11y={true}
+                           forceColorMode="light"
                            ariaLabelConfig={READ_ONLY_ARIA_LABEL_CONFIG}
                            proOptions={{hideAttribution: true}}
                            aria-label={ariaLabel}>

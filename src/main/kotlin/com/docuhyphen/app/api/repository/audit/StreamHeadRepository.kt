@@ -17,7 +17,7 @@ class StreamHeadRepository : BaseRepository<StreamHead>(StreamHead::class.java)
             .setParameter("streamId", streamId)
             .executeUpdate()
 
-        return entityManager.find(StreamHead::class.java, streamId, LockModeType.PESSIMISTIC_WRITE)
+        return entityManager.find(StreamHead::class.java, streamId, LockModeType.PESSIMISTIC_WRITE)!!
     }
 
     fun advance(streamHead: StreamHead): StreamHead = update(streamHead)

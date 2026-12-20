@@ -116,7 +116,7 @@ class InformationRequestEntityMappingTransactionTest {
                                 entityManager.createNativeQuery("SELECT set_config('application_name', :label, true)")
                                     .setParameter("label", label).singleResult
                                 requests.findRequestByIdForUpdate(fixture.requestId)
-                                entityManager.find(Exchange::class.java, fixture.exchangeId).requireRecipientSignIn
+                                entityManager.find(Exchange::class.java, fixture.exchangeId)!!.requireRecipientSignIn
                             }
                         } finally {
                             context.terminate()

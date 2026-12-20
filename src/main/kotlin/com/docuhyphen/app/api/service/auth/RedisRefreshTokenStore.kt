@@ -4,9 +4,9 @@ import com.docuhyphen.app.api.model.auth.RefreshRotationResult
 import com.docuhyphen.app.api.model.auth.RefreshRotationStatus
 import com.docuhyphen.app.api.model.auth.StoredRefreshToken
 import com.docuhyphen.app.api.service.config.ConfigurationService
-import io.vertx.mutiny.redis.client.Command
 import io.vertx.mutiny.redis.client.Redis
-import io.vertx.mutiny.redis.client.Request
+import io.vertx.redis.client.Command
+import io.vertx.redis.client.Request
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import org.slf4j.LoggerFactory

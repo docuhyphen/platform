@@ -6,7 +6,7 @@ import jakarta.persistence.LockModeType
 import jakarta.transaction.Transactional
 import java.util.*
 
-abstract class BaseRepository<T>(private val entityClass: Class<T>)
+abstract class BaseRepository<T : Any>(private val entityClass: Class<T>)
 {
     @Inject
     lateinit var entityManager: EntityManager

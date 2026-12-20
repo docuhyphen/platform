@@ -76,7 +76,7 @@ print_completion_logo() {
 
 website_dependencies_ready() {
   local website_dir="$1"
-  [[ -f "${website_dir}/node_modules/typescript/bin/tsc" ]] && \
+  [[ -f "${website_dir}/node_modules/@typescript/native/bin/tsc" ]] && \
   [[ -f "${website_dir}/node_modules/vite/bin/vite.js" ]]
 }
 

@@ -25,13 +25,16 @@ export function IndustryExperience({initialIndustrySlug}: IndustryExperienceProp
     const tabViewportRef = useRef<HTMLDivElement>(null);
     const tabRefs = useRef<Record<string, HTMLElement | null>>({});
     const [activeIndustrySlug, setActiveIndustrySlug] = useState(() => getInitialIndustrySlug(initialIndustrySlug));
+    const [appliedInitialIndustrySlug, setAppliedInitialIndustrySlug] = useState(initialIndustrySlug);
+
+    if (appliedInitialIndustrySlug !== initialIndustrySlug)
+    {
+        setAppliedInitialIndustrySlug(initialIndustrySlug);
+        setActiveIndustrySlug(getInitialIndustrySlug(initialIndustrySlug));
+    }
+
     const activeIndustry = industryExperiences.find((industry) => industry.slug === activeIndustrySlug)
         ?? industryExperiences[0];
-
-    useEffect(() =>
-    {
-        setActiveIndustrySlug(getInitialIndustrySlug(initialIndustrySlug));
-    }, [initialIndustrySlug]);
 
     useEffect(() =>
     {
