@@ -1,8 +1,9 @@
-import {MessageBar, MessageBarBody, MessageBarTitle, Text} from "@fluentui/react-components";
+import {MessageBarBody, MessageBarTitle, Text} from "@fluentui/react-components";
 import {InformationRequestAuditReconciliationDto} from "../../../models/models.tsx";
 import {formatInformationRequestCount} from "../../shared/informationRequestFormatting.ts";
 import {countedText} from "../operationsLabels.ts";
 import {useAuditReconciliationSummaryStyles} from "./AuditReconciliationSummaryStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface AuditReconciliationSummaryProps
 {
@@ -17,19 +18,20 @@ const AuditReconciliationSummary = ({reconciliation}: AuditReconciliationSummary
     {
         const matched = formatInformationRequestCount(reconciliation.matchedTransitionCount);
         return (
-            <MessageBar id={"information-request-audit-reconciled"}
-                        intent={"success"}>
+            <DismissibleMessageBar id={"information-request-audit-reconciled"}
+                                   intent={"success"}
+                                   resetKey={`Every audited change has its audit record (${matched} of ${formatInformationRequestCount(reconciliation.auditedTransitionCount)}).`}>
                 <MessageBarBody id={"information-request-audit-reconciled-body"}>
                     {`Every audited change has its audit record (${matched} of ${formatInformationRequestCount(reconciliation.auditedTransitionCount)}).`}
                 </MessageBarBody>
-            </MessageBar>
+            </DismissibleMessageBar>
         );
     }
 
     return (
-        <MessageBar id={"information-request-audit-unreconciled"}
-                    intent={"warning"}
-                    layout={"multiline"}>
+        <DismissibleMessageBar id={"information-request-audit-unreconciled"}
+                               intent={"warning"}
+                               layout={"multiline"}>
             <MessageBarBody id={"information-request-audit-unreconciled-body"}>
                 <MessageBarTitle id={"information-request-audit-unreconciled-title"}>
                     The audit history does not reconcile
@@ -54,7 +56,7 @@ const AuditReconciliationSummary = ({reconciliation}: AuditReconciliationSummary
                     )}
                 </div>
             </MessageBarBody>
-        </MessageBar>
+        </DismissibleMessageBar>
     );
 };
 

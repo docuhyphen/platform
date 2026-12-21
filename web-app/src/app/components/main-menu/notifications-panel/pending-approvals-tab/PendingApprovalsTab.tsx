@@ -7,12 +7,13 @@ import {
     Badge,
     Button,
     MessageBar,
+    MessageBarActions,
     MessageBarBody,
     Spinner,
     Text,
     Textarea,
 } from '@fluentui/react-components';
-import {CheckmarkCircleRegular, DismissCircleRegular} from '@fluentui/react-icons';
+import {CheckmarkCircleRegular, DismissCircleRegular, DismissRegular} from '@fluentui/react-icons';
 import {PendingApprovalsState} from './usePendingApprovals';
 import {usePendingApprovalsTabStyles} from './PendingApprovalsTabStyles';
 
@@ -47,9 +48,17 @@ const PendingApprovalsTab: React.FC<PendingApprovalsTabProps> = ({state}) =>
                 <MessageBar
                     id="pending-approvals-tab-error"
                     intent="error"
-                    onClick={state.dismissError}
                 >
                     <MessageBarBody id={"pending-approvals-tab-message-bar-body-1"}>{state.decisionError}</MessageBarBody>
+                    <MessageBarActions id={"pending-approvals-tab-message-bar-actions-1"}
+                                       containerAction={
+                                           <Button id={"pending-approvals-tab-error-dismiss-btn"}
+                                                   appearance={"transparent"}
+                                                   shape={"circular"}
+                                                   aria-label={"Dismiss"}
+                                                   icon={<DismissRegular/>}
+                                                   onClick={state.dismissError}/>
+                                       }/>
                 </MessageBar>
             )}
             <Accordion

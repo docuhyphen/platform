@@ -1,5 +1,5 @@
 ﻿import React from 'react';
-import {Button, Divider, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger} from "@fluentui/react-components";
+import {Button, Menu, MenuDivider, MenuItem, MenuList, MenuPopover, MenuTrigger, Tooltip} from "@fluentui/react-components";
 import {MoreVerticalRegular} from "@fluentui/react-icons";
 import {DocumentDetailedDto, ExchangeDetailedDto, ExchangeStatus} from "../../../models/models.tsx";
 import ExchangeDocumentDeleteDialog from "../exchange-document-delete-dialog/ExchangeDocumentDeleteDialog.tsx";
@@ -61,42 +61,17 @@ const ExchangeDocumentActionsMenu: React.FC<DocumentActionsMenuProps> = (
                  onClick={stopCardClickPropagation}>
             <Menu positioning={{autoSize: true}}>
                 <MenuTrigger disableButtonEnhancement>
-                    <Button id={`exchange-document-actions-trigger-${exchangeDocument.id}`}
-                            aria-label="Document actions"
-                            icon={<MoreVerticalRegular/>}
-                            appearance="transparent"
-                            shape={"circular"}
-                            onClick={stopCardClickPropagation}/>
+                    <Tooltip content="Document actions"
+                             relationship={"label"}>
+                        <Button id={`exchange-document-actions-trigger-${exchangeDocument.id}`}
+                                icon={<MoreVerticalRegular/>}
+                                appearance="transparent"
+                                shape={"circular"}
+                                onClick={stopCardClickPropagation}/>
+                    </Tooltip>
                 </MenuTrigger>
                 <MenuPopover id={"exchange-document-actions-menu-menu-popover-1"}>
                     <MenuList id={`exchange-document-actions-menu-${exchangeDocument.id}`}>
-                        <MenuItem icon={<EditIcon/>}
-                                  id={`exchange-document-action-edit-${exchangeDocument.id}`}
-                                  disabled={!canEdit}
-                                  onClick={onUpdate}>
-                            Edit
-                        </MenuItem>
-                        <Divider id={"exchange-document-actions-menu-divider-1"}/>
-                        <MenuItem
-                            id={`exchange-document-action-upload-${exchangeDocument.id}`}
-                            icon={<UploadIcon/>}
-                            disabled={!canUpload}
-                            onClick={onUpload}>
-                            {exchangeDocument.uploadDate ? 'Re-upload' : 'Upload'}
-                        </MenuItem>
-                        <MenuItem icon={<DownloadIcon/>}
-                                  id={`exchange-document-action-download-${exchangeDocument.id}`}
-                                  disabled={!canDownload}
-                                  onClick={() => setIsDownloadDocumentOpen(true)}>
-                            Download
-                        </MenuItem>
-                        <MenuItem icon={<DeleteIcon/>}
-                                  id={`exchange-document-action-delete-${exchangeDocument.id}`}
-                                  disabled={!canDelete}
-                                  onClick={() => setIsDeleteDialogOpen(true)}>
-                            Delete
-                        </MenuItem>
-                        <Divider id={"exchange-document-actions-menu-divider-2"}/>
                         <MenuItem icon={<DocumentPreviewIcon/>}
                                   id={`exchange-document-action-preview-${exchangeDocument.id}`}
                                   disabled={!exchangeDocument.uploadDate}
@@ -110,6 +85,33 @@ const ExchangeDocumentActionsMenu: React.FC<DocumentActionsMenuProps> = (
                                 Details
                             </MenuItem>
                         }
+                        <MenuDivider id={"exchange-document-actions-menu-divider-1"}/>
+                        <MenuItem icon={<EditIcon/>}
+                                  id={`exchange-document-action-edit-${exchangeDocument.id}`}
+                                  disabled={!canEdit}
+                                  onClick={onUpdate}>
+                            Edit
+                        </MenuItem>
+                        <MenuItem
+                            id={`exchange-document-action-upload-${exchangeDocument.id}`}
+                            icon={<UploadIcon/>}
+                            disabled={!canUpload}
+                            onClick={onUpload}>
+                            {exchangeDocument.uploadDate ? 'Re-upload' : 'Upload'}
+                        </MenuItem>
+                        <MenuItem icon={<DownloadIcon/>}
+                                  id={`exchange-document-action-download-${exchangeDocument.id}`}
+                                  disabled={!canDownload}
+                                  onClick={() => setIsDownloadDocumentOpen(true)}>
+                            Download
+                        </MenuItem>
+                        <MenuDivider id={"exchange-document-actions-menu-divider-2"}/>
+                        <MenuItem icon={<DeleteIcon/>}
+                                  id={`exchange-document-action-delete-${exchangeDocument.id}`}
+                                  disabled={!canDelete}
+                                  onClick={() => setIsDeleteDialogOpen(true)}>
+                            Delete
+                        </MenuItem>
                     </MenuList>
                 </MenuPopover>
             </Menu>

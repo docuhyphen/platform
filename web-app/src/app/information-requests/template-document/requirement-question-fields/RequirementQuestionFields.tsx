@@ -64,9 +64,9 @@ const RequirementQuestionFields = ({id, draft, readOnly, keyLocked, onChange, on
                        }}/>
             {typed && (
                 <ChoiceSelect id={`${id}-field-select`}
-                              label={"Collected Field"}
+                              label={"Collected field"}
                               value={draft.collectedFieldDefinitionId ?? ""}
-                              placeholder={"Choose a Field"}
+                              placeholder={"Choose a field"}
                               options={fieldBindings.map(binding => ({value: binding.fieldDefinitionId, label: binding.label}))}
                               disabled={readOnly}
                               hint={fieldHint}

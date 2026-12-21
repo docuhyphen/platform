@@ -55,7 +55,7 @@ const CommunicationsScopeTabs = ({activeTab, hasOrg, canCreate, onTabChange, onC
                     icon={<AddIcon/>}
                     onClick={onCreate}
                 >
-                    Create Communication
+                    Create communication
                 </Button>
             )}
         </div>

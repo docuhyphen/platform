@@ -16,7 +16,7 @@ export const extractAppUserEmailUpdateErrorMessage = (e: unknown): string =>
 
 export const appUserEmailUpdatePrimaryLabel = (stage: AppUserEmailUpdateStage): string =>
 {
-    if (stage === AppUserEmailUpdateStage.ENTER_EMAIL) return "Continue";
+    if (stage === AppUserEmailUpdateStage.ENTER_EMAIL) return "Next";
     if (stage === AppUserEmailUpdateStage.CONFIRM_OLD) return "Verify current email";
     return "Verify & update";
 };

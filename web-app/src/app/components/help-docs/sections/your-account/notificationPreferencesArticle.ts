@@ -51,7 +51,7 @@ export const notificationPreferencesArticle: HelpArticleDefinition = {
         {kind: "heading", text: "The notification bell"},
         {
             kind: "paragraph",
-            text: "The bell in the top bar opens a panel with two tabs, **Notifications** and **Pending Approvals**. New items appear while the app is open. Select **Mark all as read** to clear the unread count. Older notifications load as you scroll down. Opening a notified item also marks its notification as read.",
+            text: "The bell in the top bar opens a panel with two tabs, **Notifications** and **Pending approvals**. New items appear while the app is open. Select **Mark all as read** to clear the unread count. Older notifications load as you scroll down. Opening a notified item also marks its notification as read.",
         },
     ],
 };

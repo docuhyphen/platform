@@ -60,7 +60,7 @@ const SchemaIdentityFields = ({identity, update}: Props) =>
                    required>
                 <Input id="schema-display-name"
                        value={identity.displayName}
-                       placeholder="e.g. Claim Case"
+                       placeholder="e.g. Claim case"
                        onChange={(_, d) => update({displayName: d.value})}/>
             </Field>
             <Field id={"schema-identity-fields-field-2"}

@@ -81,7 +81,7 @@ const AssigneeBuilder = ({
                         appearance="secondary"
                         icon={<AddIcon/>}
                         onClick={add}>
-                    Add Assignee
+                    Add assignee
                 </Button>
             </div>
         </div>

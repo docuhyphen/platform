@@ -12,7 +12,8 @@ import {
     TableHeader,
     TableHeaderCell,
     TableRow,
-    Text
+    Text,
+    Tooltip,
 } from "@fluentui/react-components";
 import {MoreHorizontalRegular, PersonEditRegular} from "@fluentui/react-icons";
 import {AppUserPublicDto} from "../../../models/models.tsx";
@@ -106,13 +107,15 @@ const OrganizationPeopleTable = ({users, currentUserId, onEdit}: OrganizationPeo
                                        className={styles.actionsCell}>
                                 <Menu positioning={{autoSize: true}}>
                                     <MenuTrigger disableButtonEnhancement>
-                                        <Button
-                                            id={`org-people-actions-menu-btn-${user.id}`}
-                                            aria-label="More actions"
-                                            icon={<MoreHorizontalRegular/>}
-                                            appearance="subtle"
-                                            shape="circular"
-                                        />
+                                        <Tooltip content="More actions"
+                                                 relationship={"label"}>
+                                            <Button
+                                                id={`org-people-actions-menu-btn-${user.id}`}
+                                                icon={<MoreHorizontalRegular/>}
+                                                appearance="subtle"
+                                                shape="circular"
+                                            />
+                                        </Tooltip>
                                     </MenuTrigger>
                                     <MenuPopover id={"organization-people-table-menu-popover-1"}>
                                         <MenuList id={"organization-people-table-menu-list-1"}>

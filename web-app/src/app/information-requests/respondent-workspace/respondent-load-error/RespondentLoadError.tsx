@@ -1,4 +1,5 @@
-import {Button, MessageBar, MessageBarActions, MessageBarBody} from "@fluentui/react-components";
+import {Button, MessageBarActions, MessageBarBody} from "@fluentui/react-components";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props {
     message: string;
@@ -6,9 +7,10 @@ interface Props {
 }
 
 const RespondentLoadError = ({message, onRetry}: Props) => (
-    <MessageBar id={"information-request-respondent-error"}
-                intent={"error"}
-                role={"alert"}>
+    <DismissibleMessageBar id={"information-request-respondent-error"}
+                           intent={"error"}
+                           role={"alert"}
+                           resetKey={message}>
         <MessageBarBody id={"information-request-respondent-error-body"}>{message}</MessageBarBody>
         {onRetry && (
             <MessageBarActions id={"information-request-respondent-error-actions"}>
@@ -21,7 +23,7 @@ const RespondentLoadError = ({message, onRetry}: Props) => (
                 </Button>
             </MessageBarActions>
         )}
-    </MessageBar>
+    </DismissibleMessageBar>
 );
 
 export default RespondentLoadError;

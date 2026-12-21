@@ -1,4 +1,4 @@
-import {Button, Field, Select, Text} from "@fluentui/react-components";
+import {Button, Field, Select, Text, Tooltip} from "@fluentui/react-components";
 import {DeleteIcon} from "../../../../../components/IconBundles.tsx";
 import TextField from "../../../../../information-requests/shared/text-field/TextField.tsx";
 import {WorkflowRequirementConditionDraft} from "../../../../../models/models.tsx";
@@ -100,13 +100,15 @@ const RequirementConditionRow = ({index, condition, choice, onChange, onRemove}:
                     </Text>
                 )}
             </div>
-            <Button id={`${id}-remove`}
-                    size={"small"}
-                    appearance={"subtle"}
-                    shape={"circular"}
-                    icon={<DeleteIcon/>}
-                    aria-label={`Remove the condition on ${label}`}
-                    onClick={onRemove}/>
+            <Tooltip content={`Remove the condition on ${label}`}
+                     relationship={"label"}>
+                <Button id={`${id}-remove`}
+                        size={"small"}
+                        appearance={"subtle"}
+                        shape={"circular"}
+                        icon={<DeleteIcon/>}
+                        onClick={onRemove}/>
+            </Tooltip>
         </div>
     );
 };

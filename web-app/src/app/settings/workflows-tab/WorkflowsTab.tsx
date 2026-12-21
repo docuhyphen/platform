@@ -11,7 +11,7 @@ type SubTab = "workflows" | "activity";
 type WorkflowsViewTransitionDirection = "forward" | "back" | null;
 
 const WORKFLOW_TAB_LABELS: Record<WorkflowListTab, string> = {
-    PERSONAL: "My Workflows",
+    PERSONAL: "My workflows",
     ORG: "Organization",
     APP: "Platform",
 };

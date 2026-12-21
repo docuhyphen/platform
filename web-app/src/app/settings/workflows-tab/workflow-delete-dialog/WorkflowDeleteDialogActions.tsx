@@ -37,7 +37,7 @@ const WorkflowDeleteDialogActions = ({deleteStarted, deleting, onCancelCountdown
                     >
                         {deleting && <Spinner id={"workflow-delete-dialog-spinner-1"}
                                               size="tiny"/>}
-                        Yes, Delete
+                        Delete
                     </Button>
                     <DialogTrigger disableButtonEnhancement>
                         <Button
@@ -47,7 +47,7 @@ const WorkflowDeleteDialogActions = ({deleteStarted, deleting, onCancelCountdown
                             disabled={deleting}
                             onClick={onDismiss}
                         >
-                            No, Cancel
+                            Cancel
                         </Button>
                     </DialogTrigger>
                 </>

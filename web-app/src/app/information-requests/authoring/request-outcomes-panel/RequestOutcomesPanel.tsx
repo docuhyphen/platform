@@ -1,4 +1,4 @@
-import {MessageBar, MessageBarBody, Spinner, Text, Title3} from "@fluentui/react-components";
+import {MessageBarBody, Spinner, Text, Title3} from "@fluentui/react-components";
 import {InformationRequestPartyDto} from "../../../models/models.tsx";
 import InformationRequestLoadError from "../../shared/load-error/InformationRequestLoadError.tsx";
 import {humanizedKey} from "../../submission/submissionLabels.ts";
@@ -9,6 +9,7 @@ import {useRecordedCorrections} from "../item-corrections-section/useRecordedCor
 import {OutcomeActionPermissions} from "../author-workspace-content/authorActionPermissions.ts";
 import {useRequestOutcomes} from "./useRequestOutcomes.ts";
 import {useRequestOutcomesPanelStyles} from "./RequestOutcomesPanelStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -39,11 +40,12 @@ const RequestOutcomesPanel = ({requestId, permissions, prompts, promptsByKey, su
                 Outcomes
             </Title3>
             {outcomes.error && (
-                <MessageBar id={"information-request-outcomes-error"}
-                            intent={"error"}
-                            role={"alert"}>
+                <DismissibleMessageBar id={"information-request-outcomes-error"}
+                                       intent={"error"}
+                                       role={"alert"}
+                                       resetKey={outcomes.error}>
                     <MessageBarBody id={"information-request-outcomes-error-body"}>{outcomes.error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {outcomes.loadError && (
                 <InformationRequestLoadError id={"information-request-outcomes-load-error"}

@@ -10,13 +10,13 @@ import {
     DialogSurface,
     DialogTitle,
     DialogTrigger,
-    MessageBar,
     MessageBarBody,
     Spinner,
-    Text
+    Text,
 } from "@fluentui/react-components";
 import {useExchangeDocumentZipDownload} from "./useExchangeDocumentZipDownload.ts";
 import ExchangeDocumentZipSelection from "./exchange-document-zip-selection/ExchangeDocumentZipSelection.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface DownloadDocumentDialogProps
 {
@@ -36,20 +36,24 @@ const ExchangeDocumentZipDownloadDialog: React.FC<DownloadDocumentDialogProps> =
     const download = useExchangeDocumentZipDownload(exchange, onDismiss);
 
     return (
-        <Dialog modalType="alert"
-                open={isOpen}>
-            <DialogSurface id={"exchange-document-zip-download-dialog-dialog-surface-1"}>
+        <Dialog open={isOpen}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !download.downloadingDocumentsZip) download.onClose();
+                }}>
+            <DialogSurface id={"exchange-document-zip-download-dialog-dialog-surface-1"}
+                           aria-labelledby={"exchange-document-zip-download-dialog-dialog-title-1"}>
                 <DialogBody id={"exchange-document-zip-download-dialog-dialog-body-1"}>
-                    <DialogTitle id={"exchange-document-zip-download-dialog-dialog-title-1"}>Download Compressed Documents</DialogTitle>
+                    <DialogTitle id={"exchange-document-zip-download-dialog-dialog-title-1"}>Download compressed documents</DialogTitle>
                     <DialogContent id={"exchange-document-zip-download-dialog-dialog-content-1"}>
                         {download.dialogErrorMessage && (
-                            <MessageBar id={"exchange-document-zip-download-dialog-message-bar-1"}
-                                        intent="error">
+                            <DismissibleMessageBar id={"exchange-document-zip-download-dialog-message-bar-1"}
+                                                   intent="error"
+                                                   resetKey={download.dialogErrorMessage}>
                                 <MessageBarBody id={"exchange-document-zip-download-dialog-message-bar-body-1"}>
                                     <Text id={"exchange-document-zip-download-dialog-text-1"}
                                           size={200}>{download.dialogErrorMessage}</Text>
                                 </MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
                         <ExchangeDocumentZipSelection exchange={exchange}
                                                       downloadName={download.downloadName}

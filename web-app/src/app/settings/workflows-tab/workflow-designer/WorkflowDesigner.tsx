@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {MessageBar, MessageBarBody, Spinner} from "@fluentui/react-components";
+import {MessageBarBody, Spinner} from "@fluentui/react-components";
 import {useWorkflowDesignerStyles} from "./WorkflowDesignerStyles.tsx";
 import {useHelpSidebar} from "../../../../context/HelpSidebarContext.tsx";
 import SaveWorkflowDialog from "../save-workflow-dialog/SaveWorkflowDialog.tsx";
@@ -13,6 +13,7 @@ import WorkflowScopeViolation from "./workflow-scope-violation/WorkflowScopeViol
 import {useFormPageNavigation} from "./useFormPageNavigation.ts";
 import {useWorkflowDefinitionEditor} from "./useWorkflowDefinitionEditor.ts";
 import {WorkflowScope} from "./workflowDesignerDefaults.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -82,10 +83,11 @@ const WorkflowDesigner = ({
             <div id={"workflow-designer-split-content-shell"}
                  className={styles.splitContentShell}>
                 {editor.error && (
-                    <MessageBar id={"workflow-designer-split-content-shell-message-bar"}
-                                intent="error">
+                    <DismissibleMessageBar id={"workflow-designer-split-content-shell-message-bar"}
+                                           intent="error"
+                                           resetKey={editor.error}>
                         <MessageBarBody id={"workflow-designer-error-message-bar-body-2"}>{editor.error}</MessageBarBody>
-                    </MessageBar>
+                    </DismissibleMessageBar>
                 )}
 
                 <div id={"workflow-designer-split-content"}

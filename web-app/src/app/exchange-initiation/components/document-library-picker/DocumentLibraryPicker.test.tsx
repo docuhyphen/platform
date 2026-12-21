@@ -31,7 +31,7 @@ describe("DocumentLibraryPicker", () =>
         await waitFor(() =>
             expect(listDocumentLibraryEntries).toHaveBeenCalledWith({scope: "APP"}),
         );
-        expect(queryByText("My Documents")).toBeNull();
+        expect(queryByText("My documents")).toBeNull();
         expect(queryByText("Organization")).toBeNull();
         expect(listDocumentLibraryEntries).toHaveBeenCalledTimes(1);
     });

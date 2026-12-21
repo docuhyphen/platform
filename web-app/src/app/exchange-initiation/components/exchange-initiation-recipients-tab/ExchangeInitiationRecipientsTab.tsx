@@ -51,12 +51,12 @@ const ExchangeInitiationRecipientsTab: React.FC<ExchangeRecipientsTabProps> = (p
                            label="People"/>
                     <Radio id={"exchange-recipient-mode-my-groups"}
                            value={ExchangeInitiationRecipientMode.MY_GROUPS}
-                           label="My Groups"/>
+                           label="My groups"/>
                     {appUserPersonOrganization?.verificationComplete && appUserPersonOrganization?.isActive && <>
                         <Radio
                             id={"exchange-recipient-mode-my-organization"}
                             value={ExchangeInitiationRecipientMode.MY_ORG}
-                            label="My Organization"
+                            label="My organization"
                         />
                         {(hasCapability(Capability.EXTERNAL_GROUP_DISCOVER) ||
                             hasCapability(Capability.EXTERNAL_IDENTITY_RESOLVE)) && (

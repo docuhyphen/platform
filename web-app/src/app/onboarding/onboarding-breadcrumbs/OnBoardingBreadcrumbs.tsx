@@ -74,20 +74,20 @@ const OnBoardingBreadcrumbs: React.FC<OnBoardingBreadcrumbsProps> = (
     return (
         <div id={"on-boarding-breadcrumbs-div-2"}
              className={styles.onBoardingBreadcrumbs}>
-            <BreadcrumbItem text="Sign Up"/>
+            <BreadcrumbItem text="Sign up"/>
             <BreadcrumbItem
-                text="Sign In"/>
+                text="Sign in"/>
             <BreadcrumbItem
-                text="Your Profile"
+                text="Your profile"
                 isCurrentStep={isIndividualOnboarding}/>
             <BreadcrumbItem
-                text="MFA Setup"
+                text="MFA setup"
                 isCurrentStep={isMfaOnboarding}
                 icon={isIndividualOnboarding ?
                     <LocationRippleRegular className={styles.onBoardingBreadcrumbItemIcon}/> : null}
             />
             <BreadcrumbItem
-                text="Your Organization"
+                text="Your organization"
                 weight={isOrgOnboarding ? "regular" : "semibold"}
                 disabled={!registerOrganization}
                 isCurrentStep={isOrgOnboarding}
@@ -95,7 +95,7 @@ const OnBoardingBreadcrumbs: React.FC<OnBoardingBreadcrumbsProps> = (
                     <LocationRippleRegular className={styles.onBoardingBreadcrumbItemIcon}/> : null}
             />
             <BreadcrumbItem
-                text="Start Exchanging"
+                text="Start exchanging"
                 isCurrentStep={isOnboardingComplete}
                 icon={<LocationRippleRegular className={styles.onBoardingBreadcrumbItemIcon}/>}/>
         </div>

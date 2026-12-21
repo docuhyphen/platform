@@ -57,11 +57,11 @@ describe("CommunicationPickerDialog", () =>
         );
 
         expect(await screen.findByText("My notice")).toBeTruthy();
-        expect(screen.getByRole("tab", {name: "My Communications"})).toBeTruthy();
+        expect(screen.getByRole("tab", {name: "My communications"})).toBeTruthy();
         expect(screen.queryByRole("tab", {name: "Organization"})).toBeNull();
         fireEvent.click(screen.getByRole("tab", {name: "Platform"}));
         fireEvent.click(await screen.findByRole("button", {name: /Platform notice/}));
-        fireEvent.click(screen.getByRole("button", {name: "Select Communication"}));
+        fireEvent.click(screen.getByRole("button", {name: "Select communication"}));
 
         expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({id: "platform-a"}));
         expect(listCommunications).toHaveBeenCalledWith({scope: "PERSONAL"});
@@ -84,7 +84,7 @@ describe("CommunicationPickerDialog", () =>
         await waitFor(() =>
             expect(listCommunications).toHaveBeenCalledWith({scope: "PLATFORM"}),
         );
-        expect(queryByText("My Communications")).toBeNull();
+        expect(queryByText("My communications")).toBeNull();
         expect(queryByText("Organization")).toBeNull();
         expect(listCommunications).toHaveBeenCalledTimes(1);
     });

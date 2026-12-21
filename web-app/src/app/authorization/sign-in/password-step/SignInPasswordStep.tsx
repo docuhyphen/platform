@@ -64,7 +64,7 @@ const SignInPasswordStep = ({
                 id={"sign-in-submit-spinner"}
                 size={"tiny"}
             /> Signing in</>}
-            {!signingIn && "Sign In"}
+            {!signingIn && "Sign in"}
         </Button>
     </>;
 };

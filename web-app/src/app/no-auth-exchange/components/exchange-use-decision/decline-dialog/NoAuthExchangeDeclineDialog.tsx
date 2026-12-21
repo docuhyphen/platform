@@ -45,7 +45,8 @@ const NoAuthExchangeDeclineDialog: React.FC<NoAuthExchangeDeclineDialogProps> = 
     return (
         <Dialog open={open}
                 modalType={"alert"}>
-            <DialogSurface id={"no-auth-exchange-user-decision-dialog-surface-1"}>
+            <DialogSurface id={"no-auth-exchange-user-decision-dialog-surface-1"}
+                           aria-labelledby={"no-auth-exchange-user-decision-dialog-title-1"}>
                 <DialogBody id={"no-auth-exchange-user-decision-dialog-body-1"}>
                     <DialogTitle id={"no-auth-exchange-user-decision-dialog-title-1"}>Declining</DialogTitle>
                     <DialogContent id={"no-auth-exchange-user-decision-dialog-content-1"}
@@ -68,24 +69,24 @@ const NoAuthExchangeDeclineDialog: React.FC<NoAuthExchangeDeclineDialogProps> = 
                             {declineReason.trim().length}/{MIN_DECLINE_REASON_LENGTH} minimum characters
                         </Text>
                     </DialogContent>
-                </DialogBody>
-                <DialogActions id={"no-auth-exchange-user-decision-dialog-actions-1"}>
-                    <DialogTrigger>
-                        <Button id={"no-auth-exchange-decline-confirm-btn"}
-                                onClick={onConfirm}
-                                disabled={isDeclining || !canConfirm}
+                    <DialogActions id={"no-auth-exchange-user-decision-dialog-actions-1"}>
+                        <DialogTrigger>
+                            <Button id={"no-auth-exchange-decline-confirm-btn"}
+                                    onClick={onConfirm}
+                                    disabled={isDeclining || !canConfirm}
+                                    shape={"circular"}
+                                    appearance={"primary"}>
+                                Decline
+                            </Button>
+                        </DialogTrigger>
+                        <Button id={"no-auth-exchange-decline-cancel-btn"}
+                                onClick={onCancel}
                                 shape={"circular"}
-                                appearance={"primary"}>
-                            Decline
+                                appearance={"secondary"}>
+                            Cancel
                         </Button>
-                    </DialogTrigger>
-                    <Button id={"no-auth-exchange-decline-cancel-btn"}
-                            onClick={onCancel}
-                            shape={"circular"}
-                            appearance={"secondary"}>
-                        Cancel
-                    </Button>
-                </DialogActions>
+                    </DialogActions>
+                </DialogBody>
             </DialogSurface>
         </Dialog>
     );

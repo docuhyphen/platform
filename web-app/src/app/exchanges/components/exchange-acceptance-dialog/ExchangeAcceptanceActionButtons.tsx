@@ -49,7 +49,7 @@ const ExchangeAcceptanceActionButtons = ({
                         disabled={updatingExchange}
                         onClick={onDismiss}
                     >
-                        Decide Later
+                        Decide later
                     </Button>
                 </div>
             )}
@@ -73,7 +73,7 @@ const ExchangeAcceptanceActionButtons = ({
                                     size={'tiny'}
                                 />
                             )}
-                            Confirm Decline
+                            Decline
                         </Button>
                         <Button
                             id={'acceptance-cancel-decline-btn'}

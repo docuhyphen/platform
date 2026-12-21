@@ -216,7 +216,7 @@ describe("CreateInformationRequestDialog", () =>
     {
         const {onCreated} = renderDialog();
 
-        fireEvent.click(await screen.findByRole("radio", {name: "From a Blueprint"}));
+        fireEvent.click(await screen.findByRole("radio", {name: "From a blueprint"}));
         await screen.findByRole("option", {name: "Records blueprint"});
         expect(screen.queryByRole("option", {name: "No request blueprint"})).toBeNull();
         choose("Blueprint", "Records blueprint");
@@ -328,7 +328,7 @@ describe("CreateInformationRequestDialog", () =>
 
         expect(await screen.findByRole("option", {name: "Periodic records"})).toBeTruthy();
         expect(document.getElementById("information-request-create-sources-load-error")).toBeNull();
-        fireEvent.click(screen.getByRole("radio", {name: "From a Blueprint"}));
+        fireEvent.click(screen.getByRole("radio", {name: "From a blueprint"}));
         expect(document.getElementById("information-request-create-blueprints-load-error")?.textContent)
             .toContain("The Blueprints to start from could not be listed.");
         expect(screen.queryByText("No Blueprint names a Template Version yet.")).toBeNull();
@@ -360,7 +360,7 @@ describe("CreateInformationRequestDialog", () =>
         expect(await screen.findByText(/This Exchange belongs to another workspace/)).toBeTruthy();
         expect(screen.queryByLabelText("Template")).toBeNull();
         expect(document.getElementById("create-information-request-loading")).toBeNull();
-        fireEvent.click(screen.getByRole("radio", {name: "From a Blueprint"}));
+        fireEvent.click(screen.getByRole("radio", {name: "From a blueprint"}));
         expect(screen.queryByLabelText("Blueprint")).toBeNull();
         fireEvent.click(screen.getByRole("radio", {name: "Write a one-off request"}));
         expect(document.getElementById("create-information-request-dialog")).not.toBeNull();

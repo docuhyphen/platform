@@ -122,7 +122,7 @@ describe('ExchangeAcceptanceDialog', () =>
         );
 
         fireEvent.click(screen.getByRole('button', {name: 'Decline'}));
-        fireEvent.click(screen.getByRole('button', {name: 'Confirm Decline'}));
+        fireEvent.click(screen.getByRole('button', {name: 'Decline'}));
 
         await waitFor(() => expect(mocks.updateExchange).toHaveBeenCalledWith(
             'exchange-1',

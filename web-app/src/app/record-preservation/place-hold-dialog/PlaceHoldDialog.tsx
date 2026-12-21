@@ -9,7 +9,6 @@ import {
     DialogTitle,
     Field,
     Input,
-    MessageBar,
     MessageBarBody,
     Radio,
     RadioGroup,
@@ -21,6 +20,7 @@ import {RecordPreservationHoldDto, RecordPreservationScope} from "../../models/m
 import {holdScopeLabels} from "../recordPreservationLabels.ts";
 import {usePlaceHoldDialogStyles} from "./PlaceHoldDialogStyles.tsx";
 import {useStableIdempotencyKey} from "../../information-requests/shared/useStableIdempotencyKey.ts";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface PlaceHoldDialogProps
 {
@@ -78,11 +78,12 @@ const PlaceHoldDialog = ({resourceType, resourceId, onPlaced, onDismiss}: PlaceH
                     <DialogContent id={"place-record-hold-dialog-content"}
                                    className={styles.content}>
                         {error && (
-                            <MessageBar id={"place-record-hold-dialog-error"}
-                                        intent={"error"}
-                                        role={"alert"}>
+                            <DismissibleMessageBar id={"place-record-hold-dialog-error"}
+                                                   intent={"error"}
+                                                   role={"alert"}
+                                                   onDismiss={() => setError(null)}>
                                 <MessageBarBody id={"place-record-hold-dialog-error-body"}>{error}</MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
                         <Field id={"place-record-hold-reason-field"}
                                label={"Reason"}

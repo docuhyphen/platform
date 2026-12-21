@@ -1,5 +1,5 @@
 import React, {KeyboardEvent} from 'react';
-import {Button, Subtitle1} from "@fluentui/react-components";
+import {Button, Subtitle1, Tooltip} from "@fluentui/react-components";
 import {ArrowLeftRegular} from "@fluentui/react-icons";
 import RedirectIfAuthenticated from '../../components/RedirectIfAuthenticated.tsx';
 import AppLogo from "../../components/app-logo/AppLogo.tsx";
@@ -47,14 +47,16 @@ const SignIn: React.FC = () =>
                             <Subtitle1
                                 id={"sign-in-title"}
                                 align={"center"}>
-                                {flow.step !== 'EMAIL_ENTRY' && <Button
-                                    id={"sign-in-back-btn"}
-                                    aria-label="Back"
-                                    shape={"circular"}
-                                    icon={<ArrowLeftRegular/>}
-                                    appearance={"transparent"}
-                                    onClick={flow.onResetSignIn}
-                                />}
+                                {flow.step !== 'EMAIL_ENTRY' && <Tooltip content="Back"
+                                                                         relationship={"label"}>
+                                                                    <Button
+                                        id={"sign-in-back-btn"}
+                                        shape={"circular"}
+                                        icon={<ArrowLeftRegular/>}
+                                        appearance={"transparent"}
+                                        onClick={flow.onResetSignIn}
+                                    />
+                                                                </Tooltip>}
                                 Sign in
                             </Subtitle1>
                             <SignInErrorMessage

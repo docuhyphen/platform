@@ -12,7 +12,7 @@ export const workflowApplicabilityArticle: HelpArticleDefinition = {
     blocks: [
         {
             kind: "paragraph",
-            text: "By default a workflow runs every time its trigger happens. **Applicability** lets you narrow that down, for example to Exchanges of one kind. It is available for organization workflows only. Workflows in **My Workflows** and platform templates always run for every trigger.",
+            text: "By default a workflow runs every time its trigger happens. **Applicability** lets you narrow that down, for example to Exchanges of one kind. It is available for organization workflows only. Workflows in **My workflows** and platform templates always run for every trigger.",
         },
         {kind: "heading", text: "Limit by Exchange fields"},
         {

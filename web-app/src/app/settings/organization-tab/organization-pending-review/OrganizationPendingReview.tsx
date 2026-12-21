@@ -1,6 +1,7 @@
-import {MessageBar, MessageBarBody, Text} from "@fluentui/react-components";
+import {MessageBarBody, Text} from "@fluentui/react-components";
 import {OrganizationDetailedDto} from "../../../models/models.tsx";
 import {useOrganizationPendingReviewStyles} from "./OrganizationPendingReviewStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface OrganizationPendingReviewProps
 {
@@ -14,14 +15,14 @@ const OrganizationPendingReview = ({organization}: OrganizationPendingReviewProp
     return (
         <section id={"organization-tab-section-1"}
                  className={styles.orgOnboardingContainer}>
-            <MessageBar id={"organization-tab-message-bar-1"}
-                        intent={"warning"}>
+            <DismissibleMessageBar id={"organization-tab-message-bar-1"}
+                                   intent={"warning"}>
                 <MessageBarBody id={"organization-tab-message-bar-body-1"}>
                     <Text id={"organization-tab-text-1"}
                           weight="semibold">Organization Pending Verification</Text>
                     <br id={"organization-tab-br-1"}/>
                 </MessageBarBody>
-            </MessageBar>
+            </DismissibleMessageBar>
             <div id={"organization-tab-div-3"}
                  className={styles.onboardingRow}>
                 <Text id={"organization-tab-text-2"}>

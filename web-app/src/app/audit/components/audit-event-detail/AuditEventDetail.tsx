@@ -64,6 +64,7 @@ const AuditEventDetail = (
             }}
         >
             <DialogSurface id={"audit-event-detail-surface"}
+                           aria-labelledby={"audit-event-detail-dialog-title-1"}
                            className={styles.surface}>
                 <DialogBody id={"audit-event-detail-dialog-body-1"}>
                     <DialogTitle id={"audit-event-detail-dialog-title-1"}

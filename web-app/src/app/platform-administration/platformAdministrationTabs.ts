@@ -8,8 +8,8 @@ export const platformAdministrationTabIds = {
 
 export const platformAdministrationTabLabels: Record<string, string> = {
     [platformAdministrationTabIds.organizations]: "Organizations",
-    [platformAdministrationTabIds.userSubscriptions]: "User Subscriptions",
-    [platformAdministrationTabIds.trialRequests]: "Trial Requests",
-    [platformAdministrationTabIds.platformContent]: "Platform Content",
-    [platformAdministrationTabIds.appAdministrators]: "App Administrators",
+    [platformAdministrationTabIds.userSubscriptions]: "User subscriptions",
+    [platformAdministrationTabIds.trialRequests]: "Trial requests",
+    [platformAdministrationTabIds.platformContent]: "Platform content",
+    [platformAdministrationTabIds.appAdministrators]: "App administrators",
 };

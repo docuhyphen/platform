@@ -64,6 +64,10 @@ export const manageAccessArticle: HelpArticleDefinition = {
         },
         {kind: "heading", text: "Document permissions"},
         {
+            kind: "paragraph",
+            text: "On the **Access & permissions** tab, expand **Document permissions** to see these options.",
+        },
+        {
             kind: "list",
             items: [
                 "**Allow document additions**: people with a suitable role can add documents.",

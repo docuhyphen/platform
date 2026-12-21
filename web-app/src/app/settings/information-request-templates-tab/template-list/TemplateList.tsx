@@ -1,8 +1,9 @@
-import {Badge, Button, MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {Badge, Button, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import InformationRequestLoadError
     from "../../../information-requests/shared/load-error/InformationRequestLoadError.tsx";
 import {InformationRequestTemplateStatus, InformationRequestTemplateSummaryDto} from "../../../models/models.tsx";
 import {useTemplateListStyles} from "./TemplateListStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface TemplateListProps
 {
@@ -43,10 +44,11 @@ const TemplateList = ({templates, loading, error, refusal, openError, onRetry, o
     }
     if (refusal) {
         return (
-            <MessageBar id={"information-request-template-list-refusal"}
-                        intent={"warning"}>
+            <DismissibleMessageBar id={"information-request-template-list-refusal"}
+                                   intent={"warning"}
+                                   resetKey={refusal}>
                 <MessageBarBody id={"information-request-template-list-refusal-body"}>{refusal}</MessageBarBody>
-            </MessageBar>
+            </DismissibleMessageBar>
         );
     }
     if (templates.length === 0)
@@ -63,13 +65,14 @@ const TemplateList = ({templates, loading, error, refusal, openError, onRetry, o
         <div id={"information-request-template-list-region"}
              className={styles.region}>
             {openError && (
-                <MessageBar id={"information-request-template-open-error"}
-                            intent={"error"}>
+                <DismissibleMessageBar id={"information-request-template-open-error"}
+                                       intent={"error"}
+                                       resetKey={openError}>
                     <MessageBarBody id={"information-request-template-open-error-body"}>{openError}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <ul id={"information-request-template-list"}
-                aria-label={"Information Request Templates"}
+                aria-label={"Information Request templates"}
                 className={styles.list}>
                 {templates.map(template => (
                     <li key={template.id}

@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {MessageBar, MessageBarBody, Text} from "@fluentui/react-components";
+import {MessageBarBody, Text} from "@fluentui/react-components";
 import {
     DefineInformationRequestClockPolicyRequest,
     InformationRequestClockPolicyDefinitionRequest,
@@ -23,6 +23,7 @@ import {
 import {latestVersion} from "../clock-policies/clockPolicyLabels.ts";
 import {ClockPolicyRefusal} from "../clock-policies/useClockPolicies.ts";
 import {clockPolicyNeeds} from "./clockPolicyNeeds.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface ClockPolicyDialogProps
 {
@@ -95,11 +96,12 @@ const ClockPolicyDialog = ({policy, ownerType, busy, onDefine, onPublish, onDone
                       onConfirm={() => void confirm()}
                       onDismiss={onDone}>
             {refusal && (
-                <MessageBar id={"information-request-clock-policy-refusal"}
-                            intent={"error"}
-                            role={"alert"}>
+                <DismissibleMessageBar id={"information-request-clock-policy-refusal"}
+                                       intent={"error"}
+                                       role={"alert"}
+                                       onDismiss={() => setRefusal(null)}>
                     <MessageBarBody id={"information-request-clock-policy-refusal-body"}>{refusal}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {!policy && (
                 <>

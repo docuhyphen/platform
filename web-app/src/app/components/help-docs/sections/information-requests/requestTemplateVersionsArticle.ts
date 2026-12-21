@@ -29,7 +29,7 @@ export const requestTemplateVersionsArticle: HelpArticleDefinition = {
             items: [
                 "**Start a new draft from version** opens a draft from it when no draft is open.",
                 "**Retire version** stops new requests from using it.",
-                "**Copy as a new Template** starts another template from it.",
+                "**Copy as a new template** starts another template from it.",
             ],
         },
         {
@@ -53,7 +53,7 @@ export const requestTemplateVersionsArticle: HelpArticleDefinition = {
         {
             kind: "steps",
             items: [
-                "Select **Copy as a new Template**.",
+                "Select **Copy as a new template**.",
                 "Choose where the copy goes in **Copy into**, if you can choose.",
                 "Enter a **Name**, a **Key**, and a **Description**. The description starts as the original's.",
                 "Confirm. The copy starts as a draft.",
@@ -61,7 +61,7 @@ export const requestTemplateVersionsArticle: HelpArticleDefinition = {
         },
         {
             kind: "paragraph",
-            text: "The copy keeps the schema of the version you copied. Copying to a different owner, such as an organization template into **My Templates**, works only when that schema is a platform schema. Otherwise the copy is refused, and the dialog explains this. To use a platform template, copy it into **My Templates** or your organization.",
+            text: "The copy keeps the schema of the version you copied. Copying to a different owner, such as an organization template into **My templates**, works only when that schema is a platform schema. Otherwise the copy is refused, and the dialog explains this. To use a platform template, copy it into **My templates** or your organization.",
         },
     ],
 };

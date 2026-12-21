@@ -44,7 +44,7 @@ const DocumentLibraryPicker: React.FC<DocumentLibraryPickerProps> = ({onSelect, 
                     icon={<BackIcon/>}
                     onClick={onBack}
                 >
-                    Back to Documents
+                    Back to documents
                 </Button>
                 <Button
                     id="doc-picker-confirm-btn"

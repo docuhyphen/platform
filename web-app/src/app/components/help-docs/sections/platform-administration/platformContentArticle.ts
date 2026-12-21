@@ -10,12 +10,12 @@ export const platformContentArticle: HelpArticleDefinition = {
     blocks: [
         {
             kind: "paragraph",
-            text: "**Platform Content** is where App Admins author the content that DocuHyphen offers to every workspace. People find it alongside their own content and can copy it into their personal or organization workspace.",
+            text: "**Platform content** is where App Admins author the content that DocuHyphen offers to every workspace. People find it alongside their own content and can copy it into their personal or organization workspace.",
         },
         {kind: "heading", text: "What you manage"},
         {
             kind: "paragraph",
-            text: "Open **Platform Administration** > **Platform Content**. A tab for each kind of content opens its own manager.",
+            text: "Open **Platform Administration** > **Platform content**. A tab for each kind of content opens its own manager.",
         },
         {
             kind: "table",
@@ -40,7 +40,7 @@ export const platformContentArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Information Request templates"},
         {
             kind: "paragraph",
-            text: "Platform Information Request templates are not in **Platform Content**. Author them in **Settings** > **Content** > **Information Requests** on the **Platform** tab. That tab appears only while the workspace you have selected has a plan that includes Information Requests, so select such a workspace first.",
+            text: "Platform Information Request templates are not in **Platform content**. Author them in **Settings** > **Content** > **Information Requests** on the **Platform** tab. That tab appears only while the workspace you have selected has a plan that includes Information Requests, so select such a workspace first.",
         },
     ],
 };

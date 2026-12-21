@@ -16,8 +16,8 @@ export const personalGroupsArticle: HelpArticleDefinition = {
         {
             kind: "steps",
             items: [
-                "Select **Create Group**.",
-                "Enter a **Group Name** and, if you like, a **Description**.",
+                "Select **Create group**.",
+                "Enter a **Group name** and, if you like, a **Description**.",
                 "Under **Members**, type a name or email and select people to add. Add at least one member.",
                 "Select **Create**.",
             ],
@@ -30,9 +30,9 @@ export const personalGroupsArticle: HelpArticleDefinition = {
         {
             kind: "steps",
             items: [
-                "In the table, open **More actions** on the group and select **Manage Group**.",
-                "Edit the **Group Name** or **Description**.",
-                "To add people, search under **Add Members**, select them, and select **Add Members**.",
+                "In the table, open **More actions** on the group and select **Manage group**.",
+                "Edit the **Group name** or **Description**.",
+                "To add people, search under **Add members**, select them, and select **Add members**.",
                 "To remove someone, select **Remove member** beside them and confirm with **Remove**.",
             ],
         },
@@ -43,7 +43,7 @@ export const personalGroupsArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Use a group on an Exchange"},
         {
             kind: "paragraph",
-            text: "When you choose recipients for a new Exchange, select **My Groups** and pick one of your active groups. If you have none, the page points you to **Settings** > **Personal** > **Groups** to create one first. See [Starting an Exchange](starting-an-exchange).",
+            text: "When you choose recipients for a new Exchange, select **My groups** and pick one of your active groups. If you have none, the page points you to **Settings** > **Personal** > **Groups** to create one first. See [Starting an Exchange](starting-an-exchange).",
         },
     ],
 };

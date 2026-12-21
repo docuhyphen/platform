@@ -44,7 +44,7 @@ const BlueprintsScopeTabs = ({activeTab, hasOrg, canCreate, onTabSelect, onCreat
                     shape={"circular"}
                     onClick={onCreate}
                 >
-                    Create Blueprint
+                    Create blueprint
                 </Button>
             )}
         </div>

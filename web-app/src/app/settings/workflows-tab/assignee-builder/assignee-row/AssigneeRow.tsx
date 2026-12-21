@@ -1,4 +1,4 @@
-import {Button, Select} from "@fluentui/react-components";
+import {Button, Select, Tooltip} from "@fluentui/react-components";
 import {AssigneeKind, AssigneeSpecDraft} from "../../../../models/models.tsx";
 import {DeleteIcon} from "../../../../components/IconBundles.tsx";
 import {PersonPickerItem} from "../../../../components/person-picker/personPickerTypes.ts";
@@ -51,7 +51,7 @@ const AssigneeRow = (props: AssigneeRowProps) =>
                     {allowTenantDirectory && <option id={"assignee-builder-option-3"}
                                                      value="PRINCIPAL">Specific User</option>}
                     {allowTenantDirectory && <option id={"assignee-builder-option-4"}
-                                                     value="GROUP_ROLE">Group Members</option>}
+                                                     value="GROUP_ROLE">Group members</option>}
                 </Select>
 
                 {assignee.kind === "APP_ROLE" && (
@@ -84,14 +84,16 @@ const AssigneeRow = (props: AssigneeRowProps) =>
                 )}
 
             </div>
-            <Button id={`assignee-remove-btn-${index}`}
-                    className={styles.removeButton}
-                    size="small"
-                    appearance="subtle"
-                    shape={"circular"}
-                    icon={<DeleteIcon/>}
-                    onClick={onRemove}
-                    aria-label="Remove assignee" />
+            <Tooltip content="Remove assignee"
+                     relationship={"label"}>
+                <Button id={`assignee-remove-btn-${index}`}
+                        className={styles.removeButton}
+                        size="small"
+                        appearance="subtle"
+                        shape={"circular"}
+                        icon={<DeleteIcon/>}
+                        onClick={onRemove} />
+            </Tooltip>
         </div>
     );
 };

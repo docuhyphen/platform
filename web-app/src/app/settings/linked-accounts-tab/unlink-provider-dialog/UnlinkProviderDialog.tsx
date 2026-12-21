@@ -30,7 +30,8 @@ const UnlinkProviderDialog = ({provider, unlinking, onConfirm, onCancel}: Unlink
         <Dialog
             open={provider !== null}
             onOpenChange={(_, data) => !data.open && !unlinking && onCancel()}>
-            <DialogSurface id={"unlink-provider-dialog-surface"}>
+            <DialogSurface id={"unlink-provider-dialog-surface"}
+                           aria-labelledby={"unlink-provider-dialog-title"}>
                 <DialogBody id={"unlink-provider-dialog-body"}>
                     <DialogTitle id={"unlink-provider-dialog-title"}>
                         Unlink {providerTitle}?

@@ -2,12 +2,13 @@ import React, {useEffect} from "react";
 import {useAuth} from "../../context/AuthContext.tsx";
 import {isTokenExpired} from "../../utils/helpers.ts";
 import {useNavigate, useSearchParams} from "react-router-dom";
-import {Button, MessageBar, MessageBarBody, Subtitle1, Text} from "@fluentui/react-components";
+import {Button, MessageBarBody, Subtitle1, Text} from "@fluentui/react-components";
 import {useAppSessionExpiredStyles} from "./AppSessionExpiredStyles.tsx";
 import {useAuthorizationStyles} from "../authorization/AuthorizationStyles.tsx";
 import SignInCarousel from "../authorization/carousel/SignInCarousel.tsx";
 import AppLogo from "../components/app-logo/AppLogo.tsx";
 import {getSessionEndMessage} from "./sessionEndMessages.ts";
+import DismissibleMessageBar from "../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const AppSessionExpired: React.FC = () =>
 {
@@ -50,10 +51,11 @@ const AppSessionExpired: React.FC = () =>
                          className={authorizationStyles.authorizationFormSection}>
                         <Subtitle1 id={"app-session-expired-subtitle1-1"}
                                    align="center">Session Ended</Subtitle1>
-                        <MessageBar id={"app-session-expired-message-bar-1"}
-                                    intent="warning">
+                        <DismissibleMessageBar id={"app-session-expired-message-bar-1"}
+                                               intent="warning"
+                                               resetKey={message}>
                             <MessageBarBody id={"app-session-expired-message-bar-body-1"}>{message}</MessageBarBody>
-                        </MessageBar>
+                        </DismissibleMessageBar>
                         <Text id={"app-session-expired-text-1"}
                               size={300}
                               className={styles.mutedText}>
@@ -63,7 +65,7 @@ const AppSessionExpired: React.FC = () =>
                                 appearance="primary"
                                 shape="circular"
                                 onClick={handleSignIn}>
-                            Sign In
+                            Sign in
                         </Button>
                     </div>
                 </section>

@@ -8,7 +8,6 @@ import {
     DialogSurface,
     DialogTitle,
     Field,
-    MessageBar,
     MessageBarBody,
     Radio,
     RadioGroup,
@@ -22,6 +21,7 @@ import {holdScopeLabels} from "../recordPreservationLabels.ts";
 import {useChangeHoldScopeDialogStyles} from "./ChangeHoldScopeDialogStyles.tsx";
 import {useStableIdempotencyKey} from "../../information-requests/shared/useStableIdempotencyKey.ts";
 import {isStaleInformationRequestCommand} from "../../information-requests/shared/informationRequestRefusal.ts";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface ChangeHoldScopeDialogProps
 {
@@ -75,12 +75,13 @@ const ChangeHoldScopeDialog = ({hold, onChanged, onStale, onDismiss}: ChangeHold
                     <DialogContent id={"change-record-hold-scope-dialog-content"}
                                    className={styles.content}>
                         {error && (
-                            <MessageBar id={"change-record-hold-scope-dialog-error"}
-                                        intent={"error"}
-                                        role={"alert"}>
+                            <DismissibleMessageBar id={"change-record-hold-scope-dialog-error"}
+                                                   intent={"error"}
+                                                   role={"alert"}
+                                                   onDismiss={() => setError(null)}>
                                 <MessageBarBody
                                     id={"change-record-hold-scope-dialog-error-body"}>{error}</MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
                         <Text id={"change-record-hold-scope-dialog-summary"}>
                             The change is kept in the hold&apos;s history with its reason.

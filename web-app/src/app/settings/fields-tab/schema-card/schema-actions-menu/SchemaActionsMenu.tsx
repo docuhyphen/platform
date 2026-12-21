@@ -1,4 +1,4 @@
-import {Button, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger} from '@fluentui/react-components';
+import {Button, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger, Tooltip} from '@fluentui/react-components';
 import {AddRegular, BranchRegular, DeleteRegular, EditRegular, MoreVerticalRegular} from '@fluentui/react-icons';
 import {SchemaDefinitionDto} from '../../../../models/models';
 
@@ -15,12 +15,14 @@ const SchemaActionsMenu = ({schema, onEdit, onPublish, onNewVersion, onRetire}: 
     (
         <Menu>
             <MenuTrigger disableButtonEnhancement>
-                <Button id={`schema-menu-${schema.id}`}
-                        aria-label="More actions"
-                        appearance="subtle"
-                        shape="circular"
-                        size="small"
-                        icon={<MoreVerticalRegular/>}/>
+                <Tooltip content="More actions"
+                         relationship={"label"}>
+                    <Button id={`schema-menu-${schema.id}`}
+                            appearance="subtle"
+                            shape="circular"
+                            size="small"
+                            icon={<MoreVerticalRegular/>}/>
+                </Tooltip>
             </MenuTrigger>
             <MenuPopover id={"schema-card-menu-popover-1"}>
                 <MenuList id={"schema-card-menu-list-1"}>

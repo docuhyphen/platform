@@ -1,4 +1,4 @@
-import {Button} from "@fluentui/react-components";
+import {Button, Tooltip} from "@fluentui/react-components";
 import {DeleteIcon} from "../../../components/IconBundles.tsx";
 import {
     FieldOperator,
@@ -88,13 +88,15 @@ const ConditionPredicateRow = ({id, predicate, sources, readOnly, onChange, onRe
                                   onChange({...predicate, expectedDisposition})}/>
             )}
             {!readOnly && (
-                <Button id={`${id}-remove`}
-                        appearance={"subtle"}
-                        shape={"circular"}
-                        icon={<DeleteIcon/>}
-                        aria-label={"Remove this test"}
-                        className={styles.remove}
-                        onClick={onRemove}/>
+                <Tooltip content={"Remove this test"}
+                         relationship={"label"}>
+                    <Button id={`${id}-remove`}
+                            appearance={"subtle"}
+                            shape={"circular"}
+                            icon={<DeleteIcon/>}
+                            className={styles.remove}
+                            onClick={onRemove}/>
+                </Tooltip>
             )}
         </div>
     );

@@ -9,8 +9,8 @@ interface Props
 }
 
 const SOURCES: {value: RequestSource; label: string}[] = [
-    {value: "template", label: "From a Template"},
-    {value: "blueprint", label: "From a Blueprint"},
+    {value: "template", label: "From a template"},
+    {value: "blueprint", label: "From a blueprint"},
     {value: "adhoc", label: "Write a one-off request"},
 ];
 

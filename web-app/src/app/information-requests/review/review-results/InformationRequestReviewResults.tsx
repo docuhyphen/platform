@@ -1,9 +1,10 @@
-import {MessageBar, MessageBarBody, Text} from "@fluentui/react-components";
+import {MessageBarBody, Text} from "@fluentui/react-components";
 import InformationRequestLoadError from "../../shared/load-error/InformationRequestLoadError.tsx";
 import RespondentReviewCard from "../respondent-review-card/RespondentReviewCard.tsx";
 import ReviewAppealDialog from "../review-appeal-dialog/ReviewAppealDialog.tsx";
 import {useInformationRequestReviewResultsStyles} from "./InformationRequestReviewResultsStyles.tsx";
 import {useRespondentReviewResults} from "./useRespondentReviewResults.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -36,13 +37,14 @@ const InformationRequestReviewResults = ({requestId, accessLinkToken, refreshKey
                                              onRetry={() => void retry()}/>
             )}
             {message && !appealing && (
-                <MessageBar id={"information-request-review-results-message"}
-                            key={`${message.intent}|${message.text}`}
-                            intent={message.intent}>
+                <DismissibleMessageBar id={"information-request-review-results-message"}
+                                       key={`${message.intent}|${message.text}`}
+                                       intent={message.intent}
+                                       resetKey={message.text}>
                     <MessageBarBody id={"information-request-review-results-message-body"}>
                         {message.text}
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {[...results].reverse().map(result => (
                 <RespondentReviewCard key={result.review.id}

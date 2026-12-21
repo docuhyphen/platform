@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useState} from "react";
-import {Button, MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {Button, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import {DocumentLibraryEntrySummaryDto} from "../../models/models.tsx";
 import {
     deletePlatformDocument,
@@ -12,6 +12,7 @@ import {AddIcon} from "../../components/IconBundles.tsx";
 import PlatformDocumentCard from "./PlatformDocumentCard.tsx";
 import PlatformDocumentDialogs from "./PlatformDocumentDialogs.tsx";
 import {usePlatformContentStyles} from "./PlatformContentStyles.tsx";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const PlatformDocuments = () =>
 {
@@ -90,11 +91,12 @@ const PlatformDocuments = () =>
                 id={"platform-documents-scrollable-content"}
                 className={styles.scrollableContent}>
                 {error && (
-                    <MessageBar
+                    <DismissibleMessageBar
                         id={"platform-documents-error"}
-                        intent={"error"}>
+                        intent={"error"}
+                        onDismiss={() => setError(null)}>
                         <MessageBarBody id={"platform-documents-error-body"}>{error}</MessageBarBody>
-                    </MessageBar>
+                    </DismissibleMessageBar>
                 )}
                 {loading ? (
                     <div

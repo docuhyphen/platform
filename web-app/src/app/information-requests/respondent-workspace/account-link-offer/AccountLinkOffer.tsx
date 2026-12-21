@@ -1,8 +1,9 @@
-import {Button, MessageBar, MessageBarBody, Text} from "@fluentui/react-components";
+import {Button, MessageBarBody, Text} from "@fluentui/react-components";
 import {LinkRegular, OpenRegular} from "@fluentui/react-icons";
 import {useAccountLinkOfferStyles} from "./AccountLinkOfferStyles.tsx";
 import {useParticipantAccountLink} from "./useParticipantAccountLink.ts";
 import {PendingAccountLink} from "./usePendingAccountLink.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props {
     requestId: string;
@@ -89,13 +90,14 @@ const AccountLinkOffer = ({
                     )}
             </div>
             {state.error && (
-                <MessageBar id={"information-request-account-link-error"}
-                            intent={"error"}
-                            role={"alert"}>
+                <DismissibleMessageBar id={"information-request-account-link-error"}
+                                       intent={"error"}
+                                       role={"alert"}
+                                       resetKey={state.error}>
                     <MessageBarBody id={"information-request-account-link-error-body"}>
                         {state.error}
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
         </section>
     );

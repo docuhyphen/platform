@@ -71,6 +71,7 @@ const SchemaRemoveAction = ({exchangeId, valuesETag, onRemoved, onValuesMovedOn}
                         if (!data.open) dismiss();
                     }}>
                 <DialogSurface id="exchange-schema-remove-dialog"
+                               aria-labelledby="exchange-schema-remove-title"
                                className={styles.surface}>
                     <DialogBody id="exchange-schema-remove-body">
                         <DialogTitle id="exchange-schema-remove-title">Remove schema</DialogTitle>

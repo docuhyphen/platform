@@ -1,9 +1,10 @@
 import {useState} from "react";
-import {Button, Field, Input, MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {Button, Field, Input, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import LoadedPanel from "../loaded-panel/LoadedPanel.tsx";
 import RecordExportRow from "../record-export-row/RecordExportRow.tsx";
 import {useRecordExports} from "./useRecordExports.ts";
 import {useRecordExportsPanelStyles} from "./RecordExportsPanelStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface RecordExportsPanelProps
 {
@@ -54,13 +55,14 @@ const RecordExportsPanel = ({requestId}: RecordExportsPanelProps) =>
                 </div>
             </div>
             {records.error && (
-                <MessageBar id={"information-request-record-exports-command-error"}
-                            intent={"error"}
-                            role={"alert"}>
+                <DismissibleMessageBar id={"information-request-record-exports-command-error"}
+                                       intent={"error"}
+                                       role={"alert"}
+                                       resetKey={records.error}>
                     <MessageBarBody id={"information-request-record-exports-command-error-body"}>
                         {records.error}
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <Text id={"information-request-record-exports-status"}
                   role={"status"}

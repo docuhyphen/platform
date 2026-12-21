@@ -45,7 +45,7 @@ const ProfileTab = () =>
                     </Tab>
                     <Tab id={"profile-tab-security-subtab"}
                          value={"security" satisfies ProfileSubTab}>
-                        Security Activity
+                        Security activity
                     </Tab>
                 </TabList>
             </div>

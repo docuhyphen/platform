@@ -9,6 +9,7 @@ import {
     SelectTabEvent,
     TabValue,
     Text,
+    Tooltip,
 } from "@fluentui/react-components";
 import {Navigation24Regular} from "@fluentui/react-icons";
 import {useIsMobile} from "../../../utils/useMediaQuery.ts";
@@ -46,13 +47,15 @@ const AuditWorkspaceShell = ({
             <div
                 id={"audit-workspace-mobile-menu-bar"}
                 className={styles.mobileMenuBar}>
-                <Button
-                    id={"button-audit-workspace-mobile-menu"}
-                    appearance={"subtle"}
-                    shape={"circular"}
-                    icon={<Navigation24Regular/>}
-                    aria-label={"Open Platform Audit menu"}
-                    onClick={() => setDrawerOpen(true)}/>
+                <Tooltip content={"Open Platform Audit menu"}
+                         relationship={"label"}>
+                    <Button
+                        id={"button-audit-workspace-mobile-menu"}
+                        appearance={"subtle"}
+                        shape={"circular"}
+                        icon={<Navigation24Regular/>}
+                        onClick={() => setDrawerOpen(true)}/>
+                </Tooltip>
                 <Text
                     id={"audit-workspace-mobile-menu-label"}
                     weight={"semibold"}>

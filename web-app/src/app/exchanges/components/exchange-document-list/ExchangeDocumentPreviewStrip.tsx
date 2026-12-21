@@ -1,5 +1,5 @@
 import React from "react";
-import {Button} from "@fluentui/react-components";
+import {Button, Tooltip} from "@fluentui/react-components";
 import {ChevronLeftRegular, ChevronRightRegular, GridRegular} from "@fluentui/react-icons";
 import {DocumentDetailedDto} from "../../../models/models.tsx";
 import {useExchangeDocumentsListStyles} from "./ExchangeDocumentsListStyles.tsx";
@@ -28,22 +28,26 @@ const ExchangeDocumentPreviewStrip: React.FC<ExchangeDocumentPreviewStripProps> 
                 <div id="exchange-documents-left-controls"
                      className={styles.leftControls}>
                     {hasOverflow && (
-                        <Button id="exchange-documents-scroll-left"
-                                aria-label="Scroll documents left"
-                                className={styles.leftNavigationButton}
+                        <Tooltip content="Scroll documents left"
+                                 relationship={"label"}>
+                            <Button id="exchange-documents-scroll-left"
+                                    className={styles.leftNavigationButton}
+                                    appearance="subtle"
+                                    shape="circular"
+                                    disabled={!canScrollLeft}
+                                    icon={<ChevronLeftRegular/>}
+                                    onClick={() => scrollByCard(-1)}/>
+                        </Tooltip>
+                    )}
+                    <Tooltip content="Show documents in grid"
+                             relationship={"label"}>
+                        <Button id="exchange-documents-show-grid"
+                                className={styles.gridViewButton}
                                 appearance="subtle"
                                 shape="circular"
-                                disabled={!canScrollLeft}
-                                icon={<ChevronLeftRegular/>}
-                                onClick={() => scrollByCard(-1)}/>
-                    )}
-                    <Button id="exchange-documents-show-grid"
-                            aria-label="Show documents in grid"
-                            className={styles.gridViewButton}
-                            appearance="subtle"
-                            shape="circular"
-                            icon={<GridRegular/>}
-                            onClick={props.onShowGrid}/>
+                                icon={<GridRegular/>}
+                                onClick={props.onShowGrid}/>
+                    </Tooltip>
                 </div>
                 <div id="documents-list-cards"
                      ref={stripRef}
@@ -54,14 +58,16 @@ const ExchangeDocumentPreviewStrip: React.FC<ExchangeDocumentPreviewStripProps> 
                     {props.documents.map(props.renderDocument)}
                 </div>
                 {hasOverflow && (
-                    <Button id="exchange-documents-scroll-right"
-                            aria-label="Scroll documents right"
-                            className={styles.scrollButton}
-                            appearance="subtle"
-                            shape="circular"
-                            disabled={!canScrollRight}
-                            icon={<ChevronRightRegular/>}
-                            onClick={() => scrollByCard(1)}/>
+                    <Tooltip content="Scroll documents right"
+                             relationship={"label"}>
+                        <Button id="exchange-documents-scroll-right"
+                                className={styles.scrollButton}
+                                appearance="subtle"
+                                shape="circular"
+                                disabled={!canScrollRight}
+                                icon={<ChevronRightRegular/>}
+                                onClick={() => scrollByCard(1)}/>
+                    </Tooltip>
                 )}
         </div>
     );

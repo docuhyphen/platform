@@ -35,7 +35,8 @@ const StepUpModal: React.FC = () =>
         <Dialog
             modalType={"alert"}
             open={Boolean(prompt)}>
-            <DialogSurface id={"step-up-dialog-surface"}>
+            <DialogSurface id={"step-up-dialog-surface"}
+                           aria-labelledby={"step-up-dialog-title"}>
                 <DialogBody id={"step-up-dialog-body"}>
                     <DialogTitle id={"step-up-dialog-title"}>{STEP_UP_DIALOG_TITLE}</DialogTitle>
                     <DialogContent id={"step-up-dialog-content"}>

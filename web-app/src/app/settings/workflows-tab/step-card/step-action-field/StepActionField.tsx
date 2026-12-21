@@ -25,7 +25,7 @@ const StepActionField = (props: StepActionFieldProps) =>
             <Text id={"step-card-text-5"}
                   size={200}
                   weight="semibold">
-                {step.type === "ACTION" ? "Action" : "Message Template"}
+                {step.type === "ACTION" ? "Action" : "Message template"}
             </Text>
             {step.type === "ACTION" ? (
                 <Select id={`step-card-action-select-${index}`}

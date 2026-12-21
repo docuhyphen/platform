@@ -1,4 +1,4 @@
-import {Button, Switch, Text} from "@fluentui/react-components";
+import {Button, Switch, Text, Tooltip} from "@fluentui/react-components";
 import {DeleteRegular} from "@fluentui/react-icons";
 import {PlatformFeatureEntitlement} from "../../../services/types/platformFeatureEntitlements.ts";
 import {featureOverrideLabel} from "../feature-override-selector/featureOverrideLabels.ts";
@@ -30,13 +30,15 @@ const FeatureOverrideRow = ({idPrefix, index, entitlement, disabled, onChange, o
                     checked={entitlement.enabled}
                     disabled={disabled}
                     onChange={(_, data) => onChange(index, {...entitlement, enabled: data.checked})}/>
-            <Button id={`${idPrefix}-entitlement-remove-${index}`}
-                    aria-label={`Remove the ${label} override`}
-                    appearance={"subtle"}
-                    shape={"circular"}
-                    icon={<DeleteRegular/>}
-                    disabled={disabled}
-                    onClick={() => onRemove(index)}/>
+            <Tooltip content={`Remove the ${label} override`}
+                     relationship={"label"}>
+                <Button id={`${idPrefix}-entitlement-remove-${index}`}
+                        appearance={"subtle"}
+                        shape={"circular"}
+                        icon={<DeleteRegular/>}
+                        disabled={disabled}
+                        onClick={() => onRemove(index)}/>
+            </Tooltip>
         </div>
     );
 };

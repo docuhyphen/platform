@@ -60,7 +60,7 @@ const OrganizationVariablesTab = forwardRef<OrganizationVariablesTabHandle, Orga
 
             <VariableDrawer ids={organizationVariableIds}
                             editor={editor}
-                            createTitle="New Organization Variable"
+                            createTitle="New organization variable"
                             keyPlaceholder="e.g. CLIENT_NAME"
                             valuePlaceholder="e.g. Acme Corp"/>
         </>

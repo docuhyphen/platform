@@ -35,7 +35,7 @@ const WorkflowDesignerHeader = ({isEdit, workflowName, backDestinationLabel, onB
                 <Text id={"workflow-designer-header-text-1"}
                       size={500}
                       weight="semibold">
-                    {isEdit ? "Edit Workflow" : "New Workflow"}
+                    {isEdit ? "Edit workflow" : "New workflow"}
                 </Text>
                 {workflowName ? (
                     <Text id="workflow-designer-name"

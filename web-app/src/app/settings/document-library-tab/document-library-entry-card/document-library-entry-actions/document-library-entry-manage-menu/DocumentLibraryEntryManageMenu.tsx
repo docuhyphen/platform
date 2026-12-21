@@ -1,4 +1,4 @@
-import {Button, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger} from '@fluentui/react-components';
+import {Button, Menu, MenuDivider, MenuItem, MenuList, MenuPopover, MenuTrigger, Tooltip} from '@fluentui/react-components';
 import {MoreVerticalRegular} from '@fluentui/react-icons';
 import {
     ActivateIcon,
@@ -36,12 +36,14 @@ const DocumentLibraryEntryManageMenu = ({
 }: DocumentLibraryEntryManageMenuProps) => (
     <Menu>
         <MenuTrigger disableButtonEnhancement>
-            <Button id={`doc-menu-btn-${entry.id}`}
-                    size="small"
-                    appearance="subtle"
-                    shape="circular"
-                    icon={<MoreVerticalRegular/>}
-                    aria-label="More actions"/>
+            <Tooltip content="More actions"
+                     relationship={"label"}>
+                <Button id={`doc-menu-btn-${entry.id}`}
+                        size="small"
+                        appearance="subtle"
+                        shape="circular"
+                        icon={<MoreVerticalRegular/>}/>
+            </Tooltip>
         </MenuTrigger>
         <MenuPopover id={"document-library-entry-card-menu-popover-2"}>
             <MenuList id={"document-library-entry-card-menu-list-2"}>
@@ -85,6 +87,7 @@ const DocumentLibraryEntryManageMenu = ({
                         Clone
                     </MenuItem>
                 )}
+                <MenuDivider id={`doc-delete-divider-${entry.id}`}/>
                 <MenuItem id={`doc-delete-item-${entry.id}`}
                           icon={<DeleteIcon/>}
                           onClick={onDelete}>

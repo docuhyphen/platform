@@ -17,9 +17,9 @@ export const organizationVariablesArticle: HelpArticleDefinition = {
             kind: "steps",
             items: [
                 "Open **Settings** > **Automation** > **Variables** and select the **Organization** tab.",
-                "Select **Create Variable**.",
+                "Select **Create variable**.",
                 "Enter a **Key** in uppercase letters, digits, and underscores.",
-                "Optionally enter a **Default Value**.",
+                "Optionally enter a **Default value**.",
                 "Select **Save**.",
             ],
         },

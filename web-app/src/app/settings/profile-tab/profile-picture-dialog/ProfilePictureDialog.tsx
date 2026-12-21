@@ -73,7 +73,8 @@ const ProfilePictureDialog = (
             }
         }}
     >
-        <DialogSurface id={"profile-picture-dialog-surface"}>
+        <DialogSurface id={"profile-picture-dialog-surface"}
+                       aria-labelledby={"profile-picture-dialog-title"}>
             <DialogBody id={"profile-picture-dialog-dialog-body-1"}>
                 <DialogTitle id={"profile-picture-dialog-title"}>Profile picture</DialogTitle>
                 <DialogContent id={"profile-picture-dialog-dialog-content-1"}
@@ -120,29 +121,29 @@ const ProfilePictureDialog = (
                         onChange={onFileChange}
                     />
                 </DialogContent>
+                <DialogActions id={"profile-picture-dialog-dialog-actions-1"}>
+                    <Button
+                        id={"button-upload-profile-picture"}
+                        appearance={"primary"}
+                        shape={"circular"}
+                        icon={picture.isBusy ? <Spinner id={"profile-picture-dialog-spinner-1"}
+                                                        size={"tiny"}/> : <ArrowUploadRegular/>}
+                        disabled={picture.isBusy || !picture.hasSelection}
+                        onClick={onUpload}
+                    >
+                        Upload
+                    </Button>
+                    <Button
+                        id={"button-cancel-profile-picture"}
+                        appearance={"secondary"}
+                        shape={"circular"}
+                        disabled={picture.isBusy}
+                        onClick={handleClose}
+                    >
+                        Cancel
+                    </Button>
+                </DialogActions>
             </DialogBody>
-            <DialogActions id={"profile-picture-dialog-dialog-actions-1"}>
-                <Button
-                    id={"button-upload-profile-picture"}
-                    appearance={"primary"}
-                    shape={"circular"}
-                    icon={picture.isBusy ? <Spinner id={"profile-picture-dialog-spinner-1"}
-                                                    size={"tiny"}/> : <ArrowUploadRegular/>}
-                    disabled={picture.isBusy || !picture.hasSelection}
-                    onClick={onUpload}
-                >
-                    Upload
-                </Button>
-                <Button
-                    id={"button-cancel-profile-picture"}
-                    appearance={"secondary"}
-                    shape={"circular"}
-                    disabled={picture.isBusy}
-                    onClick={handleClose}
-                >
-                    Cancel
-                </Button>
-            </DialogActions>
         </DialogSurface>
     </Dialog>;
 };

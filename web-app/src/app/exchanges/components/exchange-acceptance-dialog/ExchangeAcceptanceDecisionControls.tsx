@@ -1,7 +1,7 @@
-import {Checkbox, Divider, Field, MessageBar, MessageBarBody, Text, Textarea}
-    from '@fluentui/react-components';
+import {Checkbox, Divider, Field, MessageBarBody, Text, Textarea} from '@fluentui/react-components';
 import {useExchangeAcceptanceDialogStyles} from './ExchangeAcceptanceDialogStyles.tsx';
 import ExchangeAcceptanceActionButtons from './ExchangeAcceptanceActionButtons.tsx';
+import DismissibleMessageBar from '../../../components/dismissible-message-bar/DismissibleMessageBar.tsx';
 
 interface ExchangeAcceptanceDecisionControlsProps
 {
@@ -58,9 +58,10 @@ const ExchangeAcceptanceDecisionControls = ({
                 </div>
             )}
             {dialogErrorMessage && (
-                <MessageBar
+                <DismissibleMessageBar
                     id={'exchange-acceptance-error'}
                     intent={'error'}
+                    resetKey={dialogErrorMessage}
                 >
                     <MessageBarBody id={'exchange-acceptance-error-body'}>
                         <Text
@@ -70,7 +71,7 @@ const ExchangeAcceptanceDecisionControls = ({
                             {dialogErrorMessage}
                         </Text>
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <Divider id={'exchange-acceptance-actions-divider'}/>
             <ExchangeAcceptanceActionButtons

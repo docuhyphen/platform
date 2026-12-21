@@ -45,7 +45,7 @@ describe('help panel', () =>
 
         fireEvent.click(screen.getByRole('button', {name: 'Getting started'}));
         expect(articleHeading().textContent).toBe('Contents');
-        fireEvent.change(screen.getByRole('searchbox', {name: 'Search Help'}), {target: {value: 'access code'}});
+        fireEvent.change(screen.getByRole('searchbox', {name: 'Search help'}), {target: {value: 'access code'}});
         expect(screen.getByRole('list', {name: 'Search results'})).toBeTruthy();
     });
 

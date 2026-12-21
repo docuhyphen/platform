@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {MessageBar, MessageBarBody, Spinner} from "@fluentui/react-components";
+import {MessageBarBody, Spinner} from "@fluentui/react-components";
 import {useLinkedAccountsTabStyles} from './LinkedAccountsTabStyles';
 import {IdentityProviderLinkDto, ResponseError} from "../../models/models.tsx";
 import {getIdentityProviders, initiateLinkProvider} from "../../../services/authApi.ts";
@@ -9,6 +9,7 @@ import SetupPasswordDialog from "./setup-password-dialog/SetupPasswordDialog.tsx
 import {useSetupPasswordLinkFlow} from "./setup-password-navigation/useSetupPasswordLinkFlow.ts";
 import UnlinkProviderDialog from "./unlink-provider-dialog/UnlinkProviderDialog.tsx";
 import {useUnlinkProviderFlow} from "./useUnlinkProviderFlow.ts";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const LinkedAccountsTab: React.FC = () =>
 {
@@ -105,11 +106,12 @@ const LinkedAccountsTab: React.FC = () =>
             <LinkedAccountsSummary connectedCount={connectedCount}/>
 
             {error && (
-                <MessageBar
+                <DismissibleMessageBar
                     id={"linked-accounts-error"}
-                    intent="error">
+                    intent="error"
+                    onDismiss={() => setError(undefined)}>
                     <MessageBarBody id={"linked-accounts-tab-message-bar-body-1"}>{error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
 
             <LinkedProviderList

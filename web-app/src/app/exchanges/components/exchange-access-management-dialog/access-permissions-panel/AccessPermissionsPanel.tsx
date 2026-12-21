@@ -4,6 +4,7 @@ import {
     AccordionItem,
     AccordionPanel,
     Field,
+    Subtitle2,
     Switch,
 } from "@fluentui/react-components";
 import {Dispatch, SetStateAction} from "react";
@@ -34,22 +35,20 @@ const AccessPermissionsPanel = (props: AccessPermissionsPanelProps) =>
 {
     const styles = useAccessPermissionsPanelStyles();
     return (
-        <section id={"access-mgmt-permissions"}>
+        <section id={"access-mgmt-permissions"}
+                 className={styles.switchGroup}>
+            <Subtitle2 id={"access-permissions-panel-access-heading"}
+                       as={"h3"}>
+                Access management
+            </Subtitle2>
+            <ExchangeAccessPanel
+                exchangeId={props.exchangeId}
+                onAddPerson={props.onAddPerson}
+            />
             <Accordion
                 id={"access-permissions-panel-accordion-1"}
                 collapsible
-                defaultOpenItems={["access-management"]}
             >
-                <AccordionItem id={"access-permissions-panel-accordion-item-1"}
-                               value={"access-management"}>
-                    <AccordionHeader id={"access-permissions-panel-accordion-header-1"}>Access Management</AccordionHeader>
-                    <AccordionPanel id={"access-permissions-panel-accordion-panel-1"}>
-                        <ExchangeAccessPanel
-                            exchangeId={props.exchangeId}
-                            onAddPerson={props.onAddPerson}
-                        />
-                    </AccordionPanel>
-                </AccordionItem>
                 <AccordionItem id={"access-permissions-panel-accordion-item-2"}
                                value={"document-permissions"}>
                     <AccordionHeader id={"access-permissions-panel-accordion-header-2"}>Document permissions</AccordionHeader>

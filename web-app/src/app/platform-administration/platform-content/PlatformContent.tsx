@@ -27,7 +27,7 @@ const PlatformContent = () =>
                 scope={"APP"}
                 enforcedScope={"APP"}
                 createAsTemplate={true}
-                backDestinationLabel={"Platform Content"}
+                backDestinationLabel={"Platform content"}
                 onBack={() => setEditing(null)}
                 onSaved={() => setEditing(null)}/>
         );

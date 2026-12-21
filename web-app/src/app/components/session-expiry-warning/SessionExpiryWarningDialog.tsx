@@ -44,7 +44,8 @@ const SessionExpiryWarningDialog: React.FC<SessionExpiryWarningDialogProps> = (
         <Dialog
             open={isOpen}
             modalType={"alert"}>
-            <DialogSurface id={"session-expiry-warning-dialog"}>
+            <DialogSurface id={"session-expiry-warning-dialog"}
+                           aria-labelledby={"session-expiry-warning-dialog-title"}>
                 <DialogBody id={"session-expiry-warning-dialog-body"}>
                     <DialogTitle id={"session-expiry-warning-dialog-title"}>
                         Your session is about to expire

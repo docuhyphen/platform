@@ -36,8 +36,12 @@ const NoAuthExchangeAcceptDialog: React.FC<NoAuthExchangeAcceptDialogProps> = (
     const styles = useNoAuthExchangeAcceptDialogStyles();
 
     return (
-        <Dialog open={open}>
-            <DialogSurface id={"no-auth-exchange-user-decision-dialog-surface-2"}>
+        <Dialog open={open}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !isAccepting) onCancel();
+                }}>
+            <DialogSurface id={"no-auth-exchange-user-decision-dialog-surface-2"}
+                           aria-labelledby={"no-auth-exchange-user-decision-dialog-title-2"}>
                 <DialogBody id={"no-auth-exchange-user-decision-dialog-body-2"}>
                     <DialogTitle id={"no-auth-exchange-user-decision-dialog-title-2"}>Accepting</DialogTitle>
                     <DialogContent id={"no-auth-exchange-user-decision-dialog-content-2"}
@@ -46,24 +50,24 @@ const NoAuthExchangeAcceptDialog: React.FC<NoAuthExchangeAcceptDialogProps> = (
                                                          onSubmit={onConfirm}
                                                          {...otpInput}/>
                     </DialogContent>
-                </DialogBody>
-                <DialogActions id={"no-auth-exchange-user-decision-dialog-actions-2"}>
-                    <DialogTrigger>
-                        <Button id={"no-auth-exchange-accept-confirm-btn"}
-                                onClick={onConfirm}
-                                disabled={isAccepting || !canConfirm}
+                    <DialogActions id={"no-auth-exchange-user-decision-dialog-actions-2"}>
+                        <DialogTrigger>
+                            <Button id={"no-auth-exchange-accept-confirm-btn"}
+                                    onClick={onConfirm}
+                                    disabled={isAccepting || !canConfirm}
+                                    shape={"circular"}
+                                    appearance={"primary"}>
+                                Accept
+                            </Button>
+                        </DialogTrigger>
+                        <Button id={"no-auth-exchange-accept-cancel-btn"}
+                                onClick={onCancel}
                                 shape={"circular"}
-                                appearance={"primary"}>
-                            Accept
+                                appearance={"secondary"}>
+                            Cancel
                         </Button>
-                    </DialogTrigger>
-                    <Button id={"no-auth-exchange-accept-cancel-btn"}
-                            onClick={onCancel}
-                            shape={"circular"}
-                            appearance={"secondary"}>
-                        Cancel
-                    </Button>
-                </DialogActions>
+                    </DialogActions>
+                </DialogBody>
             </DialogSurface>
         </Dialog>
     );

@@ -22,7 +22,7 @@ const BlueprintExchangeDetailsSection = ({form}: BlueprintExchangeDetailsSection
                                     plainPlaceholder="Exchange name"
                                     plainInputId={"blueprint-editor-input"}/>
             <BlueprintVariableField fieldId={"blueprint-editor-exchange-description-field"}
-                                    label="Exchange Description"
+                                    label="Exchange description"
                                     hint="Pre-fills the Exchange description on initiation"
                                     value={values.config.description ?? ''}
                                     onChange={description => updateConfig({description})}
@@ -32,7 +32,7 @@ const BlueprintExchangeDetailsSection = ({form}: BlueprintExchangeDetailsSection
                                     plainInputId={"blueprint-editor-textarea"}
                                     rows={3}/>
             <BlueprintVariableField fieldId={"blueprint-editor-initial-share-message-field"}
-                                    label="Initial Share Message"
+                                    label="Initial share message"
                                     hint="Message shown to recipients when they open the Exchange"
                                     value={values.config.initialShareMessage ?? ''}
                                     onChange={initialShareMessage => updateConfig({initialShareMessage})}

@@ -1,5 +1,5 @@
 import React from "react";
-import {Button, Text} from "@fluentui/react-components";
+import {Button, Text, Tooltip} from "@fluentui/react-components";
 import {useNavigate} from "react-router-dom";
 import {useAuth} from "../../../context/AuthContext.tsx";
 import {useGlobalStyles} from "../../../GlobalStyles.tsx";
@@ -57,14 +57,15 @@ const MainMenu: React.FC<{onToggleHelpSidebar: () => void}> = ({onToggleHelpSide
             <div
                 id={"tour-sessions-btn"}
                 className={menuStyles.tourAnchor}>
-                <Button
-                    id={"exchanges-nav-btn"}
-                    icon={<ExchangeIcon/>}
-                    shape={"circular"}
-                    appearance={"subtle"}
-                    aria-label={"Exchanges"}
-                    title={"Exchanges"}
-                    onClick={navigateToExchanges}/>
+                <Tooltip content={"Exchanges"}
+                         relationship={"label"}>
+                    <Button
+                        id={"exchanges-nav-btn"}
+                        icon={<ExchangeIcon/>}
+                        shape={"circular"}
+                        appearance={"subtle"}
+                        onClick={navigateToExchanges}/>
+                </Tooltip>
             </div>
             <div
                 id={"tour-notifications"}

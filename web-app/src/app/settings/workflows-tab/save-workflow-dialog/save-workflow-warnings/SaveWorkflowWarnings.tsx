@@ -1,5 +1,6 @@
-import {MessageBar, MessageBarBody, Text} from "@fluentui/react-components";
+import {MessageBarBody, Text} from "@fluentui/react-components";
 import {useSaveWorkflowWarningsStyles} from "./SaveWorkflowWarningsStyles.tsx";
+import DismissibleMessageBar from "../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -11,8 +12,8 @@ const SaveWorkflowWarnings = ({warnings}: Props) =>
     const styles = useSaveWorkflowWarningsStyles();
 
     return (
-        <MessageBar intent="warning"
-                    id="workflow-save-warnings">
+        <DismissibleMessageBar intent="warning"
+                               id="workflow-save-warnings">
             <MessageBarBody id={"save-workflow-dialog-message-bar-body-2"}>
                 <Text id={"save-workflow-dialog-text-1"}
                       weight="semibold"
@@ -27,7 +28,7 @@ const SaveWorkflowWarnings = ({warnings}: Props) =>
                     ))}
                 </ul>
             </MessageBarBody>
-        </MessageBar>
+        </DismissibleMessageBar>
     );
 };
 

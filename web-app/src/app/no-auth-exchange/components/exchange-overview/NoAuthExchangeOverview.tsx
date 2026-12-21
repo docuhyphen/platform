@@ -1,5 +1,5 @@
 import React, {useState} from "react";
-import {Button, mergeClasses, Text} from "@fluentui/react-components";
+import {Button, mergeClasses, Text, Tooltip} from "@fluentui/react-components";
 import {NoAuthExchangeBasicDto} from "../../../models/models.tsx";
 import {
     CheckmarkIcon,
@@ -35,16 +35,18 @@ const NoAuthExchangeOverview: React.FC<NoAuthExchangeOverviewProps> = ({exchange
                     <Text id={"no-auth-exchange-overview-text-1"}
                           weight={"semibold"}>Secure Exchange details</Text>
                 </div>
-                <Button
-                    id={"no-auth-exchange-overview-toggle"}
-                    appearance={"subtle"}
-                    shape={"circular"}
-                    size={"small"}
-                    icon={collapsed ? <ToggleHeaderDownIcon/> : <ToggleHeaderUpIcon/>}
-                    aria-label={collapsed ? "Show Exchange details" : "Hide Exchange details"}
-                    aria-expanded={!collapsed}
-                    onClick={() => setCollapsed((current) => !current)}
-                />
+                <Tooltip content={collapsed ? "Show Exchange details" : "Hide Exchange details"}
+                         relationship={"label"}>
+                    <Button
+                        id={"no-auth-exchange-overview-toggle"}
+                        appearance={"subtle"}
+                        shape={"circular"}
+                        size={"small"}
+                        icon={collapsed ? <ToggleHeaderDownIcon/> : <ToggleHeaderUpIcon/>}
+                        aria-expanded={!collapsed}
+                        onClick={() => setCollapsed((current) => !current)}
+                    />
+                </Tooltip>
             </div>
             {!collapsed && (
                 <div id={"no-auth-exchange-overview-div-3"}

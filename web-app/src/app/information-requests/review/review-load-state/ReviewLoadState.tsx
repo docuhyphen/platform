@@ -1,5 +1,6 @@
-import {Button, MessageBar, MessageBarActions, MessageBarBody, Spinner} from "@fluentui/react-components";
+import {Button, MessageBarActions, MessageBarBody, Spinner} from "@fluentui/react-components";
 import {ReviewMessage} from "../useInformationRequestReview.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props {
     message: ReviewMessage | null;
@@ -7,8 +8,9 @@ interface Props {
 }
 
 const ReviewLoadState = ({message, onRetry}: Props) => message ? (
-    <MessageBar id={"information-request-review-load-error"}
-                intent={message.intent}>
+    <DismissibleMessageBar id={"information-request-review-load-error"}
+                           intent={message.intent}
+                           resetKey={message.text}>
         <MessageBarBody id={"information-request-review-load-error-body"}>{message.text}</MessageBarBody>
         <MessageBarActions id={"information-request-review-load-error-actions"}>
             <Button id={"information-request-review-load-retry"}
@@ -19,7 +21,7 @@ const ReviewLoadState = ({message, onRetry}: Props) => message ? (
                 Try again
             </Button>
         </MessageBarActions>
-    </MessageBar>
+    </DismissibleMessageBar>
 ) : (
     <Spinner id={"information-request-review-loading"}
              size={"medium"}

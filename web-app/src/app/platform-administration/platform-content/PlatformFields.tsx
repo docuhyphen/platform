@@ -1,4 +1,4 @@
-import {Button, MessageBar, MessageBarBody, Spinner, Tab, TabList, Text} from "@fluentui/react-components";
+import {Button, MessageBarBody, Spinner, Tab, TabList, Text} from "@fluentui/react-components";
 import {useState} from "react";
 import {FieldScopeKind} from "../../models/models.tsx";
 import FieldDefinitionDialog from "../../settings/fields-tab/field-definition-dialog/FieldDefinitionDialog.tsx";
@@ -9,6 +9,7 @@ import {AddIcon} from "../../components/IconBundles.tsx";
 import {useFieldsTabStyles} from "../../settings/fields-tab/FieldsTabStyles.tsx";
 import {usePlatformContentStyles} from "./PlatformContentStyles.tsx";
 import {usePlatformFieldManagement} from "./usePlatformFieldManagement.ts";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 type SelectedConfiguration = "fields" | "schemas";
 
@@ -58,11 +59,12 @@ const PlatformFields = () =>
                 id={"platform-fields-scrollable-content"}
                 className={styles.scrollableContent}>
                 {management.error && (
-                    <MessageBar
+                    <DismissibleMessageBar
                         id={"platform-fields-error"}
-                        intent={"error"}>
+                        intent={"error"}
+                        resetKey={management.error}>
                         <MessageBarBody id={"platform-fields-error-body"}>{management.error}</MessageBarBody>
-                    </MessageBar>
+                    </DismissibleMessageBar>
                 )}
                 {management.loading ? (
                     <div

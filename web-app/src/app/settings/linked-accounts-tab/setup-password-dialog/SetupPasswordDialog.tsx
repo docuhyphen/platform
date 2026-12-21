@@ -81,7 +81,8 @@ const SetupPasswordDialog = ({open, onClose}: SetupPasswordDialogProps) =>
         <Dialog
             open={open}
             onOpenChange={(_, data) => !data.open && close()}>
-            <DialogSurface id={"setup-password-dialog-surface"}>
+            <DialogSurface id={"setup-password-dialog-surface"}
+                           aria-labelledby={"setup-password-dialog-title"}>
                 <DialogBody id={"setup-password-dialog-body"}>
                     <DialogTitle id={"setup-password-dialog-title"}>
                         {completed ? "Email and password sign-in added" : "Add email and password sign-in"}

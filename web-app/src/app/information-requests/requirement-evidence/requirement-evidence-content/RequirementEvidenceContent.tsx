@@ -1,5 +1,5 @@
 import {useMemo, useState} from "react";
-import {MessageBar, MessageBarBody} from "@fluentui/react-components";
+import {MessageBarBody} from "@fluentui/react-components";
 import {InformationRequestEvidenceArtifactDto} from "../../../models/models.tsx";
 import InformationRequestLoadError from "../../shared/load-error/InformationRequestLoadError.tsx";
 import EvidenceArtifactList from "../evidence-artifact-list/EvidenceArtifactList.tsx";
@@ -13,6 +13,7 @@ import {RequirementEvidenceSettings} from "../RequirementEvidenceContext.ts";
 import {RequirementEvidencePanelProps} from "../RequirementEvidenceTypes.ts";
 import {useRequirementEvidence} from "../useRequirementEvidence.ts";
 import {useRequirementEvidenceContentStyles} from "./RequirementEvidenceContentStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props extends RequirementEvidencePanelProps
 {
@@ -93,11 +94,12 @@ const RequirementEvidenceContent = ({
                                    onFile={file => choose(file)}/>
             )}
             {message && (
-                <MessageBar id={`${id}-message`}
-                            intent="warning"
-                            role="alert">
+                <DismissibleMessageBar id={`${id}-message`}
+                                       intent="warning"
+                                       role="alert"
+                                       resetKey={message}>
                     <MessageBarBody id={`${id}-message-body`}>{message}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {loadError && (
                 <InformationRequestLoadError id={`${id}-load-error`}

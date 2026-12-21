@@ -11,7 +11,6 @@ import {
     DialogTitle,
     DialogTrigger,
     Field,
-    MessageBar,
     MessageBarBody,
     Spinner,
     Text,
@@ -20,6 +19,7 @@ import {
 } from "@fluentui/react-components";
 import {useExchangeEndDialogStyles} from "./ExchangeEndDialogStyles.tsx";
 import {useExchangeEnding} from "./useExchangeEnding.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface ExchangeEndDialogProps
 {
@@ -61,21 +61,23 @@ const ExchangeEndDialog: React.FC<ExchangeEndDialogProps> = (
     return <>
         {<Dialog modalType="alert"
                  open={isOpen}>
-            <DialogSurface id={"end-exchange-dialog"}>
+            <DialogSurface id={"end-exchange-dialog"}
+                           aria-labelledby={"end-exchange-dialog-title"}>
                 <DialogBody id={"exchange-end-dialog-body"}>
                     <DialogTitle id={"end-exchange-dialog-title"}>Ending Exchange: {exchange && exchange.name}</DialogTitle>
                     <DialogContent id={"end-exchange-dialog-content"}
                                    className={styles.dialogContentContainer}>
                         {ending.message && (
-                            <MessageBar id={"end-exchange-message"}
-                                        intent={ending.held ? "info" : ending.refused ? "warning" : "error"}>
+                            <DismissibleMessageBar id={"end-exchange-message"}
+                                                   intent={ending.held ? "info" : ending.refused ? "warning" : "error"}
+                                                   resetKey={ending.message}>
                                 <MessageBarBody id={"exchange-end-dialog-content-container-message-bar-body"}>
                                     <Text id={"end-exchange-message-text"}
                                           size={200}>
                                         {ending.message}
                                     </Text>
                                 </MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
                         <Field id={"end-exchange-note-field"}
                                label={"Notes"}>

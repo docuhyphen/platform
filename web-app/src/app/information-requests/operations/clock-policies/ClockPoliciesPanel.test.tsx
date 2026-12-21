@@ -84,7 +84,7 @@ const renderPanel = (canManage = true, ownerType = InformationRequestOwnerType.O
                                ownerType={ownerType}/>);
 
 const communicationPicker = async () =>
-    within(await screen.findByRole("dialog", {name: "Select Communication", hidden: true}));
+    within(await screen.findByRole("dialog", {name: "Select communication", hidden: true}));
 
 const fillNewCalendarPolicy = (dialog: ReturnType<typeof within>) => {
     fireEvent.change(dialog.getByLabelText(/Key/), {target: {value: "quick-reply"}});
@@ -247,10 +247,10 @@ describe("ClockPoliciesPanel", () =>
         const picker = await communicationPicker();
         expect(picker.getByRole("tab", {name: "Organization", hidden: true})).toBeTruthy();
         expect(picker.getByRole("tab", {name: "Platform", hidden: true})).toBeTruthy();
-        expect(picker.queryByRole("tab", {name: "My Communications", hidden: true})).toBeNull();
+        expect(picker.queryByRole("tab", {name: "My communications", hidden: true})).toBeNull();
         fireEvent.click(picker.getByRole("tab", {name: "Platform", hidden: true}));
         fireEvent.click(await picker.findByText("Platform reminder"));
-        fireEvent.click(picker.getByRole("button", {name: "Select Communication", hidden: true}));
+        fireEvent.click(picker.getByRole("button", {name: "Select communication", hidden: true}));
 
         expect(await dialog.findByText("Platform reminder")).toBeTruthy();
         fireEvent.click(dialog.getByRole("button", {name: "Create policy"}));
@@ -270,7 +270,7 @@ describe("ClockPoliciesPanel", () =>
         fireEvent.click(dialog.getByRole("button", {name: "Choose the overdue notice Communication"}));
         const picker = await communicationPicker();
 
-        expect(picker.getByRole("tab", {name: "My Communications", hidden: true})).toBeTruthy();
+        expect(picker.getByRole("tab", {name: "My communications", hidden: true})).toBeTruthy();
         expect(picker.getByRole("tab", {name: "Platform", hidden: true})).toBeTruthy();
         expect(picker.queryByRole("tab", {name: "Organization", hidden: true})).toBeNull();
         await waitFor(() => expect(communications.listCommunications).toHaveBeenCalledWith({scope: "PERSONAL"}));

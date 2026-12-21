@@ -6,7 +6,7 @@ const STEP_KIND_LABELS: Record<WorkflowGraphStepKind, string> = {
     NOTIFICATION: "Notification",
     CONDITION: "Condition",
     ACTION: "Action",
-    WAIT_FOR_COUNTERPARTY_CLEARANCE: "Wait for Counterparty Clearance",
+    WAIT_FOR_COUNTERPARTY_CLEARANCE: "Wait for counterparty clearance",
     WEBHOOK: "Webhook",
     UNKNOWN: "Step",
 };

@@ -101,7 +101,7 @@ const MyGroupsTab: React.FC = () =>
                             shape={"circular"}
                             onClick={() => setCreateOpen(true)}
                         >
-                            Create Group
+                            Create group
                         </Button>
                     </div>
                     <MyGroupsTable groups={myGroups.groups}

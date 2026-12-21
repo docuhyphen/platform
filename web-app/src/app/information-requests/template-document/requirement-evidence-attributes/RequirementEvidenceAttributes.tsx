@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Button, Text} from "@fluentui/react-components";
+import {Button, Text, Tooltip} from "@fluentui/react-components";
 import {AddIcon, DeleteIcon} from "../../../components/IconBundles.tsx";
 import {
     InformationRequestEvidenceAttribute,
@@ -97,12 +97,14 @@ const RequirementEvidenceAttributes = ({id, draft, readOnly, onChange}: Requirem
                             {`${evidenceAttributeLabels[value.attribute]}: ${shownValue(value)}`}
                         </Text>
                         {!readOnly && (
-                            <Button id={`${id}-accepted-${index}-remove`}
-                                    appearance={"subtle"}
-                                    shape={"circular"}
-                                    icon={<DeleteIcon/>}
-                                    aria-label={`Remove accepted value ${value.acceptedValue}`}
-                                    onClick={() => set({acceptedValues: accepted.filter((_, position) => position !== index)})}/>
+                            <Tooltip content={`Remove accepted value ${value.acceptedValue}`}
+                                     relationship={"label"}>
+                                <Button id={`${id}-accepted-${index}-remove`}
+                                        appearance={"subtle"}
+                                        shape={"circular"}
+                                        icon={<DeleteIcon/>}
+                                        onClick={() => set({acceptedValues: accepted.filter((_, position) => position !== index)})}/>
+                            </Tooltip>
                         )}
                     </li>
                 ))}

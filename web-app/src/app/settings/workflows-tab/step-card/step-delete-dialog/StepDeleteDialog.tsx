@@ -6,12 +6,12 @@ import {
     DialogContent,
     DialogSurface,
     DialogTitle,
-    MessageBar,
     MessageBarBody,
     Text,
 } from "@fluentui/react-components";
 import {AffectedRoute} from "../../workflow-designer/stepMutations.ts";
 import {useStepDeleteDialogStyles} from "./StepDeleteDialogStyles.tsx";
+import DismissibleMessageBar from "../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -34,10 +34,11 @@ const StepDeleteDialog = ({open, stepNumber, stepLabel, affectedRoutes, onConfir
             open={open}
             onOpenChange={(_, d) => { if (!d.open) onCancel(); }}
         >
-            <DialogSurface id={"step-delete-dialog-dialog-surface-1"}>
+            <DialogSurface id={"step-delete-dialog-dialog-surface-1"}
+                           aria-labelledby="step-delete-dialog-title">
                 <DialogBody id={"step-delete-dialog-dialog-body-1"}>
                     <DialogTitle id="step-delete-dialog-title">
-                        Delete Step {stepNumber}: {stepLabel}
+                        Delete step {stepNumber}: {stepLabel}
                     </DialogTitle>
                     <DialogContent id={"step-delete-dialog-dialog-content-1"}>
                         <div id={"step-delete-dialog-div-1"}
@@ -47,8 +48,9 @@ const StepDeleteDialog = ({open, stepNumber, stepLabel, affectedRoutes, onConfir
                                 their routes are updated automatically.
                             </Text>
                             {hasAffectedRoutes && (
-                                <MessageBar intent="warning"
-                                            id="step-delete-dialog-affected-routes">
+                                <DismissibleMessageBar intent="warning"
+                                                       id="step-delete-dialog-affected-routes"
+                                                       resetKey={hasAffectedRoutes}>
                                     <MessageBarBody id={"step-delete-dialog-message-bar-body-1"}>
                                         <Text id={"step-delete-dialog-text-1"}
                                               weight="semibold"
@@ -71,7 +73,7 @@ const StepDeleteDialog = ({open, stepNumber, stepLabel, affectedRoutes, onConfir
                                             ))}
                                         </ul>
                                     </MessageBarBody>
-                                </MessageBar>
+                                </DismissibleMessageBar>
                             )}
                         </div>
                     </DialogContent>

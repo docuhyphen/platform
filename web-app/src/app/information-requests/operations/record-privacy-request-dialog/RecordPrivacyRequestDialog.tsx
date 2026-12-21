@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {MessageBar, MessageBarBody, Text} from "@fluentui/react-components";
+import {MessageBarBody, Text} from "@fluentui/react-components";
 import {
     InformationRequestPrivacyRequestKind,
     RecordInformationRequestPrivacyRequestRequest
@@ -9,6 +9,7 @@ import EditorDialog from "../../shared/editor-dialog/EditorDialog.tsx";
 import {isLetterKey, letterKeyProblem} from "../../shared/machineKey.ts";
 import TextField from "../../shared/text-field/TextField.tsx";
 import {privacyKindLabels} from "../privacy/privacyLabels.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface RecordPrivacyRequestDialogProps
 {
@@ -73,11 +74,12 @@ const RecordPrivacyRequestDialog = ({
                       onConfirm={() => void confirm()}
                       onDismiss={onDone}>
             {refusal && (
-                <MessageBar id={"information-request-record-privacy-refusal"}
-                            intent={"error"}
-                            role={"alert"}>
+                <DismissibleMessageBar id={"information-request-record-privacy-refusal"}
+                                       intent={"error"}
+                                       role={"alert"}
+                                       onDismiss={() => setRefusal(null)}>
                     <MessageBarBody id={"information-request-record-privacy-refusal-body"}>{refusal}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <Text id={"information-request-record-privacy-subject"}
                   weight={"semibold"}>

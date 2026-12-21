@@ -39,12 +39,15 @@ const ExchangeDetailedViewDialog: React.FC<ExchangeDetailedViewDialogProps> = (
     const currentStatus = normalizeExchangeStatus(exchange.status, exchange.endDate);
 
     return <>
-        {<Dialog modalType="alert"
-                 open={isOpen}>
+        {<Dialog open={isOpen}
+                 onOpenChange={(_, data) => {
+                     if (!data.open) onDismiss();
+                 }}>
             <DialogSurface id={"exchange-detailed-view-dialog-dialog-surface-1"}
+                           aria-labelledby={"exchange-detailed-view-dialog-dialog-title-1"}
                            className={styles.dialogSurface}>
                 <DialogBody id={"exchange-detailed-view-dialog-dialog-body-1"}>
-                    <DialogTitle id={"exchange-detailed-view-dialog-dialog-title-1"}>Exchange Detailed View</DialogTitle>
+                    <DialogTitle id={"exchange-detailed-view-dialog-dialog-title-1"}>Exchange details</DialogTitle>
                     <DialogContent id={"exchange-detailed-view-dialog-dialog-content-1"}
                                    className={styles.dialogContent}>
                         <ExchangeDetailOverviewSection exchange={exchange}

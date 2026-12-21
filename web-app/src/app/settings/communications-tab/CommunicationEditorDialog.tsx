@@ -45,9 +45,10 @@ const CommunicationEditorDialog: React.FC<Props> = (
         <Dialog open={open}
                 onOpenChange={(_, {open: isOpen}) => { if (!isOpen) onClose(); }}>
             <DialogSurface id={"communication-editor-dialog-dialog-surface-1"}
+                           aria-labelledby={"communication-editor-dialog-dialog-title-1"}
                            className={styles.dialogSurface}>
                 <DialogBody id={"communication-editor-dialog-dialog-body-1"}>
-                    <DialogTitle id={"communication-editor-dialog-dialog-title-1"}>{communication ? 'Edit Communication' : 'Create Communication'}</DialogTitle>
+                    <DialogTitle id={"communication-editor-dialog-dialog-title-1"}>{communication ? 'Edit communication' : 'Create communication'}</DialogTitle>
                     <DialogContent id={"communication-editor-dialog-dialog-content-1"}>
                         <CommunicationEditorTabList
                             activeTab={form.activeTab}

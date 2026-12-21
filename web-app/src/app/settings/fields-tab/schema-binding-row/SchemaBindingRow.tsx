@@ -1,4 +1,4 @@
-import {Button, Switch, Text} from '@fluentui/react-components';
+import {Button, Switch, Text, Tooltip} from '@fluentui/react-components';
 import {ArrowDownRegular, ArrowUpRegular, DeleteRegular} from '@fluentui/react-icons';
 import {BindingDraft} from '../schemaBindingDrafts';
 import SchemaBindingSettings from '../schema-binding-settings/SchemaBindingSettings';
@@ -34,29 +34,35 @@ const SchemaBindingRow = ({binding, index, count, onMove, onRemove, onChange}: P
                 </div>
                 <div id={`binding-actions-${index}`}
                      className={styles.actions}>
-                    <Button id={`binding-up-${index}`}
-                            appearance="subtle"
-                            shape="circular"
-                            size="small"
-                            aria-label="Move up"
-                            disabled={index === 0}
-                            icon={<ArrowUpRegular/>}
-                            onClick={() => onMove(-1)}/>
-                    <Button id={`binding-down-${index}`}
-                            appearance="subtle"
-                            shape="circular"
-                            size="small"
-                            aria-label="Move down"
-                            disabled={index === count - 1}
-                            icon={<ArrowDownRegular/>}
-                            onClick={() => onMove(1)}/>
-                    <Button id={`binding-remove-${index}`}
-                            appearance="subtle"
-                            shape="circular"
-                            size="small"
-                            aria-label="Remove field"
-                            icon={<DeleteRegular/>}
-                            onClick={onRemove}/>
+                    <Tooltip content="Move up"
+                             relationship={"label"}>
+                        <Button id={`binding-up-${index}`}
+                                appearance="subtle"
+                                shape="circular"
+                                size="small"
+                                disabled={index === 0}
+                                icon={<ArrowUpRegular/>}
+                                onClick={() => onMove(-1)}/>
+                    </Tooltip>
+                    <Tooltip content="Move down"
+                             relationship={"label"}>
+                        <Button id={`binding-down-${index}`}
+                                appearance="subtle"
+                                shape="circular"
+                                size="small"
+                                disabled={index === count - 1}
+                                icon={<ArrowDownRegular/>}
+                                onClick={() => onMove(1)}/>
+                    </Tooltip>
+                    <Tooltip content="Remove field"
+                             relationship={"label"}>
+                        <Button id={`binding-remove-${index}`}
+                                appearance="subtle"
+                                shape="circular"
+                                size="small"
+                                icon={<DeleteRegular/>}
+                                onClick={onRemove}/>
+                    </Tooltip>
                 </div>
             </div>
             <div id={`binding-toggles-${index}`}

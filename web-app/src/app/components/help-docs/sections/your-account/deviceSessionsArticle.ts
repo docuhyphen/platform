@@ -10,7 +10,7 @@ export const deviceSessionsArticle: HelpArticleDefinition = {
     blocks: [
         {
             kind: "paragraph",
-            text: "Device sessions lists each place you are signed in or have signed in. Use it to end a session you do not recognize or no longer need. Open **Settings** > **Personal** > **Device Sessions**.",
+            text: "Device sessions lists each place you are signed in or have signed in. Use it to end a session you do not recognize or no longer need. Open **Settings** > **Personal** > **Device sessions**.",
         },
         {kind: "heading", text: "Review your sessions"},
         {

@@ -23,7 +23,7 @@ const SequenceFormFields = ({form, setForm, formError, isEditing}: SequenceFormF
                 id={"input-seq-name"}
                 value={form.name}
                 onChange={(_, d) => setForm(f => ({...f, name: d.value}))}
-                placeholder="e.g. Reference Number"
+                placeholder="e.g. Reference number"
             />
         </Field>
         <Field

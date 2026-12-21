@@ -96,7 +96,7 @@ const ExchangeInitiationDetailsTab: React.FC<ExchangeDetailsTabProps> = (
                 )}
             </Field>
             <Field id={"exchange-initiation-details-tab-field-3"}
-                   label="Message to Recipients">
+                   label="Message to recipients">
                 {availableVariables && onMessageChange ? (
                     <VariableTokenInput
                         value={initialShareMessage}

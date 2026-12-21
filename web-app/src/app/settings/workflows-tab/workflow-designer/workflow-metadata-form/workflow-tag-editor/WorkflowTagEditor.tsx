@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Button, Input, Tag} from "@fluentui/react-components";
+import {Button, Input, Tag, Tooltip} from "@fluentui/react-components";
 import {AddIcon} from "../../../../../components/IconBundles.tsx";
 import {useWorkflowTagEditorStyles} from "./WorkflowTagEditorStyles.tsx";
 
@@ -49,15 +49,17 @@ const WorkflowTagEditor = ({tags, onChange}: Props) =>
                 onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addTag(); } }}
                 className={styles.tagInputField}
             />
-            <Button
-                id="workflow-designer-add-tag-btn"
-                aria-label="Add tag"
-                shape="circular"
-                appearance="subtle"
-                size={"medium"}
-                icon={<AddIcon/>}
-                onClick={addTag}
-            />
+            <Tooltip content="Add tag"
+                     relationship={"label"}>
+                <Button
+                    id="workflow-designer-add-tag-btn"
+                    shape="circular"
+                    appearance="subtle"
+                    size={"medium"}
+                    icon={<AddIcon/>}
+                    onClick={addTag}
+                />
+            </Tooltip>
         </div>
     );
 };

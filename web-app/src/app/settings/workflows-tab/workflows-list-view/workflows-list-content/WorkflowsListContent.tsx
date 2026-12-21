@@ -1,9 +1,10 @@
-import {MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import {ViewMode, WorkflowDefinitionSummaryDto} from "../../../../models/models.tsx";
 import WorkflowCardGrid from "../workflow-card-grid/WorkflowCardGrid.tsx";
 import WorkflowTable from "../workflow-table/WorkflowTable.tsx";
 import {WorkflowListItemActions, WorkflowListTab} from "../workflowListTypes.ts";
 import {useWorkflowsListContentStyles} from "./WorkflowsListContentStyles.tsx";
+import DismissibleMessageBar from "../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -32,11 +33,12 @@ const WorkflowsListContent = ({activeTab, loading, error, totalCount, visibleCou
         <div id={"workflows-list-view-div-9"}
              className={styles.scrollableContent}>
             {error && (
-                <MessageBar id={"workflows-list-view-message-bar-1"}
-                            intent="error"
-                            className={styles.errorBar}>
+                <DismissibleMessageBar id={"workflows-list-view-message-bar-1"}
+                                       intent="error"
+                                       className={styles.errorBar}
+                                       resetKey={error}>
                     <MessageBarBody id={"workflows-list-view-message-bar-body-1"}>{error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
 
             {loading && <Spinner id={"workflows-list-view-spinner-1"}

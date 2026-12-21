@@ -30,7 +30,8 @@ const OrganizationPickerDialog: React.FC<OrganizationPickerDialogProps> = (
     return (
         <Dialog modalType="alert"
                 open={isOpen}>
-            <DialogSurface id={"organization-picker-dialog-surface"}>
+            <DialogSurface id={"organization-picker-dialog-surface"}
+                           aria-labelledby={"organization-picker-dialog-dialog-title-1"}>
                 <DialogBody id={"organization-picker-dialog-dialog-body-1"}>
                     <DialogTitle id={"organization-picker-dialog-dialog-title-1"}>
                         Select an organization

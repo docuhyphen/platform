@@ -7,10 +7,10 @@ import {
     DialogContent,
     DialogSurface,
     DialogTitle,
-    MessageBar,
     MessageBarBody,
 } from "@fluentui/react-components";
 import {useEditorDialogStyles} from "./EditorDialogStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface EditorDialogProps
 {
@@ -58,11 +58,12 @@ const EditorDialog = ({
                     <DialogContent id={`${id}-content`}
                                    className={styles.content}>
                         {error && (
-                            <MessageBar id={`${id}-error`}
-                                        intent={"error"}
-                                        role={"alert"}>
+                            <DismissibleMessageBar id={`${id}-error`}
+                                                   intent={"error"}
+                                                   role={"alert"}
+                                                   resetKey={error}>
                                 <MessageBarBody id={`${id}-error-body`}>{error}</MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
                         {children}
                     </DialogContent>

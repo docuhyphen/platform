@@ -144,7 +144,7 @@ describe("BlueprintInformationRequestTab", () =>
 
         await screen.findByRole("option", {name: "Periodic records"});
         expect(document.getElementById("blueprint-information-request-copy-hint")?.textContent)
-            .toMatch(/copy it with Copy as a new Template/);
+            .toMatch(/copy it with Copy as a new template/);
     });
 
     it("explains that a platform Blueprint cannot start an Information Request and offers no Template", async () => {

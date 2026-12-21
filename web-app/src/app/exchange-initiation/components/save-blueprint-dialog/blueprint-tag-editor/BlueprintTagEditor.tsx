@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Button, Input, Tag} from '@fluentui/react-components';
+import {Button, Input, Tag, Tooltip} from '@fluentui/react-components';
 import {AddIcon} from '../../../../components/IconBundles.tsx';
 import {useBlueprintTagEditorStyles} from './BlueprintTagEditorStyles.tsx';
 
@@ -45,15 +45,17 @@ const BlueprintTagEditor: React.FC<BlueprintTagEditorProps> = ({tags, onAddTag, 
                 onChange={(_, d) => setTagInput(d.value)}
                 onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addTag(); } }}
             />
-            <Button
-                id={"save-blueprint-add-tag-btn"}
-                aria-label="Add tag"
-                shape="circular"
-                appearance="subtle"
-                size="medium"
-                icon={<AddIcon/>}
-                onClick={addTag}
-            />
+            <Tooltip content="Add tag"
+                     relationship={"label"}>
+                <Button
+                    id={"save-blueprint-add-tag-btn"}
+                    shape="circular"
+                    appearance="subtle"
+                    size="medium"
+                    icon={<AddIcon/>}
+                    onClick={addTag}
+                />
+            </Tooltip>
         </div>
     );
 };

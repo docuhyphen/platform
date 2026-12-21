@@ -24,7 +24,7 @@ const StepIdentityFields = ({index, step, onPatch}: StepIdentityFieldsProps) =>
                 <Input id={`step-card-name-input-${index}`}
                        aria-label="Step name"
                        size="small"
-                       placeholder="e.g. Manager Approval"
+                       placeholder="e.g. Manager approval"
                        value={step.name ?? ""}
                        onChange={(_, d) => onPatch({name: d.value || undefined})} />
             </div>

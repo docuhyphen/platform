@@ -1,10 +1,11 @@
-import {Caption1, Checkbox, Field, MessageBar, MessageBarBody, Spinner, Textarea,} from "@fluentui/react-components";
+import {Caption1, Checkbox, Field, MessageBarBody, Spinner, Textarea} from "@fluentui/react-components";
 import FeatureOverrideRow from "../../feature-override-row/FeatureOverrideRow.tsx";
 import FeatureOverrideSelector from "../../feature-override-selector/FeatureOverrideSelector.tsx";
 import OrganizationSubscriptionFields from "./OrganizationSubscriptionFields.tsx";
 import OrganizationTrialActions from "./organization-trial-actions/OrganizationTrialActions.tsx";
 import {useOrganizationEditorStyles} from "./OrganizationEditorStyles.tsx";
 import {useOrganizationEditor} from "./useOrganizationEditor.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface OrganizationEditorFormProps
 {
@@ -25,13 +26,14 @@ const OrganizationEditorForm = ({
     return (
         <>
             {editor.error && (
-                <MessageBar
+                <DismissibleMessageBar
                     id={"platform-organization-editor-error"}
-                    intent={"error"}>
+                    intent={"error"}
+                    resetKey={editor.error}>
                     <MessageBarBody id={"platform-organization-editor-error-body"}>
                         {editor.error}
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <OrganizationTrialActions
                 subscriptionStatus={editor.subscriptionStatus}

@@ -41,7 +41,7 @@ export const requestTemplatePublishingArticle: HelpArticleDefinition = {
         },
         {
             kind: "paragraph",
-            text: "A platform template is a starting point that requests never use directly. Open it and select **Copy as a new Template** to copy it into My Templates or your organization. See [Template versions and copies](request-template-versions).",
+            text: "A platform template is a starting point that requests never use directly. Open it and select **Copy as a new template** to copy it into **My templates** or your organization. See [Template versions and copies](request-template-versions).",
         },
         {kind: "heading", text: "Conditional answers"},
         {

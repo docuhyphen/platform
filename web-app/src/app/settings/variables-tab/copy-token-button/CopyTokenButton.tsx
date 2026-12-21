@@ -1,4 +1,4 @@
-import {Button} from '@fluentui/react-components';
+import {Button, Tooltip} from '@fluentui/react-components';
 import {CheckmarkRegular, CopyRegular} from '@fluentui/react-icons';
 import {useCopyTokenButtonStyles} from './CopyTokenButtonStyles.tsx';
 
@@ -17,16 +17,17 @@ const CopyTokenButton = ({id, token, copiedToken, ariaLabel, onCopy}: CopyTokenB
     const copied = copiedToken === token;
 
     return (
-        <Button
-            id={id}
-            size="small"
-            appearance="subtle"
-            shape={"circular"}
-            icon={copied ? <CheckmarkRegular className={styles.copySuccess}/> : <CopyRegular/>}
-            aria-label={ariaLabel}
-            title={copied ? 'Copied' : `Copy {{${token}}}`}
-            onClick={() => onCopy(token)}
-        />
+        <Tooltip content={copied ? "Copied" : ariaLabel}
+                 relationship={"label"}>
+            <Button
+                id={id}
+                size="small"
+                appearance="subtle"
+                shape={"circular"}
+                icon={copied ? <CheckmarkRegular className={styles.copySuccess}/> : <CopyRegular/>}
+                onClick={() => onCopy(token)}
+            />
+        </Tooltip>
     );
 };
 

@@ -34,7 +34,7 @@ const BlueprintDocumentsTab = ({form}: BlueprintDocumentsTabProps) =>
                     icon={<DocumentAddIcon/>}
                     appearance="subtle"
                 >
-                    Add Document
+                    Add document
                 </Button>
                 <Button
                     id="bp-doc-pick-library-btn"
@@ -43,7 +43,7 @@ const BlueprintDocumentsTab = ({form}: BlueprintDocumentsTabProps) =>
                     icon={<PickFromLibraryIcon/>}
                     appearance="subtle"
                 >
-                    Pick from Library
+                    Pick from library
                 </Button>
             </div>
         </div>

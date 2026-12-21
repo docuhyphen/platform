@@ -53,7 +53,7 @@ const AccountRecoveryPasswordFields = ({recovery}: AccountRecoveryPasswordFields
             </Field>
             <Field
                 id={"account-recovery-field-3"}
-                label={"Password Confirmation"}
+                label={"Password confirmation"}
                 validationState={"none"}
                 validationMessage={""}>
                 <Input

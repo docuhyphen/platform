@@ -4,7 +4,6 @@ import {
     DialogContent,
     DialogSurface,
     DialogTitle,
-    MessageBar,
     MessageBarBody,
 } from "@fluentui/react-components";
 import {useSaveWorkflowDialogStyles} from './SaveWorkflowDialogStyles.tsx';
@@ -14,6 +13,7 @@ import SaveWorkflowDialogFooter from "./save-workflow-dialog-footer/SaveWorkflow
 import SaveWorkflowWarnings from "./save-workflow-warnings/SaveWorkflowWarnings.tsx";
 import WorkflowReviewSummary from "./workflow-review-summary/WorkflowReviewSummary.tsx";
 import {useSaveWorkflowStepUp} from "./useSaveWorkflowStepUp.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -41,13 +41,14 @@ const SaveWorkflowDialog = ({open, onClose, onConfirm, isEdit, state, triggers, 
 
     const selectedTrigger = triggers.find(t => t.eventName === state.triggerEvent);
     const title = phase === 'review'
-        ? (isEdit ? "Review & Update Workflow" : "Review & Save Workflow")
+        ? (isEdit ? "Review and update workflow" : "Review and save workflow")
         : STEP_UP_DIALOG_TITLE;
 
     return (
         <Dialog open={open}
                 onOpenChange={(_, d) => { if (!d.open) handleClose(); }}>
-            <DialogSurface id={"save-workflow-dialog-dialog-surface-1"}>
+            <DialogSurface id={"save-workflow-dialog-dialog-surface-1"}
+                           aria-labelledby={"save-workflow-dialog-dialog-title-1"}>
                 <DialogBody id={"save-workflow-dialog-dialog-body-1"}>
                     <DialogTitle id={"save-workflow-dialog-dialog-title-1"}>{title}</DialogTitle>
                     <DialogContent id={"save-workflow-dialog-dialog-content-1"}>
@@ -55,10 +56,11 @@ const SaveWorkflowDialog = ({open, onClose, onConfirm, isEdit, state, triggers, 
                              className={styles.contentWrapper}>
 
                             {phase === 'review' && error && (
-                                <MessageBar id={"save-workflow-dialog-message-bar-1"}
-                                            intent="error">
+                                <DismissibleMessageBar id={"save-workflow-dialog-message-bar-1"}
+                                                       intent="error"
+                                                       resetKey={error}>
                                     <MessageBarBody id={"save-workflow-dialog-message-bar-body-1"}>{error}</MessageBarBody>
-                                </MessageBar>
+                                </DismissibleMessageBar>
                             )}
 
                             {phase === 'review' && warnings.length > 0 && (

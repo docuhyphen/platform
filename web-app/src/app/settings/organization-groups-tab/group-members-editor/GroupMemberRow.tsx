@@ -1,4 +1,4 @@
-import {Button, Dropdown, Option, TableCell, TableRow} from "@fluentui/react-components";
+import {Button, Dropdown, Option, TableCell, TableRow, Tooltip} from "@fluentui/react-components";
 import {DeleteRegular} from "@fluentui/react-icons";
 import {AppUserPublicDto} from "../../../models/models.tsx";
 import {PrincipalGroupRoleDisplayNames, PrincipalGroupRoleName} from "../../../../services/types/roles";
@@ -59,17 +59,18 @@ const GroupMemberRow = ({ids, user, role, disabled, onRoleChange, onRemove}: Gro
             </TableCell>
             <TableCell id={`${ids.tablePrefix}-table-cell-4`}
                        className={styles.actionsTableCell}>
-                <Button
-                    id={`${ids.removePrefix}-${uid}`}
-                    aria-label="Remove member"
-                    size="small"
-                    appearance="subtle"
-                    shape={"circular"}
-                    icon={<DeleteRegular/>}
-                    disabled={disabled}
-                    title="Remove member"
-                    onClick={() => onRemove(uid)}
-                />
+                <Tooltip content="Remove member"
+                         relationship={"label"}>
+                    <Button
+                        id={`${ids.removePrefix}-${uid}`}
+                        size="small"
+                        appearance="subtle"
+                        shape={"circular"}
+                        icon={<DeleteRegular/>}
+                        disabled={disabled}
+                        onClick={() => onRemove(uid)}
+                    />
+                </Tooltip>
             </TableCell>
         </TableRow>
     );

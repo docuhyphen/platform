@@ -1,4 +1,4 @@
-import {Button, Text} from "@fluentui/react-components";
+import {Button, Text, Tooltip} from "@fluentui/react-components";
 import {ArrowUpIcon} from "../../../components/IconBundles.tsx";
 import {InformationRequestContributorRole} from "../../../models/models.tsx";
 import {contributorRoleLabels} from "../templateAuthoringLabels.ts";
@@ -34,13 +34,15 @@ const ConfirmationRoleSequence = ({id, roles, disabled, onChange}: Props) => {
                     className={styles.step}>
                     <Text id={`${id}-${role}-label`}>{labelOf(role)}</Text>
                     {index > 0 && !disabled && (
-                        <Button id={`${id}-${role}-earlier`}
-                                appearance={"subtle"}
-                                shape={"circular"}
-                                size={"small"}
-                                icon={<ArrowUpIcon/>}
-                                aria-label={`Move ${labelOf(role)} earlier`}
-                                onClick={() => moveEarlier(index)}/>
+                        <Tooltip content={`Move ${labelOf(role)} earlier`}
+                                 relationship={"label"}>
+                            <Button id={`${id}-${role}-earlier`}
+                                    appearance={"subtle"}
+                                    shape={"circular"}
+                                    size={"small"}
+                                    icon={<ArrowUpIcon/>}
+                                    onClick={() => moveEarlier(index)}/>
+                        </Tooltip>
                     )}
                 </li>
             ))}

@@ -25,7 +25,7 @@ const TemplateVersionList = ({versions, shownVersionNumber = null, onView}: Temp
 
     return (
         <ul id={"information-request-template-version-list"}
-            aria-label={"Versions of this Template"}
+            aria-label={"Versions of this template"}
             className={styles.list}>
             {versions.map(version => {
                 const retired = version.status === InformationRequestTemplateStatus.RETIRED;

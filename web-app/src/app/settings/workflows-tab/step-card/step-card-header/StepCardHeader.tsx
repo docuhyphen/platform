@@ -1,4 +1,4 @@
-import {Button} from "@fluentui/react-components";
+import {Button, Tooltip} from "@fluentui/react-components";
 import {BackIcon, DeleteIcon} from "../../../../components/IconBundles.tsx";
 import {useStepCardHeaderStyles} from "./StepCardHeaderStyles.tsx";
 
@@ -16,20 +16,24 @@ const StepCardHeader = ({index, onBack, onDelete}: StepCardHeaderProps) =>
     return (
         <div id={"step-card-div-4"}
              className={styles.cardHeader}>
-            <Button id={`step-card-back-btn-${index}`}
-                    size="small"
-                    appearance="subtle"
-                    shape="circular"
-                    icon={<BackIcon/>}
-                    aria-label="Back to steps"
-                    onClick={onBack} />
-            <Button id={`step-card-delete-btn-${index}`}
-                    size="small"
-                    appearance="subtle"
-                    shape={"circular"}
-                    icon={<DeleteIcon/>}
-                    onClick={onDelete}
-                    aria-label="Remove step" />
+            <Tooltip content="Back to steps"
+                     relationship={"label"}>
+                <Button id={`step-card-back-btn-${index}`}
+                        size="small"
+                        appearance="subtle"
+                        shape="circular"
+                        icon={<BackIcon/>}
+                        onClick={onBack} />
+            </Tooltip>
+            <Tooltip content="Remove step"
+                     relationship={"label"}>
+                <Button id={`step-card-delete-btn-${index}`}
+                        size="small"
+                        appearance="subtle"
+                        shape={"circular"}
+                        icon={<DeleteIcon/>}
+                        onClick={onDelete} />
+            </Tooltip>
         </div>
     );
 };

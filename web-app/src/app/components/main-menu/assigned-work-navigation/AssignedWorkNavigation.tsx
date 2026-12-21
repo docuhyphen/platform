@@ -1,4 +1,4 @@
-import {Button} from "@fluentui/react-components";
+import {Button, Tooltip} from "@fluentui/react-components";
 import {useNavigate} from "react-router-dom";
 import {
     useInformationRequestAvailability
@@ -20,13 +20,14 @@ const AssignedWorkNavigation = () =>
     if (!workspaceEnabled || !capabilities?.assignedWork) return null;
 
     return (
-        <Button id={"information-request-assigned-work-nav-btn"}
-                icon={<ReviewQueueIcon/>}
-                shape={"circular"}
-                appearance={"subtle"}
-                aria-label={"Assigned to you"}
-                title={"Assigned to you"}
-                onClick={() => navigate(INFORMATION_REQUEST_ASSIGNED_WORK_PATH)}/>
+        <Tooltip content={"Assigned to you"}
+                 relationship={"label"}>
+            <Button id={"information-request-assigned-work-nav-btn"}
+                    icon={<ReviewQueueIcon/>}
+                    shape={"circular"}
+                    appearance={"subtle"}
+                    onClick={() => navigate(INFORMATION_REQUEST_ASSIGNED_WORK_PATH)}/>
+        </Tooltip>
     );
 };
 

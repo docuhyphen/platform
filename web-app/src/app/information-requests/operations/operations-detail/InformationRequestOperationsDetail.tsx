@@ -1,4 +1,4 @@
-import {Button, Spinner, Title2} from "@fluentui/react-components";
+import {Button, Spinner, Title2, Tooltip} from "@fluentui/react-components";
 import {useNavigate, useParams} from "react-router-dom";
 import {BackIcon} from "../../../components/IconBundles.tsx";
 import InformationRequestScopeNotice from "../../capabilities/scope-standing-notice/InformationRequestScopeNotice.tsx";
@@ -20,13 +20,14 @@ const InformationRequestOperationsDetail = () =>
                  className={styles.page}>
             <div id={"information-request-operations-detail-header"}
                  className={styles.header}>
-                <Button id={"information-request-operations-detail-back-btn"}
-                        appearance={"subtle"}
-                        shape={"circular"}
-                        icon={<BackIcon/>}
-                        aria-label={"Back to the operations queue"}
-                        title={"Back to the operations queue"}
-                        onClick={() => navigate("/information-request-operations")}/>
+                <Tooltip content={"Back to the operations queue"}
+                         relationship={"label"}>
+                    <Button id={"information-request-operations-detail-back-btn"}
+                            appearance={"subtle"}
+                            shape={"circular"}
+                            icon={<BackIcon/>}
+                            onClick={() => navigate("/information-request-operations")}/>
+                </Tooltip>
                 <Title2 id={"information-request-operations-detail-title"}
                         as={"h1"}
                         className={styles.title}>

@@ -15,16 +15,16 @@ export const startingAnExchangeArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Open the start dialog"},
         {
             kind: "paragraph",
-            text: "Select **Start Exchange** to open the dialog. Its menu button offers **Request Documents** and **Send Documents**, which only change the dialog title, and **From Blueprint** when you can use blueprints. **From Blueprint** opens a list of blueprints and fills the dialog from the one you choose. See [Starting an Exchange from a blueprint](using-blueprints).",
+            text: "Select **Start Exchange** to open the dialog. Its menu button offers **Request documents** and **Send documents**, which only change the dialog title, and **From blueprint** when you can use blueprints. **From blueprint** opens a list of blueprints and fills the dialog from the one you choose. See [Starting an Exchange from a blueprint](using-blueprints).",
         },
         {kind: "heading", text: "Fill in the dialog"},
         {
             kind: "steps",
             items: [
                 "On **Recipients & Participants**, choose who receives the Exchange (see below).",
-                "On **Details**, enter the **Exchange Name**, an optional **Description**, and an optional **Message to Recipients**.",
+                "On **Details**, enter the **Exchange Name**, an optional **Description**, and an optional **Message to recipients**.",
                 "On **Business Fields**, choose a **Business schema** and fill in its values. This step appears only when your plan includes business fields and a schema is available to you. See [Using fields on an Exchange](using-exchange-fields).",
-                "On **Documents**, select **Add Document** to name a document and set its type. Turn on **Restrict upload type** to limit what can be uploaded, and select **Required** when the recipient must provide it. Select **Pick from Library** to add documents from your Document Library. See [Document Library](document-library-overview).",
+                "On **Documents**, select **Add document** to name a document and set its type. Turn on **Restrict upload type** to limit what can be uploaded, and select **Required** when the recipient must provide it. Select **Pick from library** to add documents from your Document Library. See [Document Library](document-library-overview).",
                 "On **Options**, set which document actions recipients may take, and turn on **Require recipient sign in** if the recipient must sign in. See [Managing access and permissions](manage-access).",
                 "Select **Start Exchange**.",
             ],
@@ -35,8 +35,8 @@ export const startingAnExchangeArticle: HelpArticleDefinition = {
             columns: ["Choice", "Use it to send to"],
             rows: [
                 ["People", "Someone by name or email. You can pick a recent contact or type an email address, including for a person without an account."],
-                ["My Groups", "One of your personal groups."],
-                ["My Organization", "A person or a group, team, or department in your organization. It appears only when you belong to a verified, active organization."],
+                ["My groups", "One of your personal groups."],
+                ["My organization", "A person or a group, team, or department in your organization. It appears only when you belong to a verified, active organization."],
                 ["Trusted Organization", "A member or published group of a partner organization. It appears only when your role allows it."],
             ],
         },
@@ -62,7 +62,7 @@ export const startingAnExchangeArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Save your setup as a blueprint"},
         {
             kind: "paragraph",
-            text: "Select **Save as Blueprint** in the dialog header to keep the current setup for next time. Choose where to **Save to** (**My Blueprints** or **Organization**), then enter a **Name**, a **Summary**, and **Tags**.",
+            text: "Select **Save as blueprint** in the dialog header to keep the current setup for next time. Choose where to **Save to** (**My blueprints** or **Organization**), then enter a **Name**, a **Summary**, and **Tags**.",
         },
         {
             kind: "note",

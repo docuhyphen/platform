@@ -1,5 +1,5 @@
 import React from 'react';
-import {Button, Card, Checkbox, Field, Input, Switch} from "@fluentui/react-components";
+import {Button, Card, Checkbox, Field, Input, Switch, Tooltip} from "@fluentui/react-components";
 import {AvailableVariablesDto, DocumentType, ExchangeRequestDocumentRequest, ImageType} from "../../../models/models.tsx";
 import {useExchangeInitiationStyles} from "../../ExchangeInitiationStyles.tsx";
 import {DeleteIcon} from "../../../components/IconBundles.tsx";
@@ -69,14 +69,16 @@ const ExchangeInitiationDocumentsCard: React.FC<DocumentCardProps> = (
                         )}
                     </Field>
                     {!locked && (
-                        <Button
-                            id={`doc-card-delete-btn-${index}`}
-                            aria-label="Remove document"
-                            icon={<DeleteIcon className={styles.iconDeleteFilled}/>}
-                            appearance="transparent"
-                            shape={"circular"}
-                            onClick={() => onDeleteDocument(index)}
-                        />
+                        <Tooltip content="Remove document"
+                                 relationship={"label"}>
+                            <Button
+                                id={`doc-card-delete-btn-${index}`}
+                                icon={<DeleteIcon className={styles.iconDeleteFilled}/>}
+                                appearance="transparent"
+                                shape={"circular"}
+                                onClick={() => onDeleteDocument(index)}
+                            />
+                        </Tooltip>
                     )}
                 </div>
                 {isLinked && (

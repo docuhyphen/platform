@@ -1,4 +1,4 @@
-import {Button, Text} from "@fluentui/react-components";
+import {Button, Text, Tooltip} from "@fluentui/react-components";
 import {BackIcon} from "../../../../components/IconBundles.tsx";
 import {useWorkflowFormNavigationHeaderStyles} from "./WorkflowFormNavigationHeaderStyles.tsx";
 
@@ -16,15 +16,17 @@ const WorkflowFormNavigationHeader = ({label, onBack}: Props) =>
     return (
         <div id={"workflow-designer-form-navigation-header"}
              className={styles.formNavigationHeader}>
-            <Button
-                id={`workflow-form-back-${slug}`}
-                size="small"
-                appearance="subtle"
-                shape="circular"
-                icon={<BackIcon/>}
-                aria-label={`Back from ${label}`}
-                onClick={onBack}
-            />
+            <Tooltip content={`Back from ${label}`}
+                     relationship={"label"}>
+                <Button
+                    id={`workflow-form-back-${slug}`}
+                    size="small"
+                    appearance="subtle"
+                    shape="circular"
+                    icon={<BackIcon/>}
+                    onClick={onBack}
+                />
+            </Tooltip>
             <Text
                 id={`workflow-form-heading-${slug}`}
                 weight="semibold"

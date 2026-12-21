@@ -43,8 +43,8 @@ export const settingsTabOrder = [
 
 export const tabLabels: Record<string, string> = {
     [tabIds.profile]: "Profile",
-    [tabIds.linkedAccounts]: "Linked Accounts",
-    [tabIds.sessions]: "Device Sessions",
+    [tabIds.linkedAccounts]: "Linked accounts",
+    [tabIds.sessions]: "Device sessions",
     [tabIds.organization]: "Administration",
     [tabIds.organizationBilling]: "Billing",
     [tabIds.appSettings]: "Preferences",

@@ -10,7 +10,7 @@ export const linkedAccountsArticle: HelpArticleDefinition = {
     blocks: [
         {
             kind: "paragraph",
-            text: "Linked accounts are the sign-in methods attached to your DocuHyphen account. Connect more than one so you can still sign in if you lose access to one of them. Open **Settings** > **Personal** > **Linked Accounts**.",
+            text: "Linked accounts are the sign-in methods attached to your DocuHyphen account. Connect more than one so you can still sign in if you lose access to one of them. Open **Settings** > **Personal** > **Linked accounts**.",
         },
         {kind: "heading", text: "Connect a provider"},
         {

@@ -6,14 +6,14 @@ import {
     DialogContent,
     DialogSurface,
     DialogTitle,
-    MessageBar,
     MessageBarBody,
-    Spinner
+    Spinner,
 } from "@fluentui/react-components";
 import UserFeatureOverrides from "./user-feature-overrides/UserFeatureOverrides.tsx";
 import UserSubscriptionFields from "./UserSubscriptionFields.tsx";
 import {useUserSubscriptionsStyles} from "./UserSubscriptionsStyles.tsx";
 import {UserSubscriptionEditorDialogProps, useUserSubscriptionEditor} from "./useUserSubscriptionEditor.ts";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const UserSubscriptionEditorDialog = (props: UserSubscriptionEditorDialogProps) =>
 {
@@ -25,7 +25,8 @@ const UserSubscriptionEditorDialog = (props: UserSubscriptionEditorDialogProps) 
         <Dialog
             open={user !== null}
             onOpenChange={(_, data) => !data.open && !saving && onDismiss()}>
-            <DialogSurface id={"platform-user-subscription-editor-surface"}>
+            <DialogSurface id={"platform-user-subscription-editor-surface"}
+                           aria-labelledby={"platform-user-subscription-editor-title"}>
                 <DialogBody
                     id={"platform-user-subscription-editor-body"}
                     className={styles.dialogBody}>
@@ -34,13 +35,14 @@ const UserSubscriptionEditorDialog = (props: UserSubscriptionEditorDialogProps) 
                         id={"platform-user-subscription-editor-content"}
                         className={styles.dialogContent}>
                         {error && (
-                            <MessageBar
+                            <DismissibleMessageBar
                                 id={"platform-user-subscription-editor-error"}
-                                intent={"error"}>
+                                intent={"error"}
+                                resetKey={error}>
                                 <MessageBarBody id={"platform-user-subscription-editor-error-body"}>
                                     {error}
                                 </MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
                         <UserSubscriptionFields
                             values={values}

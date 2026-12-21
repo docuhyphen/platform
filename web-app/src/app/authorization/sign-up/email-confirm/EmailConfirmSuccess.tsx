@@ -37,7 +37,7 @@ const EmailConfirmSuccess = () =>
             onClick={() => navigate("/sign-in")}
             appearance={"primary"}
             shape={"circular"}>
-            Sign In
+            Sign in
         </Button>
     </div>;
 };

@@ -30,14 +30,17 @@ const AddAdminDialog = (props: AddAdminDialogProps) =>
 
     return (
         <Dialog
-            modalType={"alert"}
-            open={props.isOpen}>
+            open={props.isOpen}
+            onOpenChange={(_, data) => {
+                if (!data.open && data.type !== "triggerClick" && !state.busy) state.handleClose();
+            }}>
             <DialogSurface
+                aria-labelledby={"add-app-administrator-dialog-title"}
                 id={"add-app-administrator-dialog"}
                 className={styles.surface}>
                 <DialogBody id={"add-app-administrator-dialog-body"}>
                     <DialogTitle id={"add-app-administrator-dialog-title"}>
-                        Add App Administrators
+                        Add app administrators
                     </DialogTitle>
                     <DialogContent
                         id={"add-app-administrator-dialog-content"}
@@ -70,29 +73,29 @@ const AddAdminDialog = (props: AddAdminDialogProps) =>
                                 label={"Searching..."}/>
                         )}
                     </DialogContent>
-                </DialogBody>
-                <DialogActions id={"add-app-administrator-dialog-actions"}>
-                    <Button
-                        id={"btn-dialog-add-admin"}
-                        appearance={"primary"}
-                        shape={"circular"}
-                        icon={state.busy ? <Spinner id={"add-admin-dialog-spinner-1"}
-                                                    size={"tiny"}/> : <PersonAddRegular/>}
-                        disabled={state.busy || state.selectedCount === 0}
-                        onClick={state.handleAdd}>
-                        {state.submitLabel}
-                    </Button>
-                    <DialogTrigger disableButtonEnhancement>
+                    <DialogActions id={"add-app-administrator-dialog-actions"}>
                         <Button
-                            id={"btn-dialog-cancel"}
-                            appearance={"secondary"}
+                            id={"btn-dialog-add-admin"}
+                            appearance={"primary"}
                             shape={"circular"}
-                            disabled={state.busy}
-                            onClick={state.handleClose}>
-                            Cancel
+                            icon={state.busy ? <Spinner id={"add-admin-dialog-spinner-1"}
+                                                        size={"tiny"}/> : <PersonAddRegular/>}
+                            disabled={state.busy || state.selectedCount === 0}
+                            onClick={state.handleAdd}>
+                            {state.submitLabel}
                         </Button>
-                    </DialogTrigger>
-                </DialogActions>
+                        <DialogTrigger disableButtonEnhancement>
+                            <Button
+                                id={"btn-dialog-cancel"}
+                                appearance={"secondary"}
+                                shape={"circular"}
+                                disabled={state.busy}
+                                onClick={state.handleClose}>
+                                Cancel
+                            </Button>
+                        </DialogTrigger>
+                    </DialogActions>
+                </DialogBody>
             </DialogSurface>
         </Dialog>
     );

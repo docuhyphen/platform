@@ -8,6 +8,7 @@ import {
     SelectTabData,
     SelectTabEvent,
     Text,
+    Tooltip,
 } from "@fluentui/react-components";
 import {Navigation24Regular} from "@fluentui/react-icons";
 import {useSettingsStyles} from "./SettingsStyles.tsx";
@@ -78,14 +79,16 @@ const Settings = () =>
 
             <div id={"settings-mobile-menu-bar"}
                  className={styles.mobileMenuBar}>
-                <Button
-                    id={"button-settings-mobile-menu"}
-                    appearance="subtle"
-                    shape="circular"
-                    icon={<Navigation24Regular/>}
-                    aria-label="Open settings menu"
-                    onClick={() => setIsMobileDrawerOpen(true)}
-                />
+                <Tooltip content="Open settings menu"
+                         relationship={"label"}>
+                    <Button
+                        id={"button-settings-mobile-menu"}
+                        appearance="subtle"
+                        shape="circular"
+                        icon={<Navigation24Regular/>}
+                        onClick={() => setIsMobileDrawerOpen(true)}
+                    />
+                </Tooltip>
                 <Text id={"settings-current-tab-label-text"}
                       weight="semibold">{currentTabLabel}</Text>
                 <SettingsHelpButton articleId={helpTopic}

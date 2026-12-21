@@ -13,7 +13,7 @@ import {useVariablesTabStyles} from './VariablesTabStyles';
 type ActiveTab = 'PERSONAL' | 'ORG' | 'PLATFORM';
 
 const tabLabels: Record<ActiveTab, string> = {
-    PERSONAL: 'My Variables',
+    PERSONAL: 'My variables',
     ORG: 'Organization',
     PLATFORM: 'Platform',
 };
@@ -68,7 +68,7 @@ const VariablesTab = () =>
                         shape={"circular"}
                         onClick={handleAdd}
                     >
-                        Create Variable
+                        Create variable
                     </Button>
                 )}
             </div>

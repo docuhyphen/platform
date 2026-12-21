@@ -51,6 +51,23 @@ describe("saving a Blueprint", () => {
 
     afterEach(cleanup);
 
+    it("keeps the required name visible while optional Exchange details start collapsed", () => {
+        renderEditor("ORG");
+
+        const name = screen.getByRole("textbox", {name: "Blueprint name"});
+        const details = screen.getByRole("button", {name: "Exchange details"});
+        expect(details.getAttribute("aria-expanded")).toBe("false");
+        expect(screen.queryByRole("textbox", {name: "Exchange Name"})).toBeNull();
+
+        fireEvent.click(details);
+        expect(details.getAttribute("aria-expanded")).toBe("true");
+        expect(screen.getByRole("textbox", {name: "Exchange Name"})).toBeTruthy();
+
+        fireEvent.click(details);
+        expect(details.getAttribute("aria-expanded")).toBe("false");
+        expect(screen.getByRole("textbox", {name: "Blueprint name"})).toBe(name);
+    });
+
     it("shows the reason the server gives for refusing the save", async () => {
         vi.mocked(createBlueprint).mockRejectedValueOnce({
             errorMessage: "Information request template version 2 has been retired; select a currently published version",
@@ -60,7 +77,7 @@ describe("saving a Blueprint", () => {
 
         fireEvent.change(document.querySelector("#input-blueprint-name") as HTMLInputElement, {target: {value: "Record collection"}});
         await act(async () => {
-            fireEvent.click(screen.getByRole("button", {name: "Create Blueprint"}));
+            fireEvent.click(screen.getByRole("button", {name: "Create blueprint"}));
         });
 
         expect(await screen.findByText(

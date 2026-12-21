@@ -3,7 +3,7 @@ import type {HelpArticleDefinition} from "../../model/helpDocModels";
 export const stepTypesArticle: HelpArticleDefinition = {
     id: "step-types",
     title: "Step types",
-    summary: "What Approval, Notification, Condition, Action, and Wait for Counterparty Clearance steps do.",
+    summary: "What Approval, Notification, Condition, Action, and Wait for counterparty clearance steps do.",
     keywords: ["approval", "notification", "condition", "action", "quorum", "routing", "branch", "auto-accept", "revoke access", "send reminder", "webhook"],
     audiences: ["everyone"],
     plans: ["Business"],
@@ -22,7 +22,7 @@ export const stepTypesArticle: HelpArticleDefinition = {
                 ["**Notification**", "Sends a message to its assignees.", "Nothing. The workflow moves on."],
                 ["**Condition**", "Checks a value and takes the true or false branch.", "Nothing. The workflow moves on."],
                 ["**Action**", "Runs a built-in operation.", "Nothing. The workflow moves on."],
-                ["**Wait for Counterparty Clearance**", "Pauses until the other side of the Exchange has finished its workflows.", "The other party's workflows."],
+                ["**Wait for counterparty clearance**", "Pauses until the other side of the Exchange has finished its workflows.", "The other party's workflows."],
             ],
         },
         {kind: "heading", text: "Approval"},
@@ -32,13 +32,13 @@ export const stepTypesArticle: HelpArticleDefinition = {
                 "**Assignees** are the people or groups asked to decide. See [Choosing assignees](assignees-and-portability).",
                 "**Quorum** is **Any (first to approve)**, **All must approve**, or **N of M approvers**, where you enter how many approvals are needed.",
                 "**SLA (minutes)** sets an optional deadline. See [Deadlines and escalations](sla-and-escalations).",
-                "**On Approve** and **On Reject** choose the next step or **End workflow**.",
+                "**On approve** and **On reject** choose the next step or **End workflow**.",
             ],
         },
         {kind: "heading", text: "Notification"},
         {
             kind: "paragraph",
-            text: "A Notification step sends a message to its **Assignees** and moves on. Under **Message Template**, select **Select communication...** to use one of your communications, or leave it empty to send the default message. See [Using communications in workflows](communications-in-workflows).",
+            text: "A Notification step sends a message to its **Assignees** and moves on. Under **Message template**, select **Select communication...** to use one of your communications, or leave it empty to send the default message. See [Using communications in workflows](communications-in-workflows).",
         },
         {kind: "heading", text: "Condition"},
         {
@@ -63,7 +63,7 @@ export const stepTypesArticle: HelpArticleDefinition = {
             kind: "paragraph",
             text: "A workflow can also contain a step that sends the event to an external system. You cannot add one in the designer, but it appears in diagrams as its own node. See [Workflow diagrams](workflow-diagram-preview).",
         },
-        {kind: "heading", text: "Wait for Counterparty Clearance"},
+        {kind: "heading", text: "Wait for counterparty clearance"},
         {
             kind: "paragraph",
             text: "This step pauses the workflow until all workflows on the other party's side of the Exchange have completed, then continues at **When unblocked**. While it waits, the step shows as waiting for the counterparty. See [Recipient-side workflows](recipient-workflows).",

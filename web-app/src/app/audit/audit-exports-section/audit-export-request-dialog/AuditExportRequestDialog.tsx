@@ -62,7 +62,8 @@ const AuditExportRequestDialog = (
                 }
             }}
         >
-            <DialogSurface id={"audit-export-request-surface"}>
+            <DialogSurface id={"audit-export-request-surface"}
+                           aria-labelledby={"audit-export-request-title"}>
                 <DialogBody id={"audit-export-request-body"}>
                     <DialogTitle id={"audit-export-request-title"}>Request audit export</DialogTitle>
                     <AuditExportRequestFields

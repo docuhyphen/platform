@@ -6,13 +6,13 @@ import {
     DialogContent,
     DialogSurface,
     DialogTitle,
-    MessageBar,
     MessageBarBody,
     Spinner,
 } from "@fluentui/react-components";
 import SubscriptionTrialFields from "./SubscriptionTrialFields.tsx";
 import {useSubscriptionTrialDialogStyles} from "./SubscriptionTrialDialogStyles.tsx";
 import {useSubscriptionTrialDialog} from "./useSubscriptionTrialDialog.ts";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface SubscriptionTrialDialogProps
 {
@@ -55,7 +55,8 @@ const SubscriptionTrialDialog = ({
         <Dialog
             open={open}
             onOpenChange={(_, data) => !data.open && !dialog.saving && onDismiss()}>
-            <DialogSurface id={`${idPrefix}-surface`}>
+            <DialogSurface id={`${idPrefix}-surface`}
+                           aria-labelledby={`${idPrefix}-title`}>
                 <DialogBody
                     id={`${idPrefix}-body`}
                     className={styles.dialogBody}>
@@ -66,11 +67,12 @@ const SubscriptionTrialDialog = ({
                         id={`${idPrefix}-content`}
                         className={styles.content}>
                         {dialog.error && (
-                            <MessageBar
+                            <DismissibleMessageBar
                                 id={`${idPrefix}-error`}
-                                intent={"error"}>
+                                intent={"error"}
+                                resetKey={dialog.error}>
                                 <MessageBarBody id={`${idPrefix}-error-body`}>{dialog.error}</MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
                         <SubscriptionTrialFields
                             idPrefix={idPrefix}

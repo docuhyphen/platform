@@ -1,4 +1,4 @@
-import {Button, Input, Tag} from '@fluentui/react-components';
+import {Button, Input, Tag, Tooltip} from '@fluentui/react-components';
 import {AddIcon} from '../../../components/IconBundles.tsx';
 import {useExchangeInitiationStyles} from '../../../exchange-initiation/ExchangeInitiationStyles.tsx';
 import {useBlueprintTagEditorStyles} from './BlueprintTagEditorStyles.tsx';
@@ -48,15 +48,17 @@ const BlueprintTagEditor = ({tags, tagInput, onTagInputChange, onAddTag, onRemov
                 }}
                 className={editorStyles.tagInputField}
             />
-            <Button
-                id={"button-blueprint-add-tag"}
-                aria-label="Add tag"
-                shape={"circular"}
-                appearance="subtle"
-                size="medium"
-                icon={<AddIcon/>}
-                onClick={onAddTag}
-            />
+            <Tooltip content="Add tag"
+                     relationship={"label"}>
+                <Button
+                    id={"button-blueprint-add-tag"}
+                    shape={"circular"}
+                    appearance="subtle"
+                    size="medium"
+                    icon={<AddIcon/>}
+                    onClick={onAddTag}
+                />
+            </Tooltip>
         </div>
     );
 };

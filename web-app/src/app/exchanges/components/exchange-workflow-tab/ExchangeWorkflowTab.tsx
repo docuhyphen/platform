@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import {ExchangeClearanceStatusDto, ExchangeDetailedDto, WorkflowInstanceDetailDto} from "../../../models/models.tsx";
 import {PendingWorkflowStep} from "../../../../services/types/dtos.ts";
 import {fetchExchangeWorkflowClearanceStatus, fetchExchangeWorkflowInstances} from "../../../../services/exchangeApi.ts";
@@ -10,6 +10,7 @@ import {useExchangeWorkflowTabStyles} from "./ExchangeWorkflowTabStyles.tsx";
 import ClearanceStatusCard from "./ClearanceStatusCard.tsx";
 import WorkflowInstanceSection from "./WorkflowInstanceSection.tsx";
 import WorkflowViewToggle, {WorkflowViewMode} from "./workflow-view-toggle/WorkflowViewToggle.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -88,10 +89,11 @@ const ExchangeWorkflowTab = ({exchange}: Props) =>
     if (error)
     {
         return (
-            <MessageBar id="exchange-workflow-tab-error"
-                        intent="error">
+            <DismissibleMessageBar id="exchange-workflow-tab-error"
+                                   intent="error"
+                                   resetKey={error}>
                 <MessageBarBody id={"exchange-workflow-tab-message-bar-body-1"}>{error}</MessageBarBody>
-            </MessageBar>
+            </DismissibleMessageBar>
         );
     }
 

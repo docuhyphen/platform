@@ -33,7 +33,8 @@ const AlternativeMfaMethodDialog = ({
         onOpenChange={(_, data) => {
             if (!data.open && !busy) onClose();
         }}>
-        <DialogSurface id={"sign-in-alternative-method-dialog-surface"}>
+        <DialogSurface id={"sign-in-alternative-method-dialog-surface"}
+                       aria-labelledby={"sign-in-alternative-method-dialog-title"}>
             <DialogBody id={"sign-in-alternative-method-dialog-body"}>
                 <DialogTitle id={"sign-in-alternative-method-dialog-title"}>
                     Use another method

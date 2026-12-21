@@ -1,4 +1,4 @@
-import {Button, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger} from '@fluentui/react-components';
+import {Button, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger, Tooltip} from '@fluentui/react-components';
 import {DeleteRegular, MoreVerticalRegular} from '@fluentui/react-icons';
 import {FieldDefinitionDto} from '../../../../models/models';
 
@@ -12,12 +12,14 @@ const FieldDefinitionActionsMenu = ({definition, onRetire}: Props) =>
     (
         <Menu>
             <MenuTrigger disableButtonEnhancement>
-                <Button id={`field-def-menu-${definition.id}`}
-                        aria-label="More actions"
-                        appearance="subtle"
-                        shape="circular"
-                        size="small"
-                        icon={<MoreVerticalRegular/>}/>
+                <Tooltip content="More actions"
+                         relationship={"label"}>
+                    <Button id={`field-def-menu-${definition.id}`}
+                            appearance="subtle"
+                            shape="circular"
+                            size="small"
+                            icon={<MoreVerticalRegular/>}/>
+                </Tooltip>
             </MenuTrigger>
             <MenuPopover id={"field-definitions-panel-menu-popover-1"}>
                 <MenuList id={"field-definitions-panel-menu-list-1"}>

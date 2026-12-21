@@ -1,7 +1,8 @@
-import {Button, MessageBar, MessageBarBody, Subtitle1, Text} from "@fluentui/react-components";
+import {Button, MessageBarBody, Subtitle1, Text, Tooltip} from "@fluentui/react-components";
 import {ArrowLeftRegular} from "@fluentui/react-icons";
 import {useNavigate} from "react-router-dom";
 import {useAuthorizationStyles} from "../../AuthorizationStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface EmailConfirmInvalidLinkProps
 {
@@ -19,17 +20,19 @@ const EmailConfirmInvalidLink = ({tokenError}: EmailConfirmInvalidLinkProps) =>
         <Subtitle1
             id={"email-confirm-invalid-title"}
             align={"center"}>
-            <Button
-                id={"email-confirm-invalid-back-btn"}
-                aria-label="Back"
-                shape={"circular"}
-                icon={<ArrowLeftRegular/>}
-                appearance={"transparent"}
-                onClick={() => navigate("/sign-up")}
-            />
+            <Tooltip content="Back"
+                     relationship={"label"}>
+                <Button
+                    id={"email-confirm-invalid-back-btn"}
+                    shape={"circular"}
+                    icon={<ArrowLeftRegular/>}
+                    appearance={"transparent"}
+                    onClick={() => navigate("/sign-up")}
+                />
+            </Tooltip>
             Verification link issue
         </Subtitle1>
-        <MessageBar
+        <DismissibleMessageBar
             id={"email-confirm-invalid-message"}
             intent={"warning"}>
             <MessageBarBody id={"email-confirm-invalid-message-body"}>
@@ -39,7 +42,7 @@ const EmailConfirmInvalidLink = ({tokenError}: EmailConfirmInvalidLinkProps) =>
                     {" "}Please start sign-up again to receive a new email.
                 </Text>
             </MessageBarBody>
-        </MessageBar>
+        </DismissibleMessageBar>
         <Button
             id={"email-confirm-back-to-signup-btn"}
             onClick={() => navigate("/sign-up")}

@@ -1,5 +1,5 @@
 import React, {useCallback, useState} from 'react';
-import {Button, MessageBar, MessageBarBody, Spinner, Text} from '@fluentui/react-components';
+import {Button, MessageBarBody, Spinner, Text} from '@fluentui/react-components';
 import {useReplacePrimaryRecipientPanelStyles} from './ReplacePrimaryRecipientPanelStyles.tsx';
 import {BackIcon} from '../../../../components/IconBundles.tsx';
 import {OrganizationBasicDto} from '../../../../models/models.tsx';
@@ -12,6 +12,7 @@ import {ExchangeInitiationRecipientMode}
     from '../../../../exchange-initiation/components/exchange-initiation-recipients-tab/exchangeInitiationRecipientMode.ts';
 import {replaceExchangePrimaryRecipient} from '../../../../../services/exchangeApi.ts';
 import {normalizeApiError} from '../../../../../utils/apiErrorUtils.ts';
+import DismissibleMessageBar from '../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx';
 
 interface ReplacePrimaryRecipientPanelProps
 {
@@ -89,10 +90,11 @@ const ReplacePrimaryRecipientPanel: React.FC<ReplacePrimaryRecipientPanelProps> 
             </Text>
 
             {error && (
-                <MessageBar id={"replace-primary-recipient-panel-message-bar-1"}
-                            intent="error">
+                <DismissibleMessageBar id={"replace-primary-recipient-panel-message-bar-1"}
+                                       intent="error"
+                                       onDismiss={() => setError(null)}>
                     <MessageBarBody id={"replace-primary-recipient-panel-message-bar-body-1"}>{error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
 
             <TrustedOrganizationRecipients

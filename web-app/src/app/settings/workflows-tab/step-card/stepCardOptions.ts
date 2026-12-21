@@ -5,7 +5,7 @@ export const STEP_TYPE_LABELS: Record<WorkflowStepType, string> = {
     NOTIFICATION: "Notification",
     CONDITION: "Condition",
     ACTION: "Action",
-    WAIT_FOR_COUNTERPARTY_CLEARANCE: "Wait for Counterparty Clearance",
+    WAIT_FOR_COUNTERPARTY_CLEARANCE: "Wait for counterparty clearance",
 };
 
 export const BUILT_IN_ACTION_KEYS = ["exchange.auto-accept", "exchange.send-reminder", "exchange.revoke-access"];

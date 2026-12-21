@@ -1,4 +1,4 @@
-import {Button, MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {Button, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import {useEffect, useState} from "react";
 import {
     createSubscriptionTrialRequest,
@@ -7,6 +7,7 @@ import {
 } from "../../../../services/subscriptionTrialRequestApi.ts";
 import {CurrentSubscriptionTrialRequest} from "../../../../services/types/subscriptionTrialRequests.ts";
 import {useBillingTrialRequestActionStyles} from "./BillingTrialRequestActionStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -60,22 +61,24 @@ const BillingTrialRequestAction = ({ownerType}: Props) =>
             id={"settings-billing-trial-request-action"}
             className={styles.container}>
             {error && (
-                <MessageBar
+                <DismissibleMessageBar
                     id={"settings-billing-trial-request-error"}
                     className={styles.feedback}
-                    intent={"error"}>
+                    intent={"error"}
+                    onDismiss={() => setError("")}>
                     <MessageBarBody id={"settings-billing-trial-request-error-body"}>{error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {pending && (
-                <MessageBar
+                <DismissibleMessageBar
                     id={"settings-billing-trial-request-pending"}
                     className={styles.feedback}
-                    intent={"info"}>
+                    intent={"info"}
+                    resetKey={pending}>
                     <MessageBarBody id={"settings-billing-trial-request-pending-body"}>
                         Your {targetPlan} trial request is awaiting App Administrator review.
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {state?.request?.status === "REJECTED" && state.request.decisionReason && (
                 <Text id={"settings-billing-trial-request-decision"}>

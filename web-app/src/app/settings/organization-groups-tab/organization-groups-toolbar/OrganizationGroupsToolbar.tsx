@@ -79,7 +79,7 @@ const OrganizationGroupsToolbar = (props: OrganizationGroupsToolbarProps) =>
                 shape="circular"
                 onClick={props.onCreate}
             >
-                Create Group
+                Create group
             </Button>
         </div>
     );

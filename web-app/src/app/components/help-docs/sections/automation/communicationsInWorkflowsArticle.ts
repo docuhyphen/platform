@@ -19,10 +19,10 @@ export const communicationsInWorkflowsArticle: HelpArticleDefinition = {
             kind: "steps",
             items: [
                 "Open the workflow in the designer and open its **Steps** card. See [Building a workflow](building-a-workflow).",
-                "Select the Notification step, or select **Add Step** and choose **Notification** as the **Step Type**.",
-                "Under **Message Template**, select **Select communication...**.",
-                "In **Select Communication**, choose **My Communications**, **Organization**, or **Platform**, search, and select the communication.",
-                "Select **Select Communication**, add the **Assignees** to notify, and select **Save Workflow**.",
+                "Select the Notification step, or select **Add step** and choose **Notification** as the **Step Type**.",
+                "Under **Message template**, select **Select communication...**.",
+                "In **Select communication**, choose **My communications**, **Organization**, or **Platform**, search, and select the communication.",
+                "Select **Select communication**, add the **Assignees** to notify, and select **Save workflow**.",
             ],
         },
         {

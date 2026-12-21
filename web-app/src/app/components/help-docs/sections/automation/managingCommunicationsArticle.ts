@@ -12,7 +12,7 @@ export const managingCommunicationsArticle: HelpArticleDefinition = {
     blocks: [
         {
             kind: "paragraph",
-            text: "Use the **Communications** tab to write messages once and reuse them in workflows. Go to **Settings** > **Automation** > **Communications**. The tabs are **My Communications**, **Organization**, and **Platform**. See [Communications overview](communications-overview) for who can manage each.",
+            text: "Use the **Communications** tab to write messages once and reuse them in workflows. Go to **Settings** > **Automation** > **Communications**. The tabs are **My communications**, **Organization**, and **Platform**. See [Communications overview](communications-overview) for who can manage each.",
         },
         {kind: "heading", text: "Find communications"},
         {
@@ -23,12 +23,12 @@ export const managingCommunicationsArticle: HelpArticleDefinition = {
         {
             kind: "steps",
             items: [
-                "Select **My Communications**, or **Organization** if you are an organization admin.",
-                "Select **Create Communication**.",
+                "Select **My communications**, or **Organization** if you are an organization admin.",
+                "Select **Create communication**.",
                 "Enter a **Name** and, if you like, a **Summary**.",
                 "Enter the **Subject**. It is the email subject line.",
                 "Enter the **Body**. It is written in Markdown and is used for both the email and the in-app notification.",
-                "Add **Tags** if you want to find it later, then select **Create Communication**.",
+                "Add **Tags** if you want to find it later, then select **Create communication**.",
             ],
         },
         {
@@ -38,7 +38,7 @@ export const managingCommunicationsArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Edit a communication"},
         {
             kind: "paragraph",
-            text: "Open the **More actions** menu of a communication, select **Edit**, make your changes on the **Details** tab, and select **Save Changes**.",
+            text: "Open the **More actions** menu of a communication, select **Edit**, make your changes on the **Details** tab, and select **Save changes**.",
         },
         {kind: "heading", text: "Preview a communication"},
         {
@@ -47,7 +47,7 @@ export const managingCommunicationsArticle: HelpArticleDefinition = {
                 "Save the communication, then open it with **Edit**. The **Preview** tab works only on a saved communication.",
                 "Select the **Preview** tab.",
                 "Optional: enter values in **Sample variables (JSON)** to stand in for tokens, using double quotes, for example `{\"exchangeName\": \"Contract Review\"}`.",
-                "Select **Render Preview** to see the finished subject and body.",
+                "Select **Render preview** to see the finished subject and body.",
             ],
         },
         {kind: "heading", text: "More actions"},
@@ -55,9 +55,9 @@ export const managingCommunicationsArticle: HelpArticleDefinition = {
             kind: "table",
             columns: ["Action", "What it does"],
             rows: [
-                ["**Publish** or **Unpublish**", "Shows or hides an organization communication for members. Not available in **My Communications**."],
+                ["**Publish** or **Unpublish**", "Shows or hides an organization communication for members. Not available in **My communications**."],
                 ["**Activate** or **Deactivate**", "Turns the communication on or off for workflows."],
-                ["**Duplicate**", "Makes an inactive copy named with (copy) in **My Communications**. It is the way to get an editable version of a **Platform** communication."],
+                ["**Duplicate**", "Makes an inactive copy named with (copy) in **My communications**. It is the way to get an editable version of a **Platform** communication."],
                 ["**Delete**", "Removes the communication. Steps that used it send the default message instead."],
             ],
         },

@@ -42,7 +42,7 @@ describe("PlatformBlueprints", () =>
         expect(document.querySelector(
             "#platform-blueprints-scrollable-content #platform-blueprint-create",
         )).toBeNull();
-        fireEvent.click(screen.getByText("Create platform Blueprint"));
+        fireEvent.click(screen.getByText("Create platform blueprint"));
 
         expect(document.querySelector("#test-platform-blueprint-editor")).toBeTruthy();
         expect(editorProps).toHaveBeenLastCalledWith(expect.objectContaining({

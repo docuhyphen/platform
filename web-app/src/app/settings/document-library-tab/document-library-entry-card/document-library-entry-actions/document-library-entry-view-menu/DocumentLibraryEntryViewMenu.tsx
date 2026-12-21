@@ -1,4 +1,4 @@
-import {Button, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger} from '@fluentui/react-components';
+import {Button, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger, Tooltip} from '@fluentui/react-components';
 import {MoreVerticalRegular} from '@fluentui/react-icons';
 import {DownloadIcon} from '../../../../../components/IconBundles.tsx';
 import {DocumentLibraryEntrySummaryDto} from '../../../../../models/models.tsx';
@@ -15,12 +15,14 @@ interface DocumentLibraryEntryViewMenuProps
 const DocumentLibraryEntryViewMenu = ({entry, onDownload, onCloneToPersonal, onCloneToOrg}: DocumentLibraryEntryViewMenuProps) => (
     <Menu>
         <MenuTrigger disableButtonEnhancement>
-            <Button id={`doc-menu-btn-${entry.id}`}
-                    size="small"
-                    appearance="subtle"
-                    shape="circular"
-                    icon={<MoreVerticalRegular/>}
-                    aria-label="More actions"/>
+            <Tooltip content="More actions"
+                     relationship={"label"}>
+                <Button id={`doc-menu-btn-${entry.id}`}
+                        size="small"
+                        appearance="subtle"
+                        shape="circular"
+                        icon={<MoreVerticalRegular/>}/>
+            </Tooltip>
         </MenuTrigger>
         <MenuPopover id={"document-library-entry-card-menu-popover-1"}>
             <MenuList id={"document-library-entry-card-menu-list-1"}>

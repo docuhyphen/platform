@@ -32,7 +32,7 @@ const ManageGroupAddMembers = ({memberSearch, existingMemberIds, onAddMembers}: 
 
     return (
         <Field id={"my-groups-tab-field-6"}
-               label="Add Members"
+               label="Add members"
                hint="Only contacts with a registered account can be added.">
             <div id={"my-groups-tab-div-7"}
                  className={styles.addMembersRow}>
@@ -46,7 +46,7 @@ const ManageGroupAddMembers = ({memberSearch, existingMemberIds, onAddMembers}: 
                     onClick={handleAddMembers}
                 >
                     {addingMembers && <Spinner id={"my-groups-tab-spinner-3"}
-                                               size="tiny"/>} Add Members
+                                               size="tiny"/>} Add members
                 </Button>
             </div>
         </Field>

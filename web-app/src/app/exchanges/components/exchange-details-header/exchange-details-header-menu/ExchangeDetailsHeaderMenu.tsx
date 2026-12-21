@@ -1,5 +1,5 @@
 import React from 'react';
-import {Button, Divider, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger} from "@fluentui/react-components";
+import {Button, Menu, MenuDivider, MenuItem, MenuList, MenuPopover, MenuTrigger, Tooltip} from "@fluentui/react-components";
 import {MoreVerticalRegular} from "@fluentui/react-icons";
 import {
     DeleteIcon,
@@ -34,12 +34,14 @@ const ExchangeDetailsHeaderMenu: React.FC<ExchangeDetailsHeaderMenuProps> = (pro
     return (
         <Menu positioning={{autoSize: true}}>
             <MenuTrigger disableButtonEnhancement>
-                <Button id="exchange-details-header-more-menu-trigger"
-                        aria-label="More actions"
-                        icon={<MoreVerticalRegular/>}
-                        appearance="subtle"
-                        shape={"circular"}
-                />
+                <Tooltip content="More actions"
+                         relationship={"label"}>
+                    <Button id="exchange-details-header-more-menu-trigger"
+                            icon={<MoreVerticalRegular/>}
+                            appearance="subtle"
+                            shape={"circular"}
+                    />
+                </Tooltip>
             </MenuTrigger>
             <MenuPopover id={"exchange-details-header-menu-popover-1"}>
                 <MenuList id="exchange-details-header-more-menu-list">
@@ -55,10 +57,10 @@ const ExchangeDetailsHeaderMenu: React.FC<ExchangeDetailsHeaderMenuProps> = (pro
                         <MenuItem id="exchange-details-header-menu-recreate-request"
                                   icon={<EditExchangeIcon/>}
                                   onClick={() => onRecreateRejectedExchange(exchangeDetails)}>
-                            Recreate Request
+                            Recreate request
                         </MenuItem>
                     )}
-                    <Divider id={"exchange-details-header-divider-2"}/>
+                    <MenuDivider id={"exchange-details-header-divider-2"}/>
                     <MenuItem id="exchange-details-header-menu-rescind"
                               icon={<DeleteIcon/>}
                               disabled={!canRescindExchange(exchangeDetails.status, exchangePermissions)}

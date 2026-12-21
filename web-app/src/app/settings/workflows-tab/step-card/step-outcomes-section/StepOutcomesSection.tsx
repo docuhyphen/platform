@@ -41,12 +41,12 @@ const StepOutcomesSection = ({step, steps, triggers, onPatch}: StepOutcomesSecti
             {step.type === "APPROVAL" && (
                 <div id={"step-card-div-14"}
                      className={styles.outcomeRow}>
-                    <OutcomeField label="On Approve"
+                    <OutcomeField label="On approve"
                                   value={step.onApprove}
                                   steps={steps}
                                   triggers={triggers}
                                   onChange={v => onPatch({onApprove: v})}/>
-                    <OutcomeField label="On Reject"
+                    <OutcomeField label="On reject"
                                   value={step.onReject}
                                   steps={steps}
                                   triggers={triggers}

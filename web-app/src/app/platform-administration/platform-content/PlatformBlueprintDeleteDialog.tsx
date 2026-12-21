@@ -30,10 +30,11 @@ const PlatformBlueprintDeleteDialog = (
         {
             if (!data.open) onDismiss();
         }}>
-        <DialogSurface id={"platform-blueprint-delete-dialog"}>
+        <DialogSurface id={"platform-blueprint-delete-dialog"}
+                       aria-labelledby={"platform-blueprint-delete-title"}>
             <DialogBody id={"platform-blueprint-delete-dialog-dialog-body-1"}>
                 <DialogTitle id={"platform-blueprint-delete-title"}>
-                    Delete platform Blueprint
+                    Delete platform blueprint
                 </DialogTitle>
                 <DialogContent id={"platform-blueprint-delete-content"}>
                     Delete {blueprint.name}? This permanently removes the platform Blueprint.

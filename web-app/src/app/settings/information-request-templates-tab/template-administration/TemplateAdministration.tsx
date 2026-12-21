@@ -42,7 +42,7 @@ const TemplateAdministration = ({capabilities}: Props) =>
                          onTabSelect={(_, data) => state.setScope(data.value as InformationRequestTemplateScopeKind)}>
                     <Tab id={"information-request-template-personal-scope"}
                          value={InformationRequestTemplateScopeKind.PERSONAL}>
-                        My Templates
+                        My templates
                     </Tab>
                     {state.hasOrg && (
                         <Tab id={"information-request-template-organization-scope"}
@@ -61,7 +61,7 @@ const TemplateAdministration = ({capabilities}: Props) =>
                             shape={"circular"}
                             icon={<AddIcon/>}
                             onClick={() => setCreating(true)}>
-                        New Template
+                        New template
                     </Button>
                 )}
             </div>

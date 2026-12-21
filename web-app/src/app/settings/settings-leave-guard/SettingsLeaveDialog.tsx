@@ -20,7 +20,8 @@ const SettingsLeaveDialog = ({open, title = "Leave without saving?", onLeave, on
             onOpenChange={(_, data) => {
                 if (!data.open) onStay();
             }}>
-        <DialogSurface id={"settings-leave-dialog"}>
+        <DialogSurface id={"settings-leave-dialog"}
+                       aria-labelledby={"settings-leave-dialog-title"}>
             <DialogBody id={"settings-leave-dialog-body"}>
                 <DialogTitle id={"settings-leave-dialog-title"}>{title}</DialogTitle>
                 <DialogContent id={"settings-leave-dialog-content"}>

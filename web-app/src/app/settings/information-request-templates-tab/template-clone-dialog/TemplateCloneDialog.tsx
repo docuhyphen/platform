@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {MessageBar, MessageBarBody, Text} from "@fluentui/react-components";
+import {MessageBarBody, Text} from "@fluentui/react-components";
 import {
     CreateInformationRequestTemplateRequest,
     InformationRequestTemplateDto,
@@ -9,6 +9,7 @@ import ChoiceSelect from "../../../information-requests/shared/choice-select/Cho
 import EditorDialog from "../../../information-requests/shared/editor-dialog/EditorDialog.tsx";
 import TextField from "../../../information-requests/shared/text-field/TextField.tsx";
 import {keyFromLabel} from "../../../information-requests/template-document/templateDraftDocument.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface TemplateCloneDialogProps
 {
@@ -21,7 +22,7 @@ interface TemplateCloneDialogProps
 }
 
 const targetLabels: Record<InformationRequestTemplateScopeKind, string> = {
-    [InformationRequestTemplateScopeKind.PERSONAL]: "My Templates",
+    [InformationRequestTemplateScopeKind.PERSONAL]: "My templates",
     [InformationRequestTemplateScopeKind.ORGANIZATION]: "Organization",
     [InformationRequestTemplateScopeKind.PLATFORM]: "Platform",
 };
@@ -40,7 +41,7 @@ const TemplateCloneDialog = ({template, targets, busy, refusal, onConfirm, onDis
 
     return (
         <EditorDialog id={"information-request-template-clone-dialog"}
-                      title={"Copy as a new Template"}
+                      title={"Copy as a new template"}
                       busy={busy}
                       confirmLabel={"Copy"}
                       confirmDisabled={!displayName.trim() || !templateKey.trim()}
@@ -53,11 +54,12 @@ const TemplateCloneDialog = ({template, targets, busy, refusal, onConfirm, onDis
                       })}
                       onDismiss={onDismiss}>
             {refusal && (
-                <MessageBar id={"information-request-template-clone-refusal"}
-                            intent={"error"}
-                            role={"alert"}>
+                <DismissibleMessageBar id={"information-request-template-clone-refusal"}
+                                       intent={"error"}
+                                       role={"alert"}
+                                       resetKey={refusal}>
                     <MessageBarBody id={"information-request-template-clone-refusal-body"}>{refusal}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {targets.length > 1 && (
                 <ChoiceSelect<InformationRequestTemplateScopeKind> id={"information-request-template-clone-target"}

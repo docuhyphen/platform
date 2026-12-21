@@ -53,7 +53,7 @@ const EmailConfirmPasswordFields = ({
         </Field>
         <Field
             id={"email-confirm-confirm-password-field"}
-            label={"Password Confirmation"}
+            label={"Password confirmation"}
             validationState={"none"}
             validationMessage={""}>
             <Input

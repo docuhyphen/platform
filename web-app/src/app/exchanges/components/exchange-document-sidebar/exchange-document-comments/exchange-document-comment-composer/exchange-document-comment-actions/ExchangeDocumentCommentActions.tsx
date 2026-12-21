@@ -1,5 +1,5 @@
 import React from "react";
-import {Button, Spinner, Text} from "@fluentui/react-components";
+import {Button, Spinner, Text, Tooltip} from "@fluentui/react-components";
 import {SendCommentIcon} from "../../../../../../components/IconBundles.tsx";
 import {composerElementId} from "../composerElementIds.ts";
 import {useExchangeDocumentCommentActionsStyles} from "./ExchangeDocumentCommentActionsStyles.tsx";
@@ -28,15 +28,17 @@ const ExchangeDocumentCommentActions: React.FC<ExchangeDocumentCommentActionsPro
             <Text id={composerElementId(idPrefix, "comment-character-count", "exchange-document-comment-character-count")}>
                 {value.length} / 500
             </Text>
-            <Button id={composerElementId(idPrefix, "comment-send-btn", "exchange-document-comment-send-btn")}
-                    aria-label="Send comment"
-                    icon={isSubmitting ? <Spinner id={"exchange-document-comment-composer-spinner-1"}
-                                                  size={"extra-small"}/> : <SendCommentIcon/>}
-                    appearance={"transparent"}
-                    shape={"circular"}
-                    onClick={onSubmit}
-                    size={"large"}
-                    disabled={!value.trim() || isSubmitting}/>
+            <Tooltip content="Send comment"
+                     relationship={"label"}>
+                <Button id={composerElementId(idPrefix, "comment-send-btn", "exchange-document-comment-send-btn")}
+                        icon={isSubmitting ? <Spinner id={"exchange-document-comment-composer-spinner-1"}
+                                                      size={"extra-small"}/> : <SendCommentIcon/>}
+                        appearance={"transparent"}
+                        shape={"circular"}
+                        onClick={onSubmit}
+                        size={"large"}
+                        disabled={!value.trim() || isSubmitting}/>
+            </Tooltip>
         </div>
     );
 };

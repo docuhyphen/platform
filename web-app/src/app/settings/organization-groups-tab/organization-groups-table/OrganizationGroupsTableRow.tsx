@@ -93,13 +93,15 @@ const OrganizationGroupsTableRow = ({group, onEdit, onDelete}: OrganizationGroup
                        className={styles.actionsCell}>
                 <Menu positioning={{autoSize: true}}>
                     <MenuTrigger disableButtonEnhancement>
-                        <Button
-                            id={`org-groups-row-actions-menu-${group.id}`}
-                            aria-label="More actions"
-                            icon={<MoreHorizontalRegular/>}
-                            appearance="subtle"
-                            shape="circular"
-                        />
+                        <Tooltip content="More actions"
+                                 relationship={"label"}>
+                            <Button
+                                id={`org-groups-row-actions-menu-${group.id}`}
+                                icon={<MoreHorizontalRegular/>}
+                                appearance="subtle"
+                                shape="circular"
+                            />
+                        </Tooltip>
                     </MenuTrigger>
                     <MenuPopover id={"organization-groups-table-menu-popover-1"}>
                         <MenuList id={"organization-groups-table-menu-list-1"}>
@@ -108,7 +110,7 @@ const OrganizationGroupsTableRow = ({group, onEdit, onDelete}: OrganizationGroup
                                 icon={<PeopleEditRegular/>}
                                 onClick={() => onEdit(group)}
                             >
-                                Manage Group
+                                Manage group
                             </MenuItem>
                             <MenuItem
                                 id={`org-groups-delete-${group.id}`}

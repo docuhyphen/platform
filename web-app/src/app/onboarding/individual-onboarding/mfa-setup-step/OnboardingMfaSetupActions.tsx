@@ -43,7 +43,7 @@ const OnboardingMfaSetupActions = ({
                     id={"individual-onboarding-mfa-action-spinner"}
                     size={"tiny"}
                 />}
-            {enrolling ? "Verify and enable" : "Continue"}
+            {enrolling ? "Verify and enable" : "Next"}
         </Button>
     </div>
 );

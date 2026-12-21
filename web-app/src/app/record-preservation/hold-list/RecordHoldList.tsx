@@ -1,5 +1,5 @@
 import {useCallback, useState} from "react";
-import {MessageBar, MessageBarBody, Switch, Text} from "@fluentui/react-components";
+import {MessageBarBody, Switch, Text} from "@fluentui/react-components";
 import {useLoadedValue} from "../../../hooks/useLoadedValue.ts";
 import {getRecordPreservationHolds} from "../../../services/recordPreservationService.ts";
 import LoadedPanel from "../../information-requests/operations/loaded-panel/LoadedPanel.tsx";
@@ -8,6 +8,7 @@ import ChangeHoldScopeDialog from "../change-hold-scope-dialog/ChangeHoldScopeDi
 import RecordHoldRow from "../hold-row/RecordHoldRow.tsx";
 import ReleaseHoldDialog from "../release-hold-dialog/ReleaseHoldDialog.tsx";
 import {useRecordHoldListStyles} from "./RecordHoldListStyles.tsx";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface RecordHoldListProps
 {
@@ -50,10 +51,11 @@ const RecordHoldList = ({canManage}: RecordHoldListProps) =>
                         onChange={(_, data) => setIncludeReleased(data.checked)}/>
             </div>
             {notice && (
-                <MessageBar id={"record-holds-notice"}
-                            intent={"warning"}>
+                <DismissibleMessageBar id={"record-holds-notice"}
+                                       intent={"warning"}
+                                       onDismiss={() => setNotice(null)}>
                     <MessageBarBody id={"record-holds-notice-body"}>{notice}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <LoadedPanel idPrefix={"record-holds"}
                          loaded={holds}

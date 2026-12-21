@@ -1,7 +1,6 @@
 import {useCallback, useEffect, useState} from "react";
 import {
     Button,
-    MessageBar,
     MessageBarBody,
     Spinner,
     Text,
@@ -18,6 +17,7 @@ import {AddIcon} from "../../components/IconBundles.tsx";
 import PlatformBlueprintCard from "./PlatformBlueprintCard.tsx";
 import PlatformBlueprintDeleteDialog from "./PlatformBlueprintDeleteDialog.tsx";
 import {usePlatformContentStyles} from "./PlatformContentStyles.tsx";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const PlatformBlueprints = () =>
 {
@@ -84,18 +84,19 @@ const PlatformBlueprints = () =>
                     shape={"circular"}
                     icon={<AddIcon/>}
                     onClick={() => setEditing("new")}>
-                    Create platform Blueprint
+                    Create platform blueprint
                 </Button>
             </div>
             <div
                 id={"platform-blueprints-scrollable-content"}
                 className={styles.scrollableContent}>
                 {error && (
-                    <MessageBar
+                    <DismissibleMessageBar
                         id={"platform-blueprints-error"}
-                        intent={"error"}>
+                        intent={"error"}
+                        onDismiss={() => setError(null)}>
                         <MessageBarBody id={"platform-blueprints-error-body"}>{error}</MessageBarBody>
-                    </MessageBar>
+                    </DismissibleMessageBar>
                 )}
                 {loading ? (
                     <div

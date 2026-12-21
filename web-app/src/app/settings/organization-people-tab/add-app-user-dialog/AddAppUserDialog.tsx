@@ -52,11 +52,14 @@ const AddAppUserDialog: React.FC<AddUserDialogProps> = (
     const form = useAddAppUserForm({isOpen, organizationId, onDismiss, onComplete});
 
     return (
-        <Dialog modalType="alert"
-                open={isOpen}>
-            <DialogSurface id={"add-app-user-dialog-dialog-surface-1"}>
+        <Dialog open={isOpen}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !form.savingData) form.onClose();
+                }}>
+            <DialogSurface id={"add-app-user-dialog-dialog-surface-1"}
+                           aria-labelledby={"add-app-user-dialog-dialog-title-1"}>
                 <DialogBody id={"add-app-user-dialog-dialog-body-1"}>
-                    <DialogTitle id={"add-app-user-dialog-dialog-title-1"}>Add New User</DialogTitle>
+                    <DialogTitle id={"add-app-user-dialog-dialog-title-1"}>Add new user</DialogTitle>
                     <DialogContent id={"add-app-user-dialog-dialog-content-1"}
                                    className={styles.dialogContentContainer}>
                         {form.error && <div id={"add-app-user-dialog-div-1"}
@@ -86,32 +89,32 @@ const AddAppUserDialog: React.FC<AddUserDialogProps> = (
                                            roles={form.roles}
                                            onRolesChange={form.setRoles}/>
                     </DialogContent>
-                </DialogBody>
-                <DialogActions id={"add-app-user-dialog-dialog-actions-1"}>
-                    <Button
-                        id={"add-user-save-btn"}
-                        appearance="primary"
-                        shape="circular"
-                        className={globalStyles.buttonWithLoading}
-                        disabled={form.savingData || !form.isFormValid}
-                        onClick={form.handleSave}
-                    >
-                        {form.savingData && <Spinner id={"add-app-user-dialog-spinner-1"}
-                                                     size="tiny"/>}
-                        {form.savingData ? "Adding…" : "Add User"}
-                    </Button>
-                    <DialogTrigger disableButtonEnhancement>
+                    <DialogActions id={"add-app-user-dialog-dialog-actions-1"}>
                         <Button
-                            id={"add-user-cancel-btn"}
-                            appearance="secondary"
+                            id={"add-user-save-btn"}
+                            appearance="primary"
                             shape="circular"
-                            disabled={form.savingData}
-                            onClick={form.onClose}
+                            className={globalStyles.buttonWithLoading}
+                            disabled={form.savingData || !form.isFormValid}
+                            onClick={form.handleSave}
                         >
-                            Cancel
+                            {form.savingData && <Spinner id={"add-app-user-dialog-spinner-1"}
+                                                         size="tiny"/>}
+                            {form.savingData ? "Adding…" : "Add user"}
                         </Button>
-                    </DialogTrigger>
-                </DialogActions>
+                        <DialogTrigger disableButtonEnhancement>
+                            <Button
+                                id={"add-user-cancel-btn"}
+                                appearance="secondary"
+                                shape="circular"
+                                disabled={form.savingData}
+                                onClick={form.onClose}
+                            >
+                                Cancel
+                            </Button>
+                        </DialogTrigger>
+                    </DialogActions>
+                </DialogBody>
             </DialogSurface>
         </Dialog>
     );

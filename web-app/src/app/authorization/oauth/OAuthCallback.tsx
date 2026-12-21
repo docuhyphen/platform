@@ -3,10 +3,11 @@ import {useNavigate, useSearchParams} from 'react-router-dom';
 import {useAuth} from '../../../context/AuthContext.tsx';
 import {setApiClientAuthToken} from '../../../services/apiClient.ts';
 import {fetchAppUser, fetchAppUserPersonOrganization} from '../../../services/appUserApi.ts';
-import {Button, MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {Button, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import {useOAuthStyles} from "./OAuthStyles.tsx";
 import {exchangeOAuthTokenHandoff} from "../../../services/authApi.ts";
 import {resolveOAuthErrorMessage} from "../../../utils/oauthErrorUtils.ts";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const ERROR_MESSAGES: Record<string, string> = {
     ACCOUNT_DEPROVISIONED: "Your account has been deprovisioned. Please contact your administrator.",
@@ -107,20 +108,21 @@ const OAuthCallback: React.FC = () =>
             <div
                 id={"oauth-callback-error-container"}
                 className={styles.oauthCallbackContainer}>
-                <MessageBar
+                <DismissibleMessageBar
                     id={"oauth-callback-error-message"}
                     intent="error"
-                    className={styles.oauthMessageBar}>
+                    className={styles.oauthMessageBar}
+                    resetKey={errorMessage}>
                     <MessageBarBody id={"oauth-callback-error-message-body"}>
                         {errorMessage}
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
                 <Button
                     id={"oauth-callback-back-to-sign-in-btn"}
                     appearance="primary"
                     shape={"circular"}
                     onClick={() => navigate('/sign-in')}>
-                    Back to Sign In
+                    Back to sign in
                 </Button>
             </div>
         );

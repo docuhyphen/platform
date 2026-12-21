@@ -1,9 +1,10 @@
-import {Button, MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {Button, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import {ShieldCheckmarkRegular} from "@fluentui/react-icons";
 import StepUpCodeEntry from "./step-up-code-entry/StepUpCodeEntry.tsx";
 import {formatInformationRequestTime} from "../../shared/informationRequestFormatting.ts";
 import {useStepUpPanelStyles} from "./StepUpPanelStyles.tsx";
 import {useStepUpVerification} from "./useStepUpVerification.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props {
     requestId: string;
@@ -36,12 +37,13 @@ const StepUpPanel = ({requestId, awaiting, accessLinkToken, onVerified, onAccess
     if (awaiting === 0) {
         return stepUp.verifiedUntil
             ? (
-                <MessageBar id={"information-request-step-up-open"}
-                            intent={"success"}>
+                <DismissibleMessageBar id={"information-request-step-up-open"}
+                                       intent={"success"}
+                                       resetKey={openUntil(stepUp.verifiedUntil)}>
                     <MessageBarBody id={"information-request-step-up-open-body"}>
                         {openUntil(stepUp.verifiedUntil)}
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )
             : null;
     }
@@ -59,19 +61,21 @@ const StepUpPanel = ({requestId, awaiting, accessLinkToken, onVerified, onAccess
                 {hiddenQuestions(awaiting)}
             </Text>
             {stepUp.codeSent && (
-                <MessageBar id={"information-request-step-up-code-sent"}
-                            intent={"success"}>
+                <DismissibleMessageBar id={"information-request-step-up-code-sent"}
+                                       intent={"success"}
+                                       resetKey={stepUp.codeSent}>
                     <MessageBarBody id={"information-request-step-up-code-sent-body"}>
                         A verification code has been sent.
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {stepUp.error && (
-                <MessageBar id={"information-request-step-up-error"}
-                            intent={"error"}
-                            role={"alert"}>
+                <DismissibleMessageBar id={"information-request-step-up-error"}
+                                       intent={"error"}
+                                       role={"alert"}
+                                       resetKey={stepUp.error}>
                     <MessageBarBody id={"information-request-step-up-error-body"}>{stepUp.error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {accessLinkToken
                 ? (

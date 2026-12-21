@@ -1,6 +1,5 @@
 import {
     Button,
-    MessageBar,
     MessageBarBody,
     MessageBarTitle,
     Spinner,
@@ -10,6 +9,7 @@ import AddAdminDialog from "./add-admin-dialog/AddAdminDialog.tsx";
 import AppAdministratorsTable from "./app-administrators-table/AppAdministratorsTable.tsx";
 import {useAppAdministrators} from "./useAppAdministrators.ts";
 import {useAppAdministratorsStyles} from "./AppAdministratorsStyles.tsx";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const AppAdministrators = () =>
 {
@@ -30,7 +30,7 @@ const AppAdministrators = () =>
     if (noAccess)
     {
         return (
-            <MessageBar
+            <DismissibleMessageBar
                 id={"app-administrators-no-access"}
                 intent={"info"}>
                 <MessageBarBody id={"app-administrators-no-access-body"}>
@@ -39,7 +39,7 @@ const AppAdministrators = () =>
                     </MessageBarTitle>
                     You do not have permission to view or manage App Administrators.
                 </MessageBarBody>
-            </MessageBar>
+            </DismissibleMessageBar>
         );
     }
 
@@ -48,16 +48,17 @@ const AppAdministrators = () =>
             id={"app-administrators-container"}
             className={styles.container}>
             {error && (
-                <MessageBar
+                <DismissibleMessageBar
                     id={"app-administrators-error"}
-                    intent={"error"}>
+                    intent={"error"}
+                    resetKey={error}>
                     <MessageBarBody id={"app-administrators-error-body"}>
                         <MessageBarTitle id={"app-administrators-error-title"}>
                             Error
                         </MessageBarTitle>
                         {error}
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
 
             {loading ? (
@@ -80,7 +81,7 @@ const AppAdministrators = () =>
                             appearance={"subtle"}
                             shape={"circular"}
                             onClick={() => setIsAddDialogOpen(true)}>
-                            Add Admin
+                            Add admin
                         </Button>
                     </div>
                     <AppAdministratorsTable

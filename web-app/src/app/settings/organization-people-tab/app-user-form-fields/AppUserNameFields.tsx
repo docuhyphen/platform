@@ -21,7 +21,7 @@ interface AppUserNameFieldsProps
 const AppUserNameFields = ({ids, firstName, lastName, onFirstNameChange, onLastNameChange, onEnter}: AppUserNameFieldsProps) => (
     <>
         <Field id={ids.firstNameField}
-               label="First Name"
+               label="First name"
                required>
             <Input
                 id={ids.firstNameInput}
@@ -34,7 +34,7 @@ const AppUserNameFields = ({ids, firstName, lastName, onFirstNameChange, onLastN
         </Field>
 
         <Field id={ids.lastNameField}
-               label="Last Name"
+               label="Last name"
                required>
             <Input
                 id={ids.lastNameInput}

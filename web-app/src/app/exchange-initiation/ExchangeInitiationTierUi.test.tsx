@@ -46,9 +46,9 @@ describe("Exchange initiation tier UI gates", () =>
 
         fireEvent.click(document.querySelector("#exchange-initiation-trigger") as HTMLElement);
 
-        expect(screen.getByText("Request Documents")).toBeTruthy();
-        expect(screen.getByText("Send Documents")).toBeTruthy();
-        expect(screen.queryByText("From Blueprint")).toBeNull();
+        expect(screen.getByText("Request documents")).toBeTruthy();
+        expect(screen.getByText("Send documents")).toBeTruthy();
+        expect(screen.queryByText("From blueprint")).toBeNull();
     });
 
     it("shows the blueprint entry point when the active plan includes blueprints", () =>
@@ -63,7 +63,7 @@ describe("Exchange initiation tier UI gates", () =>
 
         fireEvent.click(document.querySelector("#exchange-initiation-trigger") as HTMLElement);
 
-        expect(screen.getByText("From Blueprint")).toBeTruthy();
+        expect(screen.getByText("From blueprint")).toBeTruthy();
     });
 
     it("shows Save as Blueprint only when blueprint management is available", () =>
@@ -79,7 +79,7 @@ describe("Exchange initiation tier UI gates", () =>
             />,
         );
 
-        expect(screen.queryByText("Save as Blueprint")).toBeNull();
+        expect(screen.queryByText("Save as blueprint")).toBeNull();
 
         rerender(
             <ExchangeInitiationDialogTitleSection
@@ -93,7 +93,7 @@ describe("Exchange initiation tier UI gates", () =>
             />,
         );
 
-        expect(screen.getByText("Save as Blueprint")).toBeTruthy();
+        expect(screen.getByText("Save as blueprint")).toBeTruthy();
     });
 
     it("adds the Business Fields tab only for business-field capable sessions", () =>
@@ -162,8 +162,8 @@ describe("Exchange initiation tier UI gates", () =>
             />,
         );
 
-        expect(screen.getByText("Add Document")).toBeTruthy();
-        expect(screen.queryByText("Pick from Library")).toBeNull();
+        expect(screen.getByText("Add document")).toBeTruthy();
+        expect(screen.queryByText("Pick from library")).toBeNull();
 
         rerender(
             <ExchangeInitiationDocumentsTab
@@ -180,7 +180,7 @@ describe("Exchange initiation tier UI gates", () =>
             />,
         );
 
-        expect(screen.getByText("Pick from Library")).toBeTruthy();
+        expect(screen.getByText("Pick from library")).toBeTruthy();
     });
 
     it("renders an upgrade message instead of advanced recipient constraints when blocked", () =>

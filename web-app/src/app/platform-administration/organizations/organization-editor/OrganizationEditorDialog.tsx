@@ -47,6 +47,7 @@ const OrganizationEditorDialog = ({organization, onDismiss, onSaved}: Organizati
                 open={organization !== null && !trialOpen && trialTransitionMode === null}
                 onOpenChange={(_, data) => !data.open && !editor.saving && onDismiss()}>
                 <DialogSurface
+                    aria-labelledby={"platform-organization-editor-title"}
                     id={"platform-organization-editor-surface"}
                     className={styles.dialogSurface}>
                 <DialogBody

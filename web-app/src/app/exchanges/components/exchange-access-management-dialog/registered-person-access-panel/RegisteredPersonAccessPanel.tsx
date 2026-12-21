@@ -1,5 +1,4 @@
-import {Button, Combobox, Field, MessageBar, MessageBarBody, Option, Spinner, Text}
-    from '@fluentui/react-components';
+import {Button, Combobox, Field, MessageBarBody, Option, Spinner, Text} from '@fluentui/react-components';
 import SinglePersonPicker
     from '../../../../components/person-picker/single-person-picker/SinglePersonPicker.tsx';
 import {PersonPickerItem} from '../../../../components/person-picker/personPickerTypes.ts';
@@ -12,6 +11,7 @@ import RegisteredPersonConstraints from './RegisteredPersonConstraints.tsx';
 import {useRegisteredPersonAccess} from './useRegisteredPersonAccess.ts';
 import {useRegisteredPersonAccessPanelStyles} from './RegisteredPersonAccessPanelStyles.tsx';
 import {UserContactDto} from '../../../../../services/personalContactsApi.ts';
+import DismissibleMessageBar from '../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx';
 
 interface RegisteredPersonAccessPanelProps
 {
@@ -44,12 +44,13 @@ const RegisteredPersonAccessPanel = ({exchangeId, onCancel, onAdded}: Registered
             >
                 Enter the person's email address and choose their access role.
             </Text>
-            {state.error && <MessageBar
+            {state.error && <DismissibleMessageBar
                 id={"registered-person-access-error"}
                 intent="error"
+                resetKey={state.error}
             >
                 <MessageBarBody id={"registered-person-access-panel-message-bar-body-1"}>{state.error}</MessageBarBody>
-            </MessageBar>}
+            </DismissibleMessageBar>}
             <div
                 id={"registered-person-access-fields"}
                 className={styles.row}

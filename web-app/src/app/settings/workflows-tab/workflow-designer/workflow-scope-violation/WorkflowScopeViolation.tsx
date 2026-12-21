@@ -1,5 +1,6 @@
-import {Button, MessageBar, MessageBarBody} from "@fluentui/react-components";
+import {Button, MessageBarBody} from "@fluentui/react-components";
 import {useWorkflowScopeViolationStyles} from "./WorkflowScopeViolationStyles.tsx";
+import DismissibleMessageBar from "../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -15,16 +16,17 @@ const WorkflowScopeViolation = ({message, onBack}: Props) =>
         <div
             id={"platform-workflow-scope-violation"}
             className={styles.container}>
-            <MessageBar id={"workflow-designer-container-message-bar"}
-                        intent={"error"}>
+            <DismissibleMessageBar id={"workflow-designer-container-message-bar"}
+                                   intent={"error"}
+                                   resetKey={message}>
                 <MessageBarBody id={"workflow-designer-error-message-bar-body"}>{message}</MessageBarBody>
-            </MessageBar>
+            </DismissibleMessageBar>
             <Button
                 id={"platform-workflow-scope-violation-back"}
                 appearance={"secondary"}
                 shape={"circular"}
                 onClick={onBack}>
-                Back to Platform Content
+                Back to platform content
             </Button>
         </div>
     );

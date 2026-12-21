@@ -1,4 +1,5 @@
-import {Button, MessageBar, MessageBarActions, MessageBarBody} from "@fluentui/react-components";
+import {Button, MessageBarActions, MessageBarBody} from "@fluentui/react-components";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props {
     message: string;
@@ -6,8 +7,9 @@ interface Props {
 }
 
 const SubmissionLoadError = ({message, onRetry}: Props) => (
-    <MessageBar id={"information-request-submission-load-error"}
-                intent={"error"}>
+    <DismissibleMessageBar id={"information-request-submission-load-error"}
+                           intent={"error"}
+                           resetKey={message}>
         <MessageBarBody id={"information-request-submission-load-error-body"}>{message}</MessageBarBody>
         <MessageBarActions id={"information-request-submission-load-error-actions"}>
             <Button id={"information-request-submission-retry"}
@@ -18,7 +20,7 @@ const SubmissionLoadError = ({message, onRetry}: Props) => (
                 Try again
             </Button>
         </MessageBarActions>
-    </MessageBar>
+    </DismissibleMessageBar>
 );
 
 export default SubmissionLoadError;

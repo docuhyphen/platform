@@ -56,12 +56,12 @@ export const endingAndRescindingArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Delete an Exchange"},
         {
             kind: "paragraph",
-            text: "Select **Delete** in the same menu, then confirm with **Yes, Delete**. A short countdown runs first, and you can select **Cancel** to stop it. Delete is also available on ended, rejected, and rescinded Exchanges.",
+            text: "Select **Delete** in the same menu, then confirm with **Delete**. A short countdown runs first, and you can select **Cancel** to stop it. Delete is also available on ended, rejected, and rescinded Exchanges.",
         },
         {kind: "heading", text: "Rejected Exchanges"},
         {
             kind: "paragraph",
-            text: "When a recipient declines, the Exchange is **Rejected** and moves to **Archive**. Its owner can select **Recreate Request** in the menu to start a new Exchange from it.",
+            text: "When a recipient declines, the Exchange is **Rejected** and moves to **Archive**. Its owner can select **Recreate request** in the menu to start a new Exchange from it.",
         },
         {kind: "heading", text: "After an Exchange closes"},
         {

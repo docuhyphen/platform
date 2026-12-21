@@ -43,7 +43,7 @@ const RequirementConditionEditor = ({applicability, onChange}: RequirementCondit
             <ChoiceSelect id={"requirement-condition-template"}
                           label={"Template"}
                           value={sources.templateId}
-                          placeholder={"Choose a Template"}
+                          placeholder={"Choose a template"}
                           hint={"Typed answers of the organization Template's latest published Version can be compared."}
                           options={sources.templates.map(template => ({
                               value: template.id,

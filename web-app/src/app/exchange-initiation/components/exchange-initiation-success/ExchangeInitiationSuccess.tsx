@@ -66,7 +66,7 @@ const ExchangeInitiationSuccess: React.FC<ExchangeInitiationSuccessProps> = (
                         shape={"circular"}
                         onClick={onCopyLink}
                         disabled={!summary?.shareLink}>
-                    Copy Link
+                    Copy link
                 </Button>
                 <Button id={"exchange-view-exchange-btn"}
                         shape={"circular"}

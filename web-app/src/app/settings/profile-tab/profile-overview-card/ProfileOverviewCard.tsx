@@ -1,4 +1,4 @@
-import {Avatar, Badge, Button, Text} from "@fluentui/react-components";
+import {Avatar, Badge, Button, Text, Tooltip} from "@fluentui/react-components";
 import {CameraRegular, PersonCircleRegular} from "@fluentui/react-icons";
 import {AppUserDetailedDto} from "../../../models/models.tsx";
 import {useProfileOverviewCardStyles} from "./ProfileOverviewCardStyles.tsx";
@@ -59,17 +59,18 @@ const ProfileOverviewCard = (
                         icon={<PersonCircleRegular/>}
                         image={{src: avatarSrc}}
                     />
-                    <Button
-                        id={"button-edit-profile-picture"}
-                        appearance={"primary"}
-                        shape={"circular"}
-                        size={"small"}
-                        icon={<CameraRegular/>}
-                        className={styles.avatarEditButton}
-                        title={"Edit profile picture"}
-                        aria-label={"Edit profile picture"}
-                        onClick={onEditAvatar}
-                    />
+                    <Tooltip content={"Edit profile picture"}
+                             relationship={"label"}>
+                        <Button
+                            id={"button-edit-profile-picture"}
+                            appearance={"primary"}
+                            shape={"circular"}
+                            size={"small"}
+                            icon={<CameraRegular/>}
+                            className={styles.avatarEditButton}
+                            onClick={onEditAvatar}
+                        />
+                    </Tooltip>
                 </div>
 
 
@@ -77,30 +78,34 @@ const ProfileOverviewCard = (
                      className={styles.copyBlock}>
                     <div id={"profile-overview-title-row"}
                          className={styles.inlineDetailRow}>
-                        <Button
-                            id={"button-profile-overview-edit"}
-                            aria-label="Edit profile"
-                            appearance={"subtle"}
-                            shape={"circular"}
-                            size={"small"}
-                            icon={<PersonEditIcon/>}
-                            onClick={onEditProfile}
-                        />
+                        <Tooltip content="Edit profile"
+                                 relationship={"label"}>
+                            <Button
+                                id={"button-profile-overview-edit"}
+                                appearance={"subtle"}
+                                shape={"circular"}
+                                size={"small"}
+                                icon={<PersonEditIcon/>}
+                                onClick={onEditProfile}
+                            />
+                        </Tooltip>
                         <Text id={"profile-overview-title"}
                               size={700}
                               weight={"semibold"}>{getDisplayName(appUser)}</Text>
                     </div>
                     <div id={"profile-overview-email-row"}
                          className={styles.inlineDetailRow}>
-                        <Button
-                            id={"button-edit-email"}
-                            aria-label="Edit email"
-                            appearance={"subtle"}
-                            shape={"circular"}
-                            size={"small"}
-                            icon={<MailEditIcon/>}
-                            onClick={onEditEmail}
-                        />
+                        <Tooltip content="Edit email"
+                                 relationship={"label"}>
+                            <Button
+                                id={"button-edit-email"}
+                                appearance={"subtle"}
+                                shape={"circular"}
+                                size={"small"}
+                                icon={<MailEditIcon/>}
+                                onClick={onEditEmail}
+                            />
+                        </Tooltip>
                         <Text id={"profile-overview-email"}
                               size={300}
                               className={styles.subtleText}>
@@ -109,15 +114,17 @@ const ProfileOverviewCard = (
                     </div>
                     <div id={"profile-overview-phone-row"}>
                     {hasPhoneNumber ?<>
-                            <Button
-                                id={"button-edit-phone"}
-                                aria-label="Edit phone number"
-                                appearance={"subtle"}
-                                shape={"circular"}
-                                size={"small"}
-                                icon={<PhoneEditIcon/>}
-                                onClick={onEditPhone}
-                            />
+                            <Tooltip content="Edit phone number"
+                                     relationship={"label"}>
+                                <Button
+                                    id={"button-edit-phone"}
+                                    appearance={"subtle"}
+                                    shape={"circular"}
+                                    size={"small"}
+                                    icon={<PhoneEditIcon/>}
+                                    onClick={onEditPhone}
+                                />
+                            </Tooltip>
                             <Text id={"profile-overview-phone-value"}
                                   size={300}>{phoneNumber}</Text>
                     </> :

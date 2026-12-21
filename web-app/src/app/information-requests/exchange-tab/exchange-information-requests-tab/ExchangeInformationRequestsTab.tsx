@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {useNavigate} from "react-router-dom";
-import {Button, MessageBar, MessageBarBody, Spinner, Text, Title3} from "@fluentui/react-components";
+import {Button, MessageBarBody, Spinner, Text, Title3} from "@fluentui/react-components";
 import {AddRegular} from "@fluentui/react-icons";
 import CreateInformationRequestDialog
     from "../../authoring/create-information-request-dialog/CreateInformationRequestDialog.tsx";
@@ -14,6 +14,7 @@ import {ExchangeInformationRequestsState} from "../useExchangeInformationRequest
 import {useInformationRequestWorkspaceOpener} from "../useInformationRequestWorkspaceOpener.ts";
 import {useExchangeInformationRequestsTabStyles} from "./ExchangeInformationRequestsTabStyles.tsx";
 import InformationRequestLoadError from "../../shared/load-error/InformationRequestLoadError.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -47,12 +48,13 @@ const ExchangeInformationRequestsTab = ({exchangeId, state}: Props) =>
                 )}
             </div>
             {state.listing?.creationUnavailableReason && (
-                <MessageBar id={"exchange-information-requests-creation-unavailable"}
-                            intent={"info"}>
+                <DismissibleMessageBar id={"exchange-information-requests-creation-unavailable"}
+                                       intent={"info"}
+                                       resetKey={state.listing?.creationUnavailableReason}>
                     <MessageBarBody id={"exchange-information-requests-creation-unavailable-body"}>
                         {`New Information Requests cannot be created here right now. ${standingReasonSentence[state.listing.creationUnavailableReason]}`}
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {state.error && (
                 <InformationRequestLoadError id={"exchange-information-requests-error"}

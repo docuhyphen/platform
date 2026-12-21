@@ -35,7 +35,7 @@ const WorkflowInstanceDetail = ({instanceId, onDismiss}: Props) =>
                        onOpenChange={(_, {open}) => !open && onDismiss()}
                        position="end">
             <DrawerHeader id={"workflow-instance-detail-drawer-header-1"}>
-                <DrawerHeaderTitle id={"workflow-instance-detail-drawer-header-title-1"}>Workflow Instance</DrawerHeaderTitle>
+                <DrawerHeaderTitle id={"workflow-instance-detail-drawer-header-title-1"}>Workflow instance</DrawerHeaderTitle>
             </DrawerHeader>
             <DrawerBody id={"workflow-instance-detail-drawer-body-1"}>
                 {loading && <Spinner id={"workflow-instance-detail-spinner-1"}

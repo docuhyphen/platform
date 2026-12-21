@@ -1,4 +1,4 @@
-import {Button, Checkbox, Field, Input} from "@fluentui/react-components";
+import {Button, Checkbox, Field, Input, Tooltip} from "@fluentui/react-components";
 import {DeleteRegular} from "@fluentui/react-icons";
 import ChoiceSelect from "../../shared/choice-select/ChoiceSelect.tsx";
 import {optionsFrom} from "../../shared/choice-select/choiceOptions.ts";
@@ -65,13 +65,15 @@ const ClockPolicyWorkingPeriodRow = ({
                               checked={period.untilMidnight}
                               onChange={(_, data) => onChange({...period, untilMidnight: data.checked === true})}/>
                 </div>
-                <Button id={`${id}-remove`}
-                        appearance={"subtle"}
-                        shape={"circular"}
-                        icon={<DeleteRegular/>}
-                        aria-label={`Remove working period ${index + 1}`}
-                        className={styles.remove}
-                        onClick={onRemove}/>
+                <Tooltip content={`Remove working period ${index + 1}`}
+                         relationship={"label"}>
+                    <Button id={`${id}-remove`}
+                            appearance={"subtle"}
+                            shape={"circular"}
+                            icon={<DeleteRegular/>}
+                            className={styles.remove}
+                            onClick={onRemove}/>
+                </Tooltip>
             </div>
         </li>
     );

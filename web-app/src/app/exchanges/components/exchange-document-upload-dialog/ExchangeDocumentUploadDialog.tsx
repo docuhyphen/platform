@@ -8,9 +8,8 @@ import {
     DialogSurface,
     DialogTitle,
     DialogTrigger,
-    MessageBar,
     MessageBarBody,
-    Spinner
+    Spinner,
 } from "@fluentui/react-components";
 import {useGlobalStyles} from "../../../../GlobalStyles.tsx";
 import {DocumentDetailedDto} from "../../../models/models.tsx";
@@ -19,6 +18,7 @@ import {useExchangeDocumentUpload} from "./useExchangeDocumentUpload.ts";
 import UploadFilePicker from "./upload-file-picker/UploadFilePicker.tsx";
 import UploadFileSummary from "./upload-file-summary/UploadFileSummary.tsx";
 import UploadProgressIndicator from "./upload-progress-indicator/UploadProgressIndicator.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface UploadDocumentDialogProps
 {
@@ -55,9 +55,12 @@ const ExchangeDocumentUploadDialog: React.FC<UploadDocumentDialogProps> = (
     } = useExchangeDocumentUpload(exchangeId, exchangeDocument, onDismiss, onDocumentUploaded);
 
     return (
-        <Dialog modalType="alert"
-                open={isOpen}>
-            <DialogSurface id={"exchange-document-upload-dialog-dialog-surface-1"}>
+        <Dialog open={isOpen}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !uploading) onDismissDialog();
+                }}>
+            <DialogSurface id={"exchange-document-upload-dialog-dialog-surface-1"}
+                           aria-labelledby={"exchange-document-upload-dialog-dialog-title-1"}>
                 <DialogBody id={"exchange-document-upload-dialog-dialog-body-1"}>
                     <DialogTitle id={"exchange-document-upload-dialog-dialog-title-1"}>Upload {exchangeDocument?.title}</DialogTitle>
                     <DialogContent id={"exchange-document-upload-dialog-dialog-content-1"}
@@ -68,10 +71,11 @@ const ExchangeDocumentUploadDialog: React.FC<UploadDocumentDialogProps> = (
                                           onPickFile={onPickFile}/>
 
                         {fileError && (
-                            <MessageBar id={"exchange-document-upload-dialog-message-bar-1"}
-                                        intent="error">
+                            <DismissibleMessageBar id={"exchange-document-upload-dialog-message-bar-1"}
+                                                   intent="error"
+                                                   resetKey={fileError}>
                                 <MessageBarBody id={"exchange-document-upload-dialog-message-bar-body-1"}>{fileError}</MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
 
                         {file && (

@@ -1,4 +1,4 @@
-import {Badge, Button, Text} from '@fluentui/react-components';
+import {Badge, Button, Text, Tooltip} from '@fluentui/react-components';
 import {PersonDeleteRegular} from '@fluentui/react-icons';
 import {PrincipalGroupDto} from '../../../../services/types/dtos';
 import {PrincipalGroupRoleDisplayNames} from '../../../../services/types/roles';
@@ -48,26 +48,27 @@ const ManageGroupMemberList = ({group, onRemove}: ManageGroupMemberListProps) =>
                         >
                             {PrincipalGroupRoleDisplayNames[m.groupRole as keyof typeof PrincipalGroupRoleDisplayNames] || m.groupRole}
                         </Badge>
-                        <Button
-                            id={`remove-member-${i}`}
-                            aria-label="Remove member"
-                            size="small"
-                            appearance="subtle"
-                            shape={"circular"}
-                            icon={<PersonDeleteRegular/>}
-                            title="Remove member"
-                            onClick={() =>
-                            {
-                                if (m.user?.id && group)
+                        <Tooltip content="Remove member"
+                                 relationship={"label"}>
+                            <Button
+                                id={`remove-member-${i}`}
+                                size="small"
+                                appearance="subtle"
+                                shape={"circular"}
+                                icon={<PersonDeleteRegular/>}
+                                onClick={() =>
                                 {
-                                    onRemove({
-                                        groupId: group.id,
-                                        userId: m.user.id,
-                                        displayName: memberDisplayName(m, 'this member'),
-                                    });
-                                }
-                            }}
-                        />
+                                    if (m.user?.id && group)
+                                    {
+                                        onRemove({
+                                            groupId: group.id,
+                                            userId: m.user.id,
+                                            displayName: memberDisplayName(m, 'this member'),
+                                        });
+                                    }
+                                }}
+                            />
+                        </Tooltip>
                     </div>
                 ))}
             </div>

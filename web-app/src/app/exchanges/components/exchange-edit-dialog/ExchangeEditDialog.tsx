@@ -10,14 +10,14 @@ import {
     DialogSurface,
     DialogTitle,
     DialogTrigger,
-    MessageBar,
     MessageBarBody,
     Spinner,
-    Text
+    Text,
 } from "@fluentui/react-components";
 import {useExchangeEditDialogStyles} from "./ExchangeEditDialogStyles.tsx";
 import {useExchangeEdit} from "./useExchangeEdit.ts";
 import ExchangeEditFormFields from "./exchange-edit-form-fields/ExchangeEditFormFields.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface ExchangeEditDialogProps
 {
@@ -40,21 +40,25 @@ const ExchangeEditDialog: React.FC<ExchangeEditDialogProps> = (
     const edit = useExchangeEdit(exchange, onExchangeEdited, onDismiss);
 
     return (
-        <Dialog modalType="alert"
-                open={isOpen}>
-            <DialogSurface id={"exchange-edit-dialog-dialog-surface-1"}>
+        <Dialog open={isOpen}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !edit.editingExchange) edit.onCancel();
+                }}>
+            <DialogSurface id={"exchange-edit-dialog-dialog-surface-1"}
+                           aria-labelledby={"exchange-edit-dialog-dialog-title-1"}>
                 <DialogBody id={"exchange-edit-dialog-dialog-body-1"}>
                     <DialogTitle id={"exchange-edit-dialog-dialog-title-1"}>Edit {exchange && exchange.name}</DialogTitle>
                     <DialogContent id={"exchange-edit-dialog-dialog-content-1"}
                                    className={styles.dialogContentContainer}>
                         {edit.dialogErrorMessage && (
-                            <MessageBar id={"exchange-edit-dialog-message-bar-1"}
-                                        intent="error">
+                            <DismissibleMessageBar id={"exchange-edit-dialog-message-bar-1"}
+                                                   intent="error"
+                                                   resetKey={edit.dialogErrorMessage}>
                                 <MessageBarBody id={"exchange-edit-dialog-message-bar-body-1"}>
                                     <Text id={"exchange-edit-dialog-text-1"}
                                           size={200}>{edit.dialogErrorMessage}</Text>
                                 </MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
                         <ExchangeEditFormFields name={edit.name}
                                                 description={edit.description}

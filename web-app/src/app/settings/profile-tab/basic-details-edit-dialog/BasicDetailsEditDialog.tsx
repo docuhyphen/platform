@@ -33,9 +33,12 @@ const BasicDetailsEditDialog: React.FC<BasicDetailsEditDialogProps> = (
     const globalStyles = useGlobalStyles();
     const form = useBasicDetailsForm(onDismiss);
 
-    return <Dialog modalType="alert"
-                   open={isOpen}>
-        <DialogSurface id={"basic-details-edit-dialog-dialog-surface-1"}>
+    return <Dialog open={isOpen}
+                   onOpenChange={(_, data) => {
+                       if (!data.open && data.type !== "triggerClick" && !form.updatingProfile) form.onClose();
+                   }}>
+        <DialogSurface id={"basic-details-edit-dialog-dialog-surface-1"}
+                       aria-labelledby={"basic-details-edit-dialog-dialog-title-1"}>
             <DialogBody id={"basic-details-edit-dialog-dialog-body-1"}>
                 <DialogTitle id={"basic-details-edit-dialog-dialog-title-1"}>Update your profile</DialogTitle>
                 <DialogContent id={"basic-details-edit-dialog-dialog-content-1"}
@@ -63,28 +66,28 @@ const BasicDetailsEditDialog: React.FC<BasicDetailsEditDialogProps> = (
                                onKeyDown={(e) => { if (e.key === "Enter") form.onUpdate(); }}/>
                     </Field>
                 </DialogContent>
-            </DialogBody>
-            <DialogActions id={"basic-details-edit-dialog-dialog-actions-1"}>
-                <Button id={"button-update-profile"}
-                        appearance="primary"
-                        shape={"circular"}
-                        className={globalStyles.buttonWithLoading}
-                        disabled={form.updatingProfile || form.isUnchanged}
-                        onClick={form.onUpdate}>
-                    {form.updatingProfile && <Spinner id={"basic-details-edit-dialog-spinner-1"}
-                                                      size={"tiny"}/>}
-                    {form.updatingProfile ? "Updating…" : "Update"}
-                </Button>
-                <DialogTrigger disableButtonEnhancement>
-                    <Button id={"button-basic-details-close"}
-                            appearance="secondary"
+                <DialogActions id={"basic-details-edit-dialog-dialog-actions-1"}>
+                    <Button id={"button-update-profile"}
+                            appearance="primary"
                             shape={"circular"}
-                            disabled={form.updatingProfile}
-                            onClick={form.onClose}>
-                        Close
+                            className={globalStyles.buttonWithLoading}
+                            disabled={form.updatingProfile || form.isUnchanged}
+                            onClick={form.onUpdate}>
+                        {form.updatingProfile && <Spinner id={"basic-details-edit-dialog-spinner-1"}
+                                                          size={"tiny"}/>}
+                        {form.updatingProfile ? "Updating…" : "Update"}
                     </Button>
-                </DialogTrigger>
-            </DialogActions>
+                    <DialogTrigger disableButtonEnhancement>
+                        <Button id={"button-basic-details-close"}
+                                appearance="secondary"
+                                shape={"circular"}
+                                disabled={form.updatingProfile}
+                                onClick={form.onClose}>
+                            Close
+                        </Button>
+                    </DialogTrigger>
+                </DialogActions>
+            </DialogBody>
         </DialogSurface>
     </Dialog>;
 };

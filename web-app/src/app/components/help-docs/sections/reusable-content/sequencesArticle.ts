@@ -17,7 +17,7 @@ export const sequencesArticle: HelpArticleDefinition = {
             kind: "steps",
             items: [
                 "Open **Settings** > **Automation** > **Sequences**. This tab appears only inside an organization.",
-                "Select **Create Sequence**.",
+                "Select **Create sequence**.",
                 "Fill in the fields in the table below. A preview shows what the next value will look like.",
                 "Select **Save**.",
             ],
@@ -36,7 +36,7 @@ export const sequencesArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Edit, reset, or delete"},
         {
             kind: "paragraph",
-            text: "Open the **More actions** menu on a sequence. **Edit** changes everything except the key. **Reset Counter** sets the counter back to zero, so the next Exchange gets number 1. **Delete** removes the sequence, and any name that still contains its token keeps the token as written. Some changes may ask for a verification code.",
+            text: "Open the **More actions** menu on a sequence. **Edit** changes everything except the key. **Reset counter** sets the counter back to zero, so the next Exchange gets number 1. **Delete** removes the sequence, and any name that still contains its token keeps the token as written. Some changes may ask for a verification code.",
         },
         {kind: "heading", text: "Gaps in numbering"},
         {

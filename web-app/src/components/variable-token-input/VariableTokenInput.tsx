@@ -46,7 +46,8 @@ const VariableTokenInput: React.FC<VariableTokenInputProps> = ({
     return (
         <div id={"variable-token-input-div-3"}
              className={styles.root}>
-            {label && <Label id={"variable-token-input-label-1"}>{label}</Label>}
+            {label && <Label id={"variable-token-input-label-1"}
+                             htmlFor={multiline ? "variable-token-input-textarea-1" : "variable-token-input-input-2"}>{label}</Label>}
             <div id={"variable-token-input-div-4"}
                  className={styles.inputWrapper}>
                 {multiline ? (

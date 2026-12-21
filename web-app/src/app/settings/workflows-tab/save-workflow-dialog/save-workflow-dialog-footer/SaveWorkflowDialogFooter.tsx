@@ -38,7 +38,7 @@ const SaveWorkflowDialogFooter = (props: Props) =>
             primaryLabel: initiating
                 ? <><Spinner id={"save-workflow-dialog-spinner-1"}
                              size="tiny"/> Verifying…</>
-                : (isEdit ? "Confirm & Update" : "Confirm & Save"),
+                : (isEdit ? "Update" : "Save"),
             onPrimary: props.onProceed,
             backId: "button-workflow-save-back",
             backLabel: "Back to editing",

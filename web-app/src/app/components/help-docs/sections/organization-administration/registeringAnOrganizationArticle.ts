@@ -21,8 +21,8 @@ export const registeringAnOrganizationArticle: HelpArticleDefinition = {
             kind: "steps",
             items: [
                 "Open **Settings** and select **Register your org** in the **Organization** group.",
-                "Enter **Your organization name** and **Registration Number**. Both are required.",
-                "Optionally enter a **Phone Number**.",
+                "Enter **Your organization name** and **Registration number**. Both are required.",
+                "Optionally enter a **Phone number**.",
                 "Enter an **Email** for the organization, or select **Use my account sign in email** to reuse your own.",
                 "Select **Register**.",
             ],

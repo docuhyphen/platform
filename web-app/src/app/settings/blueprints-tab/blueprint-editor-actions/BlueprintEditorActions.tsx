@@ -19,7 +19,7 @@ const BlueprintEditorActions = ({saving, isEdit, onSave, onCancel}: BlueprintEdi
         >
             {saving ? <><Spinner
                 id={"blueprint-editor-spinner"}
-                size="tiny"/> Saving...</> : (isEdit ? 'Save Changes' : 'Create Blueprint')}
+                size="tiny"/> Saving...</> : (isEdit ? 'Save changes' : 'Create blueprint')}
         </Button>
         <Button
             id={"button-blueprint-cancel"}

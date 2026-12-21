@@ -1,5 +1,6 @@
 import {Button, MessageBar, MessageBarActions, MessageBarBody, MessageBarTitle} from "@fluentui/react-components";
 import {DismissRegular} from "@fluentui/react-icons";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface EditGroupDialogMessagesProps
 {
@@ -11,14 +12,15 @@ interface EditGroupDialogMessagesProps
 const EditGroupDialogMessages = ({permissionDenied, error, onDismissError}: EditGroupDialogMessagesProps) => (
     <>
         {permissionDenied &&
-            <MessageBar id={"edit-group-dialog-message-bar-1"}
-                        intent="info">
+            <DismissibleMessageBar id={"edit-group-dialog-message-bar-1"}
+                                   intent="info"
+                                   resetKey={permissionDenied}>
                 <MessageBarBody id={"edit-group-dialog-message-bar-body-1"}>
                     <MessageBarTitle id={"edit-group-dialog-message-bar-title-1"}>No permission</MessageBarTitle>
                     You don't have permission to manage this group's members.
                     Ask a group OWNER or MANAGER to make changes.
                 </MessageBarBody>
-            </MessageBar>
+            </DismissibleMessageBar>
         }
         {error &&
             <MessageBar id={"edit-group-dialog-message-bar-2"}

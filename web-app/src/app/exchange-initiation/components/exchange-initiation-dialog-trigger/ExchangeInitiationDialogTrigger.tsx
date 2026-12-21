@@ -56,7 +56,7 @@ const ExchangeInitiationDialogTrigger = React.forwardRef<HTMLButtonElement, Exch
                         className={styles.sharingDetailsInput}
                         icon={<ReceiveDocumentsIcon/>}
                     >
-                        Request Documents
+                        Request documents
                     </MenuItem>
                     <MenuItem
                         id={"exchange-initiation-send-documents"}
@@ -65,7 +65,7 @@ const ExchangeInitiationDialogTrigger = React.forwardRef<HTMLButtonElement, Exch
                         className={styles.sharingDetailsInput}
                         icon={<SendDocumentsIcon/>}
                     >
-                        Send Documents
+                        Send documents
                     </MenuItem>
                     {canUseBlueprints && (
                         <MenuItem
@@ -75,7 +75,7 @@ const ExchangeInitiationDialogTrigger = React.forwardRef<HTMLButtonElement, Exch
                             icon={<InitiateFromBlueprintIcon/>}
                             className={styles.sharingDetailsInput}
                         >
-                            From Blueprint
+                            From blueprint
                         </MenuItem>
                     )}
                 </MenuList>

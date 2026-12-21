@@ -1,4 +1,4 @@
-import {Button, Field, Input, Tag} from '@fluentui/react-components';
+import {Button, Field, Input, Tag, Tooltip} from '@fluentui/react-components';
 import {AddIcon} from '../../../../components/IconBundles.tsx';
 import {useCommunicationTagEditorStyles} from './CommunicationTagEditorStyles';
 
@@ -40,15 +40,17 @@ const CommunicationTagEditor = ({tags, tagInput, onTagInputChange, onAddTag, onR
                     onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); onAddTag(); } }}
                     className={styles.tagInputField}
                 />
-                <Button
-                    id={"button-comm-add-tag"}
-                    aria-label="Add tag"
-                    shape={"circular"}
-                    appearance="subtle"
-                    size="medium"
-                    icon={<AddIcon/>}
-                    onClick={onAddTag}
-                />
+                <Tooltip content="Add tag"
+                         relationship={"label"}>
+                    <Button
+                        id={"button-comm-add-tag"}
+                        shape={"circular"}
+                        appearance="subtle"
+                        size="medium"
+                        icon={<AddIcon/>}
+                        onClick={onAddTag}
+                    />
+                </Tooltip>
             </div>
         </Field>
     );

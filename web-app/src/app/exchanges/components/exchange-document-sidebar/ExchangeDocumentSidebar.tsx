@@ -9,6 +9,7 @@ import {
     SelectTabEvent,
     TabValue,
     mergeClasses,
+    Tooltip,
 } from "@fluentui/react-components";
 import {DismissRegular} from "@fluentui/react-icons";
 import {useExchangeDocumentSidebarStyles} from "./ExchangeDocumentSidebarStyles.tsx";
@@ -90,15 +91,17 @@ const ExchangeDocumentSidebar: React.FC<ExchangeDocumentSidebarProps> = (
                     id={"exchange-document-sidebar-header-title"}
                     className={styles.drawerHeaderTitle}
                     action={
-                        <Button
-                            id={"exchange-document-sidebar-dismiss-btn"}
-                            aria-label="Close"
-                            size={"small"}
-                            appearance={"subtle"}
-                            shape={"circular"}
-                            icon={<DismissRegular/>}
-                            onClick={() => onOpen(false)}
-                        />
+                        <Tooltip content="Close"
+                                 relationship={"label"}>
+                            <Button
+                                id={"exchange-document-sidebar-dismiss-btn"}
+                                size={"small"}
+                                appearance={"subtle"}
+                                shape={"circular"}
+                                icon={<DismissRegular/>}
+                                onClick={() => onOpen(false)}
+                            />
+                        </Tooltip>
                     }>
                     <div
                         id={"exchange-document-sidebar-header-content"}

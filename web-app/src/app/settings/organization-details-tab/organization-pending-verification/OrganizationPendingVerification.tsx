@@ -1,6 +1,7 @@
-import {MessageBar, MessageBarBody, Text} from "@fluentui/react-components";
+import {MessageBarBody, Text} from "@fluentui/react-components";
 import {OrganizationDetailedDto} from "../../../models/models.tsx";
 import {useOrganizationPendingVerificationStyles} from "./OrganizationPendingVerificationStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface OrganizationPendingVerificationProps
 {
@@ -14,8 +15,8 @@ const OrganizationPendingVerification = ({organization}: OrganizationPendingVeri
     return (
         <section id={"organization-details-tab-section-1"}
                  className={styles.orgOnboardingContainer}>
-            <MessageBar id={"organization-details-tab-message-bar-1"}
-                        intent={"warning"}>
+            <DismissibleMessageBar id={"organization-details-tab-message-bar-1"}
+                                   intent={"warning"}>
                 <MessageBarBody id={"organization-details-tab-message-bar-body-1"}>
                     <Text id={"organization-details-tab-text-1"}
                           weight="semibold">Organization Pending Verification</Text>
@@ -26,7 +27,7 @@ const OrganizationPendingVerification = ({organization}: OrganizationPendingVeri
                     confirmation email once the process is complete. You can check back here at any time for
                     status updates.
                 </MessageBarBody>
-            </MessageBar>
+            </DismissibleMessageBar>
             <div id={"organization-details-tab-div-3"}
                  className={styles.pendingInfoRow}>
                 <Text id={"organization-details-tab-text-3"}

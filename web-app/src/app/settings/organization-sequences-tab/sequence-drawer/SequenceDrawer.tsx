@@ -22,7 +22,7 @@ const SequenceDrawer = ({editor}: SequenceDrawerProps) =>
             size="small"
         >
             <DrawerHeader id={"organization-sequences-tab-drawer-header-1"}>
-                <DrawerHeaderTitle id={"organization-sequences-tab-drawer-header-title-1"}>{editor.editing ? 'Edit Sequence' : 'New Sequence'}</DrawerHeaderTitle>
+                <DrawerHeaderTitle id={"organization-sequences-tab-drawer-header-title-1"}>{editor.editing ? 'Edit sequence' : 'New sequence'}</DrawerHeaderTitle>
             </DrawerHeader>
             <DrawerBody id={"organization-sequences-tab-drawer-body-1"}
                         className={styles.drawerBody}>

@@ -72,7 +72,7 @@ const VariableTokenPicker: React.FC<VariableTokenPickerProps> = (
                     onSelect={onSelect}
                 />
                 <VariableTokenPickerGroup<VariableDefinitionDto>
-                    label="Organization Variables"
+                    label="Organization variables"
                     items={availableVariables.org.filter(v => filterSearch(v.key))}
                     getKey={v => v.key}
                     getLabel={variableLabel}
@@ -81,7 +81,7 @@ const VariableTokenPicker: React.FC<VariableTokenPickerProps> = (
                     onSelect={onSelect}
                 />
                 <VariableTokenPickerGroup<VariableDefinitionDto>
-                    label="Personal Variables"
+                    label="Personal variables"
                     items={availableVariables.personal.filter(v => filterSearch(v.key))}
                     getKey={v => v.key}
                     getLabel={variableLabel}

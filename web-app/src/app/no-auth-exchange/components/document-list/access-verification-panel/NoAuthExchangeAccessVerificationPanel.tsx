@@ -1,8 +1,9 @@
 import React, {useState} from "react";
-import {Button, Field, Input, MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {Button, Field, Input, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import {verifyNoAuthExchangeAccessCode} from "../../../../../services/exchangeApi";
 import {getErrorMessage, toActionableUploadError} from "../noAuthExchangeErrors";
 import {useNoAuthExchangeAccessVerificationPanelStyles} from "./NoAuthExchangeAccessVerificationPanelStyles";
+import DismissibleMessageBar from "../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface NoAuthExchangeAccessVerificationPanelProps
 {
@@ -62,11 +63,12 @@ const NoAuthExchangeAccessVerificationPanel: React.FC<NoAuthExchangeAccessVerifi
             <Text id={"no-auth-exchange-access-verification-panel-text-1"}
                   weight="semibold">Access verification required</Text>
             {displayedMessage && (
-                <MessageBar id={"no-auth-exchange-access-verification-message"}
-                            intent={error ? "error" : "warning"}>
+                <DismissibleMessageBar id={"no-auth-exchange-access-verification-message"}
+                                       intent={error ? "error" : "warning"}
+                                       resetKey={displayedMessage}>
                     <MessageBarBody id={"no-auth-exchange-access-verification-panel-message-bar-body-1"}
                                     className={styles.panelMessage}>{displayedMessage}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <Text id={"no-auth-exchange-access-verification-panel-text-2"}
                   size={200}>

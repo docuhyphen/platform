@@ -1,9 +1,10 @@
-import {MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import FeatureOverrideRow from "../../feature-override-row/FeatureOverrideRow.tsx";
 import FeatureOverrideSelector from "../../feature-override-selector/FeatureOverrideSelector.tsx";
 import {INDIVIDUAL_ACCOUNT_FEATURES} from "../../feature-override-selector/featureOverrideLabels.ts";
 import {FeatureOverrideDraft} from "./useFeatureOverrideDraft.ts";
 import {useUserFeatureOverridesStyles} from "./UserFeatureOverridesStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface UserFeatureOverridesProps {
     overrides: FeatureOverrideDraft;
@@ -29,12 +30,13 @@ const UserFeatureOverrides = ({overrides, disabled}: UserFeatureOverridesProps) 
                 override returns the feature to the plan.
             </Text>
             {overrides.failed && (
-                <MessageBar id={"platform-user-feature-overrides-error"}
-                            intent={"warning"}>
+                <DismissibleMessageBar id={"platform-user-feature-overrides-error"}
+                                       intent={"warning"}
+                                       resetKey={overrides.failed}>
                     <MessageBarBody id={"platform-user-feature-overrides-error-body"}>
                         The account&apos;s feature overrides could not be loaded, so they are left as they are.
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {!overrides.failed && !overrides.loaded && (
                 <Spinner id={"platform-user-feature-overrides-loading"}

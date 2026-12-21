@@ -32,16 +32,17 @@ const ExchangeAccessEntryCard: React.FC<ExchangeAccessEntryCardProps> = (props) 
               className={styles.row}>
             <div id={"exchange-access-panel-div-4"}
                  className={styles.rowTop}>
-                <Button
-                    id={`access-entry-toggle-${entry.shareId}`}
-                    aria-label={expanded ? "Collapse details" : "Expand details"}
-                    className={styles.actionButton}
-                    size="small"
-                    appearance="subtle"
-                    shape={"circular"}
-                    icon={expanded ? <ChevronUpRegular/> : <ChevronDownRegular/>}
-                    onClick={props.onToggleExpanded}>
-                </Button>
+                <Tooltip content={expanded ? "Collapse details" : "Expand details"}
+                         relationship={"label"}>
+                    <Button
+                        id={`access-entry-toggle-${entry.shareId}`}
+                        className={styles.actionButton}
+                        size="small"
+                        appearance="subtle"
+                        shape={"circular"}
+                        icon={expanded ? <ChevronUpRegular/> : <ChevronDownRegular/>}
+                        onClick={props.onToggleExpanded}/>
+                </Tooltip>
 
                 <Tooltip content={entryDisplayLabel(entry)}
                          relationship="description">

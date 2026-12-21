@@ -1,9 +1,10 @@
-import {MessageBar, MessageBarBody} from "@fluentui/react-components";
+import {MessageBarBody} from "@fluentui/react-components";
 import {useAuth} from "../../../../context/AuthContext.tsx";
 import {InformationRequestPartyDto, InformationRequestState} from "../../../models/models.tsx";
 import {partyLabel} from "../author-workspace/useAuthorWorkspace.ts";
 import DecisionMakerNotice from "./DecisionMakerNotice.tsx";
 import {decisionMakerGuidance} from "./decisionMakerGuidance.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props {
     state: InformationRequestState;
@@ -35,12 +36,13 @@ const DecisionMakerGuidance = ({
         );
     if (guidance?.kind === "ONLY_DECISION_MAKER_ISSUES")
         return (
-            <MessageBar id={"information-request-decision-maker-issuer"}
-                        intent={"info"}>
+            <DismissibleMessageBar id={"information-request-decision-maker-issuer"}
+                                   intent={"info"}
+                                   resetKey={`Only the Decision Maker, ${partyLabel(guidance.decisionMaker)}, can issue this request.`}>
                 <MessageBarBody id={"information-request-decision-maker-issuer-body"}>
                     {`Only the Decision Maker, ${partyLabel(guidance.decisionMaker)}, can issue this request.`}
                 </MessageBarBody>
-            </MessageBar>
+            </DismissibleMessageBar>
         );
     return null;
 };

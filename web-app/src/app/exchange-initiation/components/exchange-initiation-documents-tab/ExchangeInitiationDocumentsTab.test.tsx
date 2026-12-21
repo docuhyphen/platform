@@ -46,14 +46,14 @@ describe("ExchangeInitiationDocumentsTab", () => {
 
         expect(screen.getByText(NOTE)).toBeTruthy();
         expect(document.querySelector("#exchange-information-request-documents-note")).toBeTruthy();
-        expect(screen.queryByText("Add Document")).toBeNull();
+        expect(screen.queryByText("Add document")).toBeNull();
     });
 
     it("keeps the document actions beside the note when the Blueprint is not locked", () => {
         renderTab(true, false);
 
         expect(screen.getByText(NOTE)).toBeTruthy();
-        expect(screen.getByText("Add Document")).toBeTruthy();
+        expect(screen.getByText("Add document")).toBeTruthy();
     });
 
     it("says nothing about optional documents when the Exchange still needs them", () => {

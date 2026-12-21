@@ -1,4 +1,4 @@
-import {MessageBar, MessageBarBody, Spinner, Text, Title3} from "@fluentui/react-components";
+import {MessageBarBody, Spinner, Text, Title3} from "@fluentui/react-components";
 import {InformationRequestClockChangePath} from "../../../../services/informationRequestAdministrationService.ts";
 import {InformationRequestClockDto, InformationRequestClockState} from "../../../models/models.tsx";
 import ClockCommandButtons from "../../clocks/clock-command-buttons/ClockCommandButtons.tsx";
@@ -11,6 +11,7 @@ import {InformationRequestOwnerFields} from "../../shared/ownerWorkspace.ts";
 import {humanizedKey} from "../../submission/submissionLabels.ts";
 import {ClockActionPermissions} from "../author-workspace-content/authorActionPermissions.ts";
 import {useRequestClockPanelStyles} from "./RequestClockPanelStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -46,11 +47,12 @@ const RequestClockPanel = ({requestId, owner, permissions}: Props) =>
                 Due dates
             </Title3>
             {state.error && (
-                <MessageBar id={"information-request-clock-panel-error"}
-                            intent={"error"}
-                            role={"alert"}>
+                <DismissibleMessageBar id={"information-request-clock-panel-error"}
+                                       intent={"error"}
+                                       role={"alert"}
+                                       resetKey={state.error}>
                     <MessageBarBody id={"information-request-clock-panel-error-body"}>{state.error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {state.loadError && (
                 <InformationRequestLoadError id={"information-request-clock-panel-load-error"}

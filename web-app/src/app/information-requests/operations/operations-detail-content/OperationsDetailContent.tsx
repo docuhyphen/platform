@@ -1,5 +1,5 @@
 import {useCallback, useState} from "react";
-import {MessageBar, MessageBarBody, Tab, TabList, Text} from "@fluentui/react-components";
+import {MessageBarBody, Tab, TabList, Text} from "@fluentui/react-components";
 import AuditHistoryPanel from "../audit-history/AuditHistoryPanel.tsx";
 import ClockHistoryPanel from "../clock-history/ClockHistoryPanel.tsx";
 import CommandKeysScope from "../command-keys-scope/CommandKeysScope.tsx";
@@ -8,6 +8,7 @@ import RecordStandingPanel from "../record-standing/RecordStandingPanel.tsx";
 import ExecutionStandingNotice from "../../shared/execution-standing-notice/ExecutionStandingNotice.tsx";
 import {useOperationsRequestStanding} from "./useOperationsRequestStanding.ts";
 import {useOperationsDetailContentStyles} from "./OperationsDetailContentStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const DETAIL_TABS = ["clocks", "notices", "audit", "records"] as const;
 type DetailTab = typeof DETAIL_TABS[number];
@@ -33,12 +34,13 @@ const OperationsDetailContent = ({requestId}: OperationsDetailContentProps) => {
                                          standing={standing}/>
             )}
             {forbidden && (
-                <MessageBar id={"information-request-operations-detail-forbidden"}
-                            intent={"warning"}>
+                <DismissibleMessageBar id={"information-request-operations-detail-forbidden"}
+                                       intent={"warning"}
+                                       onDismiss={() => setForbidden(false)}>
                     <MessageBarBody id={"information-request-operations-detail-forbidden-body"}>
                         {MANAGERS_ONLY}
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {!forbidden && (
                 <div id={"information-request-operations-detail-content"}

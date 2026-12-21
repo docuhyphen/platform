@@ -6,7 +6,6 @@ import {
     DialogContent,
     DialogSurface,
     DialogTitle,
-    MessageBar,
     MessageBarBody,
     Spinner,
     Tooltip,
@@ -19,6 +18,7 @@ import {InfoIcon} from "../../../components/IconBundles.tsx";
 import ExchangeAccessManagementContent from "./ExchangeAccessManagementContent.tsx";
 import {useAccessManagementDialogStyles} from "./ExchangeAccessManagementDialogStyles.tsx";
 import {useExchangeAccessManagementDialog} from "./useExchangeAccessManagementDialog.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface ExchangeAccessManagementDialogProps
 {
@@ -32,17 +32,20 @@ const EmptyAccessManagementDialog = (
     {isOpen, onDismiss}: Pick<ExchangeAccessManagementDialogProps, "isOpen" | "onDismiss">,
 ) => (
     <Dialog
-        modalType={"alert"}
         open={isOpen}
+        onOpenChange={(_, data) => {
+            if (!data.open && data.type !== "triggerClick") onDismiss();
+        }}
     >
-        <DialogSurface id={"exchange-access-management-dialog-dialog-surface-1"}>
+        <DialogSurface id={"exchange-access-management-dialog-dialog-surface-1"}
+                       aria-labelledby={"exchange-access-management-dialog-dialog-title-1"}>
             <DialogBody id={"exchange-access-management-dialog-dialog-body-1"}>
                 <DialogTitle id={"exchange-access-management-dialog-dialog-title-1"}>Manage access</DialogTitle>
                 <DialogContent id={"exchange-access-management-dialog-dialog-content-1"}>
-                    <MessageBar id={"exchange-access-management-dialog-message-bar-1"}
-                                intent={"warning"}>
+                    <DismissibleMessageBar id={"exchange-access-management-dialog-message-bar-1"}
+                                           intent={"warning"}>
                         <MessageBarBody id={"exchange-access-management-dialog-message-bar-body-1"}>No Exchange is selected yet.</MessageBarBody>
-                    </MessageBar>
+                    </DismissibleMessageBar>
                 </DialogContent>
                 <DialogActions id={"exchange-access-management-dialog-dialog-actions-1"}>
                     <Button
@@ -73,10 +76,13 @@ const ExchangeAccessManagementDialog: React.FC<ExchangeAccessManagementDialogPro
     const exchange = props.exchange;
     return (
         <Dialog
-            modalType={"alert"}
             open={props.isOpen}
+            onOpenChange={(_, data) => {
+                if (!data.open && data.type !== "triggerClick" && !state.updatingExchange) props.onDismiss();
+            }}
         >
-            <DialogSurface id={"exchange-access-management-dialog-dialog-surface-2"}>
+            <DialogSurface id={"exchange-access-management-dialog-dialog-surface-2"}
+                           aria-labelledby={"exchange-access-management-dialog-dialog-title-2"}>
                 <DialogBody id={"exchange-access-management-dialog-dialog-body-2"}>
                     <DialogTitle id={"exchange-access-management-dialog-dialog-title-2"}>
                         <div id={"exchange-access-management-dialog-div-1"}

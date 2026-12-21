@@ -105,6 +105,7 @@ const ExchangeInitiation: React.FC = () =>
                                                  canUseBlueprints={features.canUseBlueprints}/>
             </DialogTrigger>
             <DialogSurface id={"exchange-initiation-dialog"}
+                           aria-labelledby={"exchange-initiation-dialog-title"}
                            className={styles.dialog}>
                 <DialogBody id={"exchange-initiation-dialog-actions-dialog-body"}>
                     <DialogTitle id={"exchange-initiation-dialog-title"}

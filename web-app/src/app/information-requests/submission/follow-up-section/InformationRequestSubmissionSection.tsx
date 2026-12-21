@@ -1,5 +1,5 @@
 import {useMemo} from "react";
-import {Button, Link, MessageBar, MessageBarBody} from "@fluentui/react-components";
+import {Button, Link, MessageBarBody} from "@fluentui/react-components";
 import {
     InformationRequestExecutionStandingKind,
     InformationRequestResponseWorkspaceDto,
@@ -18,6 +18,7 @@ import InformationRequestSupplementDialog from "../supplement-dialog/Information
 import {useInformationRequestSubmissionSectionStyles} from "./InformationRequestSubmissionSectionStyles.tsx";
 import {requirementLabelsOf} from "./requirementLabels.ts";
 import {useSupplementRequest} from "./useSupplementRequest.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -85,11 +86,12 @@ const InformationRequestSubmissionSection = ({
                                              requirementLabels={requirementLabels}
                                              onChanged={onChanged}/>
             {supplement.message && (!supplement.dialogOpen || supplement.message.intent === "success") && (
-                <MessageBar id={"information-request-supplement-message"}
-                            intent={supplement.message.intent}>
+                <DismissibleMessageBar id={"information-request-supplement-message"}
+                                       intent={supplement.message.intent}
+                                       resetKey={supplement.message.text}>
                     <MessageBarBody
                         id={"information-request-supplement-message-body"}>{supplement.message.text}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {supplement.successorId && (
                 <Link id={"information-request-supplement-open"}

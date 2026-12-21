@@ -36,7 +36,8 @@ const SchemaEditorDialog = ({open, onClose, onSaved, definitions, schema, enforc
                 onOpenChange={(_, d) => {
                     if (!d.open) onClose();
                 }}>
-            <DialogSurface id={"schema-editor-dialog-surface"}>
+            <DialogSurface id={"schema-editor-dialog-surface"}
+                           aria-labelledby={"schema-editor-schema-dialog-title"}>
                 <DialogBody id={"schema-editor-dialog-body"}>
                     <DialogTitle
                         id={"schema-editor-schema-dialog-title"}>{isEdit ? `Edit ${schema?.displayName}` : 'New schema'}</DialogTitle>

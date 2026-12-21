@@ -6,7 +6,6 @@ import {
     DialogContent,
     DialogSurface,
     DialogTitle,
-    MessageBar,
     MessageBarBody,
     Spinner,
 } from "@fluentui/react-components";
@@ -14,6 +13,7 @@ import {SubscriptionTrialRequest} from "../../../../services/types/subscriptionT
 import {useTrialRequestDecisionDialogStyles} from "./TrialRequestDecisionDialogStyles.tsx";
 import TrialRequestDecisionFields from "./TrialRequestDecisionFields.tsx";
 import {useTrialRequestDecisionDialog} from "./useTrialRequestDecisionDialog.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -32,7 +32,8 @@ const TrialRequestDecisionDialog = ({request, decision, onDismiss, onSaved}: Pro
         <Dialog
             open={dialog.open}
             onOpenChange={(_, data) => !data.open && !dialog.saving && onDismiss()}>
-            <DialogSurface id={"platform-trial-request-decision-surface"}>
+            <DialogSurface id={"platform-trial-request-decision-surface"}
+                           aria-labelledby={"platform-trial-request-decision-title"}>
                 <DialogBody
                     id={"platform-trial-request-decision-body"}
                     className={styles.body}>
@@ -43,11 +44,12 @@ const TrialRequestDecisionDialog = ({request, decision, onDismiss, onSaved}: Pro
                         id={"platform-trial-request-decision-content"}
                         className={styles.content}>
                         {dialog.error && (
-                            <MessageBar
+                            <DismissibleMessageBar
                                 id={"platform-trial-request-decision-error"}
-                                intent={"error"}>
+                                intent={"error"}
+                                resetKey={dialog.error}>
                                 <MessageBarBody id={"platform-trial-request-decision-error-body"}>{dialog.error}</MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
                         <TrialRequestDecisionFields
                             approving={dialog.approving}

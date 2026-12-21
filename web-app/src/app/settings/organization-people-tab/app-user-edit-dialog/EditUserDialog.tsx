@@ -55,11 +55,14 @@ const EditUserDialog: React.FC<EditUserDialogProps> = (
     const form = useEditUserForm({organizationId, user, onDismiss, onComplete});
 
     return (
-        <Dialog modalType="alert"
-                open={isOpen}>
-            <DialogSurface id={"edit-user-dialog-dialog-surface-1"}>
+        <Dialog open={isOpen}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !form.savingData) form.onClose();
+                }}>
+            <DialogSurface id={"edit-user-dialog-dialog-surface-1"}
+                           aria-labelledby={"edit-user-dialog-dialog-title-1"}>
                 <DialogBody id={"edit-user-dialog-dialog-body-1"}>
-                    <DialogTitle id={"edit-user-dialog-dialog-title-1"}>Edit User</DialogTitle>
+                    <DialogTitle id={"edit-user-dialog-dialog-title-1"}>Edit user</DialogTitle>
                     <DialogContent id={"edit-user-dialog-dialog-content-1"}
                                    className={styles.dialogContentContainer}>
                         {form.error && <div id={"edit-user-dialog-div-1"}
@@ -86,32 +89,32 @@ const EditUserDialog: React.FC<EditUserDialogProps> = (
                             />
                         </Field>
                     </DialogContent>
-                </DialogBody>
-                <DialogActions id={"edit-user-dialog-dialog-actions-1"}>
-                    <Button
-                        id={"edit-user-save-btn"}
-                        appearance="primary"
-                        shape="circular"
-                        disabled={form.savingData || !form.isFormValid || !form.hasChanges}
-                        onClick={form.handleSave}
-                        className={globStyles.buttonWithLoading}
-                    >
-                        {form.savingData && <Spinner id={"edit-user-dialog-spinner-1"}
-                                                     size="tiny"/>}
-                        {form.savingData ? "Updating…" : "Update User"}
-                    </Button>
-                    <DialogTrigger disableButtonEnhancement>
+                    <DialogActions id={"edit-user-dialog-dialog-actions-1"}>
                         <Button
-                            id={"edit-user-cancel-btn"}
-                            appearance="secondary"
+                            id={"edit-user-save-btn"}
+                            appearance="primary"
                             shape="circular"
-                            disabled={form.savingData}
-                            onClick={form.onClose}
+                            disabled={form.savingData || !form.isFormValid || !form.hasChanges}
+                            onClick={form.handleSave}
+                            className={globStyles.buttonWithLoading}
                         >
-                            Cancel
+                            {form.savingData && <Spinner id={"edit-user-dialog-spinner-1"}
+                                                         size="tiny"/>}
+                            {form.savingData ? "Updating…" : "Update user"}
                         </Button>
-                    </DialogTrigger>
-                </DialogActions>
+                        <DialogTrigger disableButtonEnhancement>
+                            <Button
+                                id={"edit-user-cancel-btn"}
+                                appearance="secondary"
+                                shape="circular"
+                                disabled={form.savingData}
+                                onClick={form.onClose}
+                            >
+                                Cancel
+                            </Button>
+                        </DialogTrigger>
+                    </DialogActions>
+                </DialogBody>
             </DialogSurface>
         </Dialog>
     );

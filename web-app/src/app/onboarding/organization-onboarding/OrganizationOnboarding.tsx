@@ -106,9 +106,10 @@ const OrganizationOnboarding: React.FC = () =>
             </div>
             <Dialog modalType="alert"
                     open={isSkipOrgOnboardingDialogOpen}>
-                <DialogSurface id={"organization-onboarding-dialog-surface-1"}>
+                <DialogSurface id={"organization-onboarding-dialog-surface-1"}
+                               aria-labelledby={"organization-onboarding-dialog-title-1"}>
                     <DialogBody id={"organization-onboarding-dialog-body-1"}>
-                        <DialogTitle id={"organization-onboarding-dialog-title-1"}>Skip Organization Registration</DialogTitle>
+                        <DialogTitle id={"organization-onboarding-dialog-title-1"}>Skip organization registration</DialogTitle>
                         <DialogContent id={"organization-onboarding-dialog-content-1"}>
                             <p id={"organization-onboarding-p-2"}>
                                 Are you sure you want to skip registering your organization?
@@ -123,14 +124,14 @@ const OrganizationOnboarding: React.FC = () =>
                                     className={globalStyles.buttonWithLoading}
                                     shape={"circular"}
                                     onClick={() => navigate('/exchanges')}>
-                                Yes, Skip Registration
+                                Skip registration
                             </Button>
                             <DialogTrigger disableButtonEnhancement>
                                 <Button id={"org-onboarding-skip-cancel-btn"}
                                         appearance="secondary"
                                         shape={"circular"}
                                         onClick={() => setIsSkipOrgOnboardingDialogOpen(false)}>
-                                    No, Register
+                                    Register
                                 </Button>
                             </DialogTrigger>
                         </DialogActions>

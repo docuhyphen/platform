@@ -1,4 +1,4 @@
-import {Button, mergeClasses, Text} from "@fluentui/react-components";
+import {Button, mergeClasses, Text, Tooltip} from "@fluentui/react-components";
 import {WorkflowStepSpecDraft} from "../../../../../models/models.tsx";
 import {AddIcon, BackIcon} from "../../../../../components/IconBundles.tsx";
 import StepSummaryCard from "../step-summary-card/StepSummaryCard.tsx";
@@ -44,15 +44,17 @@ const WorkflowStepListPage = ({
                  className={styles.stepListHeader}>
                 <div id={"workflow-step-list-page-div-2"}
                      className={styles.headerTitle}>
-                    <Button
-                        id="workflow-steps-back-btn"
-                        size="small"
-                        appearance="subtle"
-                        shape="circular"
-                        icon={<BackIcon/>}
-                        aria-label="Back to workflow sections"
-                        onClick={onBack}
-                    />
+                    <Tooltip content="Back to workflow sections"
+                             relationship={"label"}>
+                        <Button
+                            id="workflow-steps-back-btn"
+                            size="small"
+                            appearance="subtle"
+                            shape="circular"
+                            icon={<BackIcon/>}
+                            onClick={onBack}
+                        />
+                    </Tooltip>
                     <Text id={"workflow-step-list-page-text-1"}
                           weight="semibold">Steps ({steps.length})</Text>
                 </div>
@@ -64,7 +66,7 @@ const WorkflowStepListPage = ({
                     icon={<AddIcon/>}
                     onClick={onAdd}
                 >
-                    Add Step
+                    Add step
                 </Button>
             </div>
 

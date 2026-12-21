@@ -26,9 +26,7 @@ const ManageAccessHelpGuide: React.FC = () =>
             </Text>
 
             <Accordion id={"manage-access-help-guide-accordion-1"}
-                       multiple
-                       collapsible
-                       defaultOpenItems={['roles']}>
+                       collapsible>
                 <HelpGuideSection index={1}
                                   value="roles"
                                   title="Roles"

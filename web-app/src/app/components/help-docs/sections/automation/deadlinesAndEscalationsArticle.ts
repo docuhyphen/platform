@@ -29,8 +29,8 @@ export const deadlinesAndEscalationsArticle: HelpArticleDefinition = {
             kind: "table",
             columns: ["Option", "What happens", "Good for"],
             rows: [
-                ["**Reject automatically**", "The step is rejected and the workflow follows **On Reject**.", "Strict gates where silence should block the work."],
-                ["**Approve automatically**", "The step is approved and the workflow follows **On Approve**.", "Low-risk gates where silence means consent."],
+                ["**Reject automatically**", "The step is rejected and the workflow follows **On reject**.", "Strict gates where silence should block the work."],
+                ["**Approve automatically**", "The step is approved and the workflow follows **On approve**.", "Low-risk gates where silence means consent."],
                 ["**Escalate to someone else**", "The step passes to the escalation targets with a new deadline, and the run shows as Escalated.", "Approvals that need someone to take over."],
             ],
         },

@@ -58,15 +58,18 @@ const CreateGroupDialog = ({open, memberSearch, onCreate, onCancel}: CreateGroup
     };
 
     return (
-        <Dialog modalType="alert"
-                open={open}>
-            <DialogSurface id={"my-groups-tab-dialog-surface-1"}>
+        <Dialog open={open}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !creating) handleCancel();
+                }}>
+            <DialogSurface id={"my-groups-tab-dialog-surface-1"}
+                           aria-labelledby={"my-groups-tab-dialog-title-1"}>
                 <DialogBody id={"my-groups-tab-dialog-body-1"}>
-                    <DialogTitle id={"my-groups-tab-dialog-title-1"}>Create Personal Group</DialogTitle>
+                    <DialogTitle id={"my-groups-tab-dialog-title-1"}>Create personal group</DialogTitle>
                     <DialogContent id={"my-groups-tab-dialog-content-1"}
                                    className={styles.dialogContentColumn}>
                         <Field id={"my-groups-tab-field-1"}
-                               label="Group Name"
+                               label="Group name"
                                required>
                             <Input
                                 id="create-group-name"

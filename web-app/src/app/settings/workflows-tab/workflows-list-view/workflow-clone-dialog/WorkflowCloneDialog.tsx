@@ -28,7 +28,8 @@ const WorkflowCloneDialog = ({open, name, cloning, onNameChange, onConfirm, onCl
     return (
         <Dialog open={open}
                 onOpenChange={(_, d) => { if (!d.open) onClose(); }}>
-            <DialogSurface id={"workflows-list-view-dialog-surface-1"}>
+            <DialogSurface id={"workflows-list-view-dialog-surface-1"}
+                           aria-labelledby={"workflows-list-view-dialog-title-1"}>
                 <DialogBody id={"workflows-list-view-dialog-body-1"}>
                     <DialogTitle id={"workflows-list-view-dialog-title-1"}>Clone workflow</DialogTitle>
                     <DialogContent id={"workflows-list-view-dialog-content-1"}>

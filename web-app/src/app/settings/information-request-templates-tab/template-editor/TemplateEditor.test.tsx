@@ -49,7 +49,7 @@ const schema = (): SchemaDefinitionDto => ({
     scopeKind: FieldScopeKind.ORGANIZATION,
     namespace: "process",
     schemaKey: "request-schema",
-    displayName: "Request Schema",
+    displayName: "Request schema",
     targetResourceType: "INFORMATION_REQUEST",
     status: FieldLifecycleStatus.PUBLISHED,
     latestPublishedVersion: {
@@ -204,7 +204,7 @@ const STALE_REFUSAL = {
 
 const chooseSchema = () => {
     fireEvent.click(screen.getByRole("tab", {name: "Settings"}));
-    change("Request Schema", "schema-1");
+    change("Request schema", "schema-1");
 };
 
 const renderEditor = (
@@ -240,7 +240,7 @@ describe("TemplateEditor", () =>
 
         fireEvent.click(screen.getByRole("tab", {name: "Settings"}));
 
-        expect(screen.getByRole("option", {name: "Request Schema (version 1)"})).toBeTruthy();
+        expect(screen.getByRole("option", {name: "Request schema (version 1)"})).toBeTruthy();
         expect(screen.queryByRole("option", {name: "Withdrawn questions (version 2)"})).toBeNull();
     });
 
@@ -257,7 +257,7 @@ describe("TemplateEditor", () =>
 
         fireEvent.click(screen.getByRole("tab", {name: "Settings"}));
 
-        expect((screen.getByLabelText("Request Schema") as HTMLSelectElement).value).toBe("schema-r");
+        expect((screen.getByLabelText("Request schema") as HTMLSelectElement).value).toBe("schema-r");
         expect(screen.getByRole("option", {name: "Withdrawn questions (version 2)"})).toBeTruthy();
         expect(within(document.getElementById("template-settings-panel")!)
             .getByText("The Request Schema this draft names was retired, so saving is refused until you choose a published one.")).toBeTruthy();
@@ -269,7 +269,7 @@ describe("TemplateEditor", () =>
         const editorCommands = renderEditor(template());
 
         fireEvent.click(screen.getByRole("tab", {name: "Settings"}));
-        change("Request Schema", "schema-1");
+        change("Request schema", "schema-1");
         fireEvent.click(screen.getByRole("tab", {name: "Sections"}));
 
         fireEvent.click(screen.getByRole("button", {name: "Add section"}));
@@ -280,7 +280,7 @@ describe("TemplateEditor", () =>
         fireEvent.click(screen.getByRole("button", {name: "Add requirement to Collected data"}));
         change("Prompt", "Provide the recorded summary", dialog());
         change("Key", "recorded-summary", dialog());
-        change("Collected Field", "field-1", dialog());
+        change("Collected field", "field-1", dialog());
         fireEvent.click(within(dialog()).getByRole("button", {name: "Save"}));
 
         fireEvent.click(screen.getByRole("button", {name: "Add requirement to Collected data"}));
@@ -411,7 +411,7 @@ describe("TemplateEditor", () =>
             name: "Requirement \"Provide the recorded summary\" needs the Field it collects.",
         }));
 
-        expect(within(dialog()).getByLabelText("Collected Field")).toBeTruthy();
+        expect(within(dialog()).getByLabelText("Collected field")).toBeTruthy();
         await waitFor(() => expect(document.activeElement?.id).toBe("template-requirement-prompt-input"));
     });
 
@@ -460,9 +460,9 @@ describe("TemplateEditor", () =>
         )).toBeTruthy();
         expect(getSchemaVersion).toHaveBeenCalledWith("schema-version-1");
         fireEvent.click(screen.getByRole("button", {name: "Edit requirement Provide the recorded summary"}));
-        const field = within(dialog()).getByLabelText("Collected Field") as HTMLSelectElement;
+        const field = within(dialog()).getByLabelText("Collected field") as HTMLSelectElement;
         expect(field.value).toBe("field-1");
-        expect(within(field).getAllByRole("option").map(option => option.textContent)).toEqual(["Choose a Field", "Recorded summary"]);
+        expect(within(field).getAllByRole("option").map(option => option.textContent)).toEqual(["Choose a field", "Recorded summary"]);
     });
 
     it("shows a server refusal beside the requirement it names", async () =>
@@ -591,14 +591,14 @@ describe("TemplateEditor", () =>
                                onClose={onClose}/>);
         chooseSchema();
 
-        fireEvent.click(screen.getByRole("button", {name: "Back to Templates"}));
+        fireEvent.click(screen.getByRole("button", {name: "Back to templates"}));
         expect(within(dialog()).getByText("Discard unsaved changes?")).toBeTruthy();
         fireEvent.click(within(dialog()).getByRole("button", {name: "Keep editing"}));
         await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
         expect(onClose).not.toHaveBeenCalled();
         expect(screen.getByText("Unsaved changes")).toBeTruthy();
 
-        fireEvent.click(screen.getByRole("button", {name: "Back to Templates"}));
+        fireEvent.click(screen.getByRole("button", {name: "Back to templates"}));
         fireEvent.click(within(dialog()).getByRole("button", {name: "Discard changes"}));
         expect(onClose).toHaveBeenCalledTimes(1);
     });
@@ -614,7 +614,7 @@ describe("TemplateEditor", () =>
                                commands={commands()}
                                onClose={onClose}/>);
 
-        fireEvent.click(screen.getByRole("button", {name: "Back to Templates"}));
+        fireEvent.click(screen.getByRole("button", {name: "Back to templates"}));
 
         expect(onClose).toHaveBeenCalledTimes(1);
         expect(screen.queryByRole("dialog")).toBeNull();
@@ -652,7 +652,7 @@ describe("TemplateEditor", () =>
         fireEvent.click(within(dialog()).getByRole("button", {name: "Retire"}));
         await waitFor(() => expect(editorCommands.retire).toHaveBeenCalledWith(1));
 
-        fireEvent.click(screen.getByRole("button", {name: "Copy as a new Template"}));
+        fireEvent.click(screen.getByRole("button", {name: "Copy as a new template"}));
         change("Name", "Second pattern", dialog());
         fireEvent.click(within(dialog()).getByRole("button", {name: "Copy"}));
         await waitFor(() => expect(editorCommands.clone).toHaveBeenCalledWith(1, {
@@ -814,7 +814,7 @@ describe("TemplateEditor", () =>
             InformationRequestTemplateScopeKind.PERSONAL,
         ]);
         fireEvent.click(screen.getByRole("tab", {name: "Versions"}));
-        fireEvent.click(screen.getByRole("button", {name: "Copy as a new Template"}));
+        fireEvent.click(screen.getByRole("button", {name: "Copy as a new template"}));
 
         expect((within(dialog()).getByLabelText("Description") as HTMLTextAreaElement).value).toBe("Collect one typed response");
         expect(within(dialog()).queryByText(/Platform Schema/)).toBeNull();
@@ -840,7 +840,7 @@ describe("TemplateEditor", () =>
 
         fireEvent.click(screen.getByRole("tab", {name: "Versions"}));
 
-        expect(screen.queryByRole("button", {name: "Copy as a new Template"})).toBeNull();
+        expect(screen.queryByRole("button", {name: "Copy as a new template"})).toBeNull();
     });
 
     it("states a refused retirement inside the dialog that asked for it and keeps the dialog open", async () => {
@@ -863,7 +863,7 @@ describe("TemplateEditor", () =>
         renderEditor(template(false), editorCommands);
         fireEvent.click(screen.getByRole("tab", {name: "Versions"}));
 
-        fireEvent.click(screen.getByRole("button", {name: "Copy as a new Template"}));
+        fireEvent.click(screen.getByRole("button", {name: "Copy as a new template"}));
         change("Name", "Second pattern", dialog());
         fireEvent.click(within(dialog()).getByRole("button", {name: "Copy"}));
 
@@ -879,13 +879,13 @@ describe("TemplateEditor", () =>
 
         expect(screen.queryByRole("button", {name: "Start a new draft from version 1"})).toBeNull();
         expect(screen.queryByRole("button", {name: "Retire version 1"})).toBeNull();
-        expect(screen.getByRole("button", {name: "Copy as a new Template"})).toBeTruthy();
+        expect(screen.getByRole("button", {name: "Copy as a new template"})).toBeTruthy();
     });
 
     it("states the Schema rule to a member whose only place to copy into is owned elsewhere", () => {
         renderEditor(template(false), commands(), false, [InformationRequestTemplateScopeKind.PERSONAL]);
         fireEvent.click(screen.getByRole("tab", {name: "Versions"}));
-        fireEvent.click(screen.getByRole("button", {name: "Copy as a new Template"}));
+        fireEvent.click(screen.getByRole("button", {name: "Copy as a new template"}));
 
         expect(within(dialog()).queryByLabelText("Copy into")).toBeNull();
         expect(within(dialog()).getByText(
@@ -902,7 +902,7 @@ describe("TemplateEditor", () =>
 
         expect(screen.queryByRole("button", {name: "Start a new draft from version 1"})).toBeNull();
         expect(screen.queryByRole("button", {name: "Retire version 1"})).toBeNull();
-        expect(screen.queryByRole("button", {name: "Copy as a new Template"})).toBeNull();
+        expect(screen.queryByRole("button", {name: "Copy as a new template"})).toBeNull();
         expect(document.getElementById("information-request-template-versions-published")?.textContent)
             .toBe("Published version 1");
     });

@@ -12,7 +12,7 @@ export const buildingAWorkflowArticle: HelpArticleDefinition = {
     blocks: [
         {
             kind: "paragraph",
-            text: "The workflow designer is where you decide when a workflow runs, who it waits for, and what happens at each step. Anyone with workflow access can build one in **My Workflows**. Organization admins can also build them in **Organization**.",
+            text: "The workflow designer is where you decide when a workflow runs, who it waits for, and what happens at each step. Anyone with workflow access can build one in **My workflows**. Organization admins can also build them in **Organization**.",
         },
         {kind: "heading", text: "Before you start"},
         {
@@ -26,15 +26,15 @@ export const buildingAWorkflowArticle: HelpArticleDefinition = {
         {
             kind: "steps",
             items: [
-                "Go to **Settings** > **Automation** > **Workflows** and select **My Workflows** or **Organization**.",
-                "Select **Create Workflow**. The designer shows three cards: **Workflow configuration**, **Applicability**, and **Steps**, next to a live diagram of the workflow.",
+                "Go to **Settings** > **Automation** > **Workflows** and select **My workflows** or **Organization**.",
+                "Select **Create workflow**. The designer shows three cards: **Workflow configuration**, **Applicability**, and **Steps**, next to a live diagram of the workflow.",
                 "Open **Workflow configuration**. Enter a **Name** and a **Summary**, choose the trigger in the **Trigger event** list, add optional **Tags**, and leave **Active** on if the workflow should start as soon as it is saved.",
                 "Optional: open **Applicability** to run the workflow only for certain Exchanges. See [Limiting when a workflow runs](workflow-applicability).",
-                "Open **Steps** and select **Add Step**. Open the new step, enter a **Step Name**, and choose a **Step Type**. See [Step types](step-types).",
+                "Open **Steps** and select **Add step**. Open the new step, enter a **Step Name**, and choose a **Step Type**. See [Step types](step-types).",
                 "Fill in the fields the step type shows, such as **Assignees**, **Quorum**, or the **Condition**. Add a deadline with **SLA (minutes)** if you need one. See [Deadlines and escalations](sla-and-escalations).",
-                "Set where the step leads next. Each outcome, such as **On Approve** or **If condition is true**, offers **End workflow** or **Go to step** followed by a number.",
-                "Repeat for every step, then select **Save Workflow**.",
-                "Review the summary and warnings in **Review & Save Workflow**, then select **Confirm & Save**. You may be asked to verify your identity with a code first.",
+                "Set where the step leads next. Each outcome, such as **On approve** or **If condition is true**, offers **End workflow** or **Go to step** followed by a number.",
+                "Repeat for every step, then select **Save workflow**.",
+                "Review the summary and warnings in **Review and save workflow**, then select **Save**. You may be asked to verify your identity with a code first.",
             ],
         },
         {

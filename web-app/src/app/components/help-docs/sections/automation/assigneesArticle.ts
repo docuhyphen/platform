@@ -16,7 +16,7 @@ export const assigneesArticle: HelpArticleDefinition = {
         },
         {
             kind: "paragraph",
-            text: "Select **Add Assignee**, then choose an **Assignee type**.",
+            text: "Select **Add assignee**, then choose an **Assignee type**.",
         },
         {
             kind: "table",
@@ -24,13 +24,13 @@ export const assigneesArticle: HelpArticleDefinition = {
             rows: [
                 ["**Organization Role**", "Everyone who holds that role in an organization.", "The role, and the organization. The default is **Caller's organization**."],
                 ["**App Role**", "Everyone who holds a platform-wide role such as App User.", "The role under **Select app role...**."],
-                ["**Group Members**", "Members of a group who hold a role in that group.", "The group, and a **Group role**: Owner, Manager, Member, or Observer."],
+                ["**Group members**", "Members of a group who hold a role in that group.", "The group, and a **Group role**: Owner, Manager, Member, or Observer."],
                 ["**Specific User**", "One named person.", "The person, found with **Find a user**."],
             ],
         },
         {
             kind: "paragraph",
-            text: "**Specific User** and **Group Members** are not offered when you edit a platform template.",
+            text: "**Specific User** and **Group members** are not offered when you edit a platform template.",
         },
         {kind: "heading", text: "Choosing from the trigger"},
         {

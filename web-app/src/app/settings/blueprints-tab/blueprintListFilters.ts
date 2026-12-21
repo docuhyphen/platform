@@ -4,7 +4,7 @@ import {BlueprintListTab, BlueprintSortOrder} from './blueprintListTypes.ts';
 export const BLUEPRINTS_PAGE_SIZE = 12;
 
 export const blueprintTabLabels: Record<BlueprintListTab, string> = {
-    PERSONAL: 'My Blueprints',
+    PERSONAL: 'My blueprints',
     ORG: 'Organization',
     APP: 'Platform',
 };

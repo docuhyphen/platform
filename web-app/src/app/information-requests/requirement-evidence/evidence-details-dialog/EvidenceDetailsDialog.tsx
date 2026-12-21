@@ -40,6 +40,7 @@ const EvidenceDetailsDialog = ({id, fileName, actionLabel, captured, initial, on
                     if (!data.open) onDismiss();
                 }}>
             <DialogSurface id={id}
+                           aria-labelledby={`${id}-title`}
                            className={styles.surface}>
                 <DialogBody id={`${id}-body`}>
                     <DialogTitle id={`${id}-title`}>File details</DialogTitle>

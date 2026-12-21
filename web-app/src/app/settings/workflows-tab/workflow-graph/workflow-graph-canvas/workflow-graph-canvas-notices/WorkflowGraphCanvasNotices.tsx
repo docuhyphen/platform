@@ -1,5 +1,6 @@
-import {MessageBar, MessageBarBody, MessageBarTitle} from "@fluentui/react-components";
+import {MessageBarBody, MessageBarTitle} from "@fluentui/react-components";
 import {useWorkflowGraphCanvasNoticesStyles} from "./WorkflowGraphCanvasNoticesStyles.tsx";
+import DismissibleMessageBar from "../../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface WorkflowGraphCanvasNoticesProps
 {
@@ -16,8 +17,8 @@ export function WorkflowGraphCanvasNotices({warnings, isEmpty, emptyMessage, isL
     return (
         <>
             {warnings.length > 0 ? (
-                <MessageBar id="workflow-graph-warnings"
-                            intent="warning">
+                <DismissibleMessageBar id="workflow-graph-warnings"
+                                       intent="warning">
                     <MessageBarBody id={"workflow-graph-canvas-message-bar-body-1"}>
                         <MessageBarTitle id={"workflow-graph-canvas-message-bar-title-1"}>Diagram notices</MessageBarTitle>
                         <ul id={"workflow-graph-canvas-ul-1"}
@@ -28,23 +29,24 @@ export function WorkflowGraphCanvasNotices({warnings, isEmpty, emptyMessage, isL
                             ))}
                         </ul>
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             ) : null}
 
             {isEmpty ? (
-                <MessageBar id="workflow-graph-empty"
-                            intent="info">
+                <DismissibleMessageBar id="workflow-graph-empty"
+                                       intent="info"
+                                       resetKey={emptyMessage}>
                     <MessageBarBody id={"workflow-graph-canvas-message-bar-body-2"}>{emptyMessage}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             ) : null}
 
             {isLarge ? (
-                <MessageBar id="workflow-graph-large"
-                            intent="info">
+                <DismissibleMessageBar id="workflow-graph-large"
+                                       intent="info">
                     <MessageBarBody id={"workflow-graph-canvas-message-bar-body-3"}>
                         This workflow is large. The Timeline view may be easier to follow.
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             ) : null}
         </>
     );

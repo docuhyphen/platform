@@ -1,8 +1,9 @@
-import {Button, Field, MessageBar, MessageBarBody, Select, Spinner, Text} from "@fluentui/react-components";
+import {Button, Field, MessageBarBody, Select, Spinner, Text} from "@fluentui/react-components";
 import TrialRequestDecisionDialog from "./trial-request-decision-dialog/TrialRequestDecisionDialog.tsx";
 import TrialRequestsTable from "./trial-requests-table/TrialRequestsTable.tsx";
 import {useTrialRequestsStyles} from "./TrialRequestsStyles.tsx";
 import {useTrialRequests} from "./useTrialRequests.ts";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const TrialRequests = () =>
 {
@@ -40,11 +41,12 @@ const TrialRequests = () =>
                 </Field>
             </div>
             {state.error && (
-                <MessageBar
+                <DismissibleMessageBar
                     id={"platform-trial-requests-error"}
-                    intent={"error"}>
+                    intent={"error"}
+                    resetKey={state.error}>
                     <MessageBarBody id={"platform-trial-requests-error-body"}>{state.error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {state.loading ? (
                 <div

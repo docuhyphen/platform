@@ -42,9 +42,12 @@ const EditGroupDialog: React.FC<EditGroupDialogProps> = (
     const dialog = useEditGroupDialog({isOpen, appUserPersonOrganization, group, onDismiss, onComplete});
 
     return (
-        <Dialog modalType="alert"
-                open={isOpen}>
-            <DialogSurface id={"edit-group-dialog-dialog-surface-1"}>
+        <Dialog open={isOpen}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !dialog.savingData) dialog.onClose();
+                }}>
+            <DialogSurface id={"edit-group-dialog-dialog-surface-1"}
+                           aria-labelledby={"edit-group-dialog-dialog-title-1"}>
                 <DialogBody id={"edit-group-dialog-dialog-body-1"}>
                     <DialogTitle id={"edit-group-dialog-dialog-title-1"}
                                  className={styles.dialogTitleContainer}>
@@ -65,7 +68,7 @@ const EditGroupDialog: React.FC<EditGroupDialogProps> = (
                                                  onDismissError={() => dialog.setError(null)}/>
 
                         <Field id={"edit-group-dialog-field-2"}
-                               label="Group Name"
+                               label="Group name"
                                required>
                             <Input
                                 id={"edit-group-dialog-input-1"}
@@ -86,29 +89,29 @@ const EditGroupDialog: React.FC<EditGroupDialogProps> = (
                                                 disabled={dialog.permissionDenied}/>
                         )}
                     </DialogContent>
-                </DialogBody>
-                <DialogActions id={"edit-group-dialog-dialog-actions-1"}>
-                    <Button
-                        id="edit-group-dialog-save"
-                        appearance="primary"
-                        shape="circular"
-                        disabled={dialog.permissionDenied || dialog.savingData}
-                        onClick={dialog.handleSave}>
-                        {dialog.savingData && <Spinner id={"edit-group-dialog-spinner-2"}
-                                                       size="tiny"/>}
-                        Update Group
-                    </Button>
-                    <DialogTrigger disableButtonEnhancement>
+                    <DialogActions id={"edit-group-dialog-dialog-actions-1"}>
                         <Button
-                            id="edit-group-dialog-cancel"
-                            appearance="secondary"
+                            id="edit-group-dialog-save"
+                            appearance="primary"
                             shape="circular"
-                            disabled={dialog.savingData}
-                            onClick={() => dialog.onClose()}>
-                            Cancel
+                            disabled={dialog.permissionDenied || dialog.savingData}
+                            onClick={dialog.handleSave}>
+                            {dialog.savingData && <Spinner id={"edit-group-dialog-spinner-2"}
+                                                           size="tiny"/>}
+                            Update group
                         </Button>
-                    </DialogTrigger>
-                </DialogActions>
+                        <DialogTrigger disableButtonEnhancement>
+                            <Button
+                                id="edit-group-dialog-cancel"
+                                appearance="secondary"
+                                shape="circular"
+                                disabled={dialog.savingData}
+                                onClick={() => dialog.onClose()}>
+                                Cancel
+                            </Button>
+                        </DialogTrigger>
+                    </DialogActions>
+                </DialogBody>
             </DialogSurface>
         </Dialog>
     );

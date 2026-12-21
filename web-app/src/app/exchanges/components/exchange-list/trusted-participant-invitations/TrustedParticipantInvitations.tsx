@@ -1,5 +1,5 @@
 import React from "react";
-import {MessageBar, MessageBarBody, Spinner} from "@fluentui/react-components";
+import {MessageBarBody, Spinner} from "@fluentui/react-components";
 import {ExchangeRecipientInvitationDto} from "../../../../models/models.tsx";
 import {
     decideExchangeRecipientInvitation,
@@ -8,6 +8,7 @@ import {
 import {realtimeService} from "../../../../../services/NotificationService.tsx";
 import TrustedParticipantInvitationCard from "./TrustedParticipantInvitationCard.tsx";
 import {useTrustedParticipantInvitationsStyles} from "./TrustedParticipantInvitationsStyles.tsx";
+import DismissibleMessageBar from "../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface TrustedParticipantInvitationsProps
 {
@@ -99,14 +100,15 @@ const TrustedParticipantInvitations: React.FC<TrustedParticipantInvitationsProps
             aria-label={"Trusted participant invitations"}
         >
             {error && (
-                <MessageBar
+                <DismissibleMessageBar
                     id={"trusted-participant-invitations-error"}
                     intent={"error"}
+                    onDismiss={() => setError(null)}
                 >
                     <MessageBarBody id={"trusted-participant-invitations-error-message"}>
                         {error}
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {invitations.map(invitation => (
                 <TrustedParticipantInvitationCard

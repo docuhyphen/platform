@@ -43,25 +43,25 @@ const PlatformAdministrationMenu = ({
                 id={`${idPrefix}-user-subscriptions-tab`}
                 icon={<SettingsAppAdminsIcon/>}
                 value={platformAdministrationTabIds.userSubscriptions}>
-                User Subscriptions
+                User subscriptions
             </Tab>
             <Tab
                 id={`${idPrefix}-trial-requests-tab`}
                 icon={<SettingsAppAdminsIcon id={`${idPrefix}-trial-requests-icon`}/>}
                 value={platformAdministrationTabIds.trialRequests}>
-                Trial Requests
+                Trial requests
             </Tab>
             <Tab
                 id={`${idPrefix}-content-tab`}
                 icon={<SettingsBlueprintsTabIcon/>}
                 value={platformAdministrationTabIds.platformContent}>
-                Platform Content
+                Platform content
             </Tab>
             <Tab
                 id={`${idPrefix}-app-administrators-tab`}
                 icon={<SettingsAppAdminsIcon/>}
                 value={platformAdministrationTabIds.appAdministrators}>
-                App Administrators
+                App administrators
             </Tab>
         </TabList>
     );

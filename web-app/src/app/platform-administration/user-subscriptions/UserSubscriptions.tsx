@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Button, Field, Input, MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {Button, Field, Input, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import {PlatformUserSubscriptionPolicy} from "../../../services/types/platformUserSubscriptions.ts";
 import UserSubscriptionEditorDialog from "./UserSubscriptionEditorDialog.tsx";
 import UserSubscriptionsTable from "./UserSubscriptionsTable.tsx";
@@ -11,6 +11,7 @@ import {
 } from "../subscription-trial-transition-dialog/useSubscriptionTrialTransitionDialog.ts";
 import {useUserSubscriptions} from "./useUserSubscriptions.ts";
 import {useUserSubscriptionsStyles} from "./UserSubscriptionsStyles.tsx";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const UserSubscriptions = () =>
 {
@@ -41,11 +42,12 @@ const UserSubscriptions = () =>
                 </Field>
             </div>
             {state.error && (
-                <MessageBar
+                <DismissibleMessageBar
                     id={"platform-user-subscriptions-error"}
-                    intent={"error"}>
+                    intent={"error"}
+                    resetKey={state.error}>
                     <MessageBarBody id={"platform-user-subscriptions-error-body"}>{state.error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {state.loading
                 ? <Spinner

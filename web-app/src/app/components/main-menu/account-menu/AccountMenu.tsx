@@ -118,13 +118,14 @@ const AccountMenu = ({onToggleHelpSidebar}: AccountMenuProps) =>
             </Menu>
 
             <Dialog open={isSignOutDialogOpen}>
-                <DialogSurface id={"sign-out-dialog-surface"}>
+                <DialogSurface id={"sign-out-dialog-surface"}
+                               aria-labelledby={"sign-out-dialog-title"}>
                     <DialogBody id={"sign-out-dialog-body"}>
-                        <DialogTitle id={"sign-out-dialog-title"}/>
+                        <DialogTitle id={"sign-out-dialog-title"}>Signing out</DialogTitle>
                         <DialogContent id={"sign-out-dialog-content"}>
                             <Spinner
                                 id={"sign-out-dialog-spinner"}
-                                label={"Signing out..."}
+                                aria-label={"Signing out"}
                                 size={"small"}/>
                         </DialogContent>
                     </DialogBody>

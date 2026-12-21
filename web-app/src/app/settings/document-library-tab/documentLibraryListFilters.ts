@@ -4,7 +4,7 @@ import {DocumentLibraryListTab, DocumentLibrarySortOrder} from './documentLibrar
 export const DOCUMENT_LIBRARY_PAGE_SIZE = 12;
 
 export const documentLibraryTabLabels: Record<DocumentLibraryListTab, string> = {
-    PERSONAL: 'My Documents',
+    PERSONAL: 'My documents',
     ORG: 'Organization',
     APP: 'Platform',
 };

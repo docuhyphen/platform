@@ -8,6 +8,7 @@ import {
     TableCell,
     TableRow,
     Text,
+    Tooltip,
 } from "@fluentui/react-components";
 import {ChevronDownRegular, ChevronRightRegular} from "@fluentui/react-icons";
 import {DocumentDetailedDto} from "../../../../models/models.tsx";
@@ -63,16 +64,18 @@ const ExchangeDocumentMetadata = ({document}: ExchangeDocumentMetadataProps) =>
                 id={"exchange-document-sidebar-title-row"}
                 className={styles.titleRow}
             >
-                <Button
-                    id={"exchange-document-sidebar-metadata-toggle"}
-                    className={styles.toggleButton}
-                    appearance={"subtle"}
-                    size={"small"}
-                    shape={"circular"}
-                    aria-label={expanded ? "Hide document details" : "Show document details"}
-                    icon={expanded ? <ChevronDownRegular/> : <ChevronRightRegular/>}
-                    onClick={toggleMetadata}
-                />
+                <Tooltip content={expanded ? "Hide document details" : "Show document details"}
+                         relationship={"label"}>
+                    <Button
+                        id={"exchange-document-sidebar-metadata-toggle"}
+                        className={styles.toggleButton}
+                        appearance={"subtle"}
+                        size={"small"}
+                        shape={"circular"}
+                        icon={expanded ? <ChevronDownRegular/> : <ChevronRightRegular/>}
+                        onClick={toggleMetadata}
+                    />
+                </Tooltip>
                 <Text
                     id={"exchange-document-sidebar-title"}
                     className={styles.title}

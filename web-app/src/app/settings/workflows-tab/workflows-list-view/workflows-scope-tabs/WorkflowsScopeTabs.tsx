@@ -40,7 +40,7 @@ const WorkflowsScopeTabs = ({activeTab, hasOrg, onSelectTab, onNew}: Props) =>
                     onClick={() => onNew(activeTab)}
                     shape="circular"
                 >
-                    Create Workflow
+                    Create workflow
                 </Button>
             )}
         </div>

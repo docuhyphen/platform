@@ -1,13 +1,13 @@
 import {Component, ErrorInfo, ReactNode} from "react";
 import {
     Button,
-    MessageBar,
     MessageBarActions,
     MessageBarBody,
     MessageBarTitle,
 } from "@fluentui/react-components";
 import {TimelineIcon} from "../../../../components/IconBundles.tsx";
 import {useWorkflowGraphErrorBoundaryStyles} from "./WorkflowGraphErrorBoundaryStyles.tsx";
+import DismissibleMessageBar from "../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface WorkflowGraphErrorBoundaryProps
 {
@@ -26,8 +26,8 @@ function WorkflowGraphErrorFallback({onViewTimeline}: { onViewTimeline?: () => v
     return (
         <div id="workflow-graph-error-fallback"
              className={styles.fallback}>
-            <MessageBar id="workflow-graph-error-messagebar"
-                        intent="error">
+            <DismissibleMessageBar id="workflow-graph-error-messagebar"
+                                   intent="error">
                 <MessageBarBody id={"workflow-graph-error-boundary-message-bar-body-1"}>
                     <MessageBarTitle id={"workflow-graph-error-boundary-message-bar-title-1"}>Failed to load workflow diagram.</MessageBarTitle>
                     The timeline view remains available.
@@ -43,7 +43,7 @@ function WorkflowGraphErrorFallback({onViewTimeline}: { onViewTimeline?: () => v
                         </Button>
                     </MessageBarActions>
                 ) : null}
-            </MessageBar>
+            </DismissibleMessageBar>
         </div>
     );
 }

@@ -1,5 +1,5 @@
 import React from "react";
-import {Button, Dialog, DialogBody, DialogContent, DialogSurface} from "@fluentui/react-components";
+import {Button, Dialog, DialogBody, DialogContent, DialogSurface, Tooltip} from "@fluentui/react-components";
 import {DismissRegular} from "@fluentui/react-icons";
 import {DocumentDetailedDto, ExchangeDetailedDto} from "../../../../../models/models";
 import ExchangeDocumentPreviewer from "../../../exchange-document-preview/ExchangeDocumentPreviewer.tsx";
@@ -30,14 +30,16 @@ const ExchangeDocumentVersionPreviewDialog: React.FC<ExchangeDocumentVersionPrev
                 onOpenChange={(_e, data) => { if (!data.open) onClose(); }}>
             <DialogSurface id={"exchange-document-versions-dialog-surface-1"}
                            className={styles.previewDialogSurface}>
-                <Button id="version-preview-close-btn"
-                        aria-label="Close"
-                        appearance="subtle"
-                        shape="circular"
-                        size="small"
-                        icon={<DismissRegular/>}
-                        className={styles.previewCloseButton}
-                        onClick={onClose}/>
+                <Tooltip content="Close"
+                         relationship={"label"}>
+                    <Button id="version-preview-close-btn"
+                            appearance="subtle"
+                            shape="circular"
+                            size="small"
+                            icon={<DismissRegular/>}
+                            className={styles.previewCloseButton}
+                            onClick={onClose}/>
+                </Tooltip>
                 <DialogBody id={"exchange-document-versions-dialog-body-1"}
                             className={styles.previewDialogBody}>
                     <DialogContent id={"exchange-document-versions-dialog-content-1"}

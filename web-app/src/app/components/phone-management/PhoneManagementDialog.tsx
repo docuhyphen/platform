@@ -52,9 +52,12 @@ const PhoneManagementDialog: React.FC<PhoneManagementDialogProps> = (
     } = usePhoneManagement({contactDetails, mode, onDismiss, onComplete});
 
     return (
-        <Dialog modalType="alert"
-                open={isOpen}>
-            <DialogSurface id={"phone-management-dialog-dialog-surface-1"}>
+        <Dialog open={isOpen}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !processing) resetDialog();
+                }}>
+            <DialogSurface id={"phone-management-dialog-dialog-surface-1"}
+                           aria-labelledby={"phone-management-dialog-dialog-title-1"}>
                 <DialogBody id={"phone-management-dialog-dialog-body-1"}>
                     <DialogTitle id={"phone-management-dialog-dialog-title-1"}>
                         {mode === PhoneManagementMode.ADD ? "Add new phone number" : "Edit phone number"}
@@ -91,31 +94,31 @@ const PhoneManagementDialog: React.FC<PhoneManagementDialogProps> = (
                             </Field>
                         )}
                     </DialogContent>
-                </DialogBody>
-                <DialogActions id={"phone-management-dialog-dialog-actions-1"}>
-                    <Button
-                        id={"phone-management-submit-btn"}
-                        appearance="primary"
-                        shape="circular"
-                        className={globalStyles.buttonWithLoading}
-                        disabled={processing}
-                        onClick={onAddOrUpdatePhoneNumber}
-                    >
-                        {processing && <Spinner id={"phone-management-dialog-spinner-1"}
-                                                size="tiny"/>}
-                        {addOrEditInitiated ? "Verify" : (mode === PhoneManagementMode.ADD ? "Add" : "Update")}
-                    </Button>
-                    <DialogTrigger disableButtonEnhancement>
+                    <DialogActions id={"phone-management-dialog-dialog-actions-1"}>
                         <Button
-                            id={"phone-management-cancel-btn"}
-                            appearance="secondary"
+                            id={"phone-management-submit-btn"}
+                            appearance="primary"
                             shape="circular"
+                            className={globalStyles.buttonWithLoading}
                             disabled={processing}
-                            onClick={resetDialog}>
-                            Cancel
+                            onClick={onAddOrUpdatePhoneNumber}
+                        >
+                            {processing && <Spinner id={"phone-management-dialog-spinner-1"}
+                                                    size="tiny"/>}
+                            {addOrEditInitiated ? "Verify" : (mode === PhoneManagementMode.ADD ? "Add" : "Update")}
                         </Button>
-                    </DialogTrigger>
-                </DialogActions>
+                        <DialogTrigger disableButtonEnhancement>
+                            <Button
+                                id={"phone-management-cancel-btn"}
+                                appearance="secondary"
+                                shape="circular"
+                                disabled={processing}
+                                onClick={resetDialog}>
+                                Cancel
+                            </Button>
+                        </DialogTrigger>
+                    </DialogActions>
+                </DialogBody>
             </DialogSurface>
         </Dialog>
     );

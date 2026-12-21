@@ -7,12 +7,12 @@ import {
     DialogContent,
     DialogSurface,
     DialogTitle,
-    MessageBar,
     MessageBarBody,
-    Text
+    Text,
 } from "@fluentui/react-components";
 import {useExchangeDeletion} from "./useExchangeDeletion.ts";
 import ExchangeDeleteActions from "./exchange-delete-actions/ExchangeDeleteActions.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface ExchangeDeleteDialogProps
 {
@@ -35,18 +35,20 @@ const ExchangeDeleteDialog: React.FC<ExchangeDeleteDialogProps> = (
     return (
         <Dialog modalType="alert"
                 open={isOpen}>
-            <DialogSurface id={"exchange-delete-dialog-dialog-surface-1"}>
+            <DialogSurface id={"exchange-delete-dialog-dialog-surface-1"}
+                           aria-labelledby={"exchange-delete-dialog-dialog-title-1"}>
                 <DialogBody id={"exchange-delete-dialog-dialog-body-1"}>
                     <DialogTitle id={"exchange-delete-dialog-dialog-title-1"}>Deleting {exchange && exchange.name}</DialogTitle>
                     <DialogContent id={"exchange-delete-dialog-dialog-content-1"}>
                         {deletion.dialogErrorMessage && (
-                            <MessageBar id={"exchange-delete-dialog-message-bar-1"}
-                                        intent="error">
+                            <DismissibleMessageBar id={"exchange-delete-dialog-message-bar-1"}
+                                                   intent="error"
+                                                   resetKey={deletion.dialogErrorMessage}>
                                 <MessageBarBody id={"exchange-delete-dialog-message-bar-body-1"}>
                                     <Text id={"exchange-delete-dialog-text-1"}
                                           size={200}>{deletion.dialogErrorMessage}</Text>
                                 </MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
                         {deletion.deleteStarted ? (
                             <div id={"exchange-delete-dialog-div-1"}>

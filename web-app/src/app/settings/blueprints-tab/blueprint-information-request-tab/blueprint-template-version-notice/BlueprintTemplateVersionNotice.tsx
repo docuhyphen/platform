@@ -1,9 +1,10 @@
-import {MessageBar, MessageBarBody} from "@fluentui/react-components";
+import {MessageBarBody} from "@fluentui/react-components";
 import {
     BlueprintInformationRequestTemplateVersionDto,
     InformationRequestTemplateStatus
 } from "../../../../models/models.tsx";
 import {pinnedVersionNotice} from "../blueprintPinnedVersion.ts";
+import DismissibleMessageBar from "../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props {
     pinnedVersion: BlueprintInformationRequestTemplateVersionDto;
@@ -14,12 +15,13 @@ const BlueprintTemplateVersionNotice = ({pinnedVersion}: Props) => {
     if (!text) return null;
 
     return (
-        <MessageBar id={"blueprint-information-request-version-notice"}
-                    intent={pinnedVersion.status === InformationRequestTemplateStatus.RETIRED ? "warning" : "info"}>
+        <DismissibleMessageBar id={"blueprint-information-request-version-notice"}
+                               intent={pinnedVersion.status === InformationRequestTemplateStatus.RETIRED ? "warning" : "info"}
+                               resetKey={text}>
             <MessageBarBody id={"blueprint-information-request-version-notice-text"}>
                 {text}
             </MessageBarBody>
-        </MessageBar>
+        </DismissibleMessageBar>
     );
 };
 

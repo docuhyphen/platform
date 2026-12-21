@@ -38,11 +38,14 @@ const AddGroupDialog: React.FC<AddGroupDialogProps> = (
         useAddGroupDialog({isOpen, organizationId, onDismiss, onComplete});
 
     return (
-        <Dialog modalType="alert"
-                open={isOpen}>
-            <DialogSurface id={"add-group-dialog-dialog-surface-1"}>
+        <Dialog open={isOpen}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !savingData) onClose();
+                }}>
+            <DialogSurface id={"add-group-dialog-dialog-surface-1"}
+                           aria-labelledby={"add-group-dialog-dialog-title-1"}>
                 <DialogBody id={"add-group-dialog-dialog-body-1"}>
-                    <DialogTitle id={"add-group-dialog-dialog-title-1"}>Create New Group</DialogTitle>
+                    <DialogTitle id={"add-group-dialog-dialog-title-1"}>Create new group</DialogTitle>
                     <DialogContent id={"add-group-dialog-dialog-content-1"}
                                    className={styles.dialogContentContainer}>
                         {error && (
@@ -53,7 +56,7 @@ const AddGroupDialog: React.FC<AddGroupDialogProps> = (
                         )}
 
                         <Field id={"add-group-dialog-field-1"}
-                               label="Group Name"
+                               label="Group name"
                                required>
                             <Input
                                 id={"add-group-dialog-input-1"}
@@ -65,7 +68,7 @@ const AddGroupDialog: React.FC<AddGroupDialogProps> = (
                         </Field>
 
                         <Field id={"add-group-dialog-field-2"}
-                               label="Group Members"
+                               label="Group members"
                                required>
                             {selection.loadingUsers ? (
                                 <Spinner id={"add-group-dialog-spinner-1"}
@@ -77,31 +80,31 @@ const AddGroupDialog: React.FC<AddGroupDialogProps> = (
                             )}
                         </Field>
                     </DialogContent>
-                </DialogBody>
-                <DialogActions id={"add-group-dialog-dialog-actions-1"}>
-                    <Button
-                        id="add-group-dialog-create"
-                        appearance="primary"
-                        shape="circular"
-                        disabled={savingData || !name.trim() || selection.selectedMembers.size === 0}
-                        onClick={handleSave}
-                    >
-                        {savingData && <Spinner id={"add-group-dialog-spinner-2"}
-                                                size="tiny"/>}
-                        Create Group
-                    </Button>
-                    <DialogTrigger disableButtonEnhancement>
+                    <DialogActions id={"add-group-dialog-dialog-actions-1"}>
                         <Button
-                            id="add-group-dialog-cancel"
-                            appearance="secondary"
+                            id="add-group-dialog-create"
+                            appearance="primary"
                             shape="circular"
-                            disabled={savingData}
-                            onClick={onClose}
+                            disabled={savingData || !name.trim() || selection.selectedMembers.size === 0}
+                            onClick={handleSave}
                         >
-                            Cancel
+                            {savingData && <Spinner id={"add-group-dialog-spinner-2"}
+                                                    size="tiny"/>}
+                            Create group
                         </Button>
-                    </DialogTrigger>
-                </DialogActions>
+                        <DialogTrigger disableButtonEnhancement>
+                            <Button
+                                id="add-group-dialog-cancel"
+                                appearance="secondary"
+                                shape="circular"
+                                disabled={savingData}
+                                onClick={onClose}
+                            >
+                                Cancel
+                            </Button>
+                        </DialogTrigger>
+                    </DialogActions>
+                </DialogBody>
             </DialogSurface>
         </Dialog>
     );

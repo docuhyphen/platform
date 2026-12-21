@@ -53,7 +53,7 @@ const SignUpPasswordFields = ({signUp}: SignUpPasswordFieldsProps) =>
             </Field>
             <Field
                 id={"sign-up-field-3"}
-                label={"Password Confirmation"}
+                label={"Password confirmation"}
                 validationState={"none"}
                 validationMessage={""}>
                 <Input

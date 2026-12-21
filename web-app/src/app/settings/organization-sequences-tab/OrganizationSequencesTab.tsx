@@ -44,7 +44,7 @@ const OrganizationSequencesTab = () =>
                             icon={<AddRegular/>}
                             onClick={editor.openCreate}
                         >
-                            Create Sequence
+                            Create sequence
                         </Button>
                     )}
                 </div>

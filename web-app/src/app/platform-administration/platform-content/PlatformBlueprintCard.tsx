@@ -7,6 +7,7 @@ import {
     MenuPopover,
     MenuTrigger,
     Text,
+    Tooltip,
 } from "@fluentui/react-components";
 import {MoreVerticalRegular} from "@fluentui/react-icons";
 import {BlueprintDefinitionSummaryDto} from "../../models/models.tsx";
@@ -84,13 +85,15 @@ const PlatformBlueprintCard = (
             </div>
             <Menu>
                 <MenuTrigger disableButtonEnhancement={true}>
-                    <Button
-                        id={`platform-blueprint-more-${blueprint.id}`}
-                        size={"small"}
-                        appearance={"subtle"}
-                        shape={"circular"}
-                        icon={<MoreVerticalRegular/>}
-                        aria-label={`More actions for ${blueprint.name}`}/>
+                    <Tooltip content={`More actions for ${blueprint.name}`}
+                             relationship={"label"}>
+                        <Button
+                            id={`platform-blueprint-more-${blueprint.id}`}
+                            size={"small"}
+                            appearance={"subtle"}
+                            shape={"circular"}
+                            icon={<MoreVerticalRegular/>}/>
+                    </Tooltip>
                 </MenuTrigger>
                 <MenuPopover id={"platform-blueprint-card-menu-popover-1"}>
                     <MenuList id={"platform-blueprint-card-menu-list-1"}>

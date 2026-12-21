@@ -174,7 +174,7 @@ describe("InformationRequestTemplatesTab", () =>
         expect(fieldApi.listSchemas).not.toHaveBeenCalledWith({scopeKind: FieldScopeKind.PLATFORM});
 
         fireEvent.click(screen.getByRole("button", {name: "Open Collection pattern"}));
-        expect(await screen.findByRole("button", {name: "Back to Templates"})).toBeTruthy();
+        expect(await screen.findByRole("button", {name: "Back to templates"})).toBeTruthy();
         expect(templateApi.get).toHaveBeenCalledWith("template-1");
 
         fireEvent.click(screen.getByRole("button", {name: "Add section"}));
@@ -187,7 +187,7 @@ describe("InformationRequestTemplatesTab", () =>
         }), "\"draft-version-1:2026-09-02T00:00:00Z\""));
         expect(await screen.findByText("All changes saved")).toBeTruthy();
 
-        fireEvent.click(screen.getByRole("button", {name: "Back to Templates"}));
+        fireEvent.click(screen.getByRole("button", {name: "Back to templates"}));
         expect(await screen.findByRole("button", {name: "Open Collection pattern"})).toBeTruthy();
     });
 
@@ -197,7 +197,7 @@ describe("InformationRequestTemplatesTab", () =>
 
         expect(await screen.findByText("Collection pattern")).toBeTruthy();
         expect(screen.getByRole("tab", {name: "Organization"}).getAttribute("aria-selected")).toBe("true");
-        fireEvent.click(screen.getByRole("button", {name: "New Template"}));
+        fireEvent.click(screen.getByRole("button", {name: "New template"}));
         fireEvent.change(within(dialog()).getByLabelText("Name"), {target: {value: "Evidence Collection"}});
         fireEvent.change(within(dialog()).getByLabelText("Description"), {target: {value: "Collect files"}});
         fireEvent.click(within(dialog()).getByRole("button", {name: "Create"}));
@@ -209,7 +209,7 @@ describe("InformationRequestTemplatesTab", () =>
             description: "Collect files",
             scopeKind: InformationRequestTemplateScopeKind.ORGANIZATION,
         }, expect.any(String)));
-        expect(await screen.findByRole("button", {name: "Back to Templates"})).toBeTruthy();
+        expect(await screen.findByRole("button", {name: "Back to templates"})).toBeTruthy();
     });
 
     it("keeps Platform Templates readable but closed to authoring", async () =>
@@ -226,7 +226,7 @@ describe("InformationRequestTemplatesTab", () =>
         await waitFor(() => expect(templateApi.list).toHaveBeenLastCalledWith({
             scopeKind: InformationRequestTemplateScopeKind.PLATFORM,
         }));
-        expect(screen.queryByRole("button", {name: "New Template"})).toBeNull();
+        expect(screen.queryByRole("button", {name: "New template"})).toBeNull();
         fireEvent.click(await screen.findByRole("button", {name: "Open Collection pattern"}));
         expect(await screen.findByText("Read only")).toBeTruthy();
         expect(screen.queryByRole("button", {name: "Save draft"})).toBeNull();
@@ -251,7 +251,7 @@ describe("InformationRequestTemplatesTab", () =>
         fireEvent.click(screen.getByRole("tab", {name: "Platform"}));
         fireEvent.click(await screen.findByRole("button", {name: "Open Collection pattern"}));
         fireEvent.click(await screen.findByRole("tab", {name: "Versions"}));
-        fireEvent.click(await screen.findByRole("button", {name: "Copy as a new Template"}));
+        fireEvent.click(await screen.findByRole("button", {name: "Copy as a new template"}));
         fireEvent.change(within(dialog()).getByLabelText("Copy into"), {target: {value: InformationRequestTemplateScopeKind.PERSONAL}});
         fireEvent.change(within(dialog()).getByLabelText("Name"), {target: {value: "Personal copy"}});
         fireEvent.click(within(dialog()).getByRole("button", {name: "Copy"}));
@@ -288,7 +288,7 @@ describe("InformationRequestTemplatesTab", () =>
             scopeKind: InformationRequestTemplateScopeKind.PLATFORM,
         }));
         expect(fieldApi.listSchemas).toHaveBeenLastCalledWith({scopeKind: FieldScopeKind.PLATFORM});
-        fireEvent.click(await screen.findByRole("button", {name: "New Template"}));
+        fireEvent.click(await screen.findByRole("button", {name: "New template"}));
         fireEvent.change(within(dialog()).getByLabelText("Name"), {target: {value: "Shared starting point"}});
         fireEvent.click(within(dialog()).getByRole("button", {name: "Create"}));
 
@@ -312,7 +312,7 @@ describe("InformationRequestTemplatesTab", () =>
         fireEvent.click(screen.getByRole("tab", {name: "Platform"}));
         fireEvent.click(await screen.findByRole("button", {name: "Open Collection pattern"}));
         fireEvent.click(await screen.findByRole("tab", {name: "Versions"}));
-        fireEvent.click(await screen.findByRole("button", {name: "Copy as a new Template"}));
+        fireEvent.click(await screen.findByRole("button", {name: "Copy as a new template"}));
 
         expect(unnamedControls(document.body)).toEqual([]);
     });
@@ -322,14 +322,14 @@ describe("InformationRequestTemplatesTab", () =>
         render(<InformationRequestTemplatesTab/>);
 
         expect(await screen.findByText("Collection pattern")).toBeTruthy();
-        fireEvent.click(screen.getByRole("tab", {name: "My Templates"}));
+        fireEvent.click(screen.getByRole("tab", {name: "My templates"}));
 
         await waitFor(() => expect(templateApi.list).toHaveBeenLastCalledWith({
             scopeKind: InformationRequestTemplateScopeKind.PERSONAL,
         }));
         expect(fieldApi.listSchemas).toHaveBeenCalledWith({scopeKind: FieldScopeKind.PERSONAL});
         expect(fieldApi.listSchemas).not.toHaveBeenCalledWith({scopeKind: FieldScopeKind.PLATFORM});
-        expect(screen.getByRole("button", {name: "New Template"})).toBeTruthy();
+        expect(screen.getByRole("button", {name: "New template"})).toBeTruthy();
     });
 
     it("lets organization members read Templates without authoring controls", async () =>
@@ -338,7 +338,7 @@ describe("InformationRequestTemplatesTab", () =>
         render(<InformationRequestTemplatesTab/>);
 
         expect(await screen.findByText("Collection pattern")).toBeTruthy();
-        expect(screen.queryByRole("button", {name: "New Template"})).toBeNull();
+        expect(screen.queryByRole("button", {name: "New template"})).toBeNull();
         fireEvent.click(screen.getByRole("button", {name: "Open Collection pattern"}));
         expect(await screen.findByText("Read only")).toBeTruthy();
         expect(screen.queryByRole("button", {name: "Save draft"})).toBeNull();
@@ -363,7 +363,7 @@ describe("InformationRequestTemplatesTab", () =>
         expect(screen.queryByRole("status")).toBeNull();
         expect(screen.queryByText(/does not include Information Requests/)).toBeNull();
         expect(templateApi.list).not.toHaveBeenCalled();
-        expect(screen.queryByRole("button", {name: "New Template"})).toBeNull();
+        expect(screen.queryByRole("button", {name: "New template"})).toBeNull();
     });
 
     it("keeps Templates readable but offers no authoring while the organization cannot create new work", async () =>
@@ -380,12 +380,12 @@ describe("InformationRequestTemplatesTab", () =>
 
         expect(await screen.findByText("Collection pattern")).toBeTruthy();
         expect(screen.getByRole("status").textContent).toMatch(/Payment for the subscription is overdue/);
-        expect(screen.queryByRole("button", {name: "New Template"})).toBeNull();
-        fireEvent.click(screen.getByRole("tab", {name: "My Templates"}));
+        expect(screen.queryByRole("button", {name: "New template"})).toBeNull();
+        fireEvent.click(screen.getByRole("tab", {name: "My templates"}));
         await waitFor(() => expect(templateApi.list).toHaveBeenLastCalledWith({
             scopeKind: InformationRequestTemplateScopeKind.PERSONAL,
         }));
-        expect(screen.queryByRole("button", {name: "New Template"})).toBeNull();
+        expect(screen.queryByRole("button", {name: "New template"})).toBeNull();
     });
 
     it("says why the list could not be read and lists the Templates once Try again reads them", async () =>

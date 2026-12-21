@@ -17,7 +17,7 @@ export const requestTemplatesArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Open the template list"},
         {
             kind: "paragraph",
-            text: "Go to **Settings** > **Content** > **Information Requests**. Use **My Templates** for your own templates, **Organization** for the selected organization, and **Platform** for templates provided by DocuHyphen. Select **New Template** to create a draft in the chosen list.",
+            text: "Go to **Settings** > **Content** > **Information Requests**. Use **My templates** for your own templates, **Organization** for the selected organization, and **Platform** for templates provided by DocuHyphen. Select **New template** to create a draft in the chosen list.",
         },
         {
             kind: "list",
@@ -64,7 +64,7 @@ export const requestTemplatesArticle: HelpArticleDefinition = {
                 "**Answered by** offers Contributor and Preparer, plus Attestor for a confirmation. **Roles that confirm** offers all three.",
                 "A Subject is who or what the request is about and can neither answer nor confirm.",
                 "An Attestor can only confirm. It cannot provide typed data or files.",
-                "A field that is not marked **Public** can be answered only by people inside the request's owner. Issuing a request that gives such an item to someone outside is refused. The editor notes this under **Collected Field**.",
+                "A field that is not marked **Public** can be answered only by people inside the request's owner. Issuing a request that gives such an item to someone outside is refused. The editor notes this under **Collected field**.",
             ],
         },
         {kind: "heading", text: "Groups and conditions"},

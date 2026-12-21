@@ -1,11 +1,12 @@
 import {useState} from "react";
-import {MessageBar, MessageBarBody, Text, Title3} from "@fluentui/react-components";
+import {MessageBarBody, Text, Title3} from "@fluentui/react-components";
 import {InformationRequestSubmissionPackageDto} from "../../../models/models.tsx";
 import InformationRequestLoadError from "../../shared/load-error/InformationRequestLoadError.tsx";
 import SubmissionWithdrawalDialog from "../../submission/submission-withdrawal-dialog/SubmissionWithdrawalDialog.tsx";
 import SubmissionRecoveryRow from "../submission-recovery-row/SubmissionRecoveryRow.tsx";
 import {useSubmissionRecoveryPanelStyles} from "./SubmissionRecoveryPanelStyles.tsx";
 import {useSubmissionRecovery} from "./useSubmissionRecovery.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -36,11 +37,12 @@ const SubmissionRecoveryPanel = ({requestId, responseETag, onChanged}: Props) =>
                 stays in the request history.
             </Text>
             {recovery.error && !withdrawing && (
-                <MessageBar id={"information-request-submission-recovery-error"}
-                            intent={"error"}
-                            role={"alert"}>
+                <DismissibleMessageBar id={"information-request-submission-recovery-error"}
+                                       intent={"error"}
+                                       role={"alert"}
+                                       resetKey={recovery.error}>
                     <MessageBarBody id={"information-request-submission-recovery-error-body"}>{recovery.error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <Text id={"information-request-submission-recovery-status"}
                   role={"status"}

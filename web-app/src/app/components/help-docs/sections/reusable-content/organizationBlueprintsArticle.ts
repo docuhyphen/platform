@@ -17,9 +17,9 @@ export const organizationBlueprintsArticle: HelpArticleDefinition = {
             kind: "steps",
             items: [
                 "Open **Settings** > **Content** > **Blueprints** and select the **Organization** tab.",
-                "Select **Create Blueprint**.",
+                "Select **Create blueprint**.",
                 "Fill in the editor tabs, which are the same as for your own blueprints. See [Creating and managing blueprints](managing-blueprints).",
-                "Select **Create Blueprint** again to save.",
+                "Select **Create blueprint** again to save.",
                 "Open the **More actions** menu on the new card and select **Publish**.",
             ],
         },

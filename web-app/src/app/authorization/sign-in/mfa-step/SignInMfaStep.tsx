@@ -5,13 +5,13 @@ import {
     Input,
     InputOnChangeData,
     mergeClasses,
-    MessageBar,
     MessageBarBody,
     Spinner,
 } from "@fluentui/react-components";
 import {MfaMethod} from "../../../models/models.tsx";
 import AlternativeMfaMethodDialog from "./alternative-method-dialog/AlternativeMfaMethodDialog.tsx";
 import {useSignInMfaStepStyles} from "./SignInMfaStepStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 interface SignInMfaStepProps
 {
     message: string;
@@ -64,13 +64,14 @@ const SignInMfaStep = ({
     };
 
     return <div id={"sign-in-mfa-step"}>
-    {sessionExpired && <MessageBar
+    {sessionExpired && <DismissibleMessageBar
         id={"sign-in-mfa-expired-message"}
-        intent={"warning"}>
+        intent={"warning"}
+        resetKey={sessionExpired}>
         <MessageBarBody id={"sign-in-mfa-expired-message-body"}>
             Your sign-in session has expired. Please sign in again.
         </MessageBarBody>
-    </MessageBar>}
+    </DismissibleMessageBar>}
     <Field
         id={"sign-in-otp-field"}
         className={styles.codeField}

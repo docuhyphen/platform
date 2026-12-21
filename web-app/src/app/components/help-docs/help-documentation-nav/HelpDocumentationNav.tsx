@@ -45,8 +45,8 @@ const HelpDocumentationNav: React.FC<HelpDocumentationNavProps> = ({navigation, 
                  className={styles.searchContainer}>
                 <SearchBox id="help-documentation-search-input"
                            ref={searchRef}
-                           aria-label="Search Help"
-                           placeholder="Search Help"
+                           aria-label="Search help"
+                           placeholder="Search help"
                            value={searchQuery}
                            className={styles.searchInput}
                            onChange={(_, data) => setSearchQuery(data.value)}/>

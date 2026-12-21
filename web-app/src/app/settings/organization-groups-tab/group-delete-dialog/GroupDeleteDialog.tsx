@@ -41,7 +41,8 @@ const GroupDeleteDialog: React.FC<GroupDeleteDialog> = (
     return <>
         {<Dialog modalType="alert"
                  open={isOpen}>
-            <DialogSurface id={"group-delete-dialog-dialog-surface-1"}>
+            <DialogSurface id={"group-delete-dialog-dialog-surface-1"}
+                           aria-labelledby={"group-delete-dialog-dialog-title-1"}>
                 <DialogBody id={"group-delete-dialog-dialog-body-1"}>
                     <DialogTitle id={"group-delete-dialog-dialog-title-1"}>Deleting {group && group.name}</DialogTitle>
                     <DialogContent id={"group-delete-dialog-dialog-content-1"}>
@@ -77,7 +78,7 @@ const GroupDeleteDialog: React.FC<GroupDeleteDialog> = (
                                     onClick={onDelete}>
                                     {deleting && <Spinner id={"group-delete-dialog-spinner-1"}
                                                           size={"tiny"}/>}
-                                    Yes, Delete
+                                    Delete
                                 </Button>
                                 <DialogTrigger disableButtonEnhancement>
                                     <Button
@@ -86,7 +87,7 @@ const GroupDeleteDialog: React.FC<GroupDeleteDialog> = (
                                         shape={"circular"}
                                         disabled={deleting}
                                         onClick={onDismiss}>
-                                        No, Cancel
+                                        Cancel
                                     </Button>
                                 </DialogTrigger>
                             </>

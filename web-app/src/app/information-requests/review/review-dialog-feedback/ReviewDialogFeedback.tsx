@@ -1,5 +1,6 @@
-import {MessageBar, MessageBarBody} from "@fluentui/react-components";
+import {MessageBarBody} from "@fluentui/react-components";
 import {ReviewMessage} from "../useReviewFeedback.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props {
     id: string;
@@ -7,11 +8,12 @@ interface Props {
 }
 
 const ReviewDialogFeedback = ({id, message}: Props) => message && message.intent !== "success" ? (
-    <MessageBar id={id}
-                key={message.text}
-                intent={message.intent}>
+    <DismissibleMessageBar id={id}
+                           key={message.text}
+                           intent={message.intent}
+                           resetKey={message.text}>
         <MessageBarBody id={`${id}-body`}>{message.text}</MessageBarBody>
-    </MessageBar>
+    </DismissibleMessageBar>
 ) : null;
 
 export default ReviewDialogFeedback;

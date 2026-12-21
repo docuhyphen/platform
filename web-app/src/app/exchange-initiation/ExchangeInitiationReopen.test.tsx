@@ -129,7 +129,7 @@ const openFromMenu = (item: string) => {
 };
 
 const startFromBlueprint = async () => {
-    openFromMenu("From Blueprint");
+    openFromMenu("From blueprint");
     fireEvent.click(await screen.findByText("Choose Blueprint B"));
     expect(await screen.findByText("Blueprint B")).toBeTruthy();
     fireEvent.click(screen.getByText("Use test recipient"));
@@ -145,7 +145,7 @@ const startAgainByHand = async () => {
         {target: {value: "Second Exchange"}},
     );
     fireEvent.click(document.querySelector("#documents") as HTMLElement);
-    fireEvent.click(screen.getByText("Add Document"));
+    fireEvent.click(screen.getByText("Add document"));
     fireEvent.change(
         screen.getByPlaceholderText("Document name, type {{ to insert a variable"),
         {target: {value: "Supporting record"}},
@@ -173,7 +173,7 @@ describe("Reopening the Exchange dialog after a Blueprint start", () => {
         fireEvent.click(screen.getByText("Manage test request"));
         expect(mocks.navigate).toHaveBeenCalledTimes(1);
 
-        openFromMenu("Request Documents");
+        openFromMenu("Request documents");
 
         expect(await screen.findByText("Use test recipient")).toBeTruthy();
         expect(screen.queryByText("Blueprint B")).toBeNull();
@@ -191,7 +191,7 @@ describe("Reopening the Exchange dialog after a Blueprint start", () => {
         fireEvent.click(document.querySelector("#exchange-view-exchange-btn") as HTMLElement);
         expect(mocks.navigate).toHaveBeenCalledTimes(1);
 
-        openFromMenu("Send Documents");
+        openFromMenu("Send documents");
 
         expect(await screen.findByText("Use test recipient")).toBeTruthy();
         expect(screen.queryByText("Blueprint B")).toBeNull();
@@ -201,7 +201,7 @@ describe("Reopening the Exchange dialog after a Blueprint start", () => {
 
     it("recreating a rejected Exchange drops a Blueprint chosen earlier", async () => {
         render(<ExchangeInitiation/>);
-        openFromMenu("From Blueprint");
+        openFromMenu("From blueprint");
         fireEvent.click(await screen.findByText("Choose Blueprint B"));
         expect(await screen.findByText("Blueprint B")).toBeTruthy();
 

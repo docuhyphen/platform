@@ -41,9 +41,10 @@ const DocumentLibraryUploadDialog = ({open, entry, enforcedScope, onClose, onUpl
                 {
                     if (!d.open) upload.handleClose();
                 }}>
-            <DialogSurface id={"document-library-upload-dialog-dialog-surface-1"}>
+            <DialogSurface id={"document-library-upload-dialog-dialog-surface-1"}
+                           aria-labelledby={"document-library-upload-dialog-dialog-title-1"}>
                 <DialogBody id={"document-library-upload-dialog-dialog-body-1"}>
-                    <DialogTitle id={"document-library-upload-dialog-dialog-title-1"}>Upload File</DialogTitle>
+                    <DialogTitle id={"document-library-upload-dialog-dialog-title-1"}>Upload file</DialogTitle>
                     <DialogContent id={"document-library-upload-dialog-dialog-content-1"}>
                         <div id="doc-upload-dialog-body"
                              className={styles.dialogBody}>

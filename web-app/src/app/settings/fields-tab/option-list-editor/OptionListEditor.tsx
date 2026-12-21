@@ -1,4 +1,4 @@
-import {Button, Field, Input} from '@fluentui/react-components';
+import {Button, Field, Input, Tooltip} from '@fluentui/react-components';
 import {DeleteRegular} from '@fluentui/react-icons';
 import {AddIcon} from '../../../components/IconBundles';
 import {FieldOption} from '../../../models/models';
@@ -46,12 +46,14 @@ const OptionListEditor = ({options, onChange}: Props) =>
                                placeholder="e.g. Gold tier"
                                onChange={(_, d) => update(index, {label: d.value})}/>
                     </Field>
-                    <Button id={`field-option-remove-${index}`}
-                            appearance="subtle"
-                            shape="circular"
-                            aria-label="Remove option"
-                            icon={<DeleteRegular/>}
-                            onClick={() => remove(index)}/>
+                    <Tooltip content="Remove option"
+                             relationship={"label"}>
+                        <Button id={`field-option-remove-${index}`}
+                                appearance="subtle"
+                                shape="circular"
+                                icon={<DeleteRegular/>}
+                                onClick={() => remove(index)}/>
+                    </Tooltip>
                 </div>
             ))}
             <div id={"option-list-editor-div-3"}>

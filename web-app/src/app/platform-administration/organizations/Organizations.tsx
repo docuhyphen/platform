@@ -1,6 +1,5 @@
 import {
     Button,
-    MessageBar,
     MessageBarBody,
     MessageBarTitle,
     Spinner,
@@ -11,6 +10,7 @@ import OrganizationFilters from "./organization-filters/OrganizationFilters.tsx"
 import OrganizationsTable from "./organizations-table/OrganizationsTable.tsx";
 import {useOrganizationsStyles} from "./OrganizationsStyles.tsx";
 import {usePlatformOrganizations} from "./usePlatformOrganizations.ts";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const Organizations = () =>
 {
@@ -22,14 +22,14 @@ const Organizations = () =>
     if (state.noAccess)
     {
         return (
-            <MessageBar
+            <DismissibleMessageBar
                 id={"platform-organizations-no-access"}
                 intent={"info"}>
                 <MessageBarBody id={"platform-organizations-no-access-body"}>
                     <MessageBarTitle id={"platform-organizations-no-access-title"}>No access</MessageBarTitle>
                     You do not have permission to view platform organization accounts.
                 </MessageBarBody>
-            </MessageBar>
+            </DismissibleMessageBar>
         );
     }
 
@@ -41,15 +41,16 @@ const Organizations = () =>
                 disabled={state.loading}
                 onApply={state.applyFilters}/>
             {state.error && (
-                <MessageBar
+                <DismissibleMessageBar
                     id={"platform-organizations-error"}
                     className={styles.feedback}
-                    intent={"error"}>
+                    intent={"error"}
+                    resetKey={state.error}>
                     <MessageBarBody id={"platform-organizations-error-body"}>
                         <MessageBarTitle id={"platform-organizations-error-title"}>Error</MessageBarTitle>
                         {state.error}
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {state.loading ? (
                 <div

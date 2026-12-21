@@ -1,4 +1,4 @@
-import {MessageBar, MessageBarBody, Tab, TabList, Text} from "@fluentui/react-components";
+import {MessageBarBody, Tab, TabList, Text} from "@fluentui/react-components";
 import {useGlobalStyles} from "../../../../GlobalStyles.tsx";
 import {ExchangeDetailedDto} from "../../../models/models.tsx";
 import AccessPermissionsPanel from "./access-permissions-panel/AccessPermissionsPanel.tsx";
@@ -9,6 +9,7 @@ import ExchangeSettingsPanel from "./exchange-settings-panel/ExchangeSettingsPan
 import PeopleSummaryPanel from "./people-summary-panel/PeopleSummaryPanel.tsx";
 import ReplacePrimaryRecipientPanel from "./replace-primary-recipient-panel/ReplacePrimaryRecipientPanel.tsx";
 import {ExchangeAccessManagementDialogState} from "./useExchangeAccessManagementDialog.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface ExchangeAccessManagementContentProps
 {
@@ -23,13 +24,14 @@ const ExchangeAccessManagementContent = ({exchange, state}: ExchangeAccessManage
     return (
         <>
             {state.dialogErrorMessage && (
-                <MessageBar id={"exchange-access-management-content-message-bar-1"}
-                            intent={"error"}>
+                <DismissibleMessageBar id={"exchange-access-management-content-message-bar-1"}
+                                       intent={"error"}
+                                       resetKey={state.dialogErrorMessage}>
                     <MessageBarBody id={"exchange-access-management-content-message-bar-body-1"}>
                         <Text id={"exchange-access-management-content-text-1"}
                               size={200}>{state.dialogErrorMessage}</Text>
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <TabList
                 id={"exchange-access-management-content-tab-list-1"}

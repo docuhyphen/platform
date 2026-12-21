@@ -55,7 +55,7 @@ const PersonalVariablesTab = forwardRef<PersonalVariablesTabHandle, PersonalVari
 
             <VariableDrawer ids={personalVariableIds}
                             editor={editor}
-                            createTitle="New Personal Variable"
+                            createTitle="New personal variable"
                             keyPlaceholder="e.g. MY_COMPANY"
                             valuePlaceholder="e.g. Smith & Co"/>
         </>

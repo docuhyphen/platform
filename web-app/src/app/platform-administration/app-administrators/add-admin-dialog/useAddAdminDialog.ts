@@ -132,7 +132,7 @@ export const useAddAdminDialog = ({
         selectedCount: selectedUsers.length,
         searchResultItems: useMemo(() => searchResults.map(toPersonPickerItem), [searchResults]),
         selectedUserItems: useMemo(() => selectedUsers.map(toPersonPickerItem), [selectedUsers]),
-        submitLabel: selectedUsers.length > 1 ? `Add ${selectedUsers.length} Admins` : "Add Admin",
+        submitLabel: selectedUsers.length > 1 ? `Add ${selectedUsers.length} admins` : "Add admin",
         setSearchQuery,
         onSelectionChange,
         handleAdd,

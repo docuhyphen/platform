@@ -7,6 +7,7 @@ import {
     PopoverTrigger,
     Tab,
     TabList,
+    Tooltip,
 } from '@fluentui/react-components';
 import {useNotifications} from '../../../../context/NotificationContext';
 import {NotificationsIcon} from '../../IconBundles';
@@ -32,13 +33,15 @@ const NotificationsPanel: React.FC = () =>
                     id="notifications-panel-trigger"
                     className={styles.triggerContainer}
                 >
-                    <Button
-                        id="notifications-panel-bell-btn"
-                        icon={<NotificationsIcon/>}
-                        appearance="subtle"
-                        shape="circular"
-                        aria-label="Notifications and pending approvals"
-                    />
+                    <Tooltip content="Notifications and pending approvals"
+                             relationship={"label"}>
+                        <Button
+                            id="notifications-panel-bell-btn"
+                            icon={<NotificationsIcon/>}
+                            appearance="subtle"
+                            shape="circular"
+                        />
+                    </Tooltip>
                     {(unreadCount > 0 || hasPendingApprovals) && (
                         <span
                             id="notifications-panel-bell-dot"
@@ -79,7 +82,7 @@ const NotificationsPanel: React.FC = () =>
                             value="pending-approvals"
                             className={hasPendingApprovals ? styles.alertTab : undefined}
                         >
-                            Pending Approvals
+                            Pending approvals
                             {hasPendingApprovals && (
                                 <CounterBadge
                                     id="notifications-panel-pending-count"

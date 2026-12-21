@@ -1,5 +1,5 @@
 import {KeyboardEvent} from "react";
-import {Button, Caption1, Divider, Field, Input, Link, Spinner, Subtitle1, Text} from "@fluentui/react-components";
+import {Button, Caption1, Divider, Field, Input, Link, Spinner, Subtitle1, Text, Tooltip} from "@fluentui/react-components";
 import {ArrowLeftRegular} from "@fluentui/react-icons";
 import {useNavigate} from "react-router-dom";
 import {useSignUpStyles} from "../SignUpStyles.tsx";
@@ -36,13 +36,15 @@ const SignUpForm = ({signUp}: SignUpFormProps) =>
              className={authorizationStyles.authorizationFormSection}>
             <Subtitle1 id={"sign-up-subtitle1-1"}
                        align={"center"}>
-                <Button
-                    id={"sign-up-back-btn"}
-                    aria-label="Back"
-                    shape={"circular"}
-                    icon={<ArrowLeftRegular/>}
-                    appearance={"transparent"}
-                    onClick={() => navigate("/sign-in")}/>
+                <Tooltip content="Back"
+                         relationship={"label"}>
+                    <Button
+                        id={"sign-up-back-btn"}
+                        shape={"circular"}
+                        icon={<ArrowLeftRegular/>}
+                        appearance={"transparent"}
+                        onClick={() => navigate("/sign-in")}/>
+                </Tooltip>
                 Create account
             </Subtitle1>
             <SignUpErrorMessage message={signUp.responseErrorMessage}
@@ -88,7 +90,7 @@ const SignUpForm = ({signUp}: SignUpFormProps) =>
                     className={globalStyles.buttonWithLoading}>
                     {signUp.initiatingSignUp && <Spinner id={"sign-up-spinner-3"}
                                                          size={"tiny"}/>}
-                    Sign Up
+                    Sign up
                 </Button>}
             {!signUp.initiationSuccessful && <>
                 <div id={"sign-up-div-4"}><Divider id={"sign-up-divider-1"}>OR</Divider></div>

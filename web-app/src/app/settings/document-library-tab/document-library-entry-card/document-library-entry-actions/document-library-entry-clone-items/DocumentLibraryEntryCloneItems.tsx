@@ -15,14 +15,14 @@ const DocumentLibraryEntryCloneItems = ({entry, onCloneToPersonal, onCloneToOrg}
             <MenuItem id={`doc-clone-personal-item-${entry.id}`}
                       icon={<CopyIcon/>}
                       onClick={onCloneToPersonal}>
-                Clone to My Collection
+                Clone to my collection
             </MenuItem>
         )}
         {onCloneToOrg && (
             <MenuItem id={`doc-clone-org-item-${entry.id}`}
                       icon={<CopyIcon/>}
                       onClick={onCloneToOrg}>
-                Clone to Organization
+                Clone to organization
             </MenuItem>
         )}
     </>

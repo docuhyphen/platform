@@ -15,13 +15,13 @@ export const platformTrialsArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Notifications you receive"},
         {
             kind: "paragraph",
-            text: "When someone requests a trial, every active App Admin gets an in-app notification, and the earliest effective App Admin also gets an email. Selecting the notification opens **Trial Requests**. Requesters are notified in the app when their request is approved or rejected.",
+            text: "When someone requests a trial, every active App Admin gets an in-app notification, and the earliest effective App Admin also gets an email. Selecting the notification opens **Trial requests**. Requesters are notified in the app when their request is approved or rejected.",
         },
         {kind: "heading", text: "Decide a request"},
         {
             kind: "steps",
             items: [
-                "Open **Platform Administration** > **Trial Requests**.",
+                "Open **Platform Administration** > **Trial requests**.",
                 "Use **Request status** to show Pending, Approved, or Rejected requests. The table lists the **Requester**, **Owner**, **Trial**, **Requested** date, and **Status**.",
                 "Select **Approve** or **Reject** on a pending request.",
                 "To approve, enter **Duration in days**, and for a Business trial **Trial seats**. Rejecting needs only a reason.",
@@ -36,7 +36,7 @@ export const platformTrialsArticle: HelpArticleDefinition = {
         {
             kind: "list",
             items: [
-                "For an individual, open **User Subscriptions** and select **Start trial** on the user's row. An active trial shows **Extend trial** instead.",
+                "For an individual, open **User subscriptions** and select **Start trial** on the user's row. An active trial shows **Extend trial** instead.",
                 "For an organization, open its editor in **Organizations** and select **Start Business trial** or **Extend Business trial**.",
             ],
         },

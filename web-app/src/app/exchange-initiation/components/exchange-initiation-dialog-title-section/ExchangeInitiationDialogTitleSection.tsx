@@ -42,10 +42,10 @@ const ExchangeInitiationDialogTitleSection: React.FC<DialogTitleSectionProps> = 
                     <Text id={"exchange-initiation-dialog-title-section-text-1"}
                           size={500}>
                         {choosingBlueprint
-                            ? 'Choose a Blueprint'
+                            ? 'Choose a blueprint'
                             : selectedBlueprintName
                                 ? selectedBlueprintName
-                                : (requestingDocuments ? 'Request Documents' : 'Send Documents')
+                                : (requestingDocuments ? 'Request documents' : 'Send documents')
                         }
                     </Text>
                 }
@@ -56,7 +56,7 @@ const ExchangeInitiationDialogTitleSection: React.FC<DialogTitleSectionProps> = 
                             size={"small"}
                             icon={<BlueprintAddIcon/>}
                             onClick={onSaveAsBlueprint}>
-                        Save as Blueprint
+                        Save as blueprint
                     </Button>
                 }
             </div>

@@ -1,5 +1,5 @@
 import {KeyboardEvent} from "react";
-import {Button, Caption1, Field, Link, Spinner, Subtitle1, Text} from "@fluentui/react-components";
+import {Button, Caption1, Field, Link, Spinner, Subtitle1, Text, Tooltip} from "@fluentui/react-components";
 import {ArrowLeftRegular} from "@fluentui/react-icons";
 import {useNavigate} from "react-router-dom";
 import {useSignUpStyles} from "../SignUpStyles.tsx";
@@ -39,14 +39,16 @@ const EmailConfirmForm = ({confirmation}: EmailConfirmFormProps) =>
         <Subtitle1
             id={"email-confirm-form-title"}
             align={"center"}>
-            <Button
-                id={"email-confirm-form-back-btn"}
-                aria-label="Back"
-                shape={"circular"}
-                icon={<ArrowLeftRegular/>}
-                appearance={"transparent"}
-                onClick={() => navigate("/sign-up")}
-            />
+            <Tooltip content="Back"
+                     relationship={"label"}>
+                <Button
+                    id={"email-confirm-form-back-btn"}
+                    shape={"circular"}
+                    icon={<ArrowLeftRegular/>}
+                    appearance={"transparent"}
+                    onClick={() => navigate("/sign-up")}
+                />
+            </Tooltip>
             Finish creating your account
         </Subtitle1>
         <Text

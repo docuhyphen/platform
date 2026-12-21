@@ -10,9 +10,10 @@ interface DeleteGroupDialogProps
 const DeleteGroupDialog = ({open, onConfirm, onCancel}: DeleteGroupDialogProps) => (
     <Dialog modalType="alert"
             open={open}>
-        <DialogSurface id={"my-groups-tab-dialog-surface-4"}>
+        <DialogSurface id={"my-groups-tab-dialog-surface-4"}
+                       aria-labelledby={"my-groups-tab-dialog-title-4"}>
             <DialogBody id={"my-groups-tab-dialog-body-4"}>
-                <DialogTitle id={"my-groups-tab-dialog-title-4"}>Delete Group</DialogTitle>
+                <DialogTitle id={"my-groups-tab-dialog-title-4"}>Delete group</DialogTitle>
                 <DialogContent id={"my-groups-tab-dialog-content-4"}>
                     Are you sure you want to delete this group? This action cannot be undone.
                 </DialogContent>

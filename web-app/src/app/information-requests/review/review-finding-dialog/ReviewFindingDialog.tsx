@@ -61,6 +61,7 @@ const ReviewFindingDialog = ({item, label, earlierFindings, busy, message, onCon
         <Dialog open={true}
                 onOpenChange={(_, data) => { if (!data.open) onDismiss(); }}>
             <DialogSurface id={"information-request-review-finding-dialog"}
+                           aria-labelledby={"information-request-review-finding-dialog-title"}
                            className={styles.surface}>
                 <DialogBody id={"information-request-review-finding-dialog-body"}>
                     <DialogTitle id={"information-request-review-finding-dialog-title"}>

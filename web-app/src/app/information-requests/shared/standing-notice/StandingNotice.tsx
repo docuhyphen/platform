@@ -1,5 +1,6 @@
-import {MessageBar, MessageBarBody} from "@fluentui/react-components";
+import {MessageBarBody} from "@fluentui/react-components";
 import {ExecutionStandingNoticeText} from "../executionStandingText.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -15,10 +16,11 @@ const StandingNotice = ({id, notice}: Props) =>
         <div id={id}
              role={"status"}
              aria-live={"polite"}>
-            <MessageBar id={`${id}-message`}
-                        intent={notice.intent}>
+            <DismissibleMessageBar id={`${id}-message`}
+                                   intent={notice.intent}
+                                   resetKey={notice.text}>
                 <MessageBarBody id={`${id}-message-body`}>{notice.text}</MessageBarBody>
-            </MessageBar>
+            </DismissibleMessageBar>
         </div>
     );
 };

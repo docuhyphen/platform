@@ -13,12 +13,12 @@ import {
     DialogTrigger,
     Field,
     Input,
-    MessageBar,
     MessageBarBody,
     Spinner,
-    Text
+    Text,
 } from "@fluentui/react-components";
 import {useExchangeDocumentDownloadDialogStyles} from "./ExchangeDocumentDownloadDialogStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface DownloadDocumentDialogProps
 {
@@ -86,20 +86,24 @@ const ExchangeDocumentDownloadDialog: React.FC<DownloadDocumentDialogProps> = (
     }
 
     return <>
-        {<Dialog modalType="alert"
-                 open={isOpen}>
-            <DialogSurface id={"exchange-document-download-dialog-dialog-surface-1"}>
+        {<Dialog open={isOpen}
+                 onOpenChange={(_, data) => {
+                     if (!data.open && data.type !== "triggerClick" && !downloadingDocument) onClose();
+                 }}>
+            <DialogSurface id={"exchange-document-download-dialog-dialog-surface-1"}
+                           aria-labelledby={"exchange-document-download-dialog-dialog-title-1"}>
                 <DialogBody id={"exchange-document-download-dialog-dialog-body-1"}>
                     <DialogTitle id={"exchange-document-download-dialog-dialog-title-1"}>Downloading {exchangeDocument && exchangeDocument.title}</DialogTitle>
                     <DialogContent id={"exchange-document-download-dialog-dialog-content-1"}>
                         {dialogErrorMessage && (
-                            <MessageBar id={"exchange-document-download-dialog-message-bar-1"}
-                                        intent="error">
+                            <DismissibleMessageBar id={"exchange-document-download-dialog-message-bar-1"}
+                                                   intent="error"
+                                                   onDismiss={() => setDialogErrorMessage(null)}>
                                 <MessageBarBody id={"exchange-document-download-dialog-message-bar-body-1"}>
                                     <Text id={"exchange-document-download-dialog-text-1"}
                                           size={200}>{dialogErrorMessage}</Text>
                                 </MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
                         <Field id={"exchange-document-download-dialog-field-1"}
                                className={styles.downloadNameField}>

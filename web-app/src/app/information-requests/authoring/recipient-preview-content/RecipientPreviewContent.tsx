@@ -1,8 +1,9 @@
-import {Button, MessageBar, MessageBarActions, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {Button, MessageBarActions, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import {getInformationRequestRecipientPreview} from "../../../../services/informationRequestAuthoringService.ts";
 import {informationRequestRefusalMessage} from "../../shared/informationRequestRefusal.ts";
 import {useServerRead} from "../../shared/useServerRead.ts";
 import RecipientPreviewSections from "../recipient-preview-sections/RecipientPreviewSections.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props {
     requestId: string;
@@ -20,9 +21,10 @@ const RecipientPreviewContent = ({requestId, partyId}: Props) => {
 
     if (preview.error) {
         return (
-            <MessageBar id={"information-request-recipient-preview-error"}
-                        intent={"error"}
-                        role={"alert"}>
+            <DismissibleMessageBar id={"information-request-recipient-preview-error"}
+                                   intent={"error"}
+                                   role={"alert"}
+                                   resetKey={preview.error}>
                 <MessageBarBody id={"information-request-recipient-preview-error-body"}>{preview.error}</MessageBarBody>
                 <MessageBarActions id={"information-request-recipient-preview-error-actions"}>
                     <Button id={"information-request-recipient-preview-retry"}
@@ -30,7 +32,7 @@ const RecipientPreviewContent = ({requestId, partyId}: Props) => {
                             disabled={preview.loading}
                             onClick={() => { void preview.reload(); }}>Try again</Button>
                 </MessageBarActions>
-            </MessageBar>
+            </DismissibleMessageBar>
         );
     }
     if (!shown) {

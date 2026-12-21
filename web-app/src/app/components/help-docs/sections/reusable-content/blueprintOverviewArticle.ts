@@ -33,14 +33,14 @@ export const blueprintOverviewArticle: HelpArticleDefinition = {
             kind: "table",
             columns: ["Tab", "Who can see it", "Who manages it"],
             rows: [
-                ["My Blueprints", "Only you", "You"],
+                ["My blueprints", "Only you", "You"],
                 ["Organization", "Members, once a blueprint is Active and Published", "Organization admins"],
                 ["Platform", "Everyone whose plan includes blueprints", "App Admins"],
             ],
         },
         {
             kind: "paragraph",
-            text: "Manage blueprints under **Settings** > **Content** > **Blueprints**. When you start an Exchange, **From Blueprint** opens a picker with the same three tabs. Free plans do not include blueprints. See [Plans and allowances](plans-and-allowances).",
+            text: "Manage blueprints under **Settings** > **Content** > **Blueprints**. When you start an Exchange, **From blueprint** opens a picker with the same three tabs. Free plans do not include blueprints. See [Plans and allowances](plans-and-allowances).",
         },
         {kind: "heading", text: "Learn more"},
         {

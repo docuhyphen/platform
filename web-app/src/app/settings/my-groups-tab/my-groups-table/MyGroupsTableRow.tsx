@@ -1,4 +1,4 @@
-import {Badge, Button, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger, TableCell, TableRow, Text} from '@fluentui/react-components';
+import {Badge, Button, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger, TableCell, TableRow, Text, Tooltip} from '@fluentui/react-components';
 import {DeleteRegular, MoreHorizontalRegular, SettingsRegular} from '@fluentui/react-icons';
 import {PrincipalGroupDto} from '../../../../services/types/dtos';
 import {nonOwnerMembers} from '../personalGroupContacts.ts';
@@ -37,13 +37,15 @@ const MyGroupsTableRow = ({group, onManage, onDelete}: MyGroupsTableRowProps) =>
                        className={styles.actionsCell}>
                 <Menu>
                     <MenuTrigger disableButtonEnhancement>
-                        <Button
-                            id={`group-menu-${group.id}`}
-                            aria-label="More actions"
-                            icon={<MoreHorizontalRegular/>}
-                            appearance="subtle"
-                            shape={"circular"}
-                        />
+                        <Tooltip content="More actions"
+                                 relationship={"label"}>
+                            <Button
+                                id={`group-menu-${group.id}`}
+                                icon={<MoreHorizontalRegular/>}
+                                appearance="subtle"
+                                shape={"circular"}
+                            />
+                        </Tooltip>
                     </MenuTrigger>
                     <MenuPopover id={"my-groups-tab-menu-popover-1"}>
                         <MenuList id={"my-groups-tab-menu-list-1"}>
@@ -52,7 +54,7 @@ const MyGroupsTableRow = ({group, onManage, onDelete}: MyGroupsTableRowProps) =>
                                 icon={<SettingsRegular/>}
                                 onClick={() => onManage(group)}
                             >
-                                Manage Group
+                                Manage group
                             </MenuItem>
                             <MenuItem
                                 id={"my-groups-tab-menu-item-2"}

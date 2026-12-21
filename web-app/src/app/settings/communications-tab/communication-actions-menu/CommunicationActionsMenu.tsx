@@ -1,4 +1,4 @@
-import {Button, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger} from '@fluentui/react-components';
+import {Button, Menu, MenuDivider, MenuItem, MenuList, MenuPopover, MenuTrigger, Tooltip} from '@fluentui/react-components';
 import {MoreVerticalRegular} from '@fluentui/react-icons';
 import {
     ActivateIcon,
@@ -28,14 +28,16 @@ const CommunicationActionsMenu = ({communication, variant, showPublication, acti
     return (
         <Menu>
             <MenuTrigger disableButtonEnhancement>
-                <Button
-                    id={ids.trigger(communication.id)}
-                    size="small"
-                    appearance="subtle"
-                    shape={"circular"}
-                    icon={<MoreVerticalRegular/>}
-                    aria-label="More actions"
-                />
+                <Tooltip content="More actions"
+                         relationship={"label"}>
+                    <Button
+                        id={ids.trigger(communication.id)}
+                        size="small"
+                        appearance="subtle"
+                        shape={"circular"}
+                        icon={<MoreVerticalRegular/>}
+                    />
+                </Tooltip>
             </MenuTrigger>
             <MenuPopover id={ids.popover}>
                 <MenuList id={ids.list}>
@@ -61,6 +63,7 @@ const CommunicationActionsMenu = ({communication, variant, showPublication, acti
                     <MenuItem id={ids.duplicate}
                               icon={<CopyIcon/>}
                               onClick={() => actions.onDuplicate(communication)}>Duplicate</MenuItem>
+                    <MenuDivider id={`${ids.remove}-divider`}/>
                     <MenuItem id={ids.remove}
                               icon={<DeleteIcon/>}
                               onClick={() => actions.onDelete(communication)}>Delete</MenuItem>

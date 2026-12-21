@@ -45,7 +45,7 @@ const NewRecipient: React.FC<NewRecipientProps> = props =>
                         type={"text"}
                         value={state.recipient.firstName}
                         onChange={updateFromInput("firstName", value => value.trim())}
-                        placeholder={"First Name"}
+                        placeholder={"First name"}
                     />
                 </Field>
                 <Field
@@ -58,7 +58,7 @@ const NewRecipient: React.FC<NewRecipientProps> = props =>
                         type={"text"}
                         value={state.recipient.lastName}
                         onChange={updateFromInput("lastName", value => value.trim())}
-                        placeholder={"Last Name"}
+                        placeholder={"Last name"}
                     />
                 </Field>
             </div>

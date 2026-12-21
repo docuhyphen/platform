@@ -1,4 +1,5 @@
-import {MessageBar, MessageBarBody} from "@fluentui/react-components";
+import {MessageBarBody} from "@fluentui/react-components";
+import DismissibleMessageBar from "../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -12,28 +13,32 @@ const ExchangeSettingsStatusMessages = ({accessCodeStatus, invitationStatus, acc
     (
         <>
             {accessCodeStatus && (
-                <MessageBar id={"access-mgmt-access-code-status"}
-                            intent={"success"}>
+                <DismissibleMessageBar id={"access-mgmt-access-code-status"}
+                                       intent={"success"}
+                                       resetKey={accessCodeStatus}>
                     <MessageBarBody id={"access-mgmt-access-code-status-body"}>{accessCodeStatus}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {invitationStatus && (
-                <MessageBar id={"access-mgmt-invitation-status"}
-                            intent={"success"}>
+                <DismissibleMessageBar id={"access-mgmt-invitation-status"}
+                                       intent={"success"}
+                                       resetKey={invitationStatus}>
                     <MessageBarBody id={"access-mgmt-invitation-status-body"}>{invitationStatus}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {accessCodeError && (
-                <MessageBar id={"access-mgmt-access-code-error"}
-                            intent={"error"}>
+                <DismissibleMessageBar id={"access-mgmt-access-code-error"}
+                                       intent={"error"}
+                                       resetKey={accessCodeError}>
                     <MessageBarBody id={"access-mgmt-access-code-error-body"}>{accessCodeError}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {invitationError && (
-                <MessageBar id={"access-mgmt-invitation-error"}
-                            intent={"error"}>
+                <DismissibleMessageBar id={"access-mgmt-invitation-error"}
+                                       intent={"error"}
+                                       resetKey={invitationError}>
                     <MessageBarBody id={"access-mgmt-invitation-error-body"}>{invitationError}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
         </>
     );

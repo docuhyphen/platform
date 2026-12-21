@@ -1,4 +1,4 @@
-import {Button, Select, Text} from "@fluentui/react-components";
+import {Button, Select, Text, Tooltip} from "@fluentui/react-components";
 import {FieldOperator, SchemaFieldBindingDto, WorkflowFieldConditionDraft,} from "../../../../../models/models.tsx";
 import {useApplicabilityConditionRowStyles} from "./ApplicabilityConditionRowStyles.tsx";
 import {literalForOperator, operatorLabel, operatorNeedsValue, operatorsForType} from "../applicabilityOperators.ts";
@@ -84,13 +84,15 @@ const ApplicabilityConditionRow = ({index, condition, binding, onChange, onRemov
                     </Text>
                 )}
             </div>
-            <Button size={"small"}
-                    id={`${id}-remove`}
-                    appearance="subtle"
-                    shape="circular"
-                    icon={<DeleteIcon/>}
-                    aria-label="Remove condition"
-                    onClick={onRemove}/>
+            <Tooltip content="Remove condition"
+                     relationship={"label"}>
+                <Button size={"small"}
+                        id={`${id}-remove`}
+                        appearance="subtle"
+                        shape="circular"
+                        icon={<DeleteIcon/>}
+                        onClick={onRemove}/>
+            </Tooltip>
         </div>
     );
 };

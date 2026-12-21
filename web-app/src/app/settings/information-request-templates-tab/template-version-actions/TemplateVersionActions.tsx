@@ -55,7 +55,7 @@ const TemplateVersionActions = ({
                         icon={<CopyIcon/>}
                         disabled={busy}
                         onClick={onCopy}>
-                    Copy as a new Template
+                    Copy as a new template
                 </Button>
             )}
         </div>

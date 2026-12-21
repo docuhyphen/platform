@@ -34,7 +34,8 @@ const FieldDefinitionDialog = ({open, onClose, onSaved, existingNamespaces = [],
     return (
         <Dialog open={open}
                 onOpenChange={(_, d) => { if (!d.open) onClose(); }}>
-            <DialogSurface id={"field-definition-dialog-dialog-surface-1"}>
+            <DialogSurface id={"field-definition-dialog-dialog-surface-1"}
+                           aria-labelledby={"field-definition-dialog-dialog-title-1"}>
                 <DialogBody id={"field-definition-dialog-dialog-body-1"}>
                     <DialogTitle id={"field-definition-dialog-dialog-title-1"}
                                  className={styles.dialogTitle}>

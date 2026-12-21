@@ -38,7 +38,7 @@ const RecentContacts: React.FC<RecentContactsProps> = (
                   size={200}
                   italic>
                 No recent external contacts yet. People will appear here once you've exchanged with them.
-                Users in your organization are shown under My Organization.
+                Users in your organization are shown under My organization.
             </Text>
         );
     }

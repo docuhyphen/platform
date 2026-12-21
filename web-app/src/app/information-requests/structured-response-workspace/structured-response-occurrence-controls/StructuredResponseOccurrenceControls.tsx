@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Button, Text} from "@fluentui/react-components";
+import {Button, Text, Tooltip} from "@fluentui/react-components";
 import {AddRegular, ArrowDownRegular, ArrowUpRegular, DeleteRegular} from "@fluentui/react-icons";
 import {InformationRequestTemplateGroupDto} from "../../../models/models.tsx";
 import EditorDialog from "../../shared/editor-dialog/EditorDialog.tsx";
@@ -41,24 +41,30 @@ const StructuredResponseOccurrenceControls = ({
     return (
         <div id={`information-request-occurrence-actions-${occurrenceId}`}
              className={styles.groupControls}>
-            <Button id={`information-request-occurrence-up-${occurrenceId}`}
-                    shape="circular"
-                    icon={<ArrowUpRegular/>}
-                    disabled={disabled || first}
-                    aria-label={`Move ${title} up`}
-                    onClick={() => onMove(-1)}/>
-            <Button id={`information-request-occurrence-down-${occurrenceId}`}
-                    shape="circular"
-                    icon={<ArrowDownRegular/>}
-                    disabled={disabled || last}
-                    aria-label={`Move ${title} down`}
-                    onClick={() => onMove(1)}/>
-            <Button id={`information-request-occurrence-remove-${occurrenceId}`}
-                    shape="circular"
-                    icon={<DeleteRegular/>}
-                    disabled={disabled || !removable}
-                    aria-label={`Remove ${title}`}
-                    onClick={() => setConfirmingRemoval(true)}/>
+            <Tooltip content={`Move ${title} up`}
+                     relationship={"label"}>
+                <Button id={`information-request-occurrence-up-${occurrenceId}`}
+                        shape="circular"
+                        icon={<ArrowUpRegular/>}
+                        disabled={disabled || first}
+                        onClick={() => onMove(-1)}/>
+            </Tooltip>
+            <Tooltip content={`Move ${title} down`}
+                     relationship={"label"}>
+                <Button id={`information-request-occurrence-down-${occurrenceId}`}
+                        shape="circular"
+                        icon={<ArrowDownRegular/>}
+                        disabled={disabled || last}
+                        onClick={() => onMove(1)}/>
+            </Tooltip>
+            <Tooltip content={`Remove ${title}`}
+                     relationship={"label"}>
+                <Button id={`information-request-occurrence-remove-${occurrenceId}`}
+                        shape="circular"
+                        icon={<DeleteRegular/>}
+                        disabled={disabled || !removable}
+                        onClick={() => setConfirmingRemoval(true)}/>
+            </Tooltip>
             {childGroups.map(childGroup => (
                 <Button
                     id={`information-request-add-child-occurrence-${occurrenceId}-${groupElementKey(childGroup.groupKey)}`}

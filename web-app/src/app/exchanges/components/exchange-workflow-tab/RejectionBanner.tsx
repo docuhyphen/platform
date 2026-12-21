@@ -1,5 +1,6 @@
-import { MessageBar, MessageBarBody, MessageBarTitle, Text } from "@fluentui/react-components";
+import {MessageBarBody, MessageBarTitle, Text} from "@fluentui/react-components";
 import { WorkflowInstanceDetailDto } from "../../../models/models.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const formatEpoch = (ms: number) =>
     new Date(ms).toLocaleString(undefined, { dateStyle: "short", timeStyle: "short" });
@@ -17,8 +18,8 @@ const RejectionBanner = ({ instance }: Props) =>
     const rejectDecision = rejectedStep?.decisions.find(d => d.decision === "REJECT");
 
     return (
-        <MessageBar id={"rejection-banner-message-bar-1"}
-                    intent="error">
+        <DismissibleMessageBar id={"rejection-banner-message-bar-1"}
+                               intent="error">
             <MessageBarBody id={"rejection-banner-message-bar-body-1"}>
                 <MessageBarTitle id={"rejection-banner-message-bar-title-1"}>Workflow Rejected</MessageBarTitle>
                 {rejectDecision && (
@@ -46,7 +47,7 @@ const RejectionBanner = ({ instance }: Props) =>
                     </>
                 )}
             </MessageBarBody>
-        </MessageBar>
+        </DismissibleMessageBar>
     );
 };
 

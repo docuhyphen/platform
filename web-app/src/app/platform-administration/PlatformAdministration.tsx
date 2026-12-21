@@ -9,6 +9,7 @@ import {
     SelectTabEvent,
     TabValue,
     Text,
+    Tooltip,
 } from "@fluentui/react-components";
 import {Navigation24Regular} from "@fluentui/react-icons";
 import {useIsMobile} from "../../utils/useMediaQuery.ts";
@@ -50,13 +51,15 @@ const PlatformAdministration = () =>
             <div
                 id={"platform-administration-mobile-menu-bar"}
                 className={styles.mobileMenuBar}>
-                <Button
-                    id={"button-platform-administration-mobile-menu"}
-                    appearance={"subtle"}
-                    shape={"circular"}
-                    icon={<Navigation24Regular/>}
-                    aria-label={"Open Platform Administration menu"}
-                    onClick={() => setIsMobileDrawerOpen(true)}/>
+                <Tooltip content={"Open Platform Administration menu"}
+                         relationship={"label"}>
+                    <Button
+                        id={"button-platform-administration-mobile-menu"}
+                        appearance={"subtle"}
+                        shape={"circular"}
+                        icon={<Navigation24Regular/>}
+                        onClick={() => setIsMobileDrawerOpen(true)}/>
+                </Tooltip>
                 <Text
                     id={"platform-administration-mobile-menu-label"}
                     weight={"semibold"}>

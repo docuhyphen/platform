@@ -1,5 +1,6 @@
-import {MessageBar, MessageBarBody, Text} from "@fluentui/react-components";
+import {MessageBarBody, Text} from "@fluentui/react-components";
 import EditorDialog from "../../../information-requests/shared/editor-dialog/EditorDialog.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface TemplateRetireDialogProps
 {
@@ -35,11 +36,12 @@ const TemplateRetireDialog = ({
                   onConfirm={onConfirm}
                   onDismiss={onDismiss}>
         {refusal && (
-            <MessageBar id={"information-request-template-retire-refusal"}
-                        intent={"error"}
-                        role={"alert"}>
+            <DismissibleMessageBar id={"information-request-template-retire-refusal"}
+                                   intent={"error"}
+                                   role={"alert"}
+                                   resetKey={refusal}>
                 <MessageBarBody id={"information-request-template-retire-refusal-body"}>{refusal}</MessageBarBody>
-            </MessageBar>
+            </DismissibleMessageBar>
         )}
         <Text id={"information-request-template-retire-summary"}>
             No new request can start from a retired version. Requests that already use it keep it, and Blueprints

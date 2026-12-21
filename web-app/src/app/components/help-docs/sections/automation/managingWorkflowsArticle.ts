@@ -18,7 +18,7 @@ export const managingWorkflowsArticle: HelpArticleDefinition = {
         {
             kind: "list",
             items: [
-                "You manage the workflows in **My Workflows**.",
+                "You manage the workflows in **My workflows**.",
                 "Organization admins manage the workflows in **Organization**. Other members can view the published ones and duplicate them.",
                 "The workflows in **Platform** are templates you can only copy. See [Workflow templates](platform-templates).",
             ],
@@ -44,7 +44,7 @@ export const managingWorkflowsArticle: HelpArticleDefinition = {
             items: [
                 "Open the **More actions** menu of a workflow and select **Duplicate**.",
                 "Change the **Name** if you want. It starts as the original name followed by (copy).",
-                "Select **Clone**. The copy appears in **My Workflows** and starts inactive.",
+                "Select **Clone**. The copy appears in **My workflows** and starts inactive.",
             ],
         },
         {
@@ -54,7 +54,7 @@ export const managingWorkflowsArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Delete a workflow"},
         {
             kind: "paragraph",
-            text: "Select **Delete**, confirm with **Yes, Delete**, and wait for the short countdown to finish. Select **Cancel** during the countdown to stop. A workflow with runs in progress cannot be deleted. Finished runs stay in the activity history.",
+            text: "Select **Delete**, confirm with **Delete**, and wait for the short countdown to finish. Select **Cancel** during the countdown to stop. A workflow with runs in progress cannot be deleted. Finished runs stay in the activity history.",
         },
     ],
 };

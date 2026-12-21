@@ -25,7 +25,7 @@ const OrganizationOnboardingFields = ({registration}: OrganizationOnboardingFiel
 
             <Field
                 id={"organization-onboarding-form-field-2"}
-                label={"Registration Number"}
+                label={"Registration number"}
                 required
                 validationState={"none"}
                 validationMessage={""}>
@@ -38,7 +38,7 @@ const OrganizationOnboardingFields = ({registration}: OrganizationOnboardingFiel
 
             <Field
                 id={"organization-onboarding-form-field-3"}
-                label={"Phone Number"}
+                label={"Phone number"}
                 validationState={"none"}
                 validationMessage={""}>
                 <Input id={"org-onboarding-phone-input"}

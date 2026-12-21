@@ -33,6 +33,7 @@ const EvidenceWithdrawDialog = ({id, fileName, busy, onConfirm, onDismiss}: Prop
         <Dialog open={true}
                 onOpenChange={(_, data) => { if (!data.open) onDismiss(); }}>
             <DialogSurface id={id}
+                           aria-labelledby={`${id}-title`}
                            className={styles.surface}>
                 <DialogBody id={`${id}-body`}>
                     <DialogTitle id={`${id}-title`}>Withdraw file</DialogTitle>

@@ -1,10 +1,11 @@
 import {useState} from "react";
-import {Button, MessageBar, MessageBarBody} from "@fluentui/react-components";
+import {Button, MessageBarBody} from "@fluentui/react-components";
 import {createInformationRequestSupplement} from "../../../../services/informationRequestSubmissionService.ts";
 import InformationRequestSupplementDialog
     from "../../submission/supplement-dialog/InformationRequestSupplementDialog.tsx";
 import {submissionErrorMessage} from "../../submission/submissionLabels.ts";
 import {useStableIdempotencyKey} from "../../shared/useStableIdempotencyKey.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface ReviewSupplementActionProps
 {
@@ -47,10 +48,11 @@ const ReviewSupplementAction = ({requestId, requestETag, onChanged}: ReviewSuppl
     return (
         <>
             {message && (!dialogOpen || message.intent === "success") && (
-                <MessageBar id={"information-request-review-supplement-message"}
-                            intent={message.intent}>
+                <DismissibleMessageBar id={"information-request-review-supplement-message"}
+                                       intent={message.intent}
+                                       resetKey={message.text}>
                     <MessageBarBody id={"information-request-review-supplement-message-body"}>{message.text}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <Button id={"information-request-review-request-supplement"}
                     appearance={"secondary"}

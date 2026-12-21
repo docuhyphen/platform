@@ -50,6 +50,7 @@ const BlueprintEditorDialog: React.FC<BlueprintEditorDialogProps> = (
                     if (!isOpen) onClose();
                 }}>
             <DialogSurface id={"blueprint-editor-dialog"}
+                           aria-labelledby={"blueprint-editor-dialog-title"}
                            className={editorStyles.dialogSurface}>
                 <DialogBody id={"blueprint-editor-dialog-body"}>
                     <DialogTitle
@@ -63,7 +64,7 @@ const BlueprintEditorDialog: React.FC<BlueprintEditorDialogProps> = (
                             />
                         ) : undefined}
                     >
-                        {blueprint ? 'Edit Blueprint' : 'Create Blueprint'}
+                        {blueprint ? 'Edit blueprint' : 'Create blueprint'}
                     </DialogTitle>
                     <DialogContent id={"blueprint-editor-dialog-content"}>
                         <BlueprintEditorTabList activeTab={activeTab}

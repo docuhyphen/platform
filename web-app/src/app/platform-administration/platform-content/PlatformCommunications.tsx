@@ -1,5 +1,5 @@
 import {useCallback, useEffect, useState} from "react";
-import {Button, MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {Button, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import {CommunicationDto, CommunicationSummaryDto} from "../../models/models.tsx";
 import CommunicationEditorDialog from "../../settings/communications-tab/CommunicationEditorDialog.tsx";
 import {deletePlatformCommunication, getPlatformCommunication, listPlatformCommunications, setPlatformCommunicationActive, setPlatformCommunicationPublished} from "../../../services/platformCommunicationService.ts";
@@ -7,6 +7,7 @@ import {AddIcon} from "../../components/IconBundles.tsx";
 import PlatformCommunicationCard from "./PlatformCommunicationCard.tsx";
 import PlatformCommunicationDeleteDialog from "./PlatformCommunicationDeleteDialog.tsx";
 import {usePlatformContentStyles} from "./PlatformContentStyles.tsx";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 const PlatformCommunications = () => {
     const styles = usePlatformContentStyles();
     const [communications, setCommunications] = useState<CommunicationSummaryDto[]>([]);
@@ -88,11 +89,12 @@ const PlatformCommunications = () => {
                 id={"platform-communications-scrollable-content"}
                 className={styles.scrollableContent}>
                 {error && (
-                    <MessageBar
+                    <DismissibleMessageBar
                         id={"platform-communications-error"}
-                        intent={"error"}>
+                        intent={"error"}
+                        onDismiss={() => setError(null)}>
                         <MessageBarBody id={"platform-communications-error-body"}>{error}</MessageBarBody>
-                    </MessageBar>
+                    </DismissibleMessageBar>
                 )}
                 {loading ? (
                     <div

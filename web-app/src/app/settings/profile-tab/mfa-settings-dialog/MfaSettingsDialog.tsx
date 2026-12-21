@@ -96,6 +96,7 @@ const MfaSettingsDialog = ({open, onOpenChange, onUpdated}: MfaSettingsDialogPro
         open={open}
         onOpenChange={(_, data) => !busy && onOpenChange(data.open)}>
         <DialogSurface
+            aria-labelledby={"mfa-settings-dialog-title"}
             id={"mfa-settings-dialog"}
             className={styles.surface}>
             <DialogBody id={"mfa-settings-dialog-body"}>

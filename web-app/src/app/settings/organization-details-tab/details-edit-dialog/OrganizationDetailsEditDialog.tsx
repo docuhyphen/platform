@@ -38,18 +38,21 @@ const OrganizationDetailsEditDialog: React.FC<OrganizationDetailsEditDialogProps
     const form = useOrganizationDetailsForm({organization, onDismiss, onComplete});
 
     return (
-        <Dialog modalType="alert"
-                open={isOpen}>
-            <DialogSurface id={"organization-details-edit-dialog-dialog-surface-1"}>
+        <Dialog open={isOpen}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !form.savingData) form.onClose();
+                }}>
+            <DialogSurface id={"organization-details-edit-dialog-dialog-surface-1"}
+                           aria-labelledby={"organization-details-edit-dialog-dialog-title-1"}>
                 <DialogBody id={"organization-details-edit-dialog-dialog-body-1"}>
-                    <DialogTitle id={"organization-details-edit-dialog-dialog-title-1"}>Update Organization Details</DialogTitle>
+                    <DialogTitle id={"organization-details-edit-dialog-dialog-title-1"}>Update organization details</DialogTitle>
                     <DialogContent id={"organization-details-edit-dialog-dialog-content-1"}
                                    className={styles.dialogContentContainer}>
                         {form.error && <div id={"organization-details-edit-dialog-div-1"}
                                             className={styles.errorContainer}>{form.error}</div>}
 
                         <Field id={"organization-details-edit-dialog-field-1"}
-                               label="Organization Name">
+                               label="Organization name">
                             <Input
                                 id={"input-org-name"}
                                 type="text"
@@ -61,7 +64,7 @@ const OrganizationDetailsEditDialog: React.FC<OrganizationDetailsEditDialogProps
                         </Field>
 
                         <Field id={"organization-details-edit-dialog-field-2"}
-                               label="Registration Number">
+                               label="Registration number">
                             <Input
                                 id={"input-reg-number"}
                                 type="text"
@@ -72,32 +75,32 @@ const OrganizationDetailsEditDialog: React.FC<OrganizationDetailsEditDialogProps
                             />
                         </Field>
                     </DialogContent>
-                </DialogBody>
-                <DialogActions id={"organization-details-edit-dialog-dialog-actions-1"}>
-                    <Button
-                        id={"button-update-org"}
-                        appearance="primary"
-                        shape="circular"
-                        className={globalStyles.buttonWithLoading}
-                        disabled={form.savingData || !form.organizationName.trim() || !form.registrationNumber.trim() || !form.hasChanges}
-                        onClick={form.handleSave}
-                    >
-                        {form.savingData && <Spinner id={"organization-details-edit-dialog-spinner-1"}
-                                                     size="tiny"/>}
-                        {form.savingData ? "Updating…" : "Update"}
-                    </Button>
-                    <DialogTrigger disableButtonEnhancement>
+                    <DialogActions id={"organization-details-edit-dialog-dialog-actions-1"}>
                         <Button
-                            id={"button-close-org-edit"}
-                            appearance="secondary"
+                            id={"button-update-org"}
+                            appearance="primary"
                             shape="circular"
-                            disabled={form.savingData}
-                            onClick={form.onClose}
+                            className={globalStyles.buttonWithLoading}
+                            disabled={form.savingData || !form.organizationName.trim() || !form.registrationNumber.trim() || !form.hasChanges}
+                            onClick={form.handleSave}
                         >
-                            Close
+                            {form.savingData && <Spinner id={"organization-details-edit-dialog-spinner-1"}
+                                                         size="tiny"/>}
+                            {form.savingData ? "Updating…" : "Update"}
                         </Button>
-                    </DialogTrigger>
-                </DialogActions>
+                        <DialogTrigger disableButtonEnhancement>
+                            <Button
+                                id={"button-close-org-edit"}
+                                appearance="secondary"
+                                shape="circular"
+                                disabled={form.savingData}
+                                onClick={form.onClose}
+                            >
+                                Close
+                            </Button>
+                        </DialogTrigger>
+                    </DialogActions>
+                </DialogBody>
             </DialogSurface>
         </Dialog>
     );

@@ -1,8 +1,9 @@
 import {useState} from "react";
-import {Button, MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {Button, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import {ShieldCheckmarkRegular} from "@fluentui/react-icons";
 import {requestStepUp} from "../../../../services/stepUpBroker.ts";
 import {useReviewVerificationPanelStyles} from "./ReviewVerificationPanelStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props {
     awaiting: number;
@@ -43,12 +44,13 @@ const ReviewVerificationPanel = ({awaiting, onVerified}: Props) => {
                 {hiddenItems(awaiting)}
             </Text>
             {unfinished && (
-                <MessageBar id={"information-request-review-verification-error"}
-                            intent={"error"}>
+                <DismissibleMessageBar id={"information-request-review-verification-error"}
+                                       intent={"error"}
+                                       onDismiss={() => setUnfinished(false)}>
                     <MessageBarBody id={"information-request-review-verification-error-body"}>
                         Verification did not finish.
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <Button id={"information-request-review-verification-btn"}
                     shape={"circular"}

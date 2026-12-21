@@ -19,7 +19,7 @@ export const requestCreatingArticle: HelpArticleDefinition = {
             items: [
                 "Open the Exchange and select its **Information Requests** tab.",
                 "Select **New Information Request**.",
-                "Choose **From a Template**, **From a Blueprint**, or **Write a one-off request**, then fill in what the dialog asks for.",
+                "Choose **From a template**, **From a blueprint**, or **Write a one-off request**, then fill in what the dialog asks for.",
                 "Leave **Must finish before the Exchange can end** selected if the Exchange should wait for the request. Clear it to let the Exchange end without waiting.",
                 "Select **Create**. The new draft opens on its own page.",
             ],

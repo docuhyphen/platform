@@ -1,10 +1,11 @@
 import React, {useState} from "react";
-import {MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import {useSessionsTabStyles} from "./SessionsTabStyles.tsx";
 import {useUserSessions} from "./useUserSessions.ts";
 import AllDeviceSignOutDialog from "../profile-tab/all-device-sign-out-dialog/AllDeviceSignOutDialog.tsx";
 import SessionsHeader from "./sessions-header/SessionsHeader.tsx";
 import SessionsTable from "./sessions-table/SessionsTable.tsx";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const SessionsTab: React.FC = () =>
 {
@@ -31,10 +32,11 @@ const SessionsTab: React.FC = () =>
             </Text>
 
             {error && (
-                <MessageBar id={"device-sessions-error"}
-                            intent="error">
+                <DismissibleMessageBar id={"device-sessions-error"}
+                                       intent="error"
+                                       resetKey={error}>
                     <MessageBarBody id={"sessions-tab-message-bar-body-1"}>{error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
 
             {loading && <Spinner id={"device-sessions-loading"}

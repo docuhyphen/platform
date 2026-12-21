@@ -6,7 +6,7 @@ import {WorkflowListTab} from "./workflowListTypes.ts";
 export const WORKFLOW_LIST_PAGE_SIZE = 12;
 
 export const WORKFLOW_TAB_LABEL: Record<WorkflowListTab, string> = {
-    PERSONAL: 'My Workflows',
+    PERSONAL: 'My workflows',
     ORG: 'Organization',
     APP: 'Platform',
 };

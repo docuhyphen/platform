@@ -46,7 +46,8 @@ const TrustActionDialog = ({action, partnerName, busy, onDismiss, onConfirm}: Tr
             open={true}
             onOpenChange={(_, data) => !data.open && onDismiss()}
         >
-            <DialogSurface id={"trusted-organization-action-dialog"}>
+            <DialogSurface id={"trusted-organization-action-dialog"}
+                           aria-labelledby={"trusted-organization-action-dialog-title"}>
                 <DialogBody id={"trusted-organization-action-dialog-body"}>
                     <DialogTitle id={"trusted-organization-action-dialog-title"}>{label.title}</DialogTitle>
                     <DialogContent

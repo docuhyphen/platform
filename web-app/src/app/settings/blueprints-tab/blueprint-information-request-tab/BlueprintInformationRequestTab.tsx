@@ -88,7 +88,7 @@ const BlueprintInformationRequestTab = ({scope, templateVersionId, pinnedVersion
                     <ChoiceSelect id={"blueprint-information-request-template"}
                                   label={"Template"}
                                   value={pinned?.templateId ?? ""}
-                                  placeholder={"Choose a Template"}
+                                  placeholder={"Choose a template"}
                                   hint={loaded && !error && choices.length === 0 ? "No published Template is available in this workspace." : undefined}
                                   options={choices.map(choice => ({
                                       value: choice.templateId,
@@ -100,7 +100,7 @@ const BlueprintInformationRequestTab = ({scope, templateVersionId, pinnedVersion
                           className={styles.muted}>
                         Only this workspace&apos;s own published Templates are listed. To use a platform Template, copy
                         it with
-                        Copy as a new Template in Settings, Content - Information Requests, then publish the copy.
+                        Copy as a new template in Settings, Content - Information Requests, then publish the copy.
                     </Text>
                 </>
             )}

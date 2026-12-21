@@ -53,7 +53,7 @@ const SaveBlueprintPanel: React.FC<SaveBlueprintPanelProps> = (props) =>
                     >
                         <Radio id={"save-blueprint-dialog-radio-1"}
                                value="PERSONAL"
-                               label="My Blueprints"/>
+                               label="My blueprints"/>
                         <Radio id={"save-blueprint-dialog-radio-2"}
                                value="ORG"
                                label="Organization"/>
@@ -105,7 +105,7 @@ const SaveBlueprintPanel: React.FC<SaveBlueprintPanelProps> = (props) =>
                     disabled={saving}
                 >
                     {saving ? <><Spinner id={"save-blueprint-dialog-spinner-1"}
-                                         size="tiny"/> Saving...</> : 'Save Blueprint'}
+                                         size="tiny"/> Saving...</> : 'Save blueprint'}
                 </Button>
             </div>
         </div>

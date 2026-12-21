@@ -19,7 +19,7 @@ export const respondingToAnExchangeArticle: HelpArticleDefinition = {
                 "Sign in and open **Requests**, then select **Incoming**.",
                 "Select the Exchange to review who sent it, its message, and the documents requested or already shared.",
                 "Select **Accept** to continue, or **Decline**.",
-                "If you decline, you can enter a reason. Then select **Confirm Decline**.",
+                "If you decline, you can enter a reason. Then select **Decline**.",
             ],
         },
         {

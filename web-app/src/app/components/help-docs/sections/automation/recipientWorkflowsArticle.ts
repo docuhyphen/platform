@@ -19,7 +19,7 @@ export const recipientWorkflowsArticle: HelpArticleDefinition = {
             kind: "steps",
             items: [
                 "Go to **Settings** > **Automation** > **Workflows** and select **Organization**.",
-                "Select **Create Workflow**.",
+                "Select **Create workflow**.",
                 "In **Trigger event**, choose one of the recipient triggers below.",
                 "Add steps, turn on **Active**, and save. See [Building a workflow](building-a-workflow).",
             ],
@@ -45,7 +45,7 @@ export const recipientWorkflowsArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Internal Clearance Status"},
         {
             kind: "paragraph",
-            text: "When either side has workflows, the **Workflow** tab shows an **Internal Clearance Status** card with one badge for **My Organization** and one for each **Counterparty**. A badge is the only thing the other side can see about your workflows.",
+            text: "When either side has workflows, the **Workflow** tab shows an **Internal Clearance Status** card with one badge for **My organization** and one for each **Counterparty**. A badge is the only thing the other side can see about your workflows.",
         },
         {
             kind: "table",
@@ -63,7 +63,7 @@ export const recipientWorkflowsArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Waiting for the other side"},
         {
             kind: "paragraph",
-            text: "Add a **Wait for Counterparty Clearance** step when your workflow should pause until the other side has finished its own. The step shows as waiting for the counterparty and continues by itself when they are done. See [Step types](step-types).",
+            text: "Add a **Wait for counterparty clearance** step when your workflow should pause until the other side has finished its own. The step shows as waiting for the counterparty and continues by itself when they are done. See [Step types](step-types).",
         },
     ],
 };

@@ -23,25 +23,25 @@ export const platformAdministrationOverviewArticle: HelpArticleDefinition = {
             columns: ["Section", "Use it to", "Article"],
             rows: [
                 ["Organizations", "Search organization accounts and edit their status, seats, and features.", "[Organizations and subscriptions](platform-organizations-and-subscriptions)"],
-                ["User Subscriptions", "Correct an individual's plan and feature access.", "[Organizations and subscriptions](platform-organizations-and-subscriptions)"],
-                ["Trial Requests", "Decide trial requests and manage trials.", "[Trial requests and trials](platform-trials)"],
-                ["Platform Content", "Manage content shared with every workspace.", "[Platform content](platform-content)"],
-                ["App Administrators", "Grant and revoke the App Admin role.", "This article"],
+                ["User subscriptions", "Correct an individual's plan and feature access.", "[Organizations and subscriptions](platform-organizations-and-subscriptions)"],
+                ["Trial requests", "Decide trial requests and manage trials.", "[Trial requests and trials](platform-trials)"],
+                ["Platform content", "Manage content shared with every workspace.", "[Platform content](platform-content)"],
+                ["App administrators", "Grant and revoke the App Admin role.", "This article"],
             ],
         },
         {
             kind: "paragraph",
             text: "Platform-level audit events are in **Platform Audit**, the button beside **Platform Administration**. See [Platform audit](platform-audit).",
         },
-        {kind: "heading", text: "App Administrators"},
+        {kind: "heading", text: "App administrators"},
         {
             kind: "paragraph",
-            text: "The **App Administrators** section lists each administrator with **Name**, **Email**, and **Granted At**.",
+            text: "The **App administrators** section lists each administrator with **Name**, **Email**, and **Granted At**.",
         },
         {
             kind: "steps",
             items: [
-                "Select **Add Admin**.",
+                "Select **Add admin**.",
                 "Search with **Search users by name or email**, typing at least two characters, and select each person.",
                 "Confirm to grant the role. To remove someone, select **Revoke** on their row.",
             ],

@@ -53,7 +53,7 @@ const TemplateEditorHeader = ({template, readOnly, shown, onShowCurrent, onBack}
                     shape={"circular"}
                     icon={<BackIcon/>}
                     onClick={onBack}>
-                Back to Templates
+                Back to templates
             </Button>
             <div id={"information-request-template-editor-heading"}
                  className={styles.heading}>

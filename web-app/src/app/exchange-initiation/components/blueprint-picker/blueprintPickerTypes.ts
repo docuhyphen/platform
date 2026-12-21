@@ -4,7 +4,7 @@ export type SortOrder = 'default' | 'nameAsc' | 'nameDesc';
 export const PAGE_SIZE = 6;
 
 export const tabLabel: Record<PickerTab, string> = {
-    PERSONAL: 'My Blueprints',
+    PERSONAL: 'My blueprints',
     ORG: 'Organization',
     APP: 'Platform',
 };

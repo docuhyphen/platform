@@ -1,4 +1,4 @@
-import {Button} from "@fluentui/react-components";
+import {Button, Tooltip} from "@fluentui/react-components";
 import {useNavigate} from "react-router-dom";
 import {
     useInformationRequestAvailability
@@ -15,13 +15,14 @@ const OperationsNavigation = () =>
     if (!ownerEnabled || !access.canViewOperations) return null;
 
     return (
-        <Button id={"information-request-operations-nav-btn"}
-                icon={<RequestOperationsIcon/>}
-                shape={"circular"}
-                appearance={"subtle"}
-                aria-label={"Information Request operations"}
-                title={"Information Request operations"}
-                onClick={() => navigate("/information-request-operations")}/>
+        <Tooltip content={"Information Request operations"}
+                 relationship={"label"}>
+            <Button id={"information-request-operations-nav-btn"}
+                    icon={<RequestOperationsIcon/>}
+                    shape={"circular"}
+                    appearance={"subtle"}
+                    onClick={() => navigate("/information-request-operations")}/>
+        </Tooltip>
     );
 };
 

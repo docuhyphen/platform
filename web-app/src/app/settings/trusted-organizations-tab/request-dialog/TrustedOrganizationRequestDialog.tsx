@@ -60,7 +60,8 @@ const TrustedOrganizationRequestDialog = ({open, busy, onDismiss, onSubmit}: Tru
             open={open}
             onOpenChange={(_, data) => !data.open && onDismiss()}
         >
-            <DialogSurface id={"trusted-organization-request-dialog"}>
+            <DialogSurface id={"trusted-organization-request-dialog"}
+                           aria-labelledby={"trusted-organization-request-dialog-title"}>
                 <DialogBody id={"trusted-organization-request-dialog-body"}>
                     <DialogTitle id={"trusted-organization-request-dialog-title"}>Request organization trust</DialogTitle>
                     <DialogContent

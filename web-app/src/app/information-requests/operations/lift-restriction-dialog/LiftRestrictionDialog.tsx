@@ -1,8 +1,9 @@
 import {useState} from "react";
-import {MessageBar, MessageBarBody, Text} from "@fluentui/react-components";
+import {MessageBarBody, Text} from "@fluentui/react-components";
 import EditorDialog from "../../shared/editor-dialog/EditorDialog.tsx";
 import {MACHINE_KEY_MESSAGE} from "../../shared/machineKey.ts";
 import TextField from "../../shared/text-field/TextField.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface LiftRestrictionDialogProps
 {
@@ -38,11 +39,12 @@ const LiftRestrictionDialog = ({busy, onConfirm, onDone}: LiftRestrictionDialogP
                       onConfirm={() => void confirm()}
                       onDismiss={onDone}>
             {refusal && (
-                <MessageBar id={"information-request-lift-restriction-refusal"}
-                            intent={"error"}
-                            role={"alert"}>
+                <DismissibleMessageBar id={"information-request-lift-restriction-refusal"}
+                                       intent={"error"}
+                                       role={"alert"}
+                                       onDismiss={() => setRefusal(null)}>
                     <MessageBarBody id={"information-request-lift-restriction-refusal-body"}>{refusal}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <Text id={"information-request-lift-restriction-explanation"}>
                 Answers about this subject can be promoted and reused again once the restriction is lifted. The

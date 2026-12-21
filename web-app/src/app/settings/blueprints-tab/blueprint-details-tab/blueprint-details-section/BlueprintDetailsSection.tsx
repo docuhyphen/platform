@@ -14,7 +14,7 @@ const BlueprintDetailsSection = ({form}: BlueprintDetailsSectionProps) =>
     return (
         <>
             <Field id={"blueprint-editor-blueprint-name-field"}
-                   label="Blueprint Name"
+                   label="Blueprint name"
                    required>
                 <Input
                     id={"input-blueprint-name"}
@@ -24,7 +24,7 @@ const BlueprintDetailsSection = ({form}: BlueprintDetailsSectionProps) =>
                 />
             </Field>
             <Field id={"blueprint-editor-blueprint-summary-field"}
-                   label="Blueprint Summary">
+                   label="Blueprint summary">
                 <Textarea
                     id={"textarea-blueprint-summary"}
                     value={values.summary}

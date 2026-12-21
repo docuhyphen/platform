@@ -19,7 +19,8 @@ interface Props
 const WorkflowDiscardDialog = ({open, onOpenChange, onDiscard, onKeepEditing}: Props) => (
     <Dialog open={open}
             onOpenChange={(_, d) => onOpenChange(d.open)}>
-        <DialogSurface id={"workflow-designer-container-dialog-surface"}>
+        <DialogSurface id={"workflow-designer-container-dialog-surface"}
+                       aria-labelledby={"workflow-designer-discard-changes-dialog-title"}>
             <DialogBody id={"workflow-designer-container-dialog-body"}>
                 <DialogTitle id={"workflow-designer-discard-changes-dialog-title"}>Discard
                     changes?</DialogTitle>

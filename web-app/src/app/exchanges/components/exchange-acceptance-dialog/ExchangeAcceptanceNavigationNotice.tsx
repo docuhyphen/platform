@@ -1,6 +1,7 @@
-import {Button, MessageBar, MessageBarBody, Text} from '@fluentui/react-components';
+import {Button, MessageBarBody, Text} from '@fluentui/react-components';
 import {InfoRegular} from '@fluentui/react-icons';
 import {useExchangeAcceptanceDialogStyles} from './ExchangeAcceptanceDialogStyles.tsx';
+import DismissibleMessageBar from '../../../components/dismissible-message-bar/DismissibleMessageBar.tsx';
 
 interface ExchangeAcceptanceNavigationNoticeProps
 {
@@ -32,7 +33,7 @@ const ExchangeAcceptanceNavigationNotice = ({
     }
     return (
         <div id={'exchange-acceptance-navigation-notice'}>
-            <MessageBar
+            <DismissibleMessageBar
                 id={'exchange-acceptance-last-request-message'}
                 intent={'info'}
                 icon={<InfoRegular id={'exchange-acceptance-last-request-icon'}/>}
@@ -45,7 +46,7 @@ const ExchangeAcceptanceNavigationNotice = ({
                         This is your last pending request.
                     </Text>
                 </MessageBarBody>
-            </MessageBar>
+            </DismissibleMessageBar>
             {!isSingleExchange && (
                 <div
                     id={'exchange-acceptance-navigation-actions'}

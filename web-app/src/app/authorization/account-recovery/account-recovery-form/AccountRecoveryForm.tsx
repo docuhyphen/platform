@@ -1,5 +1,5 @@
 import {KeyboardEvent} from "react";
-import {Button, Caption1, Field, Input, Link, Spinner, Subtitle1, Text} from "@fluentui/react-components";
+import {Button, Caption1, Field, Input, Link, Spinner, Subtitle1, Text, Tooltip} from "@fluentui/react-components";
 import {ArrowLeftRegular} from "@fluentui/react-icons";
 import {useNavigate} from "react-router-dom";
 import {useAccountRecoveryStyles} from "../AccountRecoveryStyles.tsx";
@@ -35,13 +35,15 @@ const AccountRecoveryForm = ({recovery}: AccountRecoveryFormProps) =>
              className={authorizationStyles.authorizationFormSection}>
             <Subtitle1 id={"account-recovery-subtitle1-1"}
                        align={"center"}>
-                <Button
-                    id={"account-recovery-back-btn"}
-                    aria-label="Back"
-                    shape={"circular"}
-                    icon={<ArrowLeftRegular/>}
-                    appearance={"transparent"}
-                    onClick={() => navigate("/sign-in")}/>
+                <Tooltip content="Back"
+                         relationship={"label"}>
+                    <Button
+                        id={"account-recovery-back-btn"}
+                        shape={"circular"}
+                        icon={<ArrowLeftRegular/>}
+                        appearance={"transparent"}
+                        onClick={() => navigate("/sign-in")}/>
+                </Tooltip>
                 Recover account
             </Subtitle1>
 
@@ -80,7 +82,7 @@ const AccountRecoveryForm = ({recovery}: AccountRecoveryFormProps) =>
                         className={globalStyles.buttonWithLoading}>
                         {recovery.completingPwdReset && <Spinner id={"account-recovery-spinner-2"}
                                                                  size={"tiny"}/>}
-                        {recovery.completingPwdReset ? "Resetting password" : "Reset Password"}
+                        {recovery.completingPwdReset ? "Resetting password" : "Reset password"}
                     </Button>
                 </div>
             }

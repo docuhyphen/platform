@@ -34,7 +34,7 @@ const OrganizationGroupCombobox: React.FC<OrganizationGroupComboboxProps> = (
             aria-label="Group, team or department"
             listbox={{className: styles.groupListbox}}
             onOptionSelect={onOptionSelect}
-            placeholder="Select Group/Team/Department"
+            placeholder="Select group/team/department"
             onChange={(ev) => onQueryChange(ev.target.value)}
             value={query}>
             {visibleGroups.map(group =>

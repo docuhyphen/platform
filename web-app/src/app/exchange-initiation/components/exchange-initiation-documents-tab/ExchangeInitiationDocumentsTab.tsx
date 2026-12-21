@@ -97,7 +97,7 @@ const ExchangeInitiationDocumentsTab: React.FC<ExchangeDocumentsTabProps> = (
                         icon={<DocumentAddIcon/>}
                         appearance="subtle"
                     >
-                        Add Document
+                        Add document
                     </Button>
                     {canUseDocumentLibrary && (
                         <Button
@@ -107,7 +107,7 @@ const ExchangeInitiationDocumentsTab: React.FC<ExchangeDocumentsTabProps> = (
                             icon={<PickFromLibraryIcon/>}
                             appearance="subtle"
                         >
-                            Pick from Library
+                            Pick from library
                         </Button>
                     )}
                 </div>

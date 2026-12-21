@@ -1,5 +1,5 @@
 import {useCallback, useState} from 'react';
-import {Button, Combobox, Field, MessageBar, MessageBarBody, Option, Spinner, Text} from '@fluentui/react-components';
+import {Button, Combobox, Field, MessageBarBody, Option, Spinner, Text} from '@fluentui/react-components';
 import {OrganizationBasicDto} from '../../../../models/models.tsx';
 import {OrganizationGroupBasicDto} from '../../../../../services/organizationApi.ts';
 import {ExternalIdentityResolution} from '../../../../../services/organizationTrust.ts';
@@ -10,6 +10,7 @@ import {inviteTrustedParticipant} from '../../../../../services/exchangeApi.ts';
 import {AssignableRoleDisplayNames, ExchangeShareRoleName} from '../../../../../services/types/roles.ts';
 import {normalizeApiError} from '../../../../../utils/apiErrorUtils.ts';
 import {useTrustedParticipantPanelStyles} from './TrustedParticipantPanelStyles.tsx';
+import DismissibleMessageBar from '../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx';
 
 interface TrustedParticipantPanelProps
 {
@@ -70,12 +71,13 @@ const TrustedParticipantPanel = ({exchangeId, onCancel, onInvited}: TrustedParti
                 and accepts or declines the separate access invitation. This does not accept or reject the Exchange.
             </Text>
             {error && (
-                <MessageBar
+                <DismissibleMessageBar
                     id={"trusted-participant-error"}
                     intent="error"
+                    onDismiss={() => setError(null)}
                 >
                     <MessageBarBody id={"trusted-participant-error-message"}>{error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <TrustedOrganizationRecipients
                 recipientOrg={organization}

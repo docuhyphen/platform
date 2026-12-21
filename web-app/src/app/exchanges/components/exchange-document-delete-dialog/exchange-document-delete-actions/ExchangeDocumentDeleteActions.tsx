@@ -43,7 +43,7 @@ const ExchangeDocumentDeleteActions: React.FC<ExchangeDocumentDeleteActionsProps
                     onClick={onDelete}>
                 {deletingDocument && <Spinner id={"exchange-document-delete-dialog-spinner-1"}
                                               size="tiny"/>}
-                Yes, Delete
+                Delete
             </Button>
             <DialogTrigger disableButtonEnhancement>
                 <Button id="document-delete-cancel-btn"
@@ -51,7 +51,7 @@ const ExchangeDocumentDeleteActions: React.FC<ExchangeDocumentDeleteActionsProps
                         shape="circular"
                         disabled={deletingDocument}
                         onClick={onDismiss}>
-                    No, Cancel
+                    Cancel
                 </Button>
             </DialogTrigger>
         </>

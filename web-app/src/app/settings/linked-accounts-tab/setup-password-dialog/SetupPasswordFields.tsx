@@ -1,6 +1,7 @@
-import {Field, Input, MessageBar, MessageBarBody, Text} from "@fluentui/react-components";
+import {Field, Input, MessageBarBody, Text} from "@fluentui/react-components";
 import PasswordRequirementsInfo from "./PasswordRequirementsInfo.tsx";
 import {useSetupPasswordDialogStyles} from "./SetupPasswordDialogStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface SetupPasswordFieldsProps
 {
@@ -31,11 +32,12 @@ const SetupPasswordFields = ({
             You will be signed out on all devices.
         </Text>
         {error && (
-            <MessageBar
+            <DismissibleMessageBar
                 id={"setup-password-dialog-error"}
-                intent={"error"}>
+                intent={"error"}
+                resetKey={error}>
                 <MessageBarBody id={"setup-password-fields-message-bar-body-1"}>{error}</MessageBarBody>
-            </MessageBar>
+            </DismissibleMessageBar>
         )}
         <Field id={"setup-password-fields-field-1"}
                label={"Password"}>

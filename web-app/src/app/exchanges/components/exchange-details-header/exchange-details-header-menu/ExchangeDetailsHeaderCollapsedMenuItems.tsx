@@ -1,5 +1,5 @@
 import React from 'react';
-import {Divider, MenuItem} from "@fluentui/react-components";
+import {MenuDivider, MenuItem} from "@fluentui/react-components";
 import {DocumentAddIcon, EditExchangeIcon, ManageAccessIcon} from "../../../../components/IconBundles.tsx";
 import {ExchangeDetailedDto} from "../../../../models/models.tsx";
 import {ExchangeDetailsHeaderActionHandlers} from "../exchangeDetailsHeaderActionHandlers.ts";
@@ -39,7 +39,7 @@ const ExchangeDetailsHeaderCollapsedMenuItems: React.FC<ExchangeDetailsHeaderCol
                       onClick={() => setIsExchangeAccessManagementDialogOpen(true)}>
                 Manage access
             </MenuItem>
-            <Divider id={"exchange-details-header-divider-1"}/>
+            <MenuDivider id={"exchange-details-header-divider-1"}/>
         </>
     );
 };

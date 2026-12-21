@@ -52,9 +52,12 @@ const EmailManagementDialog: React.FC<EmailManagementDialogProps> = (
     } = useEmailManagement({contactDetails, mode, onDismiss, onComplete});
 
     return (
-        <Dialog modalType="alert"
-                open={isOpen}>
-            <DialogSurface id={"email-management-dialog-dialog-surface-1"}>
+        <Dialog open={isOpen}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !processing) resetDialog();
+                }}>
+            <DialogSurface id={"email-management-dialog-dialog-surface-1"}
+                           aria-labelledby={"email-management-dialog-dialog-title-1"}>
                 <DialogBody id={"email-management-dialog-dialog-body-1"}>
                     <DialogTitle id={"email-management-dialog-dialog-title-1"}>
                         {mode === EmailManagementMode.ADD ? "Add new email" : "Edit email"}
@@ -91,31 +94,31 @@ const EmailManagementDialog: React.FC<EmailManagementDialogProps> = (
                             </Field>
                         )}
                     </DialogContent>
-                </DialogBody>
-                <DialogActions id={"email-management-dialog-dialog-actions-1"}>
-                    <Button
-                        id={"email-management-submit-btn"}
-                        appearance="primary"
-                        shape="circular"
-                        className={globalStyles.buttonWithLoading}
-                        disabled={processing}
-                        onClick={onAddOrUpdateEmail}
-                    >
-                        {processing && <Spinner id={"email-management-dialog-spinner-1"}
-                                                size="tiny"/>}
-                        {addOrEditInitiated ? "Verify" : (mode === EmailManagementMode.ADD ? "Add" : "Update")}
-                    </Button>
-                    <DialogTrigger disableButtonEnhancement>
+                    <DialogActions id={"email-management-dialog-dialog-actions-1"}>
                         <Button
-                            id={"email-management-cancel-btn"}
-                            appearance="secondary"
+                            id={"email-management-submit-btn"}
+                            appearance="primary"
                             shape="circular"
+                            className={globalStyles.buttonWithLoading}
                             disabled={processing}
-                            onClick={resetDialog}>
-                            Cancel
+                            onClick={onAddOrUpdateEmail}
+                        >
+                            {processing && <Spinner id={"email-management-dialog-spinner-1"}
+                                                    size="tiny"/>}
+                            {addOrEditInitiated ? "Verify" : (mode === EmailManagementMode.ADD ? "Add" : "Update")}
                         </Button>
-                    </DialogTrigger>
-                </DialogActions>
+                        <DialogTrigger disableButtonEnhancement>
+                            <Button
+                                id={"email-management-cancel-btn"}
+                                appearance="secondary"
+                                shape="circular"
+                                disabled={processing}
+                                onClick={resetDialog}>
+                                Cancel
+                            </Button>
+                        </DialogTrigger>
+                    </DialogActions>
+                </DialogBody>
             </DialogSurface>
         </Dialog>
     );

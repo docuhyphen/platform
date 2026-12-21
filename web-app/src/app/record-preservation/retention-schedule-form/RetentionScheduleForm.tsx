@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Button, Field, Input, MessageBar, MessageBarBody, Text} from "@fluentui/react-components";
+import {Button, Field, Input, MessageBarBody, Text} from "@fluentui/react-components";
 import {LoadedValue} from "../../../hooks/useLoadedValue.ts";
 import {
     INFORMATION_REQUEST_RECORD_TYPE,
@@ -11,6 +11,7 @@ import {useStableIdempotencyKey} from "../../information-requests/shared/useStab
 import {RecordRetentionScheduleDto} from "../../models/models.tsx";
 import {retentionFormState} from "../retention-schedule/retentionSchedule.ts";
 import {useRetentionScheduleFormStyles} from "./RetentionScheduleFormStyles.tsx";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface RetentionScheduleFormProps {
     schedule: LoadedValue<RecordRetentionScheduleDto>;
@@ -56,11 +57,12 @@ const RetentionScheduleForm = ({schedule}: RetentionScheduleFormProps) => {
         <div id={"record-retention-schedule-form"}
              className={styles.form}>
             {error && (
-                <MessageBar id={"record-retention-schedule-error"}
-                            intent={"error"}
-                            role={"alert"}>
+                <DismissibleMessageBar id={"record-retention-schedule-error"}
+                                       intent={"error"}
+                                       role={"alert"}
+                                       onDismiss={() => setError(null)}>
                     <MessageBarBody id={"record-retention-schedule-error-body"}>{error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <div id={"record-retention-schedule-fields"}
                  className={styles.fields}>

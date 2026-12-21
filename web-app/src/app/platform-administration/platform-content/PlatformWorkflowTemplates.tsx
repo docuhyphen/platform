@@ -1,7 +1,6 @@
 import {useCallback, useEffect, useState} from "react";
 import {
     Button,
-    MessageBar,
     MessageBarBody,
     Spinner,
     Text,
@@ -16,6 +15,7 @@ import WorkflowDeleteDialog from "../../settings/workflows-tab/workflow-delete-d
 import {AddIcon} from "../../components/IconBundles.tsx";
 import PlatformWorkflowTemplateCard from "./PlatformWorkflowTemplateCard.tsx";
 import {usePlatformContentStyles} from "./PlatformContentStyles.tsx";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -88,13 +88,14 @@ const PlatformWorkflowTemplates = ({onCreate, onEdit}: Props) =>
                 id={"platform-workflow-templates-scrollable-content"}
                 className={styles.scrollableContent}>
                 {error && (
-                    <MessageBar
+                    <DismissibleMessageBar
                         id={"platform-workflow-templates-error"}
-                        intent={"error"}>
+                        intent={"error"}
+                        onDismiss={() => setError(null)}>
                         <MessageBarBody id={"platform-workflow-templates-error-body"}>
                             {error}
                         </MessageBarBody>
-                    </MessageBar>
+                    </DismissibleMessageBar>
                 )}
                 {loading ? (
                     <div

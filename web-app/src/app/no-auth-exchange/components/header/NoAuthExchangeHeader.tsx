@@ -33,7 +33,7 @@ const NoAuthExchangeHeader: React.FC = () =>
                     appearance={"primary"}
                     shape={"circular"}
                 >
-                    Sign In
+                    Sign in
                 </Button>
             </div>
         </header>

@@ -3,13 +3,13 @@ import {
     Field,
     Input,
     InputOnChangeData,
-    MessageBar,
     MessageBarBody,
     Spinner,
     Text,
 } from "@fluentui/react-components";
 import {SendRegular, ShieldCheckmarkRegular} from "@fluentui/react-icons";
 import {useContactProofPanelStyles} from "./ContactProofPanelStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -60,12 +60,13 @@ const ContactProofPanel = ({
                 Enter the verification code for this Information Request.
             </Text>
             {challengeSent && (
-                <MessageBar id={"information-request-contact-proof-sent"}
-                            intent={"success"}>
+                <DismissibleMessageBar id={"information-request-contact-proof-sent"}
+                                       intent={"success"}
+                                       resetKey={challengeSent}>
                     <MessageBarBody id={"information-request-contact-proof-sent-body"}>
                         A verification code has been sent.
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <div id={"information-request-contact-proof-actions"}
                  className={styles.proofActions}>

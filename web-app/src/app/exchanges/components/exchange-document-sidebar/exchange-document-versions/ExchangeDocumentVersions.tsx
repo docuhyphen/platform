@@ -91,7 +91,7 @@ const ExchangeDocumentVersions: React.FC<ExchangeDocumentVersionsProps> = (
                             size="small"
                             icon={<ArrowUploadRegular/>}
                             onClick={() => setIsUploadDialogOpen(true)}>
-                        Upload Version
+                        Upload version
                     </Button>
                 </div>
             )}

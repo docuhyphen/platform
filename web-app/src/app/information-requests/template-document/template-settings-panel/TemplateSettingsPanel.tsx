@@ -43,7 +43,7 @@ const TemplateSettingsPanel = () =>
                 </Text>
             ))}
             <ChoiceSelect id={"template-settings-schema-select"}
-                          label={"Request Schema"}
+                          label={"Request schema"}
                           value={schemaValue}
                           options={schemaOptions}
                           disabled={readOnly}

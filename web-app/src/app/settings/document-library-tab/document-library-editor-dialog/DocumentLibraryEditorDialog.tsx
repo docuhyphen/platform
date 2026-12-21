@@ -44,9 +44,10 @@ const DocumentLibraryEditorDialog = ({open, onClose, onSaved, entry, scope, enfo
                 {
                     if (!d.open) onClose();
                 }}>
-            <DialogSurface id={"document-library-editor-dialog-dialog-surface-1"}>
+            <DialogSurface id={"document-library-editor-dialog-dialog-surface-1"}
+                           aria-labelledby={"document-library-editor-dialog-dialog-title-1"}>
                 <DialogBody id={"document-library-editor-dialog-dialog-body-1"}>
-                    <DialogTitle id={"document-library-editor-dialog-dialog-title-1"}>{entry ? 'Edit Document' : 'New Document'}</DialogTitle>
+                    <DialogTitle id={"document-library-editor-dialog-dialog-title-1"}>{entry ? 'Edit document' : 'New document'}</DialogTitle>
                     <DialogContent id={"document-library-editor-dialog-dialog-content-1"}>
                         <div id="doc-editor-dialog-body"
                              className={styles.dialogBody}>

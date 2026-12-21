@@ -36,8 +36,8 @@ const SettingsMenuTabs = (props: SettingsMenuProps) =>
     const personalItems: MenuItemDefinition[] = [
         {id: "ProfileTab", icon: <SettingsProfileTabIcon/>, value: props.tabIds.profile, label: "Profile"},
         {id: "MyGroupsTab", icon: <SettingsMyGroupsTabIcon/>, value: props.tabIds.myGroups, label: "Groups"},
-        {id: "LinkedAccountsTab", icon: <SettingsLinkedAccountsTabIcon/>, value: props.tabIds.linkedAccounts, label: "Linked Accounts"},
-        {id: "SessionsTab", icon: <SettingsDeviceSessionsTabIcon/>, value: props.tabIds.sessions, label: "Device Sessions"},
+        {id: "LinkedAccountsTab", icon: <SettingsLinkedAccountsTabIcon/>, value: props.tabIds.linkedAccounts, label: "Linked accounts"},
+        {id: "SessionsTab", icon: <SettingsDeviceSessionsTabIcon/>, value: props.tabIds.sessions, label: "Device sessions"},
         {id: "AppSettingsTab", icon: <SettingsAppSettingsTabIcon/>, value: props.tabIds.appSettings, label: "Preferences"},
         ...(!props.hasOrg && props.canSeeBillingTab
             ? [{id: "PersonalBillingTab", icon: <SettingsOrganizationBillingTabIcon/>, value: props.tabIds.organizationBilling, label: "Billing"}]

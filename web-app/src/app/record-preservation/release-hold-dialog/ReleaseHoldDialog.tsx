@@ -8,7 +8,6 @@ import {
     DialogSurface,
     DialogTitle,
     Field,
-    MessageBar,
     MessageBarBody,
     Text,
     Textarea,
@@ -20,6 +19,7 @@ import {recordTypeLabel} from "../recordPreservationLabels.ts";
 import {useReleaseHoldDialogStyles} from "./ReleaseHoldDialogStyles.tsx";
 import {useStableIdempotencyKey} from "../../information-requests/shared/useStableIdempotencyKey.ts";
 import {isStaleInformationRequestCommand} from "../../information-requests/shared/informationRequestRefusal.ts";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface ReleaseHoldDialogProps
 {
@@ -70,11 +70,12 @@ const ReleaseHoldDialog = ({hold, onReleased, onStale, onDismiss}: ReleaseHoldDi
                     <DialogContent id={"release-record-hold-dialog-content"}
                                    className={styles.content}>
                         {error && (
-                            <MessageBar id={"release-record-hold-dialog-error"}
-                                        intent={"error"}
-                                        role={"alert"}>
+                            <DismissibleMessageBar id={"release-record-hold-dialog-error"}
+                                                   intent={"error"}
+                                                   role={"alert"}
+                                                   onDismiss={() => setError(null)}>
                                 <MessageBarBody id={"release-record-hold-dialog-error-body"}>{error}</MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
                         <Text id={"release-record-hold-dialog-summary"}>
                             {`This lifts only this hold on the ${recordTypeLabel(hold.resourceType)}. Other holds still apply, and the hold and its history stay on record.`}

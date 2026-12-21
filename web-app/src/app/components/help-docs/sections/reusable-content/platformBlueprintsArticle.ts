@@ -16,15 +16,15 @@ export const platformBlueprintsArticle: HelpArticleDefinition = {
         {
             kind: "steps",
             items: [
-                "Open the **Start Exchange** menu and select **From Blueprint**, or open **Settings** > **Content** > **Blueprints**.",
+                "Open the **Start Exchange** menu and select **From blueprint**, or open **Settings** > **Content** > **Blueprints**.",
                 "Select the **Platform** tab and browse by name, summary, or tag.",
-                "In the picker, select **Use Blueprint** to pre-fill your Exchange. See [Starting an Exchange from a blueprint](using-blueprints).",
+                "In the picker, select **Use blueprint** to pre-fill your Exchange. See [Starting an Exchange from a blueprint](using-blueprints).",
             ],
         },
         {kind: "heading", text: "Copy a platform blueprint"},
         {
             kind: "paragraph",
-            text: "Platform blueprints cannot be changed, but you can copy one and edit the copy. On the **Platform** tab in Settings, open the **More actions** menu on a blueprint and select **Clone to My Collection**. Organization admins can also select **Clone to Organization**.",
+            text: "Platform blueprints cannot be changed, but you can copy one and edit the copy. On the **Platform** tab in Settings, open the **More actions** menu on a blueprint and select **Clone to my collection**. Organization admins can also select **Clone to organization**.",
         },
         {
             kind: "paragraph",

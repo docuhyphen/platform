@@ -9,7 +9,7 @@ import {CommunicationListTab} from './communicationListTypes';
 export const COMMUNICATIONS_PAGE_SIZE = 12;
 
 export const communicationTabLabels: Record<CommunicationListTab, string> = {
-    PERSONAL: 'My Communications',
+    PERSONAL: 'My communications',
     ORG: 'Organization',
     PLATFORM: 'Platform',
 };

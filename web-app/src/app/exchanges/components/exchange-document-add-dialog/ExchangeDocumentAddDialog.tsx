@@ -12,14 +12,14 @@ import {
     DialogTrigger,
     Field,
     Input,
-    MessageBar,
     MessageBarBody,
     Spinner,
-    Text
+    Text,
 } from "@fluentui/react-components";
 import {useExchangeDocumentAddDialogStyles} from "./ExchangeDocumentAddDialogStyles.tsx";
 import {useExchangeDocumentAddDialog} from "./useExchangeDocumentAddDialog.ts";
 import DocumentRestrictionControls from "./document-restriction-controls/DocumentRestrictionControls.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface AddDocumentDialogProps
 {
@@ -53,21 +53,25 @@ const AddDocumentDialog: React.FC<AddDocumentDialogProps> = (
     } = useExchangeDocumentAddDialog(isOpen, exchangeId, onDismiss, onDocumentAdded);
 
     return (
-        <Dialog modalType="alert"
-                open={isOpen}>
-            <DialogSurface id={"exchange-document-add-dialog-dialog-surface-1"}>
+        <Dialog open={isOpen}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !addingDocument) onDismissDialog();
+                }}>
+            <DialogSurface id={"exchange-document-add-dialog-dialog-surface-1"}
+                           aria-labelledby={"exchange-document-add-dialog-dialog-title-1"}>
                 <DialogBody id={"exchange-document-add-dialog-dialog-body-1"}>
                     <DialogTitle id={"exchange-document-add-dialog-dialog-title-1"}>Add Exchange document</DialogTitle>
                     <DialogContent id={"exchange-document-add-dialog-dialog-content-1"}
                                    className={styles.dialogContentContainer}>
                         {dialogErrorMessage && (
-                            <MessageBar id={"exchange-document-add-dialog-message-bar-1"}
-                                        intent="error">
+                            <DismissibleMessageBar id={"exchange-document-add-dialog-message-bar-1"}
+                                                   intent="error"
+                                                   resetKey={dialogErrorMessage}>
                                 <MessageBarBody id={"exchange-document-add-dialog-message-bar-body-1"}>
                                     <Text id={"exchange-document-add-dialog-text-1"}
                                           size={200}>{dialogErrorMessage}</Text>
                                 </MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
                         <Field id={"exchange-document-add-dialog-field-1"}
                                className={styles.documentTitleField}>

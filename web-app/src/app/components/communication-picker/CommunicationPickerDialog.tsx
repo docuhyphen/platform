@@ -31,7 +31,7 @@ interface Props
 const ALL_SCOPES: CommunicationScope[] = ["PERSONAL", "ORG", "PLATFORM"];
 
 const scopeLabels: Record<CommunicationScope, string> = {
-    PERSONAL: "My Communications",
+    PERSONAL: "My communications",
     ORG: "Organization",
     PLATFORM: "Platform",
 };
@@ -63,7 +63,7 @@ const CommunicationPickerDialog = ({open, onClose, onSelect, selectedId, fixedSc
                            aria-labelledby={"communication-picker-title"}
                            className={styles.dialogSurface}>
                 <DialogBody id={"communication-picker-body"}>
-                    <DialogTitle id={"communication-picker-title"}>Select Communication</DialogTitle>
+                    <DialogTitle id={"communication-picker-title"}>Select communication</DialogTitle>
                     <DialogContent id={"communication-picker-content"}
                                    className={styles.contentContainer}>
                         {scopes.length > 1 && (
@@ -112,7 +112,7 @@ const CommunicationPickerDialog = ({open, onClose, onSelect, selectedId, fixedSc
                                 shape={"circular"}
                                 disabled={!pending}
                                 onClick={confirm}>
-                            Select Communication
+                            Select communication
                         </Button>
                         <Button id={"communication-picker-cancel-btn"}
                                 appearance={"secondary"}

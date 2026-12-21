@@ -34,7 +34,7 @@ const BlueprintCard: React.FC<BlueprintCardProps> = ({blueprint, onSelect}) =>
                     icon={<AddIcon/>}
                     onClick={() => onSelect(blueprint)}
                 >
-                    Use Blueprint
+                    Use blueprint
                 </Button>
             </div>
             {blueprint.summary && (

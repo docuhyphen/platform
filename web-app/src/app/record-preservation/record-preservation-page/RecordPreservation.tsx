@@ -1,4 +1,4 @@
-import {Button, MessageBar, MessageBarBody, Spinner, Title2} from "@fluentui/react-components";
+import {Button, MessageBarBody, Spinner, Title2, Tooltip} from "@fluentui/react-components";
 import {useNavigate} from "react-router-dom";
 import {BackIcon} from "../../components/IconBundles.tsx";
 import InformationRequestScopeNotice
@@ -10,6 +10,7 @@ import RecordDisposalList from "../disposal-list/RecordDisposalList.tsx";
 import RecordHoldList from "../hold-list/RecordHoldList.tsx";
 import RetentionScheduleCard from "../retention-schedule/RetentionScheduleCard.tsx";
 import {useRecordPreservationStyles} from "./RecordPreservationStyles.tsx";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const RecordPreservation = () =>
 {
@@ -24,13 +25,14 @@ const RecordPreservation = () =>
                  className={styles.page}>
             <div id={"record-preservation-header"}
                  className={styles.header}>
-                <Button id={"record-preservation-back-btn"}
-                        appearance={"subtle"}
-                        shape={"circular"}
-                        icon={<BackIcon/>}
-                        aria-label={"Back to Information Request operations"}
-                        title={"Back to Information Request operations"}
-                        onClick={() => navigate("/information-request-operations")}/>
+                <Tooltip content={"Back to Information Request operations"}
+                         relationship={"label"}>
+                    <Button id={"record-preservation-back-btn"}
+                            appearance={"subtle"}
+                            shape={"circular"}
+                            icon={<BackIcon/>}
+                            onClick={() => navigate("/information-request-operations")}/>
+                </Tooltip>
                 <Title2 id={"record-preservation-title"}
                         as={"h1"}>
                     Record preservation
@@ -54,12 +56,12 @@ const RecordPreservation = () =>
                 </div>
             )}
             {owner !== null && !access.canReadRecords && (
-                <MessageBar id={"record-preservation-forbidden"}
-                            intent={"warning"}>
+                <DismissibleMessageBar id={"record-preservation-forbidden"}
+                                       intent={"warning"}>
                     <MessageBarBody id={"record-preservation-forbidden-body"}>
                         You do not have access to record preservation for this account.
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
         </section>
     );

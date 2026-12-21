@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Button, MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {Button, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import InformationRequestLoadError from "../../shared/load-error/InformationRequestLoadError.tsx";
 import OperationsQueueFilters from "../operations-queue-filters/OperationsQueueFilters.tsx";
 import OperationsQueueRow from "../operations-queue-row/OperationsQueueRow.tsx";
@@ -10,6 +10,7 @@ import {OPERATIONS_PAGE_SIZE} from "./useOperationsQueueFilter.ts";
 import {isRemindable} from "./useReminderSelection.ts";
 import {useOperationsQueueStyles} from "./OperationsQueueStyles.tsx";
 import {formatInformationRequestCount} from "../../shared/informationRequestFormatting.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface OperationsQueueProps
 {
@@ -36,13 +37,14 @@ const OperationsQueue = ({canSendReminders, canPlaceHolds}: OperationsQueueProps
                                     onSendReminders={() => setConfirming(true)}
                                     onExport={() => void queue.exportCsv()}/>
             {queue.error && (
-                <MessageBar id={"information-request-operations-error"}
-                            intent={"error"}
-                            role={"alert"}>
+                <DismissibleMessageBar id={"information-request-operations-error"}
+                                       intent={"error"}
+                                       role={"alert"}
+                                       resetKey={queue.error}>
                     <MessageBarBody id={"information-request-operations-error-body"}>
                         {queue.error}
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {page.error && (
                 <InformationRequestLoadError id={"information-request-operations-load-error"}

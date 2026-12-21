@@ -28,7 +28,7 @@ const WorkflowDesignerActionBar = ({onCancel, onSave}: Props) =>
                 shape={"circular"}
                 onClick={onSave}
             >
-                Save Workflow
+                Save workflow
             </Button>
         </div>
     );

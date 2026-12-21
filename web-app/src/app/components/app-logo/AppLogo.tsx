@@ -9,7 +9,7 @@ const AppLogo: React.FC = () =>
     return (
         <span id={"app-logo-span-1"}
               className={styles.appLogoWrapper}
-              aria-label="DocuHyphen Logo"
+              aria-label="DocuHyphen logo"
               role="img">
             <svg
                 id={"app-logo-svg-1"}

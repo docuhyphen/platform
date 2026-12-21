@@ -21,12 +21,14 @@ const PreviewZoomControls = ({variant, leadingDividerId, trailingDividerId, zoom
                      vertical
                      className={styles.dividerFullHeight}/>
 
-            <Button onClick={zoom.zoomOut}
-                    id={`exchange-document-preview-zoom-out-${variant}`}
-                    aria-label="Zoom out"
-                    appearance="transparent"
-                    shape={"circular"}
-                    icon={<ZoomOutIcon/>}/>
+            <Tooltip content="Zoom out"
+                     relationship={"label"}>
+                <Button onClick={zoom.zoomOut}
+                        id={`exchange-document-preview-zoom-out-${variant}`}
+                        appearance="transparent"
+                        shape={"circular"}
+                        icon={<ZoomOutIcon/>}/>
+            </Tooltip>
 
             <Tooltip content="Click to reset"
                      relationship="description">
@@ -39,12 +41,14 @@ const PreviewZoomControls = ({variant, leadingDividerId, trailingDividerId, zoom
                 </Button>
             </Tooltip>
 
-            <Button onClick={zoom.zoomIn}
-                    id={`exchange-document-preview-zoom-in-${variant}`}
-                    aria-label="Zoom in"
-                    appearance="transparent"
-                    shape={"circular"}
-                    icon={<ZoomInIcon/>}/>
+            <Tooltip content="Zoom in"
+                     relationship={"label"}>
+                <Button onClick={zoom.zoomIn}
+                        id={`exchange-document-preview-zoom-in-${variant}`}
+                        appearance="transparent"
+                        shape={"circular"}
+                        icon={<ZoomInIcon/>}/>
+            </Tooltip>
 
             <Divider id={trailingDividerId}
                      vertical

@@ -1,4 +1,4 @@
-import {Badge, Button, Card, Field, Input} from '@fluentui/react-components';
+import {Badge, Button, Card, Field, Input, Tooltip} from '@fluentui/react-components';
 import {AvailableVariablesDto, BlueprintDocumentConfig} from '../../../../models/models.tsx';
 import {DeleteIcon, LinkDismissIcon} from '../../../../components/IconBundles.tsx';
 import {useExchangeInitiationStyles} from '../../../../exchange-initiation/ExchangeInitiationStyles.tsx';
@@ -59,14 +59,16 @@ const BlueprintDocumentCard = (
                             />
                         )}
                     </Field>
-                    <Button
-                        id={`bp-doc-delete-${i}`}
-                        aria-label="Remove document"
-                        icon={<DeleteIcon className={styles.iconDeleteFilled}/>}
-                        appearance="transparent"
-                        shape="circular"
-                        onClick={onRemove}
-                    />
+                    <Tooltip content="Remove document"
+                             relationship={"label"}>
+                        <Button
+                            id={`bp-doc-delete-${i}`}
+                            icon={<DeleteIcon className={styles.iconDeleteFilled}/>}
+                            appearance="transparent"
+                            shape="circular"
+                            onClick={onRemove}
+                        />
+                    </Tooltip>
                 </div>
                 {doc.libraryDocumentId && (
                     <div id={`blueprint-editor-shading-exchange-document-card-div-${i}`}

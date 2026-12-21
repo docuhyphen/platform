@@ -72,7 +72,7 @@ function TourCoach()
                             appearance="transparent"
                             size="small"
                             onClick={handlePrev}>
-                            Back
+                            Previous
                         </Button>
                     </div>
                 )}

@@ -50,7 +50,7 @@ export const exchangeLifecycleArticle: HelpArticleDefinition = {
         },
         {
             kind: "paragraph",
-            text: "While an Exchange is Pending or Active, its owner can rescind it instead, for example when it was sent in error. A rejected Exchange can be recreated from its **Recreate Request** menu item.",
+            text: "While an Exchange is Pending or Active, its owner can rescind it instead, for example when it was sent in error. A rejected Exchange can be recreated from its **Recreate request** menu item.",
         },
         {kind: "heading", text: "Ending with open Information Requests"},
         {

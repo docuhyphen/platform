@@ -1,5 +1,5 @@
 import {Fragment, useState} from "react";
-import {Button, MessageBar, MessageBarBody, Spinner, Tab, TabList, Title2} from "@fluentui/react-components";
+import {Button, MessageBarBody, Spinner, Tab, TabList, Title2} from "@fluentui/react-components";
 import {useNavigate} from "react-router-dom";
 import {RecordPreservationIcon} from "../../../components/IconBundles.tsx";
 import InformationRequestScopeNotice from "../../capabilities/scope-standing-notice/InformationRequestScopeNotice.tsx";
@@ -11,6 +11,7 @@ import OperationsQueue from "../operations-queue/OperationsQueue.tsx";
 import PrivacyPanel from "../privacy/PrivacyPanel.tsx";
 import {useOperationsAccess} from "../useOperationsAccess.ts";
 import {useInformationRequestOperationsStyles} from "./InformationRequestOperationsStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const VIEWS = ["queue", "policies", "privacy", "audit"] as const;
 type OperationsView = typeof VIEWS[number];
@@ -76,12 +77,12 @@ const InformationRequestOperations = () =>
                          label={"Loading your workspace"}/>
             )}
             {owner !== null && !access.canViewOperations && (
-                <MessageBar id={"information-request-operations-forbidden"}
-                            intent={"warning"}>
+                <DismissibleMessageBar id={"information-request-operations-forbidden"}
+                                       intent={"warning"}>
                     <MessageBarBody id={"information-request-operations-forbidden-body"}>
                         You do not have access to Information Request operations for this account.
                     </MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {owner !== null && access.canViewOperations && (
                 <Fragment key={owner}>

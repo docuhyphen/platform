@@ -28,9 +28,12 @@ const PasswordResetDialog : React.FC<PasswordResetDialogProps> = (
     const styles = usePasswordResetDialogStyles()
 
     return <>
-        <Dialog modalType="alert"
-                open={isOpen}>
-            <DialogSurface id={"password-reset-dialog-dialog-surface-1"}>
+        <Dialog open={isOpen}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick") onDismiss();
+                }}>
+            <DialogSurface id={"password-reset-dialog-dialog-surface-1"}
+                           aria-labelledby={"password-reset-dialog-dialog-title-1"}>
                 <DialogBody id={"password-reset-dialog-dialog-body-1"}>
                     <DialogTitle id={"password-reset-dialog-dialog-title-1"}>Reset password</DialogTitle>
                     <DialogContent id={"password-reset-dialog-dialog-content-1"}
@@ -40,17 +43,17 @@ const PasswordResetDialog : React.FC<PasswordResetDialogProps> = (
                             your password using the <strong id={"password-reset-dialog-strong-1"}>"Recover Account"</strong> link on the sign page.
                         </Text>
                     </DialogContent>
+                    <DialogActions id={"password-reset-dialog-dialog-actions-1"}>
+                        <DialogTrigger disableButtonEnhancement>
+                            <Button id={"button-password-reset-close"}
+                                    appearance="secondary"
+                                    shape={"circular"}
+                                    onClick={() => onDismiss()}>
+                                Close
+                            </Button>
+                        </DialogTrigger>
+                    </DialogActions>
                 </DialogBody>
-                <DialogActions id={"password-reset-dialog-dialog-actions-1"}>
-                    <DialogTrigger disableButtonEnhancement>
-                        <Button id={"button-password-reset-close"}
-                                appearance="secondary"
-                                shape={"circular"}
-                                onClick={() => onDismiss()}>
-                            Close
-                        </Button>
-                    </DialogTrigger>
-                </DialogActions>
             </DialogSurface>
         </Dialog>
     </>

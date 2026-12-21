@@ -43,7 +43,7 @@ const TemplateCreateDialog = ({scopeKind, onCreate, onDismiss}: TemplateCreateDi
 
     return (
         <EditorDialog id={"information-request-template-create-dialog"}
-                      title={"New Information Request Template"}
+                      title={"New Information Request template"}
                       busy={busy}
                       confirmLabel={"Create"}
                       confirmDisabled={!displayName.trim() || !templateKey.trim()}

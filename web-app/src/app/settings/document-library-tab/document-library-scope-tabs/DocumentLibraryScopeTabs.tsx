@@ -45,7 +45,7 @@ const DocumentLibraryScopeTabs = ({activeTab, hasOrg, canCreate, onTabSelect, on
                         appearance="subtle"
                         shape="circular"
                         onClick={onCreate}>
-                    Create Document
+                    Create document
                 </Button>
             )}
         </div>

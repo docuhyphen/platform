@@ -1,11 +1,12 @@
 ﻿import React from "react";
-import {Button, Link, MessageBar, MessageBarBody, Text} from "@fluentui/react-components";
+import {Button, Link, MessageBarBody, Text} from "@fluentui/react-components";
 import {useNoAuthExchangeUserDecisionStyles} from "./NoAuthExchangeUserDecisionStyles.tsx";
 import {NoAuthExchangeBasicDto} from "../../../models/models.tsx";
 import useNoAuthExchangeUserDecision from "./useNoAuthExchangeUserDecision.ts";
 import {NoAuthExchangeDecisionOtpInputProps} from "./noAuthExchangeDecision.ts";
 import NoAuthExchangeDeclineDialog from "./decline-dialog/NoAuthExchangeDeclineDialog.tsx";
 import NoAuthExchangeAcceptDialog from "./accept-dialog/NoAuthExchangeAcceptDialog.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface NoAuthExchangeUserDecisionProps
 {
@@ -73,12 +74,12 @@ const NoAuthExchangeUserDecision: React.FC<NoAuthExchangeUserDecisionProps> = (
                     </Button>
                 </div>
                 {!decision.isExchangeActionable &&
-                    <MessageBar id={"no-auth-exchange-user-decision-message-bar-2"}
-                                intent={"warning"}>
+                    <DismissibleMessageBar id={"no-auth-exchange-user-decision-message-bar-2"}
+                                           intent={"warning"}>
                         <MessageBarBody id={"no-auth-exchange-user-decision-message-bar-body-2"}>
                             This sharing request is no longer awaiting a decision.
                         </MessageBarBody>
-                    </MessageBar>
+                    </DismissibleMessageBar>
                 }
                 <div
                     id={"no-auth-exchange-user-decision-div-3"}

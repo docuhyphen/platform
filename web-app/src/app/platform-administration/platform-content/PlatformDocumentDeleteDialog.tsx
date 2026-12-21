@@ -25,7 +25,8 @@ const PlatformDocumentDeleteDialog = ({entry, deleting, onConfirm, onDismiss}: P
         {
             if (!data.open) onDismiss();
         }}>
-        <DialogSurface id={"platform-document-delete-dialog"}>
+        <DialogSurface id={"platform-document-delete-dialog"}
+                       aria-labelledby={"platform-document-delete-dialog-dialog-title-1"}>
             <DialogBody id={"platform-document-delete-dialog-dialog-body-1"}>
                 <DialogTitle id={"platform-document-delete-dialog-dialog-title-1"}>Delete platform document?</DialogTitle>
                 <DialogContent id={"platform-document-delete-dialog-dialog-content-1"}>

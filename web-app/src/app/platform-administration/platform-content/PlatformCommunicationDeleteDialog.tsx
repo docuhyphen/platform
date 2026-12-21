@@ -29,7 +29,8 @@ const PlatformCommunicationDeleteDialog = ({
         {
             if (!data.open) onDismiss();
         }}>
-        <DialogSurface id={"platform-communication-delete-dialog"}>
+        <DialogSurface id={"platform-communication-delete-dialog"}
+                       aria-labelledby={"platform-communication-delete-title"}>
             <DialogBody id={"platform-communication-delete-dialog-dialog-body-1"}>
                 <DialogTitle id={"platform-communication-delete-title"}>
                     Delete platform communication

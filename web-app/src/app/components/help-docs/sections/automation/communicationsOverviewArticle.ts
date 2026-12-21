@@ -23,7 +23,7 @@ export const communicationsOverviewArticle: HelpArticleDefinition = {
             kind: "table",
             columns: ["Tab", "Who sees it", "Who manages it"],
             rows: [
-                ["**My Communications**", "Only you. They cannot be published.", "You."],
+                ["**My communications**", "Only you. They cannot be published.", "You."],
                 ["**Organization**", "Organization admins see all of them. Other members see only published ones.", "Organization admins."],
                 ["**Platform**", "Everyone with workflow access.", "App Admins. You can duplicate one to get a copy you can edit."],
             ],

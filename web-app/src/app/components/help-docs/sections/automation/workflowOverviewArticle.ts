@@ -38,7 +38,7 @@ export const workflowOverviewArticle: HelpArticleDefinition = {
             kind: "table",
             columns: ["Tab", "What it holds", "Who manages it"],
             rows: [
-                ["**My Workflows**", "Workflows that belong to you and run for your own Exchanges.", "You."],
+                ["**My workflows**", "Workflows that belong to you and run for your own Exchanges.", "You."],
                 ["**Organization**", "Workflows for the whole organization. Members see only the ones an organization admin has published.", "Organization admins. Members can view published ones and duplicate them."],
                 ["**Platform**", "Ready-made templates you can add to your own workflows.", "App Admins. See [Workflow templates](platform-templates)."],
             ],

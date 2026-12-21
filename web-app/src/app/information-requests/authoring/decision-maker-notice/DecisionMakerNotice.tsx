@@ -1,4 +1,5 @@
-import {Button, MessageBar, MessageBarActions, MessageBarBody, Text} from "@fluentui/react-components";
+import {Button, MessageBarActions, MessageBarBody, Text} from "@fluentui/react-components";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -8,8 +9,8 @@ interface Props
 }
 
 const DecisionMakerNotice = ({busy, failure, onNameSelf}: Props) => (
-    <MessageBar id={"information-request-decision-maker-notice"}
-                intent={"warning"}>
+    <DismissibleMessageBar id={"information-request-decision-maker-notice"}
+                           intent={"warning"}>
         <MessageBarBody id={"information-request-decision-maker-notice-body"}>
             {failure && (
                 <Text id={"information-request-decision-maker-notice-failure"}
@@ -29,7 +30,7 @@ const DecisionMakerNotice = ({busy, failure, onNameSelf}: Props) => (
                 Make me the Decision Maker
             </Button>
         </MessageBarActions>
-    </MessageBar>
+    </DismissibleMessageBar>
 );
 
 export default DecisionMakerNotice;

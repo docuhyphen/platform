@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Button, MessageBar, MessageBarBody} from "@fluentui/react-components";
+import {Button, MessageBarBody} from "@fluentui/react-components";
 import {InformationRequestReviewItemDto} from "../../../models/models.tsx";
 import ReviewAssignmentsPanel from "../review-assignments-panel/ReviewAssignmentsPanel.tsx";
 import ReviewCorrectionSummary from "../review-correction-summary/ReviewCorrectionSummary.tsx";
@@ -18,6 +18,7 @@ import {useInformationRequestReview} from "../useInformationRequestReview.ts";
 import {useReviewManagement} from "../useReviewManagement.ts";
 import {reviewItemLabel} from "../reviewLabels.ts";
 import {useReviewWorkspaceContentStyles} from "./ReviewWorkspaceContentStyles.tsx";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -60,10 +61,11 @@ const ReviewWorkspaceContent = ({requestId, reviewId}: Props) =>
             <ReviewVerificationPanel awaiting={review.itemsAwaitingStepUp}
                                      onVerified={() => void load()}/>
             {message && !finding && (
-                <MessageBar id={"information-request-review-message"}
-                            intent={message.intent}>
+                <DismissibleMessageBar id={"information-request-review-message"}
+                                       intent={message.intent}
+                                       resetKey={message.text}>
                     <MessageBarBody id={"information-request-review-message-body"}>{message.text}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {review.canReconsider && (
                 <Button id={"information-request-review-reconsider"}

@@ -25,7 +25,7 @@ const VariableDrawer = ({ids, editor, createTitle, keyPlaceholder, valuePlacehol
             size="small"
         >
             <DrawerHeader id={`${ids.tab}-drawer-header-1`}>
-                <DrawerHeaderTitle id={`${ids.tab}-drawer-header-title-1`}>{editor.editing ? 'Edit Variable' : createTitle}</DrawerHeaderTitle>
+                <DrawerHeaderTitle id={`${ids.tab}-drawer-header-title-1`}>{editor.editing ? 'Edit variable' : createTitle}</DrawerHeaderTitle>
             </DrawerHeader>
             <DrawerBody id={`${ids.tab}-drawer-body-1`}
                         className={styles.drawerBody}>
@@ -44,7 +44,7 @@ const VariableDrawer = ({ids, editor, createTitle, keyPlaceholder, valuePlacehol
                     />
                 </Field>
                 <Field id={`${ids.tab}-field-2`}
-                       label="Default Value">
+                       label="Default value">
                     <Input
                         id={`${ids.input}-value`}
                         value={editor.formValue}

@@ -36,7 +36,7 @@ export const requestTriggerEventsArticle: HelpArticleDefinition = {
             kind: "list",
             items: [
                 "A request owned by an organization starts that organization's active workflows for the trigger.",
-                "A request you own personally starts your own active workflows from **My Workflows**.",
+                "A request you own personally starts your own active workflows from **My workflows**.",
                 "If the owner has no active workflow for the trigger, the active platform workflows run instead.",
                 "If a workflow cannot start, for example because its first step names a person who no longer exists, none of it runs and the request's operations record shows the automation as skipped.",
                 "A running workflow stops when its request is cancelled, replaced, or expires, or when its Exchange is rejected, rescinded, or deleted.",

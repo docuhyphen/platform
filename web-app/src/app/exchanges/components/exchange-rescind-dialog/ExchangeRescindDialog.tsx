@@ -8,7 +8,6 @@ import {
     DialogSurface,
     DialogTitle,
     DialogTrigger,
-    MessageBar,
     MessageBarBody,
     Spinner,
     Text,
@@ -20,6 +19,7 @@ import {
     rescindExchange,
 } from "../../../../services/exchangeApi.ts";
 import {publishExchangeUpdate} from "../../../observable/exchangeObservables.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface ExchangeRescindDialogProps
 {
@@ -76,18 +76,20 @@ const ExchangeRescindDialog: React.FC<ExchangeRescindDialogProps> = (
         <Dialog
             modalType="alert"
             open={isOpen}>
-            <DialogSurface id={"exchange-rescind-dialog-dialog-surface-1"}>
+            <DialogSurface id={"exchange-rescind-dialog-dialog-surface-1"}
+                           aria-labelledby={"exchange-rescind-dialog-dialog-title-1"}>
                 <DialogBody id={"exchange-rescind-dialog-dialog-body-1"}>
                     <DialogTitle id={"exchange-rescind-dialog-dialog-title-1"}>Rescind Exchange: {exchange?.name}</DialogTitle>
                     <DialogContent id={"exchange-rescind-dialog-dialog-content-1"}>
                         {dialogErrorMessage && (
-                            <MessageBar id={"exchange-rescind-dialog-message-bar-1"}
-                                        intent="error">
+                            <DismissibleMessageBar id={"exchange-rescind-dialog-message-bar-1"}
+                                                   intent="error"
+                                                   onDismiss={() => setDialogErrorMessage(null)}>
                                 <MessageBarBody id={"exchange-rescind-dialog-message-bar-body-1"}>
                                     <Text id={"exchange-rescind-dialog-text-1"}
                                           size={200}>{dialogErrorMessage}</Text>
                                 </MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
                         <Text id={"exchange-rescind-dialog-text-2"}>
                             This will cancel the Exchange without deleting it and move it to archive.

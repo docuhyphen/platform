@@ -9,6 +9,7 @@ import {
     MenuTrigger,
     Spinner,
     Text,
+    Tooltip,
 } from "@fluentui/react-components";
 import {ArrowDownloadRegular, EyeRegular, MoreVerticalRegular} from "@fluentui/react-icons";
 import {DocumentVersion} from "../../../../../models/models";
@@ -48,16 +49,18 @@ const ExchangeDocumentVersionCard: React.FC<ExchangeDocumentVersionCardProps> = 
                 {canDownload && (
                     <Menu>
                         <MenuTrigger disableButtonEnhancement>
-                            <Button id={`version-actions-trigger-${version.id}`}
-                                    aria-label="Version actions"
-                                    icon={actionInProgress
-                                        ? <Spinner id={"exchange-document-versions-spinner-2"}
-                                                   size="tiny"/>
-                                        : <MoreVerticalRegular/>}
-                                    appearance="subtle"
-                                    shape={"circular"}
-                                    size="small"
-                                    disabled={actionInProgress}/>
+                            <Tooltip content="Version actions"
+                                     relationship={"label"}>
+                                <Button id={`version-actions-trigger-${version.id}`}
+                                        icon={actionInProgress
+                                            ? <Spinner id={"exchange-document-versions-spinner-2"}
+                                                       size="tiny"/>
+                                            : <MoreVerticalRegular/>}
+                                        appearance="subtle"
+                                        shape={"circular"}
+                                        size="small"
+                                        disabled={actionInProgress}/>
+                            </Tooltip>
                         </MenuTrigger>
                         <MenuPopover id={"exchange-document-versions-menu-popover-1"}>
                             <MenuList id={"exchange-document-versions-menu-list-1"}>

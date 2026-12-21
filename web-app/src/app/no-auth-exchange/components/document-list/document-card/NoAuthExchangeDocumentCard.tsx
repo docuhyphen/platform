@@ -1,10 +1,11 @@
 import React, {useRef} from "react";
-import {Button, Card, CardHeader, MessageBar, MessageBarBody, ProgressBar, Spinner, Text, mergeClasses} from "@fluentui/react-components";
+import {Button, Card, CardHeader, MessageBarBody, ProgressBar, Spinner, Text, mergeClasses} from "@fluentui/react-components";
 import {DocumentBasicDto} from "../../../../models/models";
 import {DocumentAddIcon, DownloadIcon, UploadIcon} from "../../../../components/IconBundles";
 import {formatDateTimeWithOrdinal} from "../../../../helpers";
 import NoAuthExchangeDocumentThumbnail from "../document-thumbnail/NoAuthExchangeDocumentThumbnail";
 import {useNoAuthExchangeDocumentCardStyles} from "./NoAuthExchangeDocumentCardStyles";
+import DismissibleMessageBar from "../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface NoAuthExchangeDocumentCardProps
 {
@@ -32,12 +33,13 @@ const NoAuthExchangeDocumentCard: React.FC<NoAuthExchangeDocumentCardProps> = (p
         <Card id={`no-auth-exchange-document-card-${documentId}`}
               className={styles.documentCard}>
             {!!props.error && (
-                <MessageBar id={"no-auth-exchange-document-card-message-bar-1"}
-                            intent="error"
-                            className={styles.documentError}>
+                <DismissibleMessageBar id={"no-auth-exchange-document-card-message-bar-1"}
+                                       intent="error"
+                                       className={styles.documentError}
+                                       resetKey={props.error}>
                     <MessageBarBody id={"no-auth-exchange-document-card-message-bar-body-1"}
                                     className={styles.documentErrorBody}>{props.error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {props.document.uploadDate && (
                 <NoAuthExchangeDocumentThumbnail document={props.document}

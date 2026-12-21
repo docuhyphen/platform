@@ -69,16 +69,19 @@ const ManageGroupDialog = (
     };
 
     return (
-        <Dialog modalType="alert"
-                open={!!group}>
+        <Dialog open={!!group}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !saving) onClose();
+                }}>
             <DialogSurface id={"my-groups-tab-dialog-surface-2"}
+                           aria-labelledby={"my-groups-tab-dialog-title-2"}
                            className={styles.manageSurface}>
                 <DialogBody id={"my-groups-tab-dialog-body-2"}>
-                    <DialogTitle id={"my-groups-tab-dialog-title-2"}>Manage Group</DialogTitle>
+                    <DialogTitle id={"my-groups-tab-dialog-title-2"}>Manage group</DialogTitle>
                     <DialogContent id={"my-groups-tab-dialog-content-2"}
                                    className={styles.dialogContentColumnLarge}>
                         <Field id={"my-groups-tab-field-4"}
-                               label="Group Name"
+                               label="Group name"
                                required>
                             <Input
                                 id="manage-group-name"
@@ -113,7 +116,7 @@ const ManageGroupDialog = (
                             onClick={handleSave}
                         >
                             {saving && <Spinner id={"my-groups-tab-spinner-4"}
-                                                size="tiny"/>} Save Changes
+                                                size="tiny"/>} Save changes
                         </Button>
                         <Button
                             id="manage-group-close"

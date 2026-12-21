@@ -16,10 +16,10 @@ export const personalVariablesArticle: HelpArticleDefinition = {
         {
             kind: "steps",
             items: [
-                "Open **Settings** > **Automation** > **Variables** and select the **My Variables** tab.",
-                "Select **Create Variable**.",
+                "Open **Settings** > **Automation** > **Variables** and select the **My variables** tab.",
+                "Select **Create variable**.",
                 "Enter a **Key** in uppercase letters, digits, and underscores. The key is converted to uppercase as you type.",
-                "Optionally enter a **Default Value**.",
+                "Optionally enter a **Default value**.",
                 "Select **Save**.",
             ],
         },

@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Button, MessageBar, MessageBarBody, Spinner, Text, Title3} from "@fluentui/react-components";
+import {Button, MessageBarBody, Spinner, Text, Title3} from "@fluentui/react-components";
 import {
     InformationRequestDto,
     InformationRequestExecutionStandingKind,
@@ -15,6 +15,7 @@ import {SUPPLEMENT_REASON_OPTIONS} from "../requestReasonCodes.ts";
 import {nextOccurrenceSentence, recurrenceSentence} from "./followUpLabels.ts";
 import {useFollowUpPanelStyles} from "./FollowUpPanelStyles.tsx";
 import {useFollowUps} from "./useFollowUps.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 interface Props
 {
@@ -46,11 +47,12 @@ const FollowUpPanel = ({request, sections, permissions, onChanged}: Props) =>
                 Follow-up requests
             </Title3>
             {state.error && (
-                <MessageBar id={"information-request-follow-up-error"}
-                            intent={"error"}
-                            role={"alert"}>
+                <DismissibleMessageBar id={"information-request-follow-up-error"}
+                                       intent={"error"}
+                                       role={"alert"}
+                                       resetKey={state.error}>
                     <MessageBarBody id={"information-request-follow-up-error-body"}>{state.error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             <Text id={"information-request-follow-up-status"}
                   role={"status"}

@@ -66,7 +66,7 @@ export const faqArticle: HelpArticleDefinition = {
         {kind: "heading", text: "I am asked to sign in again"},
         {
             kind: "paragraph",
-            text: "Signing in again protects your account. If it happens often, check **Settings** > **Personal** > **Device Sessions**. See [Device sessions](device-sessions).",
+            text: "Signing in again protects your account. If it happens often, check **Settings** > **Personal** > **Device sessions**. See [Device sessions](device-sessions).",
         },
     ],
 };

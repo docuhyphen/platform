@@ -121,7 +121,7 @@ const ActionRequiredCard = ({ instance, pendingStep, onDecisionMade }: Props) =>
                                                         size="tiny" /> : undefined}
                             onClick={handleReject}
                         >
-                            Confirm Reject
+                            Reject
                         </Button>
                         <Button
                             id={"action-required-cancel-reject-btn"}

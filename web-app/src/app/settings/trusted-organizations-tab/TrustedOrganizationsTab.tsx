@@ -1,4 +1,4 @@
-import {Button, MessageBar, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
+import {Button, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import {useAuth} from "../../../context/AuthContext.tsx";
 import {Capability} from "../../models/models.tsx";
 import TrustActionDialog from "./action-dialog/TrustActionDialog.tsx";
@@ -9,6 +9,7 @@ import {useTrustedOrganizationsTabStyles} from "./TrustedOrganizationsTabStyles.
 import {useTrustedOrganizations} from "./useTrustedOrganizations.ts";
 import {useTrustedOrganizationDialogs} from "./useTrustedOrganizationDialogs.ts";
 import {TrustedOrganizationsIcon} from "../../components/IconBundles.tsx";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const TrustedOrganizationsTab = () =>
 {
@@ -50,13 +51,14 @@ const TrustedOrganizationsTab = () =>
                 )}
             </header>
             {trust.error && (
-                <MessageBar
+                <DismissibleMessageBar
                     id={"trusted-organizations-error"}
                     intent={"error"}
                     className={styles.error}
+                    resetKey={trust.error}
                 >
                     <MessageBarBody id={"trusted-organizations-error-message"}>{trust.error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {trust.loading ? (
                 <Spinner

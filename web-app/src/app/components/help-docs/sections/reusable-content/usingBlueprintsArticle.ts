@@ -10,15 +10,15 @@ export const usingBlueprintsArticle: HelpArticleDefinition = {
     blocks: [
         {
             kind: "paragraph",
-            text: "Starting from a blueprint fills in a new Exchange with the setup you saved, so you only choose a recipient and adjust what changed. Free plans do not show **From Blueprint**. See [Plans and allowances](plans-and-allowances).",
+            text: "Starting from a blueprint fills in a new Exchange with the setup you saved, so you only choose a recipient and adjust what changed. Free plans do not show **From blueprint**. See [Plans and allowances](plans-and-allowances).",
         },
         {kind: "heading", text: "Start from a blueprint"},
         {
             kind: "steps",
             items: [
-                "Open the **Start Exchange** menu and select **From Blueprint**.",
-                "Choose a tab: **My Blueprints**, **Platform**, or **Organization** (shown when you belong to a registered organization).",
-                "Select **Use Blueprint** on the card you want.",
+                "Open the **Start Exchange** menu and select **From blueprint**.",
+                "Choose a tab: **My blueprints**, **Platform**, or **Organization** (shown when you belong to a registered organization).",
+                "Select **Use blueprint** on the card you want.",
                 "Review the pre-filled details. Everything can be edited before you send.",
                 "Choose the recipient and select **Start Exchange**. See [Starting an Exchange](starting-an-exchange).",
             ],
@@ -50,7 +50,7 @@ export const usingBlueprintsArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Save the form as a blueprint"},
         {
             kind: "paragraph",
-            text: "After filling in a new Exchange, select **Save as Blueprint** in the dialog title bar. Enter a name, an optional summary, and tags, then select **Save Blueprint**. The schema and field values you entered are saved as the blueprint's defaults.",
+            text: "After filling in a new Exchange, select **Save as blueprint** in the dialog title bar. Enter a name, an optional summary, and tags, then select **Save blueprint**. The schema and field values you entered are saved as the blueprint's defaults.",
         },
     ],
 };

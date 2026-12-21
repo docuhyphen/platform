@@ -43,7 +43,7 @@ export const variablesOverviewArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Where to find them"},
         {
             kind: "paragraph",
-            text: "Open **Settings** > **Automation** > **Variables**. Its tabs are **My Variables**, **Organization** (inside an organization), and **Platform**, which lists the system variables for reference. Organization admins also see **Sequences** under **Automation**, which appears only inside an organization. Free plans do not include variables and sequences. See [Plans and allowances](plans-and-allowances).",
+            text: "Open **Settings** > **Automation** > **Variables**. Its tabs are **My variables**, **Organization** (inside an organization), and **Platform**, which lists the system variables for reference. Organization admins also see **Sequences** under **Automation**, which appears only inside an organization. Free plans do not include variables and sequences. See [Plans and allowances](plans-and-allowances).",
         },
         {
             kind: "paragraph",

@@ -10,7 +10,7 @@ export const platformOrganizationsArticle: HelpArticleDefinition = {
     blocks: [
         {
             kind: "paragraph",
-            text: "Use the **Organizations** and **User Subscriptions** sections of **Platform Administration** to look up an account, check its plan and seat usage, and correct it when something is wrong. See [Platform Administration overview](platform-administration-overview) for how to get there.",
+            text: "Use the **Organizations** and **User subscriptions** sections of **Platform Administration** to look up an account, check its plan and seat usage, and correct it when something is wrong. See [Platform Administration overview](platform-administration-overview) for how to get there.",
         },
         {kind: "heading", text: "Organizations"},
         {

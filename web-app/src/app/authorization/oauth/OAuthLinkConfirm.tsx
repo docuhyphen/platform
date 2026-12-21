@@ -8,7 +8,6 @@ import {
     Field,
     Input,
     InputOnChangeData,
-    MessageBar,
     MessageBarBody,
     Spinner,
     Subtitle1,
@@ -19,6 +18,7 @@ import AppLogo from "../../components/app-logo/AppLogo.tsx";
 import {useAuthorizationStyles} from "../AuthorizationStyles.tsx";
 import {useGlobalStyles} from "../../../GlobalStyles.tsx";
 import {identityProviderDisplayName} from "../identityProviderDisplayName.ts";
+import DismissibleMessageBar from "../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const OAuthLinkConfirm: React.FC = () =>
 {
@@ -91,7 +91,7 @@ const OAuthLinkConfirm: React.FC = () =>
                     <div id={"o-auth-link-confirm-div-2"}
                          className={authorizationStyles.authorizationFormSection}>
                         <Subtitle1 id={"o-auth-link-confirm-subtitle1-1"}
-                                   align={"center"}>Link Account</Subtitle1>
+                                   align={"center"}>Link account</Subtitle1>
 
                         <Text id={"o-auth-link-confirm-text-1"}
                               size={300}
@@ -101,10 +101,11 @@ const OAuthLinkConfirm: React.FC = () =>
                         </Text>
 
                         {errorMessage && (
-                            <MessageBar id={"o-auth-link-confirm-message-bar-1"}
-                                        intent={"error"}>
+                            <DismissibleMessageBar id={"o-auth-link-confirm-message-bar-1"}
+                                                   intent={"error"}
+                                                   onDismiss={() => setErrorMessage(undefined)}>
                                 <MessageBarBody id={"o-auth-link-confirm-message-bar-body-1"}>{errorMessage}</MessageBarBody>
-                            </MessageBar>
+                            </DismissibleMessageBar>
                         )}
 
                         <Field id={"o-auth-link-confirm-field-1"}
@@ -126,7 +127,7 @@ const OAuthLinkConfirm: React.FC = () =>
                             disabled={loading}>
                             {loading && <Spinner id={"o-auth-link-confirm-spinner-1"}
                                                  size={"tiny"}/>}
-                            {loading ? "Linking..." : "Link Account"}
+                            {loading ? "Linking..." : "Link account"}
                         </Button>
 
                         <Button

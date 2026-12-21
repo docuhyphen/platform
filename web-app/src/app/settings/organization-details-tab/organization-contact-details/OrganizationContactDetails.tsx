@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {Button, Divider, Text} from "@fluentui/react-components";
+import {Button, Divider, Text, Tooltip} from "@fluentui/react-components";
 import {ContactDetailsDetailedDto, OrganizationDetailedDto} from "../../../models/models.tsx";
 import {ProfileEditBasicDetailsIcon} from "../../../components/IconBundles.tsx";
 import PhoneManagementDialog, {PhoneManagementMode} from "../../../components/phone-management/PhoneManagementDialog.tsx";
@@ -47,15 +47,17 @@ const OrganizationContactDetails = ({organization, canManageOrganization, onCont
                       size={500}
                       className={styles.dataEditable}>
                     {canManageOrganization && (
-                        <Button
-                            id={"button-edit-org-email"}
-                            aria-label="Edit email"
-                            appearance="subtle"
-                            shape={"circular"}
-                            size="small"
-                            icon={<ProfileEditBasicDetailsIcon/>}
-                            onClick={onAddOrEditEmail}
-                        />
+                        <Tooltip content="Edit email"
+                                 relationship={"label"}>
+                            <Button
+                                id={"button-edit-org-email"}
+                                appearance="subtle"
+                                shape={"circular"}
+                                size="small"
+                                icon={<ProfileEditBasicDetailsIcon/>}
+                                onClick={onAddOrEditEmail}
+                            />
+                        </Tooltip>
                     )}
                     {organization.contactDetails?.email || 'No email added'}
                 </Text>
@@ -68,15 +70,17 @@ const OrganizationContactDetails = ({organization, canManageOrganization, onCont
                     {organization.contactDetails?.phoneNumber ? (
                         <>
                             {canManageOrganization && (
-                                <Button
-                                    id={"button-edit-org-phone"}
-                                    aria-label="Edit phone number"
-                                    appearance="subtle"
-                                    shape={"circular"}
-                                    size="small"
-                                    icon={<ProfileEditBasicDetailsIcon/>}
-                                    onClick={onAddOrEditPhone}
-                                />
+                                <Tooltip content="Edit phone number"
+                                         relationship={"label"}>
+                                    <Button
+                                        id={"button-edit-org-phone"}
+                                        appearance="subtle"
+                                        shape={"circular"}
+                                        size="small"
+                                        icon={<ProfileEditBasicDetailsIcon/>}
+                                        onClick={onAddOrEditPhone}
+                                    />
+                                </Tooltip>
                             )}
                             {organization.contactDetails.phoneNumber}
                         </>

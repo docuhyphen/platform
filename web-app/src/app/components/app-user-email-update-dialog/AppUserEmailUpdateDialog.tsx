@@ -50,12 +50,15 @@ const AppUserEmailUpdateDialog: React.FC<AppUserEmailUpdateDialogProps> = (
     } = useAppUserEmailUpdate({currentEmail, onDismiss});
 
     return (
-        <Dialog modalType="alert"
-                open={isOpen}>
-            <DialogSurface id={"app-user-email-update-dialog-dialog-surface-1"}>
+        <Dialog open={isOpen}
+                onOpenChange={(_, data) => {
+                    if (!data.open && data.type !== "triggerClick" && !processing) resetDialog();
+                }}>
+            <DialogSurface id={"app-user-email-update-dialog-dialog-surface-1"}
+                           aria-labelledby={"app-user-email-update-dialog-dialog-title-1"}>
                 <DialogBody id={"app-user-email-update-dialog-dialog-body-1"}>
                     <DialogTitle id={"app-user-email-update-dialog-dialog-title-1"}>
-                        Update Email Address
+                        Update email address
                     </DialogTitle>
                     <DialogContent id={"app-user-email-update-dialog-dialog-content-1"}
                                    className={styles.dialogContentContainer}>
@@ -71,7 +74,7 @@ const AppUserEmailUpdateDialog: React.FC<AppUserEmailUpdateDialogProps> = (
                         )}
 
                         <Field id={"app-user-email-update-dialog-field-1"}
-                               label="New Email">
+                               label="New email">
                             <Input
                                 id={"app-user-email-update-new-email-input"}
                                 type="email"
@@ -105,32 +108,32 @@ const AppUserEmailUpdateDialog: React.FC<AppUserEmailUpdateDialogProps> = (
                                                          onSubmit={onPrimaryClick}/>
                         )}
                     </DialogContent>
-                </DialogBody>
-                <DialogActions id={"app-user-email-update-dialog-dialog-actions-1"}>
-                    <Button
-                        id={"app-user-email-update-submit-btn"}
-                        appearance="primary"
-                        shape="circular"
-                        className={globalStyles.buttonWithLoading}
-                        disabled={processing}
-                        onClick={onPrimaryClick}
-                    >
-                        {processing && <Spinner id={"app-user-email-update-dialog-spinner-1"}
-                                                size="tiny"/>}
-                        {appUserEmailUpdatePrimaryLabel(stage)}
-                    </Button>
-                    <DialogTrigger disableButtonEnhancement>
+                    <DialogActions id={"app-user-email-update-dialog-dialog-actions-1"}>
                         <Button
-                            id={"app-user-email-update-cancel-btn"}
-                            appearance="secondary"
+                            id={"app-user-email-update-submit-btn"}
+                            appearance="primary"
                             shape="circular"
+                            className={globalStyles.buttonWithLoading}
                             disabled={processing}
-                            onClick={resetDialog}
+                            onClick={onPrimaryClick}
                         >
-                            Cancel
+                            {processing && <Spinner id={"app-user-email-update-dialog-spinner-1"}
+                                                    size="tiny"/>}
+                            {appUserEmailUpdatePrimaryLabel(stage)}
                         </Button>
-                    </DialogTrigger>
-                </DialogActions>
+                        <DialogTrigger disableButtonEnhancement>
+                            <Button
+                                id={"app-user-email-update-cancel-btn"}
+                                appearance="secondary"
+                                shape="circular"
+                                disabled={processing}
+                                onClick={resetDialog}
+                            >
+                                Cancel
+                            </Button>
+                        </DialogTrigger>
+                    </DialogActions>
+                </DialogBody>
             </DialogSurface>
         </Dialog>
     );

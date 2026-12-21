@@ -30,7 +30,7 @@ export const workflowTemplatesArticle: HelpArticleDefinition = {
             items: [
                 "Select **Add to my workflows** on the template.",
                 "Change the **Name** if you want and select **Clone**.",
-                "Open **My Workflows** to find your copy. It starts inactive.",
+                "Open **My workflows** to find your copy. It starts inactive.",
             ],
         },
         {
@@ -42,7 +42,7 @@ export const workflowTemplatesArticle: HelpArticleDefinition = {
             kind: "list",
             items: [
                 "It starts inactive, so nothing runs until you turn on **Active**.",
-                "It belongs to **My Workflows**, whoever you are.",
+                "It belongs to **My workflows**, whoever you are.",
                 "Any **Specific User** assignee is replaced by the **Organization Admin** role of your organization.",
             ],
         },
@@ -50,11 +50,11 @@ export const workflowTemplatesArticle: HelpArticleDefinition = {
         {
             kind: "steps",
             items: [
-                "In **My Workflows**, select **Edit** on the copy.",
+                "In **My workflows**, select **Edit** on the copy.",
                 "Check every assignee and replace the placeholders with the roles or groups you want. See [Choosing assignees](assignees-and-portability).",
                 "Adjust deadlines and escalations to your response times. See [Deadlines and escalations](sla-and-escalations).",
                 "Rename it, update the summary, and turn on **Active**.",
-                "Select **Save Workflow**.",
+                "Select **Save workflow**.",
             ],
         },
         {

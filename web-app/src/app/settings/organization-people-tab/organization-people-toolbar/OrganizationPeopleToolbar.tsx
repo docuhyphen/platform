@@ -76,7 +76,7 @@ const OrganizationPeopleToolbar = (props: OrganizationPeopleToolbarProps) =>
                 shape="circular"
                 onClick={props.onAdd}
             >
-                Add Person
+                Add person
             </Button>
         </div>
     );

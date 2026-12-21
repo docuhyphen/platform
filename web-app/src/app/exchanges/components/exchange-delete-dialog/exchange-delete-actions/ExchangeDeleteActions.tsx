@@ -44,7 +44,7 @@ const ExchangeDeleteActions: React.FC<ExchangeDeleteActionsProps> = (
                     onClick={onDelete}>
                 {deletingExchange && <Spinner id={"exchange-delete-dialog-spinner-1"}
                                               size={"tiny"}/>}
-                Yes, Delete
+                Delete
             </Button>
             <DialogTrigger disableButtonEnhancement>
                 <Button id="exchange-delete-cancel-btn"
@@ -52,7 +52,7 @@ const ExchangeDeleteActions: React.FC<ExchangeDeleteActionsProps> = (
                         shape={"circular"}
                         disabled={deletingExchange}
                         onClick={onDismiss}>
-                    No, Cancel
+                    Cancel
                 </Button>
             </DialogTrigger>
         </>

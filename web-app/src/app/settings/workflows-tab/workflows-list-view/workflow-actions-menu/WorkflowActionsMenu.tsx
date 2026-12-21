@@ -1,4 +1,4 @@
-import {Button, Menu, MenuItem, MenuList, MenuPopover, MenuTrigger} from "@fluentui/react-components";
+import {Button, Menu, MenuDivider, MenuItem, MenuList, MenuPopover, MenuTrigger, Tooltip} from "@fluentui/react-components";
 import {MoreVerticalRegular} from "@fluentui/react-icons";
 import {WorkflowDefinitionSummaryDto} from "../../../../models/models.tsx";
 import {
@@ -31,14 +31,16 @@ const WorkflowActionsMenu = ({variant, def, isPersonal, onEdit, onToggleActive, 
     return (
         <Menu>
             <MenuTrigger disableButtonEnhancement>
-                <Button
-                    id={ids.trigger(def.id)}
-                    size="small"
-                    appearance="subtle"
-                    shape="circular"
-                    icon={<MoreVerticalRegular/>}
-                    aria-label="More actions"
-                />
+                <Tooltip content="More actions"
+                         relationship={"label"}>
+                    <Button
+                        id={ids.trigger(def.id)}
+                        size="small"
+                        appearance="subtle"
+                        shape="circular"
+                        icon={<MoreVerticalRegular/>}
+                    />
+                </Tooltip>
             </MenuTrigger>
             <MenuPopover id={ids.popover}>
                 <MenuList id={ids.list}>
@@ -64,6 +66,7 @@ const WorkflowActionsMenu = ({variant, def, isPersonal, onEdit, onToggleActive, 
                     <MenuItem id={ids.clone}
                               icon={<CopyIcon/>}
                               onClick={onClone}>Duplicate</MenuItem>
+                    <MenuDivider id={`${ids.remove}-divider`}/>
                     <MenuItem id={ids.remove}
                               icon={<DeleteIcon/>}
                               onClick={onDelete}>Delete</MenuItem>

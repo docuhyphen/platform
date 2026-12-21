@@ -26,7 +26,7 @@ export const usingVariableTokensArticle: HelpArticleDefinition = {
             kind: "steps",
             items: [
                 "In a supported field, type `{{` to open the **Insert Variable** picker.",
-                "Search, or look through the **System**, **Sequences**, **Organization Variables**, and **Personal Variables** groups.",
+                "Search, or look through the **System**, **Sequences**, **Organization variables**, and **Personal variables** groups.",
                 "Select a token. It appears in the field as a colored chip.",
             ],
         },

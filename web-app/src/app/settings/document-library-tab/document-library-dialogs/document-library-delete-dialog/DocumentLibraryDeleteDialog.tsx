@@ -19,7 +19,8 @@ interface DocumentLibraryDeleteDialogProps
 const DocumentLibraryDeleteDialog = ({open, onConfirm, onCancel}: DocumentLibraryDeleteDialogProps) => (
     <Dialog open={open}
             modalType="alert">
-        <DialogSurface id={"document-library-tab-dialog-surface-1"}>
+        <DialogSurface id={"document-library-tab-dialog-surface-1"}
+                       aria-labelledby={"document-library-tab-dialog-title-1"}>
             <DialogBody id={"document-library-tab-dialog-body-1"}>
                 <DialogTitle id={"document-library-tab-dialog-title-1"}>Delete document?</DialogTitle>
                 <DialogContent id={"document-library-tab-dialog-content-1"}>

@@ -18,7 +18,7 @@ const IndividualOnboardingProfileFields = ({
     <>
         <Field
             id={"individual-onboarding-first-name-field"}
-            label={"First Name"}
+            label={"First name"}
             validationState={"none"}
             validationMessage={""}>
             <Input
@@ -31,7 +31,7 @@ const IndividualOnboardingProfileFields = ({
         </Field>
         <Field
             id={"individual-onboarding-last-name-field"}
-            label={"Last Name"}
+            label={"Last name"}
             validationState={"none"}
             validationMessage={""}>
             <Input

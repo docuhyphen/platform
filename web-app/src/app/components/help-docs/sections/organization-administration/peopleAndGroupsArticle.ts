@@ -29,10 +29,10 @@ export const peopleAndGroupsArticle: HelpArticleDefinition = {
         {
             kind: "steps",
             items: [
-                "Select **Add Person**.",
-                "Enter the person's **Email**, **First Name**, and **Last Name**.",
+                "Select **Add person**.",
+                "Enter the person's **Email**, **First name**, and **Last name**.",
                 "Choose their **Roles**. A person can hold several roles at once.",
-                "Select **Add User**.",
+                "Select **Add user**.",
             ],
         },
         {kind: "heading", text: "Change roles or deactivate"},
@@ -40,8 +40,8 @@ export const peopleAndGroupsArticle: HelpArticleDefinition = {
             kind: "steps",
             items: [
                 "On the person's row, open **More actions** and select **Edit**.",
-                "Change **First Name**, **Last Name**, or **Roles**. Use the **Deactivate** switch to stop the person from using the organization, or **Activate** to restore them.",
-                "Select **Update User**.",
+                "Change **First name**, **Last name**, or **Roles**. Use the **Deactivate** switch to stop the person from using the organization, or **Activate** to restore them.",
+                "Select **Update user**.",
             ],
         },
         {
@@ -56,16 +56,16 @@ export const peopleAndGroupsArticle: HelpArticleDefinition = {
         {
             kind: "steps",
             items: [
-                "Select **Create Group**.",
-                "Enter a **Group Name**.",
+                "Select **Create group**.",
+                "Enter a **Group name**.",
                 "Under **Add members**, type a name or email and pick each person. Add at least one member.",
                 "Set each member's **Group role**: Owner, Manager, Member, or Observer.",
-                "Select **Create Group** in the dialog.",
+                "Select **Create group** in the dialog.",
             ],
         },
         {
             kind: "paragraph",
-            text: "To change a group, open **More actions** on its row and select **Edit** or **Delete**. In the editor, the **Disable** switch turns a group off without deleting it, and **Update Group** saves your changes.",
+            text: "To change a group, open **More actions** on its row and select **Edit** or **Delete**. In the editor, the **Disable** switch turns a group off without deleting it, and **Update group** saves your changes.",
         },
         {
             kind: "note",

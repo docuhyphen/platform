@@ -1,4 +1,4 @@
-import {Checkbox, Field, MessageBar, MessageBarBody, Spinner} from "@fluentui/react-components";
+import {Checkbox, Field, MessageBarBody, Spinner} from "@fluentui/react-components";
 import {InformationRequestDto} from "../../../models/models.tsx";
 import ChoiceSelect from "../../shared/choice-select/ChoiceSelect.tsx";
 import EditorDialog from "../../shared/editor-dialog/EditorDialog.tsx";
@@ -7,6 +7,7 @@ import {InformationRequestOwnerFields} from "../../shared/ownerWorkspace.ts";
 import OneOffRequestFields from "../one-off-request-fields/OneOffRequestFields.tsx";
 import RequestSourceChoice from "../request-source-choice/RequestSourceChoice.tsx";
 import {useCreateInformationRequest} from "./useCreateInformationRequest.ts";
+import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 
 const PLATFORM_COPY_HINT = "To start from a platform Template, copy it first in Settings, under Information Requests, Platform.";
 
@@ -48,11 +49,12 @@ const CreateInformationRequestDialogContent = ({exchangeId, owner, onDismiss, on
                                              onRetry={() => void reload()}/>
             )}
             {otherWorkspace && (
-                <MessageBar id={"create-information-request-other-workspace"}
-                            intent={"info"}>
+                <DismissibleMessageBar id={"create-information-request-other-workspace"}
+                                       intent={"info"}
+                                       resetKey={otherWorkspace}>
                     <MessageBarBody
                         id={"create-information-request-other-workspace-body"}>{OTHER_WORKSPACE}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
             {!loaded && !error && (
                 <Spinner id={"create-information-request-loading"}
@@ -63,7 +65,7 @@ const CreateInformationRequestDialogContent = ({exchangeId, owner, onDismiss, on
                 <ChoiceSelect id={"create-information-request-template"}
                               label={"Template"}
                               value={state.templateId}
-                              placeholder={"Choose a Template"}
+                              placeholder={"Choose a template"}
                               hint={loaded && templates.length === 0
                                   ? `No published Template is available yet. ${PLATFORM_COPY_HINT}`
                                   : PLATFORM_COPY_HINT}
@@ -80,7 +82,7 @@ const CreateInformationRequestDialogContent = ({exchangeId, owner, onDismiss, on
                 <ChoiceSelect id={"create-information-request-blueprint"}
                               label={"Blueprint"}
                               value={state.blueprintId}
-                              placeholder={"Choose a Blueprint"}
+                              placeholder={"Choose a blueprint"}
                               hint={loaded && blueprints.length === 0 && !blueprintsUnavailable
                                   ? "No Blueprint names a Template Version yet."
                                   : undefined}
@@ -103,11 +105,12 @@ const CreateInformationRequestDialogContent = ({exchangeId, owner, onDismiss, on
                           onChange={(_, data) => state.setGatesExchangeClosure(data.checked === true)}/>
             </Field>
             {state.error && (
-                <MessageBar id={"create-information-request-error"}
-                            intent={"error"}
-                            role={"alert"}>
+                <DismissibleMessageBar id={"create-information-request-error"}
+                                       intent={"error"}
+                                       role={"alert"}
+                                       resetKey={state.error}>
                     <MessageBarBody id={"create-information-request-error-body"}>{state.error}</MessageBarBody>
-                </MessageBar>
+                </DismissibleMessageBar>
             )}
         </EditorDialog>
     );

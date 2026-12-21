@@ -1,4 +1,4 @@
-import {Button} from "@fluentui/react-components";
+import {Button, Tooltip} from "@fluentui/react-components";
 import {useNavigate} from "react-router-dom";
 import {useAuth} from "../../../../context/AuthContext.tsx";
 import {Capability} from "../../../models/models.tsx";
@@ -12,24 +12,26 @@ const PlatformNavigation = () =>
     return (
         <>
             {hasCapability(Capability.APP_ADMIN) && (
-                <Button
-                    id={"platform-administration-nav-btn"}
-                    icon={<SettingsAppAdminsIcon/>}
-                    shape={"circular"}
-                    appearance={"subtle"}
-                    aria-label={"Platform Administration"}
-                    title={"Platform Administration"}
-                    onClick={() => navigate("/platform/administration")}/>
+                <Tooltip content={"Platform Administration"}
+                         relationship={"label"}>
+                    <Button
+                        id={"platform-administration-nav-btn"}
+                        icon={<SettingsAppAdminsIcon/>}
+                        shape={"circular"}
+                        appearance={"subtle"}
+                        onClick={() => navigate("/platform/administration")}/>
+                </Tooltip>
             )}
             {hasCapability(Capability.APP_AUDIT_READ) && (
-                <Button
-                    id={"platform-audit-nav-btn"}
-                    icon={<AuditIcon/>}
-                    shape={"circular"}
-                    appearance={"subtle"}
-                    aria-label={"Platform Audit"}
-                    title={"Platform Audit"}
-                    onClick={() => navigate("/platform/audit")}/>
+                <Tooltip content={"Platform Audit"}
+                         relationship={"label"}>
+                    <Button
+                        id={"platform-audit-nav-btn"}
+                        icon={<AuditIcon/>}
+                        shape={"circular"}
+                        appearance={"subtle"}
+                        onClick={() => navigate("/platform/audit")}/>
+                </Tooltip>
             )}
         </>
     );
