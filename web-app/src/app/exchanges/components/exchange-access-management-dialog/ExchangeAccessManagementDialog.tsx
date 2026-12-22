@@ -15,7 +15,7 @@ import {useGlobalStyles} from "../../../../GlobalStyles.tsx";
 import {useHelpSidebar} from "../../../../context/HelpSidebarContext.tsx";
 import {ExchangeDetailedDto} from "../../../models/models.tsx";
 import {InfoIcon} from "../../../components/IconBundles.tsx";
-import ExchangeAccessManagementContent from "./ExchangeAccessManagementContent.tsx";
+import ExchangeAccessManagementContent from "./exchange-access-management-content/ExchangeAccessManagementContent.tsx";
 import {useAccessManagementDialogStyles} from "./ExchangeAccessManagementDialogStyles.tsx";
 import {useExchangeAccessManagementDialog} from "./useExchangeAccessManagementDialog.ts";
 import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";

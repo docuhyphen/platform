@@ -2,8 +2,7 @@ import {KeyboardEvent} from "react";
 import {Button, Caption1, Field, Input, Link, Spinner, Subtitle1, Text, Tooltip} from "@fluentui/react-components";
 import {ArrowLeftRegular} from "@fluentui/react-icons";
 import {useNavigate} from "react-router-dom";
-import {useAccountRecoveryStyles} from "../AccountRecoveryStyles.tsx";
-import {useAuthorizationStyles} from "../../AuthorizationStyles.tsx";
+import {useAccountRecoveryFormStyles} from "./AccountRecoveryFormStyles.tsx";
 import {useGlobalStyles} from "../../../../GlobalStyles.tsx";
 import {AccountRecoveryState} from "../useAccountRecovery.ts";
 import AccountRecoveryErrorMessage from "../account-recovery-error-message/AccountRecoveryErrorMessage.tsx";
@@ -18,8 +17,7 @@ interface AccountRecoveryFormProps
 const AccountRecoveryForm = ({recovery}: AccountRecoveryFormProps) =>
 {
     const navigate = useNavigate();
-    const accountRecoveryStyles = useAccountRecoveryStyles();
-    const authorizationStyles = useAuthorizationStyles();
+    const accountRecoveryStyles = useAccountRecoveryFormStyles();
     const globalStyles = useGlobalStyles();
 
     const onEmailKeyDown = (event: KeyboardEvent<HTMLInputElement>) =>
@@ -32,7 +30,7 @@ const AccountRecoveryForm = ({recovery}: AccountRecoveryFormProps) =>
 
     return (
         <div id={"account-recovery-div-4"}
-             className={authorizationStyles.authorizationFormSection}>
+             className={accountRecoveryStyles.authorizationFormSection}>
             <Subtitle1 id={"account-recovery-subtitle1-1"}
                        align={"center"}>
                 <Tooltip content="Back"

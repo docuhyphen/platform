@@ -2,7 +2,7 @@
 
 export const useExchangeDocumentSidebarStyles = makeStyles({
     sidebarContainer: {
-        backgroundColor: "transparent",
+        backgroundColor: tokens.colorTransparentBackground,
         minWidth: "400px",
         minHeight: 0,
         height: "100%",

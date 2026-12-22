@@ -9,14 +9,6 @@ export const useAccessManagementDialogStyles = makeStyles({
         width: "100%",
     },
 
-    tabList: {
-        marginTop: tokens.spacingVerticalS,
-    },
-
-    tabPanel: {
-        marginTop: tokens.spacingVerticalM,
-    },
-
     layout: {
         marginTop: tokens.spacingVerticalM,
         display: "grid",

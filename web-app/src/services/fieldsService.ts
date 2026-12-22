@@ -3,92 +3,16 @@ import apiClient from './apiClient';
 import {requestFailureOf} from './requestFailure';
 import {
     FieldContractDto,
-    FieldDataClassification,
     FieldDefinitionDto,
-    FieldOption,
-    FieldScopeKind,
     FieldTypeInfoDto,
-    FieldValueType,
     ResolvedSchemaViewDto,
     ResponseError,
     SchemaAssignmentDto,
     SchemaAssignmentStateDto,
-    SchemaCompatibility,
     SchemaDefinitionDto,
-    SchemaTargetResourceType,
     SchemaVersionDto,
 } from '../app/models/models';
-
-export interface FieldContractRequest
-{
-    valueType: FieldValueType;
-    label: string;
-    description?: string;
-    helpText?: string;
-    constraintsJson?: string;
-    options?: FieldOption[];
-    dataClassification?: FieldDataClassification;
-    isSearchable?: boolean;
-    isFilterable?: boolean;
-    isSortable?: boolean;
-    isReportable?: boolean;
-}
-
-export interface CreateFieldDefinitionRequest
-{
-    namespace: string;
-    fieldKey: string;
-    scopeKind?: FieldScopeKind;
-    contract: FieldContractRequest;
-}
-
-export interface BindingRequest
-{
-    fieldContractId: string;
-    displayOrder?: number;
-    section?: string;
-    isRequired?: boolean;
-    isReadOnly?: boolean;
-    defaultValueJson?: string;
-    visibility?: FieldDataClassification;
-}
-
-export interface CreateSchemaRequest
-{
-    namespace: string;
-    schemaKey: string;
-    displayName: string;
-    description?: string;
-    scopeKind?: FieldScopeKind;
-    targetResourceType?: SchemaTargetResourceType;
-    bindings?: BindingRequest[];
-}
-
-export interface UpdateBindingsRequest
-{
-    bindings: BindingRequest[];
-}
-
-export interface PublishSchemaRequest
-{
-    compatibility?: SchemaCompatibility;
-}
-
-export interface FieldValueEntry
-{
-    fieldContractId: string;
-    value: unknown;
-}
-
-export interface SetFieldValuesRequest
-{
-    values: FieldValueEntry[];
-}
-
-export interface AssignSchemaRequest
-{
-    schemaDefinitionId: string;
-}
+import {AssignSchemaRequest, CreateFieldDefinitionRequest, CreateSchemaRequest, FieldContractRequest, ListFieldDefinitionsParams, ListSchemasParams, PublishSchemaRequest, SetFieldValuesRequest, SetFieldValuesResult, UpdateBindingsRequest} from "./types/fields";
 
 const executeRequest = async <T>(fn: () => Promise<{ data: T }>): Promise<T> =>
 {
@@ -105,11 +29,6 @@ const executeRequest = async <T>(fn: () => Promise<{ data: T }>): Promise<T> =>
 
 export const listFieldTypes = (): Promise<FieldTypeInfoDto[]> =>
     executeRequest(() => apiClient.get('/fields/types'));
-
-export interface ListFieldDefinitionsParams
-{
-    scopeKind?: FieldScopeKind;
-}
 
 export const listFieldDefinitions = (
     params?: ListFieldDefinitionsParams,
@@ -135,11 +54,6 @@ export const addFieldContractVersion = (
 
 export const retireFieldDefinition = (id: string): Promise<FieldDefinitionDto> =>
     executeRequest(() => apiClient.patch(`/fields/definitions/${id}/status`, {status: 'RETIRED'}));
-
-export interface ListSchemasParams
-{
-    scopeKind?: FieldScopeKind;
-}
 
 export const listSchemas = (params?: ListSchemasParams): Promise<SchemaDefinitionDto[]> =>
     executeRequest(() => apiClient.get('/schemas/definitions', {params}));
@@ -211,10 +125,6 @@ const statedRefusal = (error: unknown): unknown =>
     if (axios.isAxiosError(error)) return error.response?.data ?? error.message;
     return error instanceof Error ? error.message : error;
 };
-
-export type SetFieldValuesResult =
-    | { outcome: 'SAVED'; assignment: SchemaAssignmentDto }
-    | { outcome: 'STALE' };
 
 export const saveExchangeFieldValues = async (
     exchangeId: string,

@@ -58,9 +58,10 @@ const ensureKey = async (): Promise<StoredKey | null> =>
     const existing = await idbGet<StoredKey>(KEY_ID);
     if (existing) return existing;
 
+    const privateKeyExtractable = false;
     const keypair = await crypto.subtle.generateKey(
         {name: 'ECDSA', namedCurve: 'P-256'},
-        false, // private key is non-extractable
+        privateKeyExtractable,
         ['sign', 'verify']
     );
     const publicJwk = await crypto.subtle.exportKey('jwk', keypair.publicKey);

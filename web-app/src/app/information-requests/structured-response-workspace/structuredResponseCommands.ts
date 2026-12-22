@@ -10,9 +10,8 @@ import {
     patchInformationRequestResponses,
     removeInformationRequestGroupOccurrence,
     reorderInformationRequestGroupOccurrences,
-    RuntimeCommandOptions,
-    RuntimeCommandResult,
 } from "../../../services/informationRequestRuntimeService.ts";
+import {RuntimeCommandOptions, RuntimeCommandResult} from "../../../services/types/informationRequestRuntime.ts";
 import {stableKeyedCommand} from "../shared/useStableIdempotencyKey.ts";
 import {OccurrenceCommandResult, SaveResponsesResult} from "./StructuredResponseWorkspaceTypes.ts";
 

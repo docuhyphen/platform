@@ -4,11 +4,4 @@ export const useSignInMfaStepStyles = makeStyles({
     codeField: {
         marginBottom: tokens.spacingVerticalM,
     },
-    actionRow: {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        flexWrap: "wrap",
-        gap: tokens.spacingHorizontalS,
-    },
 });

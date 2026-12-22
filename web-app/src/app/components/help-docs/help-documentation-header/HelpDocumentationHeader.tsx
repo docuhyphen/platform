@@ -2,7 +2,7 @@ import React, {useEffect, useRef} from "react";
 import {ArrowLeftRegular, ArrowRightRegular, DismissRegular, NavigationRegular} from "@fluentui/react-icons";
 import type {HelpDocumentationNavigation} from "../useHelpDocumentationNavigation.ts";
 import {useHelpDocumentationHeaderStyles} from "./HelpDocumentationHeaderStyles.tsx";
-import HelpDocumentationBreadcrumb from "./HelpDocumentationBreadcrumb.tsx";
+import HelpDocumentationBreadcrumb from "./help-documentation-breadcrumb/HelpDocumentationBreadcrumb.tsx";
 import HelpHeaderButton from "./HelpHeaderButton.tsx";
 import HelpCopyLinkButton from "./HelpCopyLinkButton.tsx";
 

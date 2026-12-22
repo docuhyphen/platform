@@ -1,10 +1,10 @@
 import {Badge, Button, Text} from "@fluentui/react-components";
 import {useEffect, useState} from "react";
 import {
-    BrowserNotificationPermission,
     getBrowserNotificationPermission,
     requestBrowserNotificationPermission
 } from "../../../../services/BrowserNotificationService.ts";
+import {BrowserNotificationPermission} from "../../../../services/types/browserNotifications.ts";
 import {useBrowserNotificationsCardStyles} from "./BrowserNotificationsCardStyles.tsx";
 
 const permissionDescriptions: Record<BrowserNotificationPermission, string> = {

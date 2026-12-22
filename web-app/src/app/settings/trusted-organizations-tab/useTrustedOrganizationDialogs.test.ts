@@ -2,7 +2,7 @@
 
 import {act, renderHook} from "@testing-library/react";
 import {describe, expect, it, vi} from "vitest";
-import {OrganizationTrustRelationship} from "../../../services/organizationTrust.ts";
+import {OrganizationTrustRelationship} from "../../../services/types/organizationTrust.ts";
 import {useTrustedOrganizationDialogs} from "./useTrustedOrganizationDialogs.ts";
 import {useTrustedOrganizations} from "./useTrustedOrganizations.ts";
 

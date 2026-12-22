@@ -1,3 +1,5 @@
+name: doc-hyphen
+
 services:
   quarkus-app:
     build:

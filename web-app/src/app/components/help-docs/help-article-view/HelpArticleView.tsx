@@ -3,9 +3,9 @@ import type {HelpArticleLinkContextValue, HelpViewer} from "../model/helpDocMode
 import type {HelpDocumentationNavigation} from "../useHelpDocumentationNavigation.ts";
 import {useHelpArticleViewStyles} from "./HelpArticleViewStyles.tsx";
 import {HelpArticleLinkContext} from "./helpArticleLinkContext.ts";
-import HelpArticleBadges from "./HelpArticleBadges.tsx";
-import HelpArticleBlock from "./HelpArticleBlock.tsx";
-import HelpArticleFooter from "./HelpArticleFooter.tsx";
+import HelpArticleBadges from "./help-article-badges/HelpArticleBadges.tsx";
+import HelpArticleBlock from "./help-article-block/HelpArticleBlock.tsx";
+import HelpArticleFooter from "./help-article-footer/HelpArticleFooter.tsx";
 
 type HelpArticleViewProps = {
     navigation: HelpDocumentationNavigation;

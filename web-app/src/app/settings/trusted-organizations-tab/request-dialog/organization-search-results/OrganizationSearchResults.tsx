@@ -1,5 +1,5 @@
 import {Button} from "@fluentui/react-components";
-import {OrganizationDirectoryEntry} from "../../../../../services/organizationTrust.ts";
+import {OrganizationDirectoryEntry} from "../../../../../services/types/organizationTrust.ts";
 import {useOrganizationSearchResultsStyles} from "./OrganizationSearchResultsStyles.tsx";
 
 interface OrganizationSearchResultsProps

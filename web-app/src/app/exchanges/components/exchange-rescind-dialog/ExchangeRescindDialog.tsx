@@ -63,8 +63,8 @@ const ExchangeRescindDialog: React.FC<ExchangeRescindDialogProps> = (
         }
         catch (error)
         {
-            setDialogErrorMessage("Error rescinding exchange");
-            console.error("Error rescinding exchange", error);
+            setDialogErrorMessage("Error rescinding Exchange");
+            console.error("Error rescinding Exchange", error);
         }
         finally
         {

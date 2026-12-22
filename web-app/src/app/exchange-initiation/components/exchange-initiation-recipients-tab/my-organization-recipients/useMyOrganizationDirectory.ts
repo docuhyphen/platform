@@ -2,9 +2,8 @@ import {useEffect, useState} from "react";
 import {AppUserPublicDto} from "../../../../models/models.tsx";
 import {
     fetchMyOrganizationGroups,
-    fetchMyOrganizationUsers,
-    OrganizationGroupBasicDto
-} from "../../../../../services/organizationApi";
+    fetchMyOrganizationUsers} from "../../../../../services/organizationApi";
+import {OrganizationGroupBasicDto} from "../../../../../services/types/organizations.ts";
 
 export const useMyOrganizationDirectory = () =>
 {

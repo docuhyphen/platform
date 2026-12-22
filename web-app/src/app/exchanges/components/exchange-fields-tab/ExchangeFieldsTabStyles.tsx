@@ -1,4 +1,5 @@
 import {makeStyles, tokens} from '@fluentui/react-components';
+import {exchangeFieldsTabSharedStyles} from "./ExchangeFieldsTabSharedStyles.tsx";
 
 export const useExchangeFieldsTabStyles = makeStyles({
     container: {
@@ -29,57 +30,8 @@ export const useExchangeFieldsTabStyles = makeStyles({
         maxWidth: '720px',
         lineHeight: tokens.lineHeightBase300,
     },
-    subText: {
-        color: tokens.colorNeutralForeground3,
-    },
-    errorText: {
-        color: tokens.colorPaletteRedForeground1,
-    },
-    emptyState: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: tokens.spacingHorizontalM,
-        alignItems: 'flex-start',
-        padding: `${tokens.spacingVerticalM} 0`,
-    },
-    assignRow: {
-        display: 'flex',
-        gap: tokens.spacingHorizontalS,
-        alignItems: 'flex-end',
-        flexWrap: 'wrap',
-    },
-    grow: {
-        flex: '1',
-        minWidth: '220px',
-    },
-    fieldList: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: tokens.spacingHorizontalXL,
-    },
-    fieldForm: {
-        display: 'flex',
-        flexDirection: 'column',
-        flex: 1,
-        minHeight: 0,
-    },
-    scrollableFieldSections: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: tokens.spacingHorizontalXL,
-        flex: 1,
-        minHeight: 0,
-        overflowY: 'auto',
-        overflowX: 'hidden',
-        scrollbarGutter: 'stable',
-        paddingRight: tokens.spacingHorizontalXS,
-        paddingBottom: tokens.spacingVerticalL,
-    },
-    sectionBlock: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: tokens.spacingHorizontalM,
-    },
+    subText: exchangeFieldsTabSharedStyles.subText,
+    errorText: exchangeFieldsTabSharedStyles.errorText,
     sectionHeader: {
         display: 'flex',
         alignItems: 'center',
@@ -92,94 +44,12 @@ export const useExchangeFieldsTabStyles = makeStyles({
         fontWeight: tokens.fontWeightSemibold,
         color: tokens.colorNeutralForeground1,
     },
-    fieldLane: {
-        display: 'grid',
-        gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 300px), 1fr))',
-        gap: tokens.spacingHorizontalL,
-    },
-    fieldCardItem: {
-        minWidth: 0,
-        width: '100%',
-    },
-    fieldCard: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: tokens.spacingHorizontalM,
-        height: '100%',
-        minWidth: 0,
-        boxSizing: 'border-box',
-        padding: tokens.spacingHorizontalL,
-        borderRadius: tokens.borderRadiusLarge,
-        backgroundColor: tokens.colorNeutralBackground1,
-        border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
-    },
-    fieldCardHeader: {
-        display: 'flex',
-        alignItems: 'flex-start',
-        justifyContent: 'space-between',
-        gap: tokens.spacingHorizontalM,
-        flexWrap: 'wrap',
-    },
-    fieldCardTitleBlock: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: tokens.spacingHorizontalSNudge,
-        minWidth: 0,
-        flex: 1,
-    },
-    fieldCardMeta: {
-        display: 'flex',
-        gap: tokens.spacingHorizontalS,
-        flexWrap: 'wrap',
-        alignItems: 'center',
-    },
-    fieldLabelRow: {
-        display: 'flex',
-        alignItems: 'center',
-        gap: tokens.spacingHorizontalXS,
-        minWidth: 0,
-    },
-    fieldLabel: {
-        fontSize: tokens.fontSizeBase300,
-        fontWeight: tokens.fontWeightSemibold,
-        color: tokens.colorNeutralForeground1,
-    },
-    fieldValueArea: {
-        display: 'flex',
-        flexDirection: 'column',
-        gap: tokens.spacingHorizontalMNudge,
-        minWidth: 0,
-    },
     label: {
         fontWeight: tokens.fontWeightSemibold,
-    },
-    fieldValueText: {
-        fontSize: tokens.fontSizeBase400,
-        lineHeight: tokens.lineHeightBase400,
-        color: tokens.colorNeutralForeground1,
-        whiteSpace: 'pre-wrap',
-        wordBreak: 'break-word',
-    },
-    fieldValuePlaceholder: {
-        color: tokens.colorNeutralForeground3,
-        fontStyle: 'italic',
-    },
-    valueBadgeRow: {
-        display: 'flex',
-        gap: tokens.spacingHorizontalS,
-        flexWrap: 'wrap',
     },
     editorField: {
         display: 'flex',
         flexDirection: 'column',
         gap: tokens.spacingHorizontalM,
-    },
-    buttonRow: {
-        display: 'flex',
-        gap: tokens.spacingHorizontalS,
-        justifyContent: 'flex-end',
-        flexWrap: 'wrap',
-        flexShrink: 0,
-        paddingTop: tokens.spacingVerticalM,
     },
 });

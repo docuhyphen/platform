@@ -23,7 +23,7 @@ export const useNotificationListItemStyles = makeStyles({
         marginBottom: tokens.spacingVerticalXS,
     },
     isUnread: {
-        borderLeft: '3px solid',
+        borderLeft: `${tokens.strokeWidthThicker} solid`,
         borderLeftColor: tokens.colorBrandForeground1,
     },
 });

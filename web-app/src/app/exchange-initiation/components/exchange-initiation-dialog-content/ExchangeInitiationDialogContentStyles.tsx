@@ -39,4 +39,12 @@ export const useExchangeInitiationDialogContentStyles = makeStyles({
         animationDuration: "190ms",
         animationTimingFunction: "cubic-bezier(0.2, 0, 0, 1)",
     },
+    dialogContentContainer: {
+        minHeight: "460px",
+        "@media (max-width: 768px)": {
+            minHeight: "auto",
+            minWidth: 0,
+            width: "100%",
+        },
+    },
 });

@@ -3,8 +3,8 @@ import {Button, MessageBarBody, Spinner, Text} from '@fluentui/react-components'
 import {useReplacePrimaryRecipientPanelStyles} from './ReplacePrimaryRecipientPanelStyles.tsx';
 import {BackIcon} from '../../../../components/IconBundles.tsx';
 import {OrganizationBasicDto} from '../../../../models/models.tsx';
-import {OrganizationGroupBasicDto} from '../../../../../services/organizationApi.ts';
-import {ExternalIdentityResolution} from '../../../../../services/organizationTrust.ts';
+import {OrganizationGroupBasicDto} from "../../../../../services/types/organizations.ts";
+import {ExternalIdentityResolution} from "../../../../../services/types/organizationTrust.ts";
 import TrustedOrganizationRecipients
     from '../../../../exchange-initiation/components/exchange-initiation-recipients-tab/trusted-organization-recipients/TrustedOrganizationRecipients.tsx';
 import {buildRecipientSelection} from '../../../../exchange-initiation/exchangeInitiationRecipientSelection.ts';

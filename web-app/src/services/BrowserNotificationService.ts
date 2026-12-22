@@ -1,7 +1,6 @@
 import {NotificationDto} from "../app/models/models.tsx";
 import {getNotificationTarget} from './notificationNavigation';
-
-export type BrowserNotificationPermission = NotificationPermission | "unsupported";
+import {BrowserNotificationPermission} from "./types/browserNotifications";
 
 export const getBrowserNotificationPermission = (): BrowserNotificationPermission =>
 {

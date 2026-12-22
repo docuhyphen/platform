@@ -8,7 +8,7 @@ import {
     ExchangeShareRoleDisplayNames,
 } from '../../../../../services/types/roles.ts';
 import {ShareConstraints} from '../../../../../services/types/dtos.ts';
-import ShareConstraintToggles from '../../../../components/share-constraints/ShareConstraintToggles.tsx';
+import ShareConstraintToggles from '../../../../components/share-constraints/share-constraint-toggles/ShareConstraintToggles.tsx';
 
 interface RecipientRoleSelectorProps
 {
@@ -53,7 +53,7 @@ const RecipientRoleSelector: React.FC<RecipientRoleSelectorProps> = (props) =>
                                  className={styles.roleInfoRow}>
                                 <Text id={"recipient-role-selector-text-1"}
                                       size={200}>Each role determines what the recipient can do in this
-                                    exchange.</Text>
+                                    Exchange.</Text>
                                 {roleDescriptions.map((r) => (
                                     <div id={`recipient-role-selector-div-3-${r.role}`}
                                          key={r.role}>

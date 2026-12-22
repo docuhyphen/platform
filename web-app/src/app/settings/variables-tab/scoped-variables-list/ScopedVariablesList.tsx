@@ -42,7 +42,7 @@ const ScopedVariablesList = (
         <>
             {loading && <Spinner id={`${ids.tab}-spinner-1`}
                                  size="small"
-                                 label="Loading…"/>}
+                                 label="Loading..."/>}
             {!loading && error && (
                 <Text id={`${ids.tab}-text-2`}
                       className={styles.errorText}>{error}</Text>

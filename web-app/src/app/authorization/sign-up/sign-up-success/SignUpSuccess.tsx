@@ -1,11 +1,11 @@
 import {Button, Text} from "@fluentui/react-components";
 import {useNavigate} from "react-router-dom";
-import {useSignUpStyles} from "../SignUpStyles.tsx";
+import {useSignUpSuccessStyles} from "./SignUpSuccessStyles.tsx";
 
 const SignUpSuccess = () =>
 {
     const navigate = useNavigate();
-    const signUpStyles = useSignUpStyles();
+    const signUpStyles = useSignUpSuccessStyles();
 
     return (
         <div id={"sign-up-div-6"}

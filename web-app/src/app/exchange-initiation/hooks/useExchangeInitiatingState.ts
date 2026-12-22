@@ -13,8 +13,8 @@ import {
 } from "../components/exchange-initiation-recipients-tab/new-recipient/NewRecipient.tsx";
 import {ExchangeShareRoleName} from '../../../services/types/roles.ts';
 import {ShareConstraints} from '../../../services/types/dtos.ts';
-import {OrganizationGroupBasicDto} from '../../../services/organizationApi.ts';
-import {ExternalIdentityResolution} from '../../../services/organizationTrust.ts';
+import {OrganizationGroupBasicDto} from "../../../services/types/organizations.ts";
+import {ExternalIdentityResolution} from "../../../services/types/organizationTrust.ts";
 
 const useExchangeInitiatingState = () =>
 {

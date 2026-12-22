@@ -7,12 +7,6 @@ export const useExchangeInitiationRecipientsTabStyles = makeStyles({
         flexDirection: "column",
         gap: tokens.spacingHorizontalL,
     },
-
-    myGroupsOptionContent: {
-        display: "flex",
-        flexDirection: "column",
-        gap: tokens.spacingHorizontalXXS,
-    },
     myOrgSelectedList: {
         listStyleType: "none",
         marginBottom: tokens.spacingVerticalXS,

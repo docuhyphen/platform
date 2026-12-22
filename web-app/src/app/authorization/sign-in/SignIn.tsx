@@ -4,7 +4,7 @@ import {ArrowLeftRegular} from "@fluentui/react-icons";
 import RedirectIfAuthenticated from '../../components/RedirectIfAuthenticated.tsx';
 import AppLogo from "../../components/app-logo/AppLogo.tsx";
 import SignInCarousel from "../carousel/SignInCarousel.tsx";
-import {useAuthorizationStyles} from "../AuthorizationStyles.tsx";
+import {useSignInStyles} from "./SignInStyles.tsx";
 import {useGlobalStyles} from "../../../GlobalStyles.tsx";
 import {useSignInFlow} from "./useSignInFlow.ts";
 import SignInErrorMessage from "./error-message/SignInErrorMessage.tsx";
@@ -16,7 +16,7 @@ import SignInAccountLinks from "./account-links/SignInAccountLinks.tsx";
 const SignIn: React.FC = () =>
 {
     const flow = useSignInFlow();
-    const authorizationStyles = useAuthorizationStyles();
+    const authorizationStyles = useSignInStyles();
     const globalStyles = useGlobalStyles();
 
     const onCodeKeyDown = (event: KeyboardEvent<HTMLInputElement>) =>

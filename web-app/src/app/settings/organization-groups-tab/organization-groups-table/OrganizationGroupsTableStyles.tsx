@@ -1,4 +1,5 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
+import {organizationGroupsTableSharedStyles} from "./OrganizationGroupsTableSharedStyles.tsx";
 
 export const useOrganizationGroupsTableStyles = makeStyles({
     table: {
@@ -11,21 +12,6 @@ export const useOrganizationGroupsTableStyles = makeStyles({
         zIndex: 1,
         backgroundColor: tokens.colorNeutralBackground1
     },
-    groupName: {
-        display: "block",
-        maxWidth: "320px",
-        overflow: "hidden",
-        textOverflow: "ellipsis",
-        whiteSpace: "nowrap"
-    },
-    statusCell: {
-        width: "90px",
-        minWidth: "90px",
-        maxWidth: "90px"
-    },
-    actionsCell: {
-        width: "60px",
-        minWidth: "60px",
-        maxWidth: "60px"
-    }
+    statusCell: organizationGroupsTableSharedStyles.statusCell,
+    actionsCell: organizationGroupsTableSharedStyles.actionsCell
 });

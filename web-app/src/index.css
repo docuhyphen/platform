@@ -16,7 +16,7 @@ html, body, #docu-hyphen-app
 *
 {
     scrollbar-width: thin;
-    scrollbar-color: var(--colorNeutralStroke1) transparent;
+    scrollbar-color: var(--colorNeutralStroke1) var(--colorTransparentBackground);
 }
 
 *::-webkit-scrollbar
@@ -28,28 +28,22 @@ html, body, #docu-hyphen-app
 *::-webkit-scrollbar-thumb
 {
     background-color: var(--colorNeutralStroke1);
-    border-radius: 9999px;
+    border-radius: var(--borderRadiusCircular);
 }
 
 *::-webkit-scrollbar-track
 {
-    background-color: transparent;
+    background-color: var(--colorTransparentBackground);
 }
 
-/*
- * Phone viewports: FluentUI's DialogSurface defaults to a min-width that
- * exceeds typical phone widths (~360px). Override globally so every
- * dialog in the app stays inside the viewport and never produces a
- * horizontal scroll bar on the body.
- */
 @media (max-width: 768px)
 {
     .fui-DialogSurface
     {
         min-width: 0 !important;
-        width: calc(100vw - 16px) !important;
-        max-width: calc(100vw - 16px) !important;
-        max-height: calc(100vh - 16px);
+        width: calc(100vw - 2 * var(--spacingHorizontalS)) !important;
+        max-width: calc(100vw - 2 * var(--spacingHorizontalS)) !important;
+        max-height: calc(100vh - 2 * var(--spacingVerticalS));
         box-sizing: border-box;
     }
 }

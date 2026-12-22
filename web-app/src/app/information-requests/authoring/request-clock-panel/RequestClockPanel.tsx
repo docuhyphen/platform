@@ -1,5 +1,5 @@
 import {MessageBarBody, Spinner, Text, Title3} from "@fluentui/react-components";
-import {InformationRequestClockChangePath} from "../../../../services/informationRequestAdministrationService.ts";
+import {InformationRequestClockChangePath} from "../../../../services/types/informationRequestAdministration.ts";
 import {InformationRequestClockDto, InformationRequestClockState} from "../../../models/models.tsx";
 import ClockCommandButtons from "../../clocks/clock-command-buttons/ClockCommandButtons.tsx";
 import ClockStartForm from "../../clocks/clock-start-form/ClockStartForm.tsx";

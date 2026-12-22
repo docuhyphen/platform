@@ -26,12 +26,7 @@ import {
     IssueInformationRequestAccessLinkRequest,
     ReassignInformationRequestPartyRequest,
 } from "../app/models/models.tsx";
-
-export interface InformationRequestPartyChange
-{
-    party: InformationRequestPartyDto;
-    partiesETag: string;
-}
+import {InformationRequestPartyChange} from "./types/informationRequestAuthoring";
 
 interface TransportResponse<T>
 {

@@ -15,7 +15,7 @@ const PreviewWatermark = ({watermarkText}: PreviewWatermarkProps) =>
              className={styles.watermarkOverlay}>
             <div id={"exchange-document-previewer-div-11"}
                  className={styles.watermarkText}>
-                {watermarkText} · CONFIDENTIAL
+                {watermarkText} - CONFIDENTIAL
             </div>
         </div>
     );

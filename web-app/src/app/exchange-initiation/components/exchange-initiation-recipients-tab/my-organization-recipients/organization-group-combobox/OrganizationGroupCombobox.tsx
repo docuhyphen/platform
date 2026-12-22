@@ -1,6 +1,6 @@
 import React from "react";
 import {Combobox, ComboboxProps, Option} from "@fluentui/react-components";
-import {OrganizationGroupBasicDto} from "../../../../../../services/organizationApi";
+import {OrganizationGroupBasicDto} from "../../../../../../services/types/organizations.ts";
 import {MAX_VISIBLE_GROUPS} from "../myOrganizationRecipientsUtils.ts";
 import {useOrganizationGroupComboboxStyles} from "./OrganizationGroupComboboxStyles.tsx";
 

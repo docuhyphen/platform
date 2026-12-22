@@ -1,6 +1,6 @@
 ﻿import React, {useEffect, useState} from 'react';
-import IndividualOnboardingForm from './IndividualOnboardingForm.tsx';
-import {useOnboardingStyles} from '../OnboardingStyles.tsx';
+import IndividualOnboardingForm from './individual-onboarding-form/IndividualOnboardingForm.tsx';
+import {useIndividualOnboardingStyles} from "./IndividualOnboardingStyles.tsx";
 import AppLogo from "../../components/app-logo/AppLogo.tsx";
 import {Spinner, Text} from "@fluentui/react-components";
 import OnBoardingBreadcrumbs from "../onboarding-breadcrumbs/OnBoardingBreadcrumbs.tsx";
@@ -14,7 +14,7 @@ const IndividualOnboarding: React.FC = () =>
 {
     const {appUser} = useAuth()
     const navigate = useNavigate();
-    const styles = useOnboardingStyles();
+    const styles = useIndividualOnboardingStyles();
     const [registerOrganization, setRegisterOrganization] = useState(false);
     const [step, setStep] = useState<IndividualOnboardingStep>("profile");
     const [checkingIfIndividualOnboarded, setCheckingIfIndividualOnboarded] = useState(false);

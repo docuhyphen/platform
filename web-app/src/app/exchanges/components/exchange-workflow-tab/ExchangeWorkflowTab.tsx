@@ -7,8 +7,8 @@ import {getWorkflowInstanceDetail} from "../../../../services/workflowService.ts
 import {getMyPendingDecisions} from "../../../../services/workflowApi.ts";
 import {useNotifications} from "../../../../context/NotificationContext.tsx";
 import {useExchangeWorkflowTabStyles} from "./ExchangeWorkflowTabStyles.tsx";
-import ClearanceStatusCard from "./ClearanceStatusCard.tsx";
-import WorkflowInstanceSection from "./WorkflowInstanceSection.tsx";
+import ClearanceStatusCard from "./clearance-status-card/ClearanceStatusCard.tsx";
+import WorkflowInstanceSection from "./workflow-instance-section/WorkflowInstanceSection.tsx";
 import WorkflowViewToggle, {WorkflowViewMode} from "./workflow-view-toggle/WorkflowViewToggle.tsx";
 import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 

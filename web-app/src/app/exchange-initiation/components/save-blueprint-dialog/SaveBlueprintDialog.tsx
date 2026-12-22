@@ -5,7 +5,7 @@ import {
     BlueprintFieldDefaultConfig,
     BlueprintParticipantConfig,
 } from '../../../models/models.tsx';
-import {useExchangeInitiationStyles} from '../../ExchangeInitiationStyles.tsx';
+import {useSaveBlueprintDialogStyles} from "./SaveBlueprintDialogStyles.tsx";
 import {SaveTarget, useSaveBlueprint} from './useSaveBlueprint.ts';
 import BlueprintTagEditor from './blueprint-tag-editor/BlueprintTagEditor.tsx';
 
@@ -22,7 +22,7 @@ interface SaveBlueprintPanelProps
 
 const SaveBlueprintPanel: React.FC<SaveBlueprintPanelProps> = (props) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useSaveBlueprintDialogStyles();
     const {
         isAdmin,
         name,

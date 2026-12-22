@@ -58,6 +58,7 @@ const ExchangeInitiationDialogActions: React.FC<ExchangeInitiationDialogActionsP
 
             <Button
                 id={"exchange-cancel-btn"}
+                appearance="secondary"
                 shape={"circular"}
                 disabled={initiatingExchange}
                 onClick={onCloseDialog}

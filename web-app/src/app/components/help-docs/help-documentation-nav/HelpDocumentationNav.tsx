@@ -8,8 +8,8 @@ import {
     SearchBox,
 } from "@fluentui/react-components";
 import type {HelpDocumentationNavigation} from "../useHelpDocumentationNavigation.ts";
-import HelpDocumentationSearchResults from "./HelpDocumentationSearchResults.tsx";
-import HelpDocumentationNavSection from "./HelpDocumentationNavSection.tsx";
+import HelpDocumentationSearchResults from "./help-documentation-search-results/HelpDocumentationSearchResults.tsx";
+import HelpDocumentationNavSection from "./help-documentation-nav-section/HelpDocumentationNavSection.tsx";
 import {useHelpDocumentationNavStyles} from "./HelpDocumentationNavStyles.tsx";
 
 type HelpDocumentationNavProps = {

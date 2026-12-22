@@ -1,4 +1,5 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
+import {exchangeListSharedStyles} from "../ExchangeListSharedStyles.tsx";
 
 export const useExchangeListSkeletonStyles = makeStyles({
     skeletonRecipientEmail: {
@@ -19,4 +20,9 @@ export const useExchangeListSkeletonStyles = makeStyles({
         flex: "1",
         marginRight: tokens.spacingHorizontalMNudge,
     },
+    listCard: exchangeListSharedStyles.listCard,
+    listCardItem: exchangeListSharedStyles.listCardItem,
+    listCardItemDetails: exchangeListSharedStyles.listCardItemDetails,
+    listCardItemRow: exchangeListSharedStyles.listCardItemRow,
+    exchangesListSelectedItem: exchangeListSharedStyles.exchangesListSelectedItem,
 });

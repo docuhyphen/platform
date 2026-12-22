@@ -1,15 +1,6 @@
 import {makeStyles, tokens} from '@fluentui/react-components';
 
 export const useVariableTableStyles = makeStyles({
-    codeKey: {
-        fontFamily: 'monospace',
-        fontWeight: tokens.fontWeightSemibold,
-    },
-    tokenCell: {
-        display: 'flex',
-        alignItems: 'center',
-        gap: tokens.spacingHorizontalS,
-    },
     table: {
         width: '100%',
         borderCollapse: 'collapse',
@@ -22,13 +13,5 @@ export const useVariableTableStyles = makeStyles({
         color: tokens.colorNeutralForeground3,
         borderBottom: `1px solid ${tokens.colorNeutralStroke1}`,
         whiteSpace: 'nowrap',
-    },
-    tr: {
-        borderBottom: `1px solid ${tokens.colorNeutralStroke2}`,
-        ':hover': {backgroundColor: tokens.colorNeutralBackground2},
-    },
-    td: {
-        padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalM}`,
-        verticalAlign: 'middle',
     },
 });

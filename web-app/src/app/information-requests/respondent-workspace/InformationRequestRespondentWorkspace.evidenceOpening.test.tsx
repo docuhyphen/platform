@@ -2,7 +2,7 @@
 import {act, cleanup, fireEvent, screen, waitFor} from "@testing-library/react";
 import {afterEach, beforeAll, beforeEach, describe, expect, it, vi} from "vitest";
 import apiClient from "../../../services/apiClient.ts";
-import {InformationRequestEvidenceContentUse} from "../../../services/informationRequestEvidenceService.ts";
+import {InformationRequestEvidenceContentUse} from "../../../services/types/informationRequestEvidence.ts";
 import {
     openingPreviewTab,
     PreviewTabDouble,

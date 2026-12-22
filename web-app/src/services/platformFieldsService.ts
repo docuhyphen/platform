@@ -5,9 +5,6 @@ import {
     SchemaVersionDto,
 } from "../app/models/models.tsx";
 import {
-    BindingRequest,
-    CreateFieldDefinitionRequest,
-    CreateSchemaRequest,
     createFieldDefinition,
     createSchema,
     createSchemaDraftVersion,
@@ -19,6 +16,7 @@ import {
     retireSchema,
     updateSchemaDraftBindings,
 } from "./fieldsService.ts";
+import {CreateSchemaRequest, BindingRequest, CreateFieldDefinitionRequest} from "./types/fields.ts";
 
 const requirePlatformField = (definition: FieldDefinitionDto): FieldDefinitionDto =>
 {

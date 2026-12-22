@@ -2,7 +2,7 @@ import React from 'react';
 import {Button, Spinner, Tab, TabList, Text} from '@fluentui/react-components';
 import {DocumentLibraryEntrySummaryDto} from '../../../models/models.tsx';
 import {BackIcon} from '../../../components/IconBundles.tsx';
-import {useExchangeInitiationStyles} from '../../ExchangeInitiationStyles.tsx';
+import {useDocumentLibraryPickerStyles} from "./DocumentLibraryPickerStyles.tsx";
 import {PickerTab, tabLabel} from './documentLibraryPickerTypes.ts';
 import {useDocumentLibraryPicker} from './useDocumentLibraryPicker.ts';
 import DocumentLibraryPickerEntry from './document-library-picker-entry/DocumentLibraryPickerEntry.tsx';
@@ -16,7 +16,7 @@ interface DocumentLibraryPickerProps
 
 const DocumentLibraryPicker: React.FC<DocumentLibraryPickerProps> = ({onSelect, onBack, enforcedScope}) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useDocumentLibraryPickerStyles();
     const {
         activeTab,
         setActiveTab,

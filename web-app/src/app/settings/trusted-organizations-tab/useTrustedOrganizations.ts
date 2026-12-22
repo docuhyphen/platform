@@ -5,9 +5,6 @@ import {
     decideOrganizationTrust,
     fetchTrustPolicies,
     fetchTrustRelationships,
-    OrganizationTrustPolicies,
-    OrganizationTrustPolicyUpdate,
-    OrganizationTrustRelationship,
     requestOrganizationTrust,
     resumeOrganizationTrust,
     suspendOrganizationTrust,
@@ -15,6 +12,7 @@ import {
     updateOrganizationTrustPolicy,
     withdrawOrganizationTrust,
 } from "../../../services/organizationTrust.ts";
+import {OrganizationTrustPolicyUpdate, OrganizationTrustPolicies, OrganizationTrustRelationship} from "../../../services/types/organizationTrust.ts";
 
 export type TrustRelationshipAction = "ACCEPT" | "REJECT" | "WITHDRAW" | "SUSPEND" | "RESUME" | "END";
 

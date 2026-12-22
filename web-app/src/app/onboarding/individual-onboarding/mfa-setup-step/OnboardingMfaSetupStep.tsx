@@ -8,8 +8,8 @@ import {
 } from "../../../../services/appUserApi.ts";
 import {useAuth} from "../../../../context/AuthContext.tsx";
 import {useGlobalStyles} from "../../../../GlobalStyles.tsx";
-import MfaConfigurationStep from "../../../settings/profile-tab/mfa-settings-dialog/MfaConfigurationStep.tsx";
-import MfaEnrollmentStep from "../../../settings/profile-tab/mfa-settings-dialog/MfaEnrollmentStep.tsx";
+import MfaConfigurationStep from "../../../settings/profile-tab/mfa-settings-dialog/mfa-configuration-step/MfaConfigurationStep.tsx";
+import MfaEnrollmentStep from "../../../settings/profile-tab/mfa-settings-dialog/mfa-enrollment-step/MfaEnrollmentStep.tsx";
 import OnboardingMfaSetupActions from "./OnboardingMfaSetupActions.tsx";
 import OnboardingMfaSetupHeader from "./OnboardingMfaSetupHeader.tsx";
 import {useOnboardingMfaSetupStepStyles} from "./OnboardingMfaSetupStepStyles.tsx";

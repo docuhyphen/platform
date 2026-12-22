@@ -1,17 +1,7 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
+import {authorizationSharedStyles} from "../AuthorizationSharedStyles.tsx";
 
 export const useAccountRecoveryStyles = makeStyles({
-    signUpCompletionForm: {
-        display: "flex",
-        flexDirection: "column",
-        gap: tokens.spacingHorizontalXS,
-    },
-    authHasAccount: {
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        gap: tokens.spacingHorizontalS,
-    },
     passwordResetSuccessfulSection: {
         display: "flex",
         flex: 1,
@@ -49,4 +39,8 @@ export const useAccountRecoveryStyles = makeStyles({
         background: tokens.colorNeutralBackground1,
         boxShadow: tokens.shadow16,
     },
+    auth: authorizationSharedStyles.auth,
+    authSection: authorizationSharedStyles.authSection,
+    authSection1: authorizationSharedStyles.authSection1,
+    authSection2: authorizationSharedStyles.authSection2,
 });

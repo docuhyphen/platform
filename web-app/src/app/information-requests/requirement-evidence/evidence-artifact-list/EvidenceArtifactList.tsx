@@ -4,7 +4,7 @@ import {
     InformationRequestEvidenceListDto,
     InformationRequestEvidenceVersionDto,
 } from "../../../models/models.tsx";
-import {InformationRequestEvidenceContentUse} from "../../../../services/informationRequestEvidenceService.ts";
+import {InformationRequestEvidenceContentUse} from "../../../../services/types/informationRequestEvidence.ts";
 import EvidenceArtifactRow from "../evidence-artifact-row/EvidenceArtifactRow.tsx";
 import {useEvidenceArtifactListStyles} from "./EvidenceArtifactListStyles.tsx";
 

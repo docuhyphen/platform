@@ -1,4 +1,5 @@
 import {makeStyles, tokens, typographyStyles} from "@fluentui/react-components";
+import {exchangeListSharedStyles} from "../ExchangeListSharedStyles.tsx";
 
 export const useExchangeListItemStyles = makeStyles({
     caption1: typographyStyles.caption1,
@@ -74,7 +75,7 @@ export const useExchangeListItemStyles = makeStyles({
     exchangesListItem: {
         "&:hover": {
             background: tokens.colorNeutralBackground1Hover,
-            borderLeft: "3px solid",
+            borderLeft: `${tokens.strokeWidthThicker} solid`,
             borderLeftColor: tokens.colorBrandForeground1,
             transition: "all 0.1s ease",
         },
@@ -104,4 +105,9 @@ export const useExchangeListItemStyles = makeStyles({
             transform: "none",
         },
     },
+    listCard: exchangeListSharedStyles.listCard,
+    listCardItem: exchangeListSharedStyles.listCardItem,
+    listCardItemDetails: exchangeListSharedStyles.listCardItemDetails,
+    listCardItemRow: exchangeListSharedStyles.listCardItemRow,
+    exchangesListSelectedItem: exchangeListSharedStyles.exchangesListSelectedItem,
 });

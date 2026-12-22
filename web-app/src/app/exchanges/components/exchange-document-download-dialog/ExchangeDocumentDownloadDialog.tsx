@@ -7,18 +7,13 @@ import {
     Dialog,
     DialogActions,
     DialogBody,
-    DialogContent,
     DialogSurface,
     DialogTitle,
     DialogTrigger,
-    Field,
-    Input,
-    MessageBarBody,
     Spinner,
-    Text,
 } from "@fluentui/react-components";
-import {useExchangeDocumentDownloadDialogStyles} from "./ExchangeDocumentDownloadDialogStyles.tsx";
-import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
+import ExchangeDocumentDownloadDialogContent
+    from "./exchange-document-download-dialog-content/ExchangeDocumentDownloadDialogContent.tsx";
 
 interface DownloadDocumentDialogProps
 {
@@ -40,8 +35,6 @@ const ExchangeDocumentDownloadDialog: React.FC<DownloadDocumentDialogProps> = (
     const [downloadingDocument, setDownloadingDocument] = React.useState(false);
     const globalStyles = useGlobalStyles()
     const [dialogErrorMessage, setDialogErrorMessage] = useState<string | null>(null);
-
-    const styles = useExchangeDocumentDownloadDialogStyles();
 
     useEffect(() =>
     {
@@ -94,35 +87,11 @@ const ExchangeDocumentDownloadDialog: React.FC<DownloadDocumentDialogProps> = (
                            aria-labelledby={"exchange-document-download-dialog-dialog-title-1"}>
                 <DialogBody id={"exchange-document-download-dialog-dialog-body-1"}>
                     <DialogTitle id={"exchange-document-download-dialog-dialog-title-1"}>Downloading {exchangeDocument && exchangeDocument.title}</DialogTitle>
-                    <DialogContent id={"exchange-document-download-dialog-dialog-content-1"}>
-                        {dialogErrorMessage && (
-                            <DismissibleMessageBar id={"exchange-document-download-dialog-message-bar-1"}
-                                                   intent="error"
-                                                   onDismiss={() => setDialogErrorMessage(null)}>
-                                <MessageBarBody id={"exchange-document-download-dialog-message-bar-body-1"}>
-                                    <Text id={"exchange-document-download-dialog-text-1"}
-                                          size={200}>{dialogErrorMessage}</Text>
-                                </MessageBarBody>
-                            </DismissibleMessageBar>
-                        )}
-                        <Field id={"exchange-document-download-dialog-field-1"}
-                               className={styles.downloadNameField}>
-                            <Input
-                                id={"input-download-document-name"}
-                                type="text"
-                                value={downloadName}
-                                required
-                                onChange={(e) => setDownloadName(e.target.value)}
-                                placeholder="Document name"
-                                contentAfter={
-                                    <Text id={"exchange-document-download-dialog-text-2"}
-                                          size={400}>
-                                        .{exchangeDocument && (exchangeDocument?.type?.toLowerCase())}
-                                    </Text>
-                                }
-                            />
-                        </Field>
-                    </DialogContent>
+                    <ExchangeDocumentDownloadDialogContent exchangeDocument={exchangeDocument}
+                                                           downloadName={downloadName}
+                                                           dialogErrorMessage={dialogErrorMessage}
+                                                           onDownloadNameChange={setDownloadName}
+                                                           onDismissError={() => setDialogErrorMessage(null)}/>
                     <DialogActions id={"exchange-document-download-dialog-dialog-actions-1"}>
                         <Button id={"download-document-submit-btn"}
                                 appearance="primary"

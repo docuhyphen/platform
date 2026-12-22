@@ -1,5 +1,5 @@
 import React, {useEffect, useState} from 'react';
-import {useOnboardingStyles} from '../OnboardingStyles.tsx';
+import {useOrganizationOnboardingStyles} from "./OrganizationOnboardingStyles.tsx";
 import AppLogo from "../../components/app-logo/AppLogo.tsx";
 import {
     Button,
@@ -13,7 +13,7 @@ import {
     Text
 } from "@fluentui/react-components";
 import OnboardingBreadcrumbs from "../onboarding-breadcrumbs/OnBoardingBreadcrumbs.tsx";
-import OrganizationOnboardingForm from "./OrganizationOnboardingForm.tsx";
+import OrganizationOnboardingForm from "./organization-onboarding-form/OrganizationOnboardingForm.tsx";
 import {useNavigate} from "react-router-dom";
 import {useGlobalStyles} from "../../../GlobalStyles.tsx";
 import {useAuth} from "../../../context/AuthContext.tsx";
@@ -25,7 +25,7 @@ const OrganizationOnboarding: React.FC = () =>
 {
     const {appUser, setAppUserPersonOrganization, token} = useAuth()
     const globalStyles = useGlobalStyles();
-    const styles = useOnboardingStyles();
+    const styles = useOrganizationOnboardingStyles();
     const navigate = useNavigate();
     const [isSkipOrgOnboardingDialogOpen, setIsSkipOrgOnboardingDialogOpen] = useState(false);
 

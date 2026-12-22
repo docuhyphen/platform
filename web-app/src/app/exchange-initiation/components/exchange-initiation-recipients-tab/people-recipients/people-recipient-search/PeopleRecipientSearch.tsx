@@ -1,6 +1,6 @@
 import React from "react";
 import {Field, Option, Text} from "@fluentui/react-components";
-import {UserContactDto} from "../../../../../../services/personalContactsApi";
+import {UserContactDto} from "../../../../../../services/types/personalContacts.ts";
 import SinglePersonPicker from "../../../../../components/person-picker/single-person-picker/SinglePersonPicker.tsx";
 import {PersonPickerItem} from "../../../../../components/person-picker/personPickerTypes.ts";
 import {SEND_AS_NEW_OPTION_VALUE, toPersonPickerItem} from "../peopleRecipientContacts.ts";

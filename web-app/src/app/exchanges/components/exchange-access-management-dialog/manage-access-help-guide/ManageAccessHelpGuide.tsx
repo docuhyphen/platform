@@ -22,7 +22,7 @@ const ManageAccessHelpGuide: React.FC = () =>
                   size={200}
                   className={styles.intro}>
                 This guide explains how Exchange access works, including roles, constraints,
-                and exchange settings.
+                and Exchange settings.
             </Text>
 
             <Accordion id={"manage-access-help-guide-accordion-1"}
@@ -34,7 +34,7 @@ const ManageAccessHelpGuide: React.FC = () =>
                                   introId={"manage-access-help-guide-text-2"}
                                   intro={<>
                                       Each person in an Exchange is assigned a role that determines what they can do.
-                                      The exchange creator is always the <strong id={"manage-access-help-guide-strong-1"}>Owner</strong>.
+                                      The Exchange creator is always the <strong id={"manage-access-help-guide-strong-1"}>Owner</strong>.
                                   </>}>
                     {HELP_GUIDE_ROLES.map((role) => (
                         <HelpGuideRoleCard key={role.cardId}
@@ -63,7 +63,7 @@ const ManageAccessHelpGuide: React.FC = () =>
                                   sectionId={"manage-access-help-guide-div-23"}
                                   introId={"manage-access-help-guide-text-21"}
                                   intro={<>
-                                      Document permissions are exchange-wide settings that control what actions
+                                      Document permissions are Exchange-wide settings that control what actions
                                       recipients and participants can perform on documents.
                                   </>}>
                     {HELP_GUIDE_PERMISSIONS.map((card) => (
@@ -90,7 +90,7 @@ const ManageAccessHelpGuide: React.FC = () =>
                           size={200}>
                         The Summary tab shows all people involved in the Exchange: the <strong id={"manage-access-help-guide-strong-4"}>Requester</strong> (who
                         initiated the Exchange), the <strong id={"manage-access-help-guide-strong-5"}>Primary recipient</strong> (the main person the
-                        exchange was shared with), and any additional <strong id={"manage-access-help-guide-strong-6"}>Participants</strong> (users or
+                        Exchange was shared with), and any additional <strong id={"manage-access-help-guide-strong-6"}>Participants</strong> (users or
                         groups added later through the Access &amp; permissions tab).
                     </Text>
                 </HelpGuideSection>
@@ -102,7 +102,7 @@ const ManageAccessHelpGuide: React.FC = () =>
                   size={200}
                   className={styles.footerNote}>
                 Changes to access and permissions take effect immediately after saving. Protected entries
-                (your own access and the exchange owner) cannot be modified or revoked.
+                (your own access and the Exchange owner) cannot be modified or revoked.
             </Text>
         </div>
     );

@@ -114,7 +114,7 @@ describe("layoutWorkflowGraph: backward edge", () =>
         const edges = [
             edge("start", "s0"),
             edge("s0", "s1"),
-            edge("s1", "s0"), // backward
+            edge("s1", "s0"),
             edge("s1", "end"),
         ];
         expect(() => layoutWorkflowGraph(nodes, edges)).not.toThrow();

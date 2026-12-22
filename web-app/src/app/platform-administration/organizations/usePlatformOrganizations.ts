@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useState} from "react";
-import {fetchPlatformOrganizations, PlatformApiError} from "../../../services/platformOrganizationApi.ts";
-import {PlatformOrganizationSummary} from "../../../services/types/platformOrganizations.ts";
+import {fetchPlatformOrganizations} from "../../../services/platformOrganizationApi.ts";
+import {PlatformApiError, PlatformOrganizationSummary} from "../../../services/types/platformOrganizations.ts";
 
 const PAGE_SIZE = 20;
 

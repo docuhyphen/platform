@@ -100,7 +100,7 @@ const EditUserDialog: React.FC<EditUserDialogProps> = (
                         >
                             {form.savingData && <Spinner id={"edit-user-dialog-spinner-1"}
                                                          size="tiny"/>}
-                            {form.savingData ? "Updating…" : "Update user"}
+                            {form.savingData ? "Updating..." : "Update user"}
                         </Button>
                         <DialogTrigger disableButtonEnhancement>
                             <Button

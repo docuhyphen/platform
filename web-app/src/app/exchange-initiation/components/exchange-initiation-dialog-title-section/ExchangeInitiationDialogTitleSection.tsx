@@ -4,9 +4,9 @@ import {
     TabValue,
     Text,
 } from "@fluentui/react-components";
-import {useExchangeInitiationStyles} from "../../ExchangeInitiationStyles.tsx";
+import {useExchangeInitiationDialogTitleSectionStyles} from "./ExchangeInitiationDialogTitleSectionStyles.tsx";
 import {BlueprintAddIcon} from "../../../components/IconBundles.tsx";
-import ExchangeInitiationDialogTabs from "./ExchangeInitiationDialogTabs.tsx";
+import ExchangeInitiationDialogTabs from "./exchange-initiation-dialog-tabs/ExchangeInitiationDialogTabs.tsx";
 
 interface DialogTitleSectionProps
 {
@@ -32,7 +32,7 @@ const ExchangeInitiationDialogTitleSection: React.FC<DialogTitleSectionProps> = 
         onSaveAsBlueprint,
     }) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useExchangeInitiationDialogTitleSectionStyles();
 
     return (
         <>

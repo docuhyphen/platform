@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {InformationRequestClockChangePath} from "../../../../services/informationRequestAdministrationService.ts";
+import {InformationRequestClockChangePath} from "../../../../services/types/informationRequestAdministration.ts";
 import {InformationRequestClockDto} from "../../../models/models.tsx";
 import EditorDialog from "../../shared/editor-dialog/EditorDialog.tsx";
 import NumberField from "../../shared/number-field/NumberField.tsx";

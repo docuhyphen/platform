@@ -6,29 +6,7 @@ import {
     CreateBlueprintRequest,
     UpdateBlueprintRequest,
 } from '../app/models/models';
-
-export interface PatchBlueprintStatusRequest
-{
-    isActive: boolean;
-}
-
-export interface PatchBlueprintPublishedRequest
-{
-    isPublished: boolean;
-}
-
-export interface CloneBlueprintRequest
-{
-    newName?: string;
-    targetScope?: 'PERSONAL' | 'ORG';
-}
-
-export interface ListBlueprintsParams
-{
-    scope?: string;
-    tag?: string;
-    isTemplate?: boolean;
-}
+import {CloneBlueprintRequest, ListBlueprintsParams, PatchBlueprintPublishedRequest, PatchBlueprintStatusRequest} from "./types/blueprints";
 
 const executeRequest = async <T>(fn: () => Promise<{ data: T }>): Promise<T> =>
 {

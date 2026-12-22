@@ -16,8 +16,8 @@ import {
 import {PrincipalGroupDto} from '../../../../services/types/dtos';
 import {RemoveMemberTarget} from '../myGroupsTypes.ts';
 import {GroupMemberSearch} from '../useGroupMemberSearch.ts';
-import ManageGroupMemberList from './ManageGroupMemberList.tsx';
-import ManageGroupAddMembers from './ManageGroupAddMembers.tsx';
+import ManageGroupMemberList from './manage-group-member-list/ManageGroupMemberList.tsx';
+import ManageGroupAddMembers from './manage-group-add-members/ManageGroupAddMembers.tsx';
 import {useManageGroupDialogStyles} from './ManageGroupDialogStyles.tsx';
 
 interface ManageGroupDialogProps

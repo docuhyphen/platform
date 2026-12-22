@@ -1,6 +1,6 @@
 import {Button, Select, Text} from "@fluentui/react-components";
 import {useMemo, useState} from "react";
-import {OrganizationTrustRelationship, OrganizationTrustStatus} from "../../../../services/organizationTrust.ts";
+import {OrganizationTrustRelationship, OrganizationTrustStatus} from "../../../../services/types/organizationTrust.ts";
 import {useTrustedRelationshipListStyles} from "./TrustedRelationshipListStyles.tsx";
 
 interface TrustedRelationshipListProps

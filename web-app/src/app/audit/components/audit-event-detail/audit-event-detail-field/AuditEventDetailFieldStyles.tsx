@@ -1,4 +1,5 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
+import {auditEventDetailSharedStyles} from "../AuditEventDetailSharedStyles.tsx";
 
 export const useAuditEventDetailFieldStyles = makeStyles({
     field: {
@@ -7,4 +8,6 @@ export const useAuditEventDetailFieldStyles = makeStyles({
         gap: tokens.spacingVerticalXXS,
         minWidth: 0,
     },
+    fieldLabel: auditEventDetailSharedStyles.fieldLabel,
+    fieldValue: auditEventDetailSharedStyles.fieldValue,
 });

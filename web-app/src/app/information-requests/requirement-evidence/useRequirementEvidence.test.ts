@@ -7,7 +7,7 @@ import {
     InformationRequestEvidenceSourceKind,
     InformationRequestEvidenceVersionDto,
 } from "../../models/models.tsx";
-import {InformationRequestEvidenceContentUse} from "../../../services/informationRequestEvidenceService.ts";
+import {InformationRequestEvidenceContentUse} from "../../../services/types/informationRequestEvidence.ts";
 import {keptEvidenceUploads, KeptUpload} from "./keptEvidenceUploads.ts";
 import {RequirementEvidenceCommands} from "./requirementEvidenceCommands.ts";
 import {RequirementEvidence, useRequirementEvidence} from "./useRequirementEvidence.ts";

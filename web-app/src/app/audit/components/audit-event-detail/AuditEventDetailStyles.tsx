@@ -12,12 +12,6 @@ export const useAuditEventDetailStyles = makeStyles({
         paddingTop: tokens.spacingVerticalM,
         paddingBottom: tokens.spacingVerticalM
     },
-    fieldLabel: {
-        color: tokens.colorNeutralForeground3,
-    },
-    fieldValue: {
-        wordBreak: "break-all",
-    },
     cardList: {
         display: "flex",
         flexDirection: "column",

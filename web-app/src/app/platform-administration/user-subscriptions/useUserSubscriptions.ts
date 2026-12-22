@@ -9,7 +9,7 @@ import {
     updatePlatformUserFeatureEntitlements,
     updatePlatformUserSubscription,
 } from "../../../services/platformUserSubscriptionApi.ts";
-import {PlatformApiError} from "../../../services/platformOrganizationApi.ts";
+import {PlatformApiError} from "../../../services/types/platformOrganizations.ts";
 import {PlatformFeatureEntitlement} from "../../../services/types/platformFeatureEntitlements.ts";
 import {
     PlatformUserSubscriptionPolicy,

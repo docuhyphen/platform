@@ -1,5 +1,6 @@
 import {useRef, useState} from 'react';
-import {searchContacts, UserContactDto} from '../../../services/personalContactsApi';
+import {searchContacts} from '../../../services/personalContactsApi';
+import {UserContactDto} from "../../../services/types/personalContacts";
 
 export interface GroupMemberSearch
 {

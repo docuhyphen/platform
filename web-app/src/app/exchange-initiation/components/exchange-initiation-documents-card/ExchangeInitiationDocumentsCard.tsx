@@ -1,7 +1,7 @@
 import React from 'react';
 import {Button, Card, Checkbox, Field, Input, Switch, Tooltip} from "@fluentui/react-components";
 import {AvailableVariablesDto, DocumentType, ExchangeRequestDocumentRequest, ImageType} from "../../../models/models.tsx";
-import {useExchangeInitiationStyles} from "../../ExchangeInitiationStyles.tsx";
+import {useExchangeInitiationDocumentsCardStyles} from "./ExchangeInitiationDocumentsCardStyles.tsx";
 import {DeleteIcon} from "../../../components/IconBundles.tsx";
 import VariableTokenInput from "../../../../components/variable-token-input/VariableTokenInput.tsx";
 import DocumentLinkedBadgeRow from "./document-linked-badge-row/DocumentLinkedBadgeRow.tsx";
@@ -35,7 +35,7 @@ const ExchangeInitiationDocumentsCard: React.FC<DocumentCardProps> = (
         locked,
     }) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useExchangeInitiationDocumentsCardStyles();
     const isLinked = !!document.libraryDocumentId;
 
     return (

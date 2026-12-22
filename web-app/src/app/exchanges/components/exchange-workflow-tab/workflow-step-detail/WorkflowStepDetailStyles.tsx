@@ -1,4 +1,5 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
+import {exchangeWorkflowTabSharedStyles} from "../ExchangeWorkflowTabSharedStyles.tsx";
 
 export const useWorkflowStepDetailStyles = makeStyles({
     stepDetail: {
@@ -22,4 +23,5 @@ export const useWorkflowStepDetailStyles = makeStyles({
     decisionRejectText: {
         color: tokens.colorStatusDangerForeground1,
     },
+    metaText: exchangeWorkflowTabSharedStyles.metaText,
 });

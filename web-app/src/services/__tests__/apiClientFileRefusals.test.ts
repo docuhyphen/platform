@@ -2,10 +2,10 @@
 import {afterAll, beforeAll, beforeEach, describe, expect, it, vi} from "vitest";
 import apiClient, {setApiClientAuthToken} from "../apiClient.ts";
 import {
-    InformationRequestEvidenceContentUse,
     listInformationRequestEvidence,
     openInformationRequestEvidenceContent,
 } from "../informationRequestEvidenceService.ts";
+import {InformationRequestEvidenceContentUse} from "../types/informationRequestEvidence.ts";
 import {requestStepUp} from "../stepUpBroker.ts";
 import {
     FILE_ROUTE_REFUSAL_TYPE,

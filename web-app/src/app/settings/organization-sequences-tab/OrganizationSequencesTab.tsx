@@ -64,7 +64,7 @@ const OrganizationSequencesTab = () =>
 
                 {list.loading && <Spinner id={"organization-sequences-tab-spinner-1"}
                                           size="small"
-                                          label="Loading…"/>}
+                                          label="Loading..."/>}
                 {!list.loading && list.error && (
                     <Text id={"organization-sequences-tab-text-3"}
                           className={styles.errorText}>{list.error}</Text>

@@ -6,7 +6,7 @@ import {cleanup, render} from '@testing-library/react';
 import type {HelpArticle} from './model/helpDocModels';
 import {HELP_DOC_ARTICLES, HELP_DOC_SECTIONS, getHelpDocArticleById} from './helpDocsRegistry';
 import {helpArticleBodyTexts, helpArticleLinkTargets, stripHelpInline} from './helpInlineMarkup';
-import HelpArticleBlock from './help-article-view/HelpArticleBlock';
+import HelpArticleBlock from './help-article-view/help-article-block/HelpArticleBlock';
 import {SETTINGS_TAB_HELP_TOPICS} from '../../settings/settingsTabHelpTopics';
 import {EXCHANGE_TAB_HELP_TOPICS} from '../../exchanges/components/exchange-tabs-header/exchangeTabHelpTopics';
 

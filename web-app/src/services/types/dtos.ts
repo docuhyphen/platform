@@ -4,16 +4,16 @@ import {ExchangeShareRoleName, PrincipalGroupRoleName} from './roles';
 export interface ExchangeAccessEntryDto
 {
     shareId: string;
-    principalKind: string;   // 'USER' | 'GROUP'
+    principalKind: string;
     principalId: string;
     displayName?: string;
     roleName: ExchangeShareRoleName;
-    source: string;           // 'DIRECT' | 'WORKFLOW' etc.
-    status: string;           // 'ACTIVE' | 'REVOKED' etc.
+    source: string;
+    status: string;
     recipientPurpose?: 'PRIMARY' | 'PARTICIPANT';
     grantedByPrincipalKind?: string;
     grantedByPrincipalId?: string;
-    grantedAt: string;        // ISO timestamp
+    grantedAt: string;
     expiresAt?: string;
     constraintsJson?: string;
 }
@@ -47,7 +47,7 @@ export interface ShareConstraints
     can_reshare?: boolean;
     watermark?: boolean;
     require_mfa?: boolean;
-    allowed_download_formats?: string[];   // undefined = no restriction
+    allowed_download_formats?: string[];
 }
 
 export interface WorkflowDecisionRequest
@@ -85,7 +85,7 @@ export interface PrincipalGroupDto
     isActive: boolean;
     name: string;
     description?: string;
-    scope: string;              // 'PERSONAL' | 'ORGANIZATION'
+    scope: string;
     externallyPublished: boolean;
     ownerAppUserId?: string;
     iconUrl?: string;
@@ -118,7 +118,7 @@ export interface AddGroupMembersRequest
 export interface GroupMemberEntry
 {
     principalId: string;
-    principalKind?: string;     // default 'USER'
+    principalKind?: string;
     groupRole?: PrincipalGroupRoleName;
 }
 

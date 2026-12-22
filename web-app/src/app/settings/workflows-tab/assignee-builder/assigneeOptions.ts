@@ -1,5 +1,5 @@
 import {AppUserPublicDto, AssigneeKind, AssigneeSpecDraft, WorkflowSubjectFieldDto} from "../../../models/models.tsx";
-import {OrganizationGroupBasicDto} from "../../../../services/organizationApi.ts";
+import {OrganizationGroupBasicDto} from "../../../../services/types/organizations.ts";
 import {PersonPickerItem} from "../../../components/person-picker/personPickerTypes.ts";
 import {
     AppRoleDisplayNames,

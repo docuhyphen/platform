@@ -1,7 +1,7 @@
 import React from 'react';
 import {Dropdown, Option, OptionGroup} from "@fluentui/react-components";
 import {DocumentType, ImageType} from "../../../../models/models.tsx";
-import {useExchangeInitiationStyles} from "../../../ExchangeInitiationStyles.tsx";
+import {useDocumentTypeDropdownStyles} from "./DocumentTypeDropdownStyles.tsx";
 
 interface DocumentTypeDropdownProps
 {
@@ -13,7 +13,7 @@ interface DocumentTypeDropdownProps
 
 const DocumentTypeDropdown: React.FC<DocumentTypeDropdownProps> = ({index, value, disabled, onChange}) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useDocumentTypeDropdownStyles();
 
     return (
         <Dropdown

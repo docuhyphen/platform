@@ -1,5 +1,5 @@
 import {AppUserPublicDto, ExchangeRecipientSelection, OrganizationBasicDto} from "../models/models.tsx";
-import {OrganizationGroupBasicDto} from "../../services/organizationApi.ts";
+import {OrganizationGroupBasicDto} from "../../services/types/organizations.ts";
 import {ExchangeInitiationRecipientMode} from "./components/exchange-initiation-recipients-tab/exchangeInitiationRecipientMode.ts";
 import {ExchangeNewMainRecipient} from "./components/exchange-initiation-recipients-tab/new-recipient/NewRecipient.tsx";
 

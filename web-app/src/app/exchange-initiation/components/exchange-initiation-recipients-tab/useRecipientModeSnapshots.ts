@@ -1,7 +1,7 @@
 import {useEffect, useRef} from 'react';
 import type {FormEvent} from 'react';
 import {AppUserPublicDto, OrganizationBasicDto} from "../../../models/models.tsx";
-import {OrganizationGroupBasicDto} from "../../../../services/organizationApi";
+import {OrganizationGroupBasicDto} from "../../../../services/types/organizations.ts";
 import {ExchangeNewMainRecipient} from "./new-recipient/NewRecipient";
 import {ExchangeInitiationRecipientMode} from "./exchangeInitiationRecipientMode.ts";
 

@@ -6,7 +6,7 @@ export const useExchangeDocumentVersionCardStyles = makeStyles({
         flexDirection: "column",
         gap: tokens.spacingVerticalXS,
         ...shorthands.padding(tokens.spacingVerticalS, tokens.spacingHorizontalM),
-        ...shorthands.border("1px", "solid", tokens.colorNeutralStroke1),
+        ...shorthands.border(tokens.strokeWidthThin, "solid", tokens.colorNeutralStroke1),
         ...shorthands.borderRadius(tokens.borderRadiusMedium),
         backgroundColor: tokens.colorNeutralBackground1,
     },

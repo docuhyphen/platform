@@ -1,6 +1,5 @@
 import {Button, Text, Tooltip} from "@fluentui/react-components";
 import {CopyRegular} from "@fluentui/react-icons";
-import {useAuditEventDetailStyles} from "../AuditEventDetailStyles.tsx";
 import {useCopyableFieldLabelStyles} from "./CopyableFieldLabelStyles.tsx";
 
 interface CopyableFieldLabelProps
@@ -18,15 +17,14 @@ const CopyableFieldLabel = (
     }: CopyableFieldLabelProps
 ) =>
 {
-    const detailStyles = useAuditEventDetailStyles();
-    const styles = useCopyableFieldLabelStyles();
+    const detailStyles = useCopyableFieldLabelStyles();
 
     const copyWithDocumentFallback = () =>
     {
         const textArea = document.createElement("textarea");
         textArea.value = copyValue;
         textArea.setAttribute("readonly", "");
-        textArea.className = styles.copyBuffer;
+        textArea.className = detailStyles.copyBuffer;
         document.body.appendChild(textArea);
         textArea.select();
         document.execCommand("copy");
@@ -52,7 +50,7 @@ const CopyableFieldLabel = (
 
     return (
         <div id={"copyable-field-label-div-1"}
-             className={styles.row}>
+             className={detailStyles.row}>
             <Tooltip
                 content={`Copy ${label.toLowerCase()}`}
                 relationship={"label"}>
@@ -61,7 +59,7 @@ const CopyableFieldLabel = (
                     appearance={"subtle"}
                     shape={"circular"}
                     size={"small"}
-                    className={styles.copyButton}
+                    className={detailStyles.copyButton}
                     icon={<CopyRegular/>}
                     aria-label={`Copy ${label.toLowerCase()}`}
                     onClick={() => { void copy(); }}

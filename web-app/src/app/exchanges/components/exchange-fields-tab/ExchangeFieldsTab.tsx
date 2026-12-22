@@ -8,9 +8,9 @@ import {
 } from '../../../models/models';
 import {getExchangeSchema, listSchemas} from '../../../../services/fieldsService';
 import {useExchangeFieldsTabStyles} from './ExchangeFieldsTabStyles';
-import SchemaAssignPanel from './SchemaAssignPanel';
-import FieldValuesForm from './FieldValuesForm';
-import FieldValuesReadOnly from './FieldValuesReadOnly';
+import SchemaAssignPanel from './schema-assign-panel/SchemaAssignPanel';
+import FieldValuesForm from './field-values-form/FieldValuesForm';
+import FieldValuesReadOnly from './field-values-read-only/FieldValuesReadOnly';
 import SchemaSummaryCard from './schema-summary-card/SchemaSummaryCard';
 
 interface Props

@@ -6,11 +6,11 @@ import {
 } from "@fluentui/react-components";
 import {WorkflowDefinitionSummaryDto} from "../../models/models.tsx";
 import WorkflowDesigner from "../../settings/workflows-tab/workflow-designer/WorkflowDesigner.tsx";
-import PlatformBlueprints from "./PlatformBlueprints.tsx";
-import PlatformCommunications from "./PlatformCommunications.tsx";
-import PlatformDocuments from "./PlatformDocuments.tsx";
-import PlatformFields from "./PlatformFields.tsx";
-import PlatformWorkflowTemplates from "./PlatformWorkflowTemplates.tsx";
+import PlatformBlueprints from "./platform-blueprints/PlatformBlueprints.tsx";
+import PlatformCommunications from "./platform-communications/PlatformCommunications.tsx";
+import PlatformDocuments from "./platform-documents/PlatformDocuments.tsx";
+import PlatformFields from "./platform-fields/PlatformFields.tsx";
+import PlatformWorkflowTemplates from "./platform-workflow-templates/PlatformWorkflowTemplates.tsx";
 import {usePlatformContentStyles} from "./PlatformContentStyles.tsx";
 
 const PlatformContent = () =>

@@ -1,7 +1,7 @@
 import React from 'react';
 import {Spinner, Text} from '@fluentui/react-components';
 import {BlueprintDefinitionSummaryDto} from '../../../../models/models.tsx';
-import {useExchangeInitiationStyles} from '../../../ExchangeInitiationStyles.tsx';
+import {useBlueprintPickerResultsStyles} from "./BlueprintPickerResultsStyles.tsx";
 import ExchangeListPagination
     from '../../../../exchanges/components/exchange-list/exchange-list-pagination/ExchangeListPagination.tsx';
 import BlueprintCard from '../blueprint-card/BlueprintCard.tsx';
@@ -32,7 +32,7 @@ const BlueprintPickerResults: React.FC<BlueprintPickerResultsProps> = (
         onSelect,
     }) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useBlueprintPickerResultsStyles();
 
     return (
         <>

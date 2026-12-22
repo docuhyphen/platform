@@ -4,7 +4,7 @@ import {OrganizationRoleName} from "../../../../services/types/roles.ts";
 import SettingsToolbarMenu, {
     SettingsToolbarMenuOption
 } from "../../components/settings-toolbar-menu/SettingsToolbarMenu.tsx";
-import OrganizationPeopleFilterPopover from "./OrganizationPeopleFilterPopover.tsx";
+import OrganizationPeopleFilterPopover from "./organization-people-filter-popover/OrganizationPeopleFilterPopover.tsx";
 import {useOrganizationPeopleToolbarStyles} from "./OrganizationPeopleToolbarStyles.tsx";
 
 export type OrganizationPeopleStatus = "ACTIVE" | "INACTIVE";

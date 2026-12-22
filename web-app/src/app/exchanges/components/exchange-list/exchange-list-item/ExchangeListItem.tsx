@@ -1,6 +1,5 @@
 ﻿import React from 'react';
 import {Avatar, Badge, Divider, ListItem, mergeClasses, Text} from "@fluentui/react-components";
-import {useExchangeStyles} from "../ExchangeListStyles.tsx";
 import {useExchangeListItemStyles} from "./ExchangeListItemStyles.tsx";
 import {ExchangeListEntry, ExchangeStatus} from "../../../../models/models.tsx";
 import {formatDateWithOrdinal} from "../../../../helpers.ts";
@@ -19,8 +18,7 @@ const STAGGER_DELAY_MS = 50;
 
 const ExchangeListItem: React.FC<ExchangeListItemProps> = ({exchange, isSelected, activeTab, staggerIndex}) =>
 {
-    const styles = useExchangeStyles();
-    const itemStyles = useExchangeListItemStyles();
+    const styles = useExchangeListItemStyles();
     const animationDelay = `${Math.min(staggerIndex, MAX_STAGGER_INDEX) * STAGGER_DELAY_MS}ms`;
 
     const getArchiveStatusMeta = () =>
@@ -31,7 +29,7 @@ const ExchangeListItem: React.FC<ExchangeListItemProps> = ({exchange, isSelected
         {
             return {
                 label: 'Declined',
-                className: itemStyles.archiveStatusChipDeclined,
+                className: styles.archiveStatusChipDeclined,
                 appearance: 'filled' as const,
                 color: 'danger' as const,
             };
@@ -41,7 +39,7 @@ const ExchangeListItem: React.FC<ExchangeListItemProps> = ({exchange, isSelected
         {
             return {
                 label: 'Rescinded',
-                className: itemStyles.archiveStatusChipEnded,
+                className: styles.archiveStatusChipEnded,
                 appearance: 'outline' as const,
                 color: 'warning' as const,
             };
@@ -49,7 +47,7 @@ const ExchangeListItem: React.FC<ExchangeListItemProps> = ({exchange, isSelected
 
         return {
             label: 'Ended',
-            className: itemStyles.archiveStatusChipEnded,
+            className: styles.archiveStatusChipEnded,
             appearance: 'outline' as const,
             color: 'informative' as const,
         };
@@ -74,29 +72,29 @@ const ExchangeListItem: React.FC<ExchangeListItemProps> = ({exchange, isSelected
                 <span id={"exchange-list-item-span-2"}
                       className={styles.listCardItemDetails}>
                     <div id={"exchange-list-item-div-2"}
-                         className={`${itemStyles.caption1} ${itemStyles.truncatedText}`}>
+                         className={`${styles.caption1} ${styles.truncatedText}`}>
                     </div>
                     <div id={"exchange-list-item-div-3"}
                          className={styles.listCardItemRow}>
                         <Text id={"exchange-list-item-text-1"}
                               size={300}
                               weight={"semibold"}
-                              className={itemStyles.name}>
+                              className={styles.name}>
                             {name.length > 80
                                 ? `${name.substring(0, 80)}...`
                                 : name}
                         </Text>
                         <div id={"exchange-list-item-div-4"}
-                             className={itemStyles.titleMetaRow}>
+                             className={styles.titleMetaRow}>
                             <Text id={"exchange-list-item-text-2"}
                                   align={"end"}
                                   size={100}
-                                  className={itemStyles.createdDate}>
+                                  className={styles.createdDate}>
                                 {formatDateWithOrdinal(exchange.createdDate)}
                             </Text>
                             {archiveStatusMeta && <Divider id={"exchange-list-item-divider-1"}
                                                            vertical
-                                                           className={itemStyles.titleMetaDivider}/>}
+                                                           className={styles.titleMetaDivider}/>}
                             {archiveStatusMeta && (
                                 <Badge
                                     id={"exchange-list-item-badge-1"}
@@ -109,11 +107,11 @@ const ExchangeListItem: React.FC<ExchangeListItemProps> = ({exchange, isSelected
                         </div>
                     </div>
                     <div id={"exchange-list-item-div-5"}
-                         className={itemStyles.exchangeDescription}>
+                         className={styles.exchangeDescription}>
                         <Text id={"exchange-list-item-text-3"}
                               size={200}
                               italic={true}
-                              className={itemStyles.truncatedText}>
+                              className={styles.truncatedText}>
                             {descriptionText}
                         </Text>
                     </div>
@@ -126,8 +124,8 @@ const ExchangeListItem: React.FC<ExchangeListItemProps> = ({exchange, isSelected
         <ListItem
             id={`exchange-list-item-${exchange.id}`}
             className={mergeClasses(
-                itemStyles.exchangeListItemEnter,
-                isSelected ? styles.exchangesListSelectedItem : itemStyles.exchangesListItem
+                styles.exchangeListItemEnter,
+                isSelected ? styles.exchangesListSelectedItem : styles.exchangesListItem
             )}
             key={exchange.id}
             value={exchange.id}

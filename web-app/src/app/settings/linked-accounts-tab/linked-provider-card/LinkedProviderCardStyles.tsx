@@ -3,7 +3,7 @@ import {makeStyles, shorthands, tokens} from "@fluentui/react-components";
 export const useLinkedProviderCardStyles = makeStyles({
     card: {
         ...shorthands.padding(tokens.spacingHorizontalL),
-        ...shorthands.border("1px", "solid", tokens.colorNeutralStroke2),
+        ...shorthands.border(tokens.strokeWidthThin, "solid", tokens.colorNeutralStroke2),
         boxShadow: tokens.shadow4,
     },
 

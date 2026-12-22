@@ -1,9 +1,6 @@
 import {Button, Switch, Text} from "@fluentui/react-components";
 import {useEffect, useState} from "react";
-import {
-    OrganizationTrustPolicy,
-    OrganizationTrustPolicyUpdate,
-} from "../../../../services/organizationTrust.ts";
+import {OrganizationTrustPolicyUpdate, OrganizationTrustPolicy} from "../../../../services/types/organizationTrust.ts";
 import {useTrustPolicyEditorStyles} from "./TrustPolicyEditorStyles.tsx";
 
 interface TrustPolicyEditorProps

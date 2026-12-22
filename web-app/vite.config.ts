@@ -3,7 +3,6 @@ import react from '@vitejs/plugin-react'
 
 const reactCompilerRuntimeModule = /[\\/]node_modules[\\/]react-compiler-runtime[\\/]/
 
-// https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
   build: {

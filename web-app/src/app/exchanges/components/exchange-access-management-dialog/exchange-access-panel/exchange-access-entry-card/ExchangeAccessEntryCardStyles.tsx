@@ -2,7 +2,7 @@ import {makeStyles, shorthands, tokens} from '@fluentui/react-components';
 
 export const useExchangeAccessEntryCardStyles = makeStyles({
     row: {
-        ...shorthands.border('1px', 'solid', tokens.colorNeutralStroke2),
+        ...shorthands.border(tokens.strokeWidthThin, 'solid', tokens.colorNeutralStroke2),
         ...shorthands.borderRadius(tokens.borderRadiusMedium),
         ...shorthands.padding(tokens.spacingHorizontalS),
         display: 'flex',

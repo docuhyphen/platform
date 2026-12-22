@@ -2,7 +2,7 @@ import React from 'react';
 import {Badge, Button, Text} from '@fluentui/react-components';
 import {BlueprintDefinitionSummaryDto} from '../../../../models/models.tsx';
 import {AddIcon} from "../../../../components/IconBundles.tsx";
-import {useExchangeInitiationStyles} from '../../../ExchangeInitiationStyles.tsx';
+import {useBlueprintCardStyles} from "./BlueprintCardStyles.tsx";
 import BlueprintInformationRequestBadge
     from '../../blueprint-information-request-badge/BlueprintInformationRequestBadge.tsx';
 
@@ -14,7 +14,7 @@ interface BlueprintCardProps
 
 const BlueprintCard: React.FC<BlueprintCardProps> = ({blueprint, onSelect}) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useBlueprintCardStyles();
 
     return (
         <div

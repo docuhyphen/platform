@@ -1,13 +1,5 @@
 import {useEffect, useState} from "react";
-import {
-    Dialog,
-    DialogBody,
-    DialogContent,
-    DialogSurface,
-    DialogTitle,
-    Spinner,
-    Text
-} from "@fluentui/react-components";
+import {Dialog, DialogBody, DialogSurface, DialogTitle} from "@fluentui/react-components";
 import {AuthenticatorEnrollment, MfaConfiguration, MfaMethod} from "../../../models/models.tsx";
 import {
     getMfaConfiguration,
@@ -16,9 +8,8 @@ import {
     updateMfaConfiguration,
     verifyAuthenticatorEnrollment
 } from "../../../../services/appUserApi.ts";
-import MfaEnrollmentStep from "./MfaEnrollmentStep.tsx";
-import MfaConfigurationStep from "./MfaConfigurationStep.tsx";
 import MfaDialogActions from "./MfaDialogActions.tsx";
+import MfaSettingsDialogContent from "./mfa-settings-dialog-content/MfaSettingsDialogContent.tsx";
 import {useMfaSettingsDialogStyles} from "./MfaSettingsDialogStyles.tsx";
 interface MfaSettingsDialogProps
 {
@@ -101,36 +92,19 @@ const MfaSettingsDialog = ({open, onOpenChange, onUpdated}: MfaSettingsDialogPro
             className={styles.surface}>
             <DialogBody id={"mfa-settings-dialog-body"}>
                 <DialogTitle id={"mfa-settings-dialog-title"}>Multi-factor authentication</DialogTitle>
-                <DialogContent
-                    id={"mfa-settings-dialog-content"}
-                    className={styles.content}>
-                    {!configuration && !error && <Spinner
-                        id={"mfa-settings-loading"}
-                        label={"Loading security settings"}
-                    />}
-                    {configuration && !enrollment && <MfaConfigurationStep
-                        configuration={configuration}
-                        provider={provider}
-                        fallbackEnabled={fallbackEnabled}
-                        disabled={busy}
-                        onProviderChange={setProvider}
-                        onFallbackChange={setFallbackEnabled}
-                        onSwitchToEmail={() => run(removeAuthenticatorEnrollment)}
-                    />}
-                    {enrollment && <MfaEnrollmentStep
-                        enrollment={enrollment}
-                        code={code}
-                        emailFallbackEnabled={fallbackEnabled}
-                        disabled={busy}
-                        onCodeChange={setCode}
-                        onFallbackChange={setFallbackEnabled}
-                    />}
-                    {error && <Text
-                        id={"mfa-settings-error"}
-                        className={styles.error}>
-                        {error}
-                    </Text>}
-                </DialogContent>
+                <MfaSettingsDialogContent
+                    configuration={configuration}
+                    enrollment={enrollment}
+                    provider={provider}
+                    fallbackEnabled={fallbackEnabled}
+                    code={code}
+                    busy={busy}
+                    error={error}
+                    onProviderChange={setProvider}
+                    onFallbackChange={setFallbackEnabled}
+                    onCodeChange={setCode}
+                    onSwitchToEmail={() => run(removeAuthenticatorEnrollment)}
+                />
                 {configuration && <MfaDialogActions
                     configured={configured}
                     enrolling={Boolean(enrollment)}

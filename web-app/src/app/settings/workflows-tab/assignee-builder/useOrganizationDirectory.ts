@@ -4,8 +4,8 @@ import {useAuth} from "../../../../context/AuthContext.tsx";
 import {
     fetchOrganizationGroups,
     fetchOrganizationUsers,
-    OrganizationGroupBasicDto,
 } from "../../../../services/organizationApi.ts";
+import {OrganizationGroupBasicDto} from "../../../../services/types/organizations.ts";
 
 export function useOrganizationDirectory(allowTenantDirectory: boolean)
 {

@@ -1,14 +1,10 @@
 import {useEffect, useState} from "react";
 import {
-    PlatformApiError,
     updatePlatformOrganizationFeatureEntitlements,
     updatePlatformOrganizationStatus,
     updatePlatformOrganizationSubscriptionPolicy,
 } from "../../../../services/platformOrganizationApi.ts";
-import {
-    PlatformOrganizationFeatureEntitlement,
-    PlatformOrganizationSummary,
-} from "../../../../services/types/platformOrganizations.ts";
+import {PlatformApiError, PlatformOrganizationFeatureEntitlement, PlatformOrganizationSummary} from "../../../../services/types/platformOrganizations.ts";
 
 const validate = (
     tierCode: string,

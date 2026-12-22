@@ -33,7 +33,7 @@ export const useWorkflowSectionCardStyles = makeStyles({
         },
         ":focus-visible": {
             outline: `2px solid ${tokens.colorStrokeFocus2}`,
-            outlineOffset: "2px",
+            outlineOffset: tokens.strokeWidthThick,
         },
     },
     description: {

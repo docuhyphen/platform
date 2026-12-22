@@ -1,8 +1,5 @@
 import {Text} from "@fluentui/react-components";
-import type {
-    OrgAuthSessionPolicyEffective,
-    OrgAuthSessionPolicyGuardrails,
-} from "../../../../services/authApi.ts";
+import type {OrgAuthSessionPolicyGuardrails, OrgAuthSessionPolicyEffective} from "../../../../services/types/auth.ts";
 import {
     formatDurationRange,
     formatHoursAsDuration,

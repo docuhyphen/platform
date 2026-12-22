@@ -1,7 +1,7 @@
 import React from 'react';
 import {Field, SearchBox, Tab, TabList} from '@fluentui/react-components';
 import {BlueprintDefinitionSummaryDto} from '../../../models/models.tsx';
-import {useExchangeInitiationStyles} from '../../ExchangeInitiationStyles.tsx';
+import {useBlueprintPickerStyles} from "./BlueprintPickerStyles.tsx";
 import {PickerTab, tabLabel} from './blueprintPickerTypes.ts';
 import {useBlueprintPicker} from './useBlueprintPicker.ts';
 import BlueprintPickerTagFilter from './blueprint-picker-tag-filter/BlueprintPickerTagFilter.tsx';
@@ -17,7 +17,7 @@ interface BlueprintPickerProps
 
 const BlueprintPicker: React.FC<BlueprintPickerProps> = ({onSelect}) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useBlueprintPickerStyles();
     const {
         hasOrganization,
         activeTab,

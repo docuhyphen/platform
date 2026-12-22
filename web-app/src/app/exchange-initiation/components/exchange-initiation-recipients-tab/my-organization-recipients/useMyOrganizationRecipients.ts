@@ -1,7 +1,7 @@
 import {FormEvent, useEffect, useState} from "react";
 import {ComboboxProps, OptionOnSelectData} from "@fluentui/react-components";
 import {AppUserPublicDto} from "../../../../models/models.tsx";
-import {OrganizationGroupBasicDto} from "../../../../../services/organizationApi";
+import {OrganizationGroupBasicDto} from "../../../../../services/types/organizations.ts";
 import {useAuth} from "../../../../../context/AuthContext.tsx";
 import {matchesPersonQuery, PersonPickerItem} from "../../../../components/person-picker/personPickerTypes.ts";
 import {useMyOrganizationDirectory} from "./useMyOrganizationDirectory.ts";

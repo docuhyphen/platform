@@ -9,7 +9,7 @@ export const useProfileOverviewCardStyles = makeStyles({
         ...shorthands.borderRadius(tokens.borderRadiusXLarge),
         ...shorthands.padding(tokens.spacingVerticalM, tokens.spacingHorizontalM),
         ...shorthands.borderRadius(tokens.borderRadiusLarge),
-        ...shorthands.border("1px", "solid", tokens.colorNeutralStroke2),
+        ...shorthands.border(tokens.strokeWidthThin, "solid", tokens.colorNeutralStroke2),
     },
 
     content: {
@@ -25,21 +25,6 @@ export const useProfileOverviewCardStyles = makeStyles({
         alignItems: "center",
         gap: tokens.spacingHorizontalL,
         flexWrap: "wrap",
-    },
-
-    avatarWrapper: {
-        position: "relative",
-        display: "inline-flex",
-        flexShrink: 0,
-    },
-
-    avatarEditButton: {
-        position: "absolute",
-        bottom: "-2px",
-        right: "-2px",
-        minWidth: "unset",
-        ...shorthands.padding(tokens.spacingVerticalXXS),
-        ...shorthands.border("2px", "solid", tokens.colorNeutralBackground1),
     },
 
     copyBlock: {

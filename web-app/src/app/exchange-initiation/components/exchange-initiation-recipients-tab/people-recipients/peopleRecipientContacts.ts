@@ -1,4 +1,4 @@
-import {UserContactDto} from "../../../../../services/personalContactsApi";
+import {UserContactDto} from "../../../../../services/types/personalContacts.ts";
 import {PersonPickerItem} from "../../../../components/person-picker/personPickerTypes.ts";
 
 export const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

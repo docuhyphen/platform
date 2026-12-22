@@ -1,7 +1,6 @@
 import {Badge, Button, Card, Field, Input, Tooltip} from '@fluentui/react-components';
 import {AvailableVariablesDto, BlueprintDocumentConfig} from '../../../../models/models.tsx';
 import {DeleteIcon, LinkDismissIcon} from '../../../../components/IconBundles.tsx';
-import {useExchangeInitiationStyles} from '../../../../exchange-initiation/ExchangeInitiationStyles.tsx';
 import VariableTokenInput from '../../../../../components/variable-token-input/VariableTokenInput.tsx';
 import BlueprintDocumentRestrictions
     from './blueprint-document-restrictions/BlueprintDocumentRestrictions.tsx';
@@ -25,8 +24,7 @@ const BlueprintDocumentCard = (
         onRemove,
     }: BlueprintDocumentCardProps) =>
 {
-    const styles = useExchangeInitiationStyles();
-    const cardStyles = useBlueprintDocumentCardStyles();
+    const styles = useBlueprintDocumentCardStyles();
     const linked = !!doc.libraryDocumentId;
 
     return (
@@ -72,7 +70,7 @@ const BlueprintDocumentCard = (
                 </div>
                 {doc.libraryDocumentId && (
                     <div id={`blueprint-editor-shading-exchange-document-card-div-${i}`}
-                         className={cardStyles.linkedBadgeRow}>
+                         className={styles.linkedBadgeRow}>
                         <Badge
                             id={`bp-doc-linked-badge-${i}`}
                             appearance="tint"

@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
 import {useAuth} from "../../../context/AuthContext.tsx";
-import {PlatformApiError} from "../../../services/platformOrganizationApi.ts";
+import {PlatformApiError} from "../../../services/types/platformOrganizations.ts";
 
 export type SubscriptionTrialTransitionMode = "END" | "CONVERT";
 

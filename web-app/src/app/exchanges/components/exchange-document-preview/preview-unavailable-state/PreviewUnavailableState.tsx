@@ -45,7 +45,7 @@ const PreviewUnavailableState = (
                         shape="circular"
                         disabled={downloads.downloadingPdf}
                         onClick={downloads.downloadAsPdf}>
-                    {downloads.downloadingPdf ? 'Preparing PDF…' : 'Download as PDF'}
+                    {downloads.downloadingPdf ? 'Preparing PDF...' : 'Download as PDF'}
                 </Button>
             )}
             {showDownloadDisabledNotice && (

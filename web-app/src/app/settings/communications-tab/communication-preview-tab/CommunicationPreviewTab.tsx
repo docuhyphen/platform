@@ -43,7 +43,7 @@ const CommunicationPreviewTab = (props: Props) =>
                 className={styles.renderPreviewButton}
             >
                 {previewing ? <><Spinner id={"communication-editor-dialog-spinner-1"}
-                                         size="tiny"/> Rendering…</> : 'Render preview'}
+                                         size="tiny"/> Rendering...</> : 'Render preview'}
             </Button>
             {previewError && (
                 <Text id={"communication-editor-dialog-text-3"}

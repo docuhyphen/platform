@@ -86,7 +86,7 @@ const OrganizationDetailsEditDialog: React.FC<OrganizationDetailsEditDialogProps
                         >
                             {form.savingData && <Spinner id={"organization-details-edit-dialog-spinner-1"}
                                                          size="tiny"/>}
-                            {form.savingData ? "Updating…" : "Update"}
+                            {form.savingData ? "Updating..." : "Update"}
                         </Button>
                         <DialogTrigger disableButtonEnhancement>
                             <Button

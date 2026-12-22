@@ -62,7 +62,7 @@ const SequenceDrawer = ({editor}: SequenceDrawerProps) =>
                         onClick={editor.save}
                         disabled={editor.saving}
                     >
-                        {editor.saving ? 'Saving…' : 'Save'}
+                        {editor.saving ? 'Saving...' : 'Save'}
                     </Button>
                 </div>
             </DrawerBody>

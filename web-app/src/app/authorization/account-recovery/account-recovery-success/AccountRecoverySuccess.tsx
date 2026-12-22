@@ -2,12 +2,12 @@ import {Button, Text} from "@fluentui/react-components";
 import {useNavigate} from "react-router-dom";
 import AppLogo from "../../../components/app-logo/AppLogo.tsx";
 import AccountRecoveryCarousel from "../../carousel/AccountRecoveryCarousel.tsx";
-import {useAuthorizationStyles} from "../../AuthorizationStyles.tsx";
+import {useAccountRecoverySuccessStyles} from "./AccountRecoverySuccessStyles.tsx";
 
 const AccountRecoverySuccess = () =>
 {
     const navigate = useNavigate();
-    const authorizationStyles = useAuthorizationStyles();
+    const authorizationStyles = useAccountRecoverySuccessStyles();
 
     return (
         <section id={"account-recovery-section-1"}

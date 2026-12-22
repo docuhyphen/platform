@@ -1,14 +1,14 @@
 import React from 'react';
 import AppLogo from "../../components/app-logo/AppLogo.tsx";
 import AccountRecoveryCarousel from "../carousel/AccountRecoveryCarousel.tsx";
-import {useAuthorizationStyles} from "../AuthorizationStyles.tsx";
+import {useAccountRecoveryStyles} from "./AccountRecoveryStyles.tsx";
 import {useAccountRecovery} from "./useAccountRecovery.ts";
 import AccountRecoveryForm from "./account-recovery-form/AccountRecoveryForm.tsx";
 import AccountRecoverySuccess from "./account-recovery-success/AccountRecoverySuccess.tsx";
 
 const AccountRecovery: React.FC = () =>
 {
-    const authorizationStyles = useAuthorizationStyles();
+    const authorizationStyles = useAccountRecoveryStyles();
     const recovery = useAccountRecovery();
 
     if (recovery.pwdResetSuccessful)

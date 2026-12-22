@@ -38,7 +38,7 @@ export const platformOrganizationsArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Feature overrides"},
         {
             kind: "paragraph",
-            text: "In an editor, choose features under **Features**. Switch a feature **Enabled** to grant it although the plan leaves it out, or off to withhold it although the plan includes it. Remove an override to return the feature to what the plan says.",
+            text: "In an editor, choose features under **Features**. Turn on **Enabled** for a feature to grant it although the plan leaves it out, or turn it off to withhold it although the plan includes it. Remove an override to return the feature to what the plan says.",
         },
         {kind: "heading", text: "Subscription statuses"},
         {

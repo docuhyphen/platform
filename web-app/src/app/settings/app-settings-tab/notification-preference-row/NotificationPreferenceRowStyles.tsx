@@ -6,7 +6,7 @@ export const useNotificationPreferenceRowStyles = makeStyles({
         flexDirection: "column",
         gap: tokens.spacingVerticalXS,
         ...shorthands.padding(tokens.spacingVerticalM, 0),
-        ...shorthands.borderBottom("1px", "solid", tokens.colorNeutralStroke2),
+        ...shorthands.borderBottom(tokens.strokeWidthThin, "solid", tokens.colorNeutralStroke2),
     },
     topRow: {
         display: "flex",

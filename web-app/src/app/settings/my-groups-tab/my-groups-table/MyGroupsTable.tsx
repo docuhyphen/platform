@@ -1,6 +1,6 @@
 import {Table, TableBody, TableCell, TableHeader, TableHeaderCell, TableRow, Text} from '@fluentui/react-components';
 import {PrincipalGroupDto} from '../../../../services/types/dtos';
-import MyGroupsTableRow from './MyGroupsTableRow.tsx';
+import MyGroupsTableRow from './my-groups-table-row/MyGroupsTableRow.tsx';
 import {useMyGroupsTableStyles} from './MyGroupsTableStyles.tsx';
 
 interface MyGroupsTableProps

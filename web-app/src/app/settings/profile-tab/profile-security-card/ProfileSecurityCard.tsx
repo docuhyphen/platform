@@ -2,7 +2,7 @@ import {Button, Text} from "@fluentui/react-components";
 import {PasswordRegular, ShieldKeyholeRegular} from "@fluentui/react-icons";
 import {MfaMethod} from "../../../models/models.tsx";
 import ProfileSectionCard from "../profile-section-card/ProfileSectionCard.tsx";
-import {useProfileTabStyles} from "../ProfileTabStyles.tsx";
+import {useProfileSecurityCardStyles} from "./ProfileSecurityCardStyles.tsx";
 
 interface ProfileSecurityCardProps
 {
@@ -21,7 +21,7 @@ const ProfileSecurityCard = (
     }: ProfileSecurityCardProps
 ) =>
 {
-    const styles = useProfileTabStyles();
+    const styles = useProfileSecurityCardStyles();
 
     return <ProfileSectionCard
         id={"profile-security-card"}

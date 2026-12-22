@@ -15,7 +15,6 @@ import {
     getAuditPayloadEntries,
 } from "../../../auditDisplayFormatters.ts";
 import AuditEventDetailField from "../audit-event-detail-field/AuditEventDetailField.tsx";
-import {useAuditEventDetailStyles} from "../AuditEventDetailStyles.tsx";
 import {useAuditEventDetailMoreInfoStyles} from "./AuditEventDetailMoreInfoStyles.tsx";
 
 interface AuditEventDetailMoreInfoProps
@@ -25,8 +24,7 @@ interface AuditEventDetailMoreInfoProps
 
 const AuditEventDetailMoreInfo = ({event}: AuditEventDetailMoreInfoProps) =>
 {
-    const detailStyles = useAuditEventDetailStyles();
-    const styles = useAuditEventDetailMoreInfoStyles();
+    const detailStyles = useAuditEventDetailMoreInfoStyles();
     const payloadEntries = getAuditPayloadEntries(event);
 
     return (
@@ -37,7 +35,7 @@ const AuditEventDetailMoreInfo = ({event}: AuditEventDetailMoreInfoProps) =>
                 <AccordionHeader id={"audit-event-detail-more-info-accordion-header-1"}>More info</AccordionHeader>
                 <AccordionPanel id={"audit-event-detail-more-info-accordion-panel-1"}>
                     <div id={"audit-event-detail-more-info-div-1"}
-                         className={styles.fieldGrid}>
+                         className={detailStyles.fieldGrid}>
                         <AuditEventDetailField label={"Outcome"}
                                                value={formatAuditOutcome(event.outcome)}/>
                         {event.organizationLabel && (
@@ -62,11 +60,11 @@ const AuditEventDetailMoreInfo = ({event}: AuditEventDetailMoreInfoProps) =>
                                   size={200}
                                   className={detailStyles.fieldLabel}>Payload</Text>
                             <div id={"audit-event-detail-more-info-div-2"}
-                                 className={styles.payloadList}>
+                                 className={detailStyles.payloadList}>
                                 {payloadEntries.map(([key, value]) => (
                                     <div id={`audit-event-detail-more-info-div-3-${key}`}
                                          key={key}
-                                         className={styles.payloadRow}>
+                                         className={detailStyles.payloadRow}>
                                         <Text id={"audit-event-detail-more-info-text-2"}
                                               weight={"semibold"}>{formatAuditPayloadKey(key)}:</Text>
                                         <Text id={"audit-event-detail-more-info-text-3"}>{formatAuditPayloadValue(key, value, event)}</Text>
@@ -78,7 +76,7 @@ const AuditEventDetailMoreInfo = ({event}: AuditEventDetailMoreInfoProps) =>
 
                     <Text id={"audit-event-detail-redaction-note"}
                           size={200}
-                          className={styles.note}>
+                          className={detailStyles.note}>
                         Some fields may be masked or withheld based on your access.
                     </Text>
                 </AccordionPanel>

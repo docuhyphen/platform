@@ -1,6 +1,5 @@
 import {Button, Input, Tag, Tooltip} from '@fluentui/react-components';
 import {AddIcon} from '../../../components/IconBundles.tsx';
-import {useExchangeInitiationStyles} from '../../../exchange-initiation/ExchangeInitiationStyles.tsx';
 import {useBlueprintTagEditorStyles} from './BlueprintTagEditorStyles.tsx';
 
 interface BlueprintTagEditorProps
@@ -14,8 +13,7 @@ interface BlueprintTagEditorProps
 
 const BlueprintTagEditor = ({tags, tagInput, onTagInputChange, onAddTag, onRemoveTag}: BlueprintTagEditorProps) =>
 {
-    const styles = useExchangeInitiationStyles();
-    const editorStyles = useBlueprintTagEditorStyles();
+    const styles = useBlueprintTagEditorStyles();
 
     return (
         <div id={"blueprint-editor-tag-input"}
@@ -46,7 +44,7 @@ const BlueprintTagEditor = ({tags, tagInput, onTagInputChange, onAddTag, onRemov
                         onAddTag();
                     }
                 }}
-                className={editorStyles.tagInputField}
+                className={styles.tagInputField}
             />
             <Tooltip content="Add tag"
                      relationship={"label"}>

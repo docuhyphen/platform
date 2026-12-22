@@ -1,4 +1,5 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
+import {auditEventDetailSharedStyles} from "../AuditEventDetailSharedStyles.tsx";
 
 export const useAuditEventDetailMoreInfoStyles = makeStyles({
     fieldGrid: {
@@ -19,4 +20,5 @@ export const useAuditEventDetailMoreInfoStyles = makeStyles({
     note: {
         color: tokens.colorNeutralForeground3,
     },
+    fieldLabel: auditEventDetailSharedStyles.fieldLabel,
 });

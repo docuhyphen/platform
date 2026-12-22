@@ -2,7 +2,7 @@ import {useState} from 'react';
 import {Spinner} from '@fluentui/react-components';
 import {useTemplatesTabStyles} from './BlueprintsTabStyles.tsx';
 import {BlueprintDefinitionSummaryDto, BlueprintScope, Capability} from '../../models/models.tsx';
-import BlueprintEditorDialog from './BlueprintEditorDialog.tsx';
+import BlueprintEditorDialog from './blueprint-editor-dialog/BlueprintEditorDialog.tsx';
 import {useAuth} from '../../../context/AuthContext.tsx';
 import BlueprintsPagination from "./blueprints-pagination/BlueprintsPagination.tsx";
 import BlueprintsScopeTabs from './blueprints-scope-tabs/BlueprintsScopeTabs.tsx';

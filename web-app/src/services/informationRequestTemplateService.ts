@@ -6,16 +6,11 @@ import {
     InformationRequestTemplateConfigurationRequest,
     InformationRequestTemplateDto,
     InformationRequestTemplateNewVersionRequest,
-    InformationRequestTemplateScopeKind,
     InformationRequestTemplateSummaryDto,
     InformationRequestTemplateVersionDto,
     ResponseError,
 } from "../app/models/models.tsx";
-
-export interface ListInformationRequestTemplatesParams
-{
-    scopeKind?: InformationRequestTemplateScopeKind;
-}
+import {ListInformationRequestTemplatesParams} from "./types/informationRequestTemplates";
 
 const executeRequest = async <T>(fn: () => Promise<{ data: T }>): Promise<T> =>
 {

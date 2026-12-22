@@ -21,7 +21,7 @@ export const useAddAdminDialogStyles = makeStyles({
         flexWrap: 'wrap',
     },
     searchResults: {
-        ...shorthands.border('1px', 'solid', tokens.colorNeutralStroke1),
+        ...shorthands.border(tokens.strokeWidthThin, 'solid', tokens.colorNeutralStroke1),
         borderRadius: tokens.borderRadiusMedium,
         maxHeight: '260px',
         overflowY: 'auto',

@@ -1,8 +1,8 @@
 import {useCallback, useState} from 'react';
-import {Button, Combobox, Field, MessageBarBody, Option, Spinner, Text} from '@fluentui/react-components';
+import {Combobox, Field, MessageBarBody, Option, Text} from '@fluentui/react-components';
 import {OrganizationBasicDto} from '../../../../models/models.tsx';
-import {OrganizationGroupBasicDto} from '../../../../../services/organizationApi.ts';
-import {ExternalIdentityResolution} from '../../../../../services/organizationTrust.ts';
+import {OrganizationGroupBasicDto} from "../../../../../services/types/organizations.ts";
+import {ExternalIdentityResolution} from "../../../../../services/types/organizationTrust.ts";
 import TrustedOrganizationRecipients from '../../../../exchange-initiation/components/exchange-initiation-recipients-tab/trusted-organization-recipients/TrustedOrganizationRecipients.tsx';
 import {buildRecipientSelection} from '../../../../exchange-initiation/exchangeInitiationRecipientSelection.ts';
 import {ExchangeInitiationRecipientMode} from '../../../../exchange-initiation/components/exchange-initiation-recipients-tab/exchangeInitiationRecipientMode.ts';
@@ -11,6 +11,7 @@ import {AssignableRoleDisplayNames, ExchangeShareRoleName} from '../../../../../
 import {normalizeApiError} from '../../../../../utils/apiErrorUtils.ts';
 import {useTrustedParticipantPanelStyles} from './TrustedParticipantPanelStyles.tsx';
 import DismissibleMessageBar from '../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx';
+import TrustedParticipantActions from './trusted-participant-actions/TrustedParticipantActions.tsx';
 
 interface TrustedParticipantPanelProps
 {
@@ -113,37 +114,12 @@ const TrustedParticipantPanel = ({exchangeId, onCancel, onInvited}: TrustedParti
                     ))}
                 </Combobox>
             </Field>
-            <div
-                id={"trusted-participant-actions"}
-                className={styles.actions}
-            >
-                <Button
-                    id={"trusted-participant-invite-btn"}
-                    appearance="primary"
-                    shape="circular"
-                    disabled={!canSubmit || submitting}
-                    onClick={invite}
-                >
-                    {submitting ? (
-                        <>
-                            <Spinner
-                                id={"trusted-participant-invite-spinner"}
-                                size="tiny"
-                            />
-                            Inviting
-                        </>
-                    ) : 'Invite participant'}
-                </Button>
-                <Button
-                    id={"trusted-participant-cancel-btn"}
-                    appearance="secondary"
-                    shape="circular"
-                    disabled={submitting}
-                    onClick={onCancel}
-                >
-                    Cancel
-                </Button>
-            </div>
+            <TrustedParticipantActions
+                canSubmit={canSubmit}
+                submitting={submitting}
+                onInvite={invite}
+                onCancel={onCancel}
+            />
         </div>
     );
 };

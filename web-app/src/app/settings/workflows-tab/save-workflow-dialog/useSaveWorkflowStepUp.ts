@@ -3,8 +3,8 @@ import {
     completeStepUpWithOtp,
     initiateStepUp,
     regenerateStepUpOtp,
-    StepUpInitiateResponse,
 } from "../../../../services/authApi.ts";
+import {StepUpInitiateResponse} from "../../../../services/types/auth.ts";
 import {getOtpFriendlyMessage, normalizeApiError} from "../../../../utils/apiErrorUtils.ts";
 import {useResendCooldownError} from "../../../components/step-up/useResendCooldownError.ts";
 

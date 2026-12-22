@@ -44,6 +44,6 @@ export const collapsedSummaryText = (step: WorkflowStepInstanceDto, isActivePend
         return `by ${principalLabel(latestApprove.displayName, '', latestApprove.principalId)}`;
     const latestReject = step.decisions.find(d => d.decision === "REJECT");
     if (latestReject)
-        return `by ${principalLabel(latestReject.displayName, '', latestReject.principalId)} · ${formatEpoch(latestReject.atEpochMillis)}`;
+        return `by ${principalLabel(latestReject.displayName, '', latestReject.principalId)} - ${formatEpoch(latestReject.atEpochMillis)}`;
     return "";
 };

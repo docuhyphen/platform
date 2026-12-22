@@ -48,7 +48,7 @@ const VariableTokenPicker: React.FC<VariableTokenPickerProps> = (
                     id={"variable-token-input-input-1"}
                     aria-label="Search variables"
                     size="small"
-                    placeholder="Search variables…"
+                    placeholder="Search variables..."
                     value={search}
                     onChange={(_, d) => onSearchChange(d.value)}
                     className={styles.pickerSearch}

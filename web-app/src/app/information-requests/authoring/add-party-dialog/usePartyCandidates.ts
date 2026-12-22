@@ -3,9 +3,10 @@ import {fetchPersonalGroups} from "../../../../services/meGroupsApi.ts";
 import {
     fetchOrganizationGroups,
     fetchOrganizationUsers,
-    OrganizationGroupBasicDto,
 } from "../../../../services/organizationApi.ts";
-import {fetchRecentContacts, UserContactDto} from "../../../../services/personalContactsApi.ts";
+import {OrganizationGroupBasicDto} from "../../../../services/types/organizations.ts";
+import {fetchRecentContacts} from "../../../../services/personalContactsApi.ts";
+import {UserContactDto} from "../../../../services/types/personalContacts.ts";
 import {AppUserPublicDto, InformationRequestOwnerType, InformationRequestSubjectDto} from "../../../models/models.tsx";
 import {informationRequestRefusalMessage, unlessForbidden} from "../../shared/informationRequestRefusal.ts";
 import {InformationRequestOwnerFields, useOwnerWorkspace, workspaceScopeOf} from "../../shared/ownerWorkspace.ts";

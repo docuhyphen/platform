@@ -1,6 +1,6 @@
 import {VariableDefinitionDto} from '../../../models/models';
 import {VariableIdScheme} from '../variableIds.ts';
-import VariableTableRow from './VariableTableRow.tsx';
+import VariableTableRow from './variable-table-row/VariableTableRow.tsx';
 import {useVariableTableStyles} from './VariableTableStyles.tsx';
 
 interface VariableTableProps

@@ -7,8 +7,8 @@ export const useNotificationsPanelStyles = makeStyles({
     },
     badge: {
         position: 'absolute',
-        top: '-5px',
-        right: '-5px',
+        top: `calc(-1 * ${tokens.spacingVerticalXS})`,
+        right: `calc(-1 * ${tokens.spacingHorizontalXS})`,
     },
     alertDot: {
         position: 'absolute',

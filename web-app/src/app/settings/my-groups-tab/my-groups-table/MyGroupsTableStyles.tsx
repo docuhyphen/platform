@@ -1,4 +1,5 @@
 import {makeStyles} from '@fluentui/react-components';
+import {myGroupsTableSharedStyles} from "./MyGroupsTableSharedStyles.tsx";
 
 export const useMyGroupsTableStyles = makeStyles({
     table: {
@@ -6,14 +7,6 @@ export const useMyGroupsTableStyles = makeStyles({
         overflowX: 'auto',
         minWidth: 0,
     },
-    statusCell: {
-        width: '90px',
-        minWidth: '90px',
-        maxWidth: '90px',
-    },
-    actionsCell: {
-        width: '60px',
-        minWidth: '60px',
-        maxWidth: '60px',
-    },
+    statusCell: myGroupsTableSharedStyles.statusCell,
+    actionsCell: myGroupsTableSharedStyles.actionsCell,
 });

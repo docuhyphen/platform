@@ -2,8 +2,8 @@ import React, {useEffect, useState} from 'react';
 import {Combobox, Field, Option, Spinner, Text} from '@fluentui/react-components';
 import {fetchPersonalGroups} from '../../../../../services/meGroupsApi';
 import {PrincipalGroupDto} from '../../../../../services/types/dtos';
-import {OrganizationGroupBasicDto} from '../../../../../services/organizationApi';
-import {useExchangeInitiationRecipientsTabStyles} from '../ExchangeInitiationRecipientsTabStyles.tsx';
+import {OrganizationGroupBasicDto} from "../../../../../services/types/organizations.ts";
+import {useMyGroupsRecipientsStyles} from "./MyGroupsRecipientsStyles.tsx";
 
 interface MyGroupsRecipientsProps
 {
@@ -13,7 +13,7 @@ interface MyGroupsRecipientsProps
 
 const MyGroupsRecipients: React.FC<MyGroupsRecipientsProps> = ({recipientOrgGroup, setRecipientOrgGroup}) =>
 {
-    const styles = useExchangeInitiationRecipientsTabStyles();
+    const styles = useMyGroupsRecipientsStyles();
     const [groups, setGroups] = useState<PrincipalGroupDto[]>([]);
     const [loading, setLoading] = useState(true);
     const [query, setQuery] = useState<string>('');
@@ -89,7 +89,7 @@ const MyGroupsRecipients: React.FC<MyGroupsRecipientsProps> = ({recipientOrgGrou
                     const selected = activeGroups.find(g => g.id === data.optionValue);
                     if (selected)
                     {
-                        setRecipientOrgGroup(selected as unknown as OrganizationGroupBasicDto);
+                        setRecipientOrgGroup(selected);
                         setQuery(selected.name);
                     }
                     else

@@ -1,9 +1,9 @@
 import {useCallback, useState} from "react";
 import {useLoadedValue} from "../../../../hooks/useLoadedValue.ts";
 import {
-    InformationRequestAuditSearch,
     searchInformationRequestAuditEvents,
 } from "../../../../services/informationRequestAdministrationService.ts";
+import {InformationRequestAuditSearch} from "../../../../services/types/informationRequestAdministration.ts";
 import {instantFromLocalInput} from "../../shared/dateTimeInput.ts";
 
 export const AUDIT_SEARCH_PAGE_SIZE = 50;

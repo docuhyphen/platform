@@ -1,6 +1,5 @@
 import {ReactElement} from "react";
 import {Text} from "@fluentui/react-components";
-import {useAuditEventDetailStyles} from "../AuditEventDetailStyles.tsx";
 import {useAuditEventDetailCardStyles} from "./AuditEventDetailCardStyles.tsx";
 import CopyableFieldLabel from "../copyable-field-label/CopyableFieldLabel.tsx";
 
@@ -23,16 +22,15 @@ const AuditEventDetailCard = (
     }: AuditEventDetailCardProps
 ) =>
 {
-    const detailStyles = useAuditEventDetailStyles();
-    const styles = useAuditEventDetailCardStyles();
+    const detailStyles = useAuditEventDetailCardStyles();
 
     return (
         <div id={id}
-             className={styles.card}>
+             className={detailStyles.card}>
             <span id={"audit-event-detail-card-span-1"}
-                  className={styles.cardIcon}>{icon}</span>
+                  className={detailStyles.cardIcon}>{icon}</span>
             <div id={"audit-event-detail-card-div-1"}
-                 className={styles.cardBody}>
+                 className={detailStyles.cardBody}>
                 {copyValue !== undefined
                     ? (
                         <CopyableFieldLabel

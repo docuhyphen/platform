@@ -95,7 +95,7 @@ const tokensToLighten: (keyof Theme)[] = [
 const lightenedOverrides = tokensToLighten.reduce<Partial<Theme>>((acc, key) => {
     const value = baseDarkTheme[key];
     if (typeof value === "string" && /^#?[0-9a-f]{6}$/i.test(value)) {
-        (acc as Record<string, string>)[key as string] = lighten(value, LIGHTEN_RATIO);
+        Object.assign(acc, {[key]: lighten(value, LIGHTEN_RATIO)});
     }
     return acc;
 }, {});
@@ -147,11 +147,10 @@ function liftToContrast(color: string, background: string): string {
 
 const darkTextSurface = darkTheme.colorNeutralBackground1;
 
-for (const key of Object.keys(darkTheme)) {
-    const value = (darkTheme as unknown as Record<string, unknown>)[key];
+for (const [key, value] of Object.entries(darkTheme)) {
     if (!LIFTABLE_FOREGROUND.test(key) || NON_TEXT_SURFACE_FOREGROUND.test(key)) continue;
     if (typeof value !== "string" || !HEX_COLOR.test(value)) continue;
     if (contrastRatio(value, darkTextSurface) >= MIN_TEXT_CONTRAST) continue;
-    (darkTheme as unknown as Record<string, string>)[key] = liftToContrast(value, darkTextSurface);
+    Object.assign(darkTheme, {[key]: liftToContrast(value, darkTextSurface)});
 }
 

@@ -3,12 +3,12 @@ import {getInformationRequestParties} from "../../../services/informationRequest
 import {
     assignInformationRequestReviewer,
     changeInformationRequestReviewAssignment,
-    InformationRequestReviewAssignmentChange,
     overrideInformationRequestReviewItem,
     reconsiderInformationRequestReview,
     recordInformationRequestReviewComment,
 } from "../../../services/informationRequestReviewService.ts";
-import {RuntimeCommandOptions, RuntimeCommandResult} from "../../../services/informationRequestRuntimeService.ts";
+import {InformationRequestReviewAssignmentChange} from "../../../services/types/informationRequestReview.ts";
+import {RuntimeCommandOptions, RuntimeCommandResult} from "../../../services/types/informationRequestRuntime.ts";
 import {
     AssignInformationRequestReviewerRequest,
     ChangeInformationRequestReviewAssignmentRequest,

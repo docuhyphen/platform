@@ -1,10 +1,6 @@
 import {Button, Text, Title3} from "@fluentui/react-components";
 import {Capability} from "../../../models/models.tsx";
-import {
-    OrganizationTrustPolicies,
-    OrganizationTrustPolicyUpdate,
-    OrganizationTrustRelationship,
-} from "../../../../services/organizationTrust.ts";
+import {OrganizationTrustPolicyUpdate, OrganizationTrustPolicies, OrganizationTrustRelationship} from "../../../../services/types/organizationTrust.ts";
 import {TrustRelationshipAction} from "../useTrustedOrganizations.ts";
 import TrustPolicyEditor from "../policy-editor/TrustPolicyEditor.tsx";
 import {useTrustedRelationshipDetailStyles} from "./TrustedRelationshipDetailStyles.tsx";

@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
 import {getOrgAuthSessionPolicy, updateOrgIdpAuthSessionPolicy} from "../../../../services/authApi.ts";
-import type {OrgAuthSessionPolicySettings} from "../../../../services/authApi.ts";
+import type {OrgAuthSessionPolicySettings} from "../../../../services/types/auth.ts";
 import {
     buildDraft,
     DraftRow,

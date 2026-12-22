@@ -1,5 +1,6 @@
 import apiClient from "./apiClient.ts";
 import {
+    PlatformApiError,
     PlatformOrganizationFeatureEntitlements,
     PlatformOrganizationFeatureEntitlementsRequest,
     PlatformOrganizationList,
@@ -17,12 +18,6 @@ import {
     PlatformSubscriptionTrialResponse,
     PlatformSubscriptionTrialTransitionResponse,
 } from "./types/platformSubscriptionTrials.ts";
-
-export interface PlatformApiError
-{
-    status?: number;
-    errorMessage: string;
-}
 
 const executeRequest = async <T>(request: () => Promise<{data: T}>): Promise<T> =>
 {

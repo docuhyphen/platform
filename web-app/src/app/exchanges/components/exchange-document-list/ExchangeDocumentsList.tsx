@@ -4,11 +4,11 @@ import {InputOnChangeData, SearchBoxChangeEvent} from "@fluentui/react-component
 import {DocumentDetailedDto, ExchangeDetailedDto, ExchangeStatus} from "../../../models/models.tsx";
 import {useExchangeDocumentsListStyles} from "./ExchangeDocumentsListStyles.tsx";
 import {ExchangePermissions} from "../../ExchangePermissions.ts";
-import ExchangeDocumentCard from "./ExchangeDocumentCard.tsx";
-import {DocumentSortOption, DocumentStatusFilter} from "./ExchangeDocumentToolbar.tsx";
-import ExchangeDocumentBrowseView from "./ExchangeDocumentBrowseView.tsx";
-import ExchangeDocumentPreviewStrip from "./ExchangeDocumentPreviewStrip.tsx";
-import ExchangeDocumentToolbarPanel from "./ExchangeDocumentToolbarPanel.tsx";
+import ExchangeDocumentCard from "./exchange-document-card/ExchangeDocumentCard.tsx";
+import {DocumentSortOption, DocumentStatusFilter} from "./exchange-document-toolbar/ExchangeDocumentToolbar.tsx";
+import ExchangeDocumentBrowseView from "./exchange-document-browse-view/ExchangeDocumentBrowseView.tsx";
+import ExchangeDocumentPreviewStrip from "./exchange-document-preview-strip/ExchangeDocumentPreviewStrip.tsx";
+import ExchangeDocumentToolbarPanel from "./exchange-document-toolbar-panel/ExchangeDocumentToolbarPanel.tsx";
 import {useMediaQuery} from "../../../../utils/useMediaQuery.ts";
 
 interface ExchangeDocumentsListProps {

@@ -8,11 +8,10 @@ import {
     informationRequestCommandHeaders,
     informationRequestReadHeaders,
     isStaleInformationRequestRefusal,
-    RuntimeCommandOptions,
-    RuntimeCommandResult,
     SESSION_TOKEN_HEADER,
     statedInformationRequestRefusal,
 } from "./informationRequestRuntimeService.ts";
+import {RuntimeCommandOptions, RuntimeCommandResult} from "./types/informationRequestRuntime.ts";
 import {
     AssignInformationRequestReviewerRequest,
     ChangeInformationRequestReviewAssignmentRequest,
@@ -27,6 +26,7 @@ import {
     ReopenInformationRequestReviewRequest,
     SaveInformationRequestReviewWorksheetRequest,
 } from "../app/models/models.tsx";
+import {InformationRequestReviewAssignmentChange} from "./types/informationRequestReview";
 
 const execute = async <T>(
     request: () => Promise<{ data: T; headers: Record<string, string | undefined> }>,
@@ -170,8 +170,6 @@ export const reconsiderInformationRequestReview = (
         request,
         {headers: informationRequestCommandHeaders(requestId, {...options, accessLinkToken: undefined})},
     ));
-
-export type InformationRequestReviewAssignmentChange = "recusal" | "delegation" | "revocation";
 
 export const assignInformationRequestReviewer = (
     requestId: string,

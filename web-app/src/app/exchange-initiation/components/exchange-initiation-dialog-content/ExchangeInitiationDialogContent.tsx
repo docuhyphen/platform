@@ -12,7 +12,6 @@ import {ExchangeInitiationBlueprintState} from "../../hooks/useExchangeInitiatio
 import {ExchangeInitiationSubmitState} from "../../hooks/useExchangeInitiationSubmit.ts";
 import {ExchangeInitiationFeatures} from "../../hooks/useExchangeInitiationFeatures.ts";
 import {ExchangeInitiationCatalog} from "../../hooks/useExchangeInitiationCatalog.ts";
-import {useExchangeInitiationStyles} from "../../ExchangeInitiationStyles.tsx";
 import {useExchangeInitiationDialogContentStyles} from "./ExchangeInitiationDialogContentStyles.tsx";
 
 interface ExchangeInitiationDialogContentProps
@@ -41,8 +40,7 @@ const ExchangeInitiationDialogContent: React.FC<ExchangeInitiationDialogContentP
         onManageInformationRequest,
     }) =>
 {
-    const styles = useExchangeInitiationStyles();
-    const contentStyles = useExchangeInitiationDialogContentStyles();
+    const styles = useExchangeInitiationDialogContentStyles();
 
     const dialogContentKey = dialog.saveBlueprintDialogOpen
         ? "save-blueprint"
@@ -53,9 +51,9 @@ const ExchangeInitiationDialogContent: React.FC<ExchangeInitiationDialogContentP
                 : "initiation-form";
 
     const transitionClassName = mergeClasses(
-        contentStyles.dialogContentTransitionFrame,
-        dialog.contentTransitionDirection === "forward" ? contentStyles.dialogContentSlideInFromRight : undefined,
-        dialog.contentTransitionDirection === "back" ? contentStyles.dialogContentSlideInFromLeft : undefined,
+        styles.dialogContentTransitionFrame,
+        dialog.contentTransitionDirection === "forward" ? styles.dialogContentSlideInFromRight : undefined,
+        dialog.contentTransitionDirection === "back" ? styles.dialogContentSlideInFromLeft : undefined,
     );
 
     const renderInitiationForm = () => (

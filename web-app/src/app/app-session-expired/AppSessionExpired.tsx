@@ -4,7 +4,6 @@ import {isTokenExpired} from "../../utils/helpers.ts";
 import {useNavigate, useSearchParams} from "react-router-dom";
 import {Button, MessageBarBody, Subtitle1, Text} from "@fluentui/react-components";
 import {useAppSessionExpiredStyles} from "./AppSessionExpiredStyles.tsx";
-import {useAuthorizationStyles} from "../authorization/AuthorizationStyles.tsx";
 import SignInCarousel from "../authorization/carousel/SignInCarousel.tsx";
 import AppLogo from "../components/app-logo/AppLogo.tsx";
 import {getSessionEndMessage} from "./sessionEndMessages.ts";
@@ -16,8 +15,7 @@ const AppSessionExpired: React.FC = () =>
     const navigate = useNavigate();
     const [searchParams] = useSearchParams();
     const message = getSessionEndMessage(searchParams.get('reason'));
-    const authorizationStyles = useAuthorizationStyles();
-    const styles = useAppSessionExpiredStyles();
+    const authorizationStyles = useAppSessionExpiredStyles();
 
     useEffect(() =>
     {
@@ -58,7 +56,7 @@ const AppSessionExpired: React.FC = () =>
                         </DismissibleMessageBar>
                         <Text id={"app-session-expired-text-1"}
                               size={300}
-                              className={styles.mutedText}>
+                              className={authorizationStyles.mutedText}>
                             For your security, sign in again to continue.
                         </Text>
                         <Button id={"app-session-expired-sign-in-btn"}

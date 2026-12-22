@@ -1,7 +1,7 @@
 import {ChangeEvent} from "react";
 import {Switch, SwitchOnChangeData, Text} from "@fluentui/react-components";
 import {AppUserDetailedDto} from "../../../models/models.tsx";
-import {useProfileTabStyles} from "../ProfileTabStyles.tsx";
+import {useProfileNotificationsCardStyles} from "./ProfileNotificationsCardStyles.tsx";
 import ProfileSectionCard from "../profile-section-card/ProfileSectionCard.tsx";
 
 interface ProfileNotificationsCardProps
@@ -17,7 +17,7 @@ const ProfileNotificationsCard = (
     }: ProfileNotificationsCardProps
 ) =>
 {
-    const styles = useProfileTabStyles();
+    const styles = useProfileNotificationsCardStyles();
 
     return <ProfileSectionCard
         id={"profile-notifications-card"}

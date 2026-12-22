@@ -3,15 +3,10 @@ import {
     CurrentSubscriptionTrialRequest,
     PlatformSubscriptionTrialRequestList,
     SubscriptionTrialRequest,
+    SubscriptionTrialRequestApiError,
     SubscriptionTrialRequestDecision,
     SubscriptionTrialRequestStatus,
 } from "./types/subscriptionTrialRequests.ts";
-
-export interface SubscriptionTrialRequestApiError
-{
-    status?: number;
-    errorMessage: string;
-}
 
 const executeRequest = async <T>(request: () => Promise<{data: T}>): Promise<T> =>
 {

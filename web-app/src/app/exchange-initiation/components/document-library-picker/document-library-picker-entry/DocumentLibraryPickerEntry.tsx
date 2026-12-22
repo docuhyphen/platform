@@ -1,7 +1,7 @@
 import React from 'react';
 import {Badge, Checkbox, Text} from '@fluentui/react-components';
 import {DocumentLibraryEntrySummaryDto} from '../../../../models/models.tsx';
-import {useExchangeInitiationStyles} from '../../../ExchangeInitiationStyles.tsx';
+import {useDocumentLibraryPickerEntryStyles} from "./DocumentLibraryPickerEntryStyles.tsx";
 
 interface DocumentLibraryPickerEntryProps
 {
@@ -12,7 +12,7 @@ interface DocumentLibraryPickerEntryProps
 
 const DocumentLibraryPickerEntry: React.FC<DocumentLibraryPickerEntryProps> = ({entry, selected, onToggle}) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useDocumentLibraryPickerEntryStyles();
 
     return (
         <div

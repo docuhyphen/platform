@@ -1,9 +1,8 @@
 import {useEffect, useState} from "react";
 import {
     decidePlatformSubscriptionTrialRequest,
-    SubscriptionTrialRequestApiError,
 } from "../../../../services/subscriptionTrialRequestApi.ts";
-import {SubscriptionTrialRequest} from "../../../../services/types/subscriptionTrialRequests.ts";
+import {SubscriptionTrialRequestApiError, SubscriptionTrialRequest} from "../../../../services/types/subscriptionTrialRequests.ts";
 
 interface Options
 {

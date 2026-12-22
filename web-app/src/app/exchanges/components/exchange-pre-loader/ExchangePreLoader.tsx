@@ -1,10 +1,10 @@
 ﻿import React from 'react';
 import {Spinner} from "@fluentui/react-components";
-import {usePreLandingStyles} from './ExchangePreLoadingStyles.tsx';
+import {useExchangePreLoaderStyles} from "./ExchangePreLoaderStyles.tsx";
 
 const ExchangePreLoader: React.FC = () =>
 {
-    const styles = usePreLandingStyles();
+    const styles = useExchangePreLoaderStyles();
 
     return (
         <div id={"exchange-pre-loader-div-1"}

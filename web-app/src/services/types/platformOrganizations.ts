@@ -96,3 +96,9 @@ export interface PlatformOrganizationFeatureEntitlements
     organizationId: string;
     entitlements: PlatformOrganizationFeatureEntitlement[];
 }
+
+export interface PlatformApiError
+{
+    status?: number;
+    errorMessage: string;
+}

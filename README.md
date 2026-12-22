@@ -110,7 +110,7 @@ The backend platform services default to `af-south-1` for the South African mark
 Use this if you want to deploy the marketing site without the helper script:
 
 ```powershell
-Set-Location C:\Users\Black\IdeaProjects\doc-hyphen\website
+Set-Location C:\path\to\docu-hyphen\website
 npm ci
 npm run build
 aws s3 sync dist s3://docuhyphen-website --delete --region us-east-1
@@ -312,7 +312,7 @@ S3: docuhyphen-demo-documents in us-east-1
 Open a second PowerShell window:
 
 ```powershell
-Set-Location C:\path\to\doc-hyphen\web-app
+Set-Location C:\path\to\docu-hyphen\web-app
 $env:VITE_API_BASE_URL = "http://localhost:8080"
 npm ci
 npm run dev
@@ -361,7 +361,7 @@ Compose selects the `local` Quarkus profile and uses the service hostnames `post
 ### 4. Start the frontend
 
 ```powershell
-Set-Location C:\path\to\doc-hyphen\web-app
+Set-Location C:\path\to\docu-hyphen\web-app
 $env:VITE_API_BASE_URL = "http://localhost:8080"
 npm ci
 npm run dev

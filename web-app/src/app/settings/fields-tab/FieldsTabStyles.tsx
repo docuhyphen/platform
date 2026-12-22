@@ -1,5 +1,4 @@
 import {makeStyles, tokens} from '@fluentui/react-components';
-import {fieldsCardStyles} from './FieldsSharedStyles';
 
 export const useFieldsTabStyles = makeStyles({
     container: {
@@ -28,5 +27,4 @@ export const useFieldsTabStyles = makeStyles({
         paddingInline: tokens.spacingHorizontalS,
         boxSizing: 'border-box',
     },
-    cardGrid: fieldsCardStyles.cardGrid,
 });

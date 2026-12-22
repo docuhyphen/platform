@@ -1,12 +1,12 @@
 ﻿import React, {useEffect} from "react";
 import {useNavigate} from "react-router-dom";
 import {Spinner, Text} from "@fluentui/react-components";
-import {useStepUpStyles} from "./StepUpStyles.tsx";
+import {useStepUpCompletionStyles} from "./StepUpCompletionStyles.tsx";
 
 const StepUpCompletion: React.FC = () =>
 {
     const navigate = useNavigate();
-    const styles = useStepUpStyles();
+    const styles = useStepUpCompletionStyles();
 
     useEffect(() =>
     {

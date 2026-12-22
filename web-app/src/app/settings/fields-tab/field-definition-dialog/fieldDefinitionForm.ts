@@ -1,5 +1,5 @@
 import {FieldDataClassification, FieldOption, FieldValueType} from '../../../models/models';
-import {CreateFieldDefinitionRequest, FieldContractRequest} from '../../../../services/fieldsService';
+import {CreateFieldDefinitionRequest, FieldContractRequest} from "../../../../services/types/fields";
 import {typeSupportsOptions} from '../fieldLabels';
 
 export interface FieldForm

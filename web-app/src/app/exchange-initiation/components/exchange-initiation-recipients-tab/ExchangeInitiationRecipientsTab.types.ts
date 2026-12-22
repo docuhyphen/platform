@@ -1,6 +1,6 @@
 import type {AppUserPublicDto, OrganizationBasicDto} from "../../../models/models.tsx";
-import type {OrganizationGroupBasicDto} from "../../../../services/organizationApi";
-import type {ExternalIdentityResolution} from "../../../../services/organizationTrust.ts";
+import type {OrganizationGroupBasicDto} from "../../../../services/types/organizations.ts";
+import type {ExternalIdentityResolution} from "../../../../services/types/organizationTrust.ts";
 import type {ShareConstraints} from "../../../../services/types/dtos.ts";
 import type {ExchangeShareRoleName} from "../../../../services/types/roles.ts";
 import {ExchangeInitiationRecipientMode} from "./exchangeInitiationRecipientMode.ts";

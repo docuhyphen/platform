@@ -1,7 +1,7 @@
 import ReviewDialogFeedback from "../review-dialog-feedback/ReviewDialogFeedback.tsx";
 import {ReviewMessage} from "../useReviewFeedback.ts";
 import {useState} from "react";
-import {InformationRequestReviewAssignmentChange} from "../../../../services/informationRequestReviewService.ts";
+import {InformationRequestReviewAssignmentChange} from "../../../../services/types/informationRequestReview.ts";
 import {
     ChangeInformationRequestReviewAssignmentRequest,
     InformationRequestReviewDelegationCandidateDto,

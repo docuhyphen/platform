@@ -21,7 +21,7 @@ const CommunicationEditorActions = ({showSave, saving, isEdit, onSave, onCancel}
                 disabled={saving}
             >
                 {saving ? <><Spinner id={"communication-editor-dialog-spinner-2"}
-                                     size="tiny"/> Saving…</> : (isEdit ? 'Save changes' : 'Create communication')}
+                                     size="tiny"/> Saving...</> : (isEdit ? 'Save changes' : 'Create communication')}
             </Button>
         )}
         <Button

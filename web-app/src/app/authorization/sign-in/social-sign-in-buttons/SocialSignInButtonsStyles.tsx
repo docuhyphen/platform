@@ -12,7 +12,7 @@ export const useSocialSignInButtonsStyles = makeStyles({
         minHeight: "40px",
         justifyContent: "center",
         fontWeight: tokens.fontWeightSemibold,
-        ...shorthands.border("1px", "solid", tokens.colorNeutralStroke1),
+        ...shorthands.border(tokens.strokeWidthThin, "solid", tokens.colorNeutralStroke1),
         backgroundColor: tokens.colorNeutralBackground1,
         color: tokens.colorNeutralForeground1,
         ":hover": {

@@ -18,7 +18,7 @@ import {
     SettingsVariablesTabIcon,
     SettingsWorkflowsTabIcon,
 } from "../../../components/IconBundles.tsx";
-import {useSettingsStyles} from "../../SettingsStyles.tsx";
+import {useSettingsMenuTabsStyles} from "./SettingsMenuTabsStyles.tsx";
 import type {SettingsMenuProps} from "./SettingsMenu.tsx";
 
 interface MenuItemDefinition
@@ -32,7 +32,7 @@ interface MenuItemDefinition
 
 const SettingsMenuTabs = (props: SettingsMenuProps) =>
 {
-    const styles = useSettingsStyles();
+    const styles = useSettingsMenuTabsStyles();
     const personalItems: MenuItemDefinition[] = [
         {id: "ProfileTab", icon: <SettingsProfileTabIcon/>, value: props.tabIds.profile, label: "Profile"},
         {id: "MyGroupsTab", icon: <SettingsMyGroupsTabIcon/>, value: props.tabIds.myGroups, label: "Groups"},

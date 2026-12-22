@@ -1,28 +1,9 @@
-import {tokens, makeStyles} from "@fluentui/react-components";
+import {makeStyles} from "@fluentui/react-components";
+import {authorizationSharedStyles} from "../AuthorizationSharedStyles.tsx";
 
 export const useSignUpStyles = makeStyles({
-    signUpCompletionForm: {
-        display: "flex",
-        flexDirection: "column",
-        gap: tokens.spacingHorizontalXS,
-    },
-    authHasAccount: {
-        display: "flex",
-        justifyContent: "center",
-        alignItems: "center",
-        gap: tokens.spacingHorizontalS,
-    },
-    signUpSuccessfulSection: {
-        display: "flex",
-        flexDirection: "column",
-        gap: tokens.spacingHorizontalXL,
-        alignItems: "center",
-        justifyContent: "center",
-        flex: 1,
-    },
-    validatingSpinnerContainer: {
-        display: "flex",
-        justifyContent: "center",
-        padding: `${tokens.spacingVerticalM} 0`,
-    },
+    auth: authorizationSharedStyles.auth,
+    authSection: authorizationSharedStyles.authSection,
+    authSection1: authorizationSharedStyles.authSection1,
+    authSection2: authorizationSharedStyles.authSection2,
 });

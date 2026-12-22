@@ -17,7 +17,7 @@ const ArchiveEmptyDetails: React.FC<ExchangeEmptyDetailsProps> = ({tabCounts, on
                 You do not have archived Exchanges yet. Check <Text id={"exchanges-inbox-text-2"}
                                                                     weight={"semibold"}>Inbox</Text>
                 {' '}for pending requests or open <Text id={"exchanges-active-text-3"}
-                                                        weight={"semibold"}>Active</Text> exchanges.
+                                                        weight={"semibold"}>Active</Text> Exchanges.
             </Text>
             <ExchangeEmptyDetailsActions id={"exchanges-inbox-empty-actions-4"}
                                          primary={{

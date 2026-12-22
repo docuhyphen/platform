@@ -51,7 +51,7 @@ export const useSettingsStyles = makeStyles({
         },
         "&:hover": {
             scrollbarWidth: "thin",
-            scrollbarColor: `${tokens.colorNeutralStroke1} transparent`,
+            scrollbarColor: `${tokens.colorNeutralStroke1} ${tokens.colorTransparentBackground}`,
         },
         "&:hover::-webkit-scrollbar": {
             width: "0.5rem",
@@ -60,7 +60,7 @@ export const useSettingsStyles = makeStyles({
             backgroundColor: tokens.colorNeutralStroke1,
         },
         "&:hover::-webkit-scrollbar-track": {
-            backgroundColor: "transparent",
+            backgroundColor: tokens.colorTransparentBackground,
         },
         "@media (max-width: 768px)": {
             display: "none",
@@ -91,21 +91,4 @@ export const useSettingsStyles = makeStyles({
             width: "100%",
         },
     },
-    managedTabPanel: {
-        height: "100%",
-        minHeight: 0,
-        overflow: "hidden",
-    },
-    tabPanelScroller: {
-        height: "100%",
-        minHeight: 0,
-        overflowY: "auto",
-        overflowX: "hidden",
-        overscrollBehavior: "contain",
-        paddingInline: tokens.spacingHorizontalS,
-        boxSizing: "border-box",
-    },
-    tabSettingDivider: {
-        marginTop: tokens.spacingVerticalM
-    }
 });

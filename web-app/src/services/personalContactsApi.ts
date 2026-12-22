@@ -1,16 +1,6 @@
 import apiClient from './apiClient';
 import {requestFailureOf} from './requestFailure';
-
-export interface UserContactDto
-{
-    contactAppUserId: string | null;
-    email: string;
-    firstName: string | null;
-    lastName: string | null;
-    lastSharedAt: string;
-    shareCount: number;
-    avatarUrl?: string | null;
-}
+import {UserContactDto} from "./types/personalContacts";
 
 const executeRequest = async <T>(fn: () => Promise<{ data: T }>): Promise<T> =>
 {

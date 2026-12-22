@@ -3,9 +3,8 @@ import {useEffect, useState} from "react";
 import {
     createSubscriptionTrialRequest,
     fetchCurrentSubscriptionTrialRequest,
-    SubscriptionTrialRequestApiError,
 } from "../../../../services/subscriptionTrialRequestApi.ts";
-import {CurrentSubscriptionTrialRequest} from "../../../../services/types/subscriptionTrialRequests.ts";
+import {SubscriptionTrialRequestApiError, CurrentSubscriptionTrialRequest} from "../../../../services/types/subscriptionTrialRequests.ts";
 import {useBillingTrialRequestActionStyles} from "./BillingTrialRequestActionStyles.tsx";
 import DismissibleMessageBar from "../../../components/dismissible-message-bar/DismissibleMessageBar.tsx";
 

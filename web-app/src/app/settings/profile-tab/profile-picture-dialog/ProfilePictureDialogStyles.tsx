@@ -16,7 +16,7 @@ export const useProfilePictureDialogStyles = makeStyles({
         width: "160px",
         height: "160px",
         ...shorthands.borderRadius("50%"),
-        ...shorthands.border("2px", "solid", tokens.colorNeutralStroke2),
+        ...shorthands.border(tokens.strokeWidthThick, "solid", tokens.colorNeutralStroke2),
         ...shorthands.overflow("hidden"),
         backgroundColor: tokens.colorNeutralBackground3,
     },
@@ -25,19 +25,6 @@ export const useProfilePictureDialogStyles = makeStyles({
         width: "100%",
         height: "100%",
         objectFit: "cover",
-    },
-
-    helperText: {
-        color: tokens.colorNeutralForeground3,
-        textAlign: "center",
-    },
-
-    buttonRow: {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        gap: tokens.spacingHorizontalS,
-        flexWrap: "wrap",
     },
 
     errorText: {

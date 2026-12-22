@@ -14,7 +14,7 @@ const SignUpCarousel: React.FC = () =>
         },
         {
             title: "Verified Business & Secure Access",
-            description: "Every business is verified to ensure legitimacy, preventing fraud and unauthorized document exchanges. Share with confidence, knowing your data is protected."
+            description: "Every business is verified to ensure legitimacy, preventing fraud and unauthorized Exchanges. Share with confidence, knowing your data is protected."
         },
         {
             title: "Audit Trails & Access Logs",

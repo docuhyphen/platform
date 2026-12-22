@@ -47,7 +47,7 @@ export const useExchangeDeletion = (
         }
         catch (error)
         {
-            setDialogErrorMessage("Error deleting exchange");
+            setDialogErrorMessage("Error deleting Exchange");
             console.error("Error deleting document:", error);
         }
         finally

@@ -1,8 +1,9 @@
-import {Avatar, Badge, Button, Text, Tooltip} from "@fluentui/react-components";
-import {CameraRegular, PersonCircleRegular} from "@fluentui/react-icons";
+import {Badge, Button, Text, Tooltip} from "@fluentui/react-components";
 import {AppUserDetailedDto} from "../../../models/models.tsx";
 import {useProfileOverviewCardStyles} from "./ProfileOverviewCardStyles.tsx";
-import {MailEditIcon, PersonEditIcon, PhoneAddIcon, PhoneEditIcon} from "../../../components/IconBundles.tsx";
+import {MailEditIcon, PersonEditIcon} from "../../../components/IconBundles.tsx";
+import ProfileOverviewAvatar from "./profile-overview-avatar/ProfileOverviewAvatar.tsx";
+import ProfileOverviewPhoneRow from "./profile-overview-phone-row/ProfileOverviewPhoneRow.tsx";
 
 interface ProfileOverviewCardProps
 {
@@ -38,11 +39,6 @@ const ProfileOverviewCard = (
 ) =>
 {
     const styles = useProfileOverviewCardStyles();
-    const hasPhoneNumber = !!appUser?.person?.contactDetails?.phoneNumber;
-    const phoneNumber = appUser?.person?.contactDetails?.phoneNumber;
-    const avatarSrc = appUser?.avatarUrl && appUser.avatarUrl.startsWith("blob:")
-        ? appUser.avatarUrl
-        : undefined;
 
     return <section id={"profile-overview-card"}
                     className={styles.card}>
@@ -50,29 +46,9 @@ const ProfileOverviewCard = (
              className={styles.content}>
             <div id={"profile-overview-identity"}
                  className={styles.identityBlock}>
-                <div id={"profile-overview-avatar-wrapper"}
-                     className={styles.avatarWrapper}>
-                    <Avatar
-                        id={"profile-overview-avatar"}
-                        name={getAvatarName(appUser)}
-                        size={72}
-                        icon={<PersonCircleRegular/>}
-                        image={{src: avatarSrc}}
-                    />
-                    <Tooltip content={"Edit profile picture"}
-                             relationship={"label"}>
-                        <Button
-                            id={"button-edit-profile-picture"}
-                            appearance={"primary"}
-                            shape={"circular"}
-                            size={"small"}
-                            icon={<CameraRegular/>}
-                            className={styles.avatarEditButton}
-                            onClick={onEditAvatar}
-                        />
-                    </Tooltip>
-                </div>
-
+                <ProfileOverviewAvatar name={getAvatarName(appUser)}
+                                       avatarUrl={appUser?.avatarUrl}
+                                       onEditAvatar={onEditAvatar}/>
 
                 <div id={"profile-overview-copy"}
                      className={styles.copyBlock}>
@@ -112,33 +88,8 @@ const ProfileOverviewCard = (
                             {appUser?.email || "No email added"}
                         </Text>
                     </div>
-                    <div id={"profile-overview-phone-row"}>
-                    {hasPhoneNumber ?<>
-                            <Tooltip content="Edit phone number"
-                                     relationship={"label"}>
-                                <Button
-                                    id={"button-edit-phone"}
-                                    appearance={"subtle"}
-                                    shape={"circular"}
-                                    size={"small"}
-                                    icon={<PhoneEditIcon/>}
-                                    onClick={onEditPhone}
-                                />
-                            </Tooltip>
-                            <Text id={"profile-overview-phone-value"}
-                                  size={300}>{phoneNumber}</Text>
-                    </> :
-                        <Button
-                            id={"button-add-phone-number"}
-                            appearance={"secondary"}
-                            shape={"circular"}
-                            size={"small"}
-                            icon={<PhoneAddIcon/>}
-                            onClick={onEditPhone}>
-                            Add phone number
-                        </Button>
-                    }
-                    </div>
+                    <ProfileOverviewPhoneRow phoneNumber={appUser?.person?.contactDetails?.phoneNumber}
+                                             onEditPhone={onEditPhone}/>
                     <div id={"profile-overview-badges"}
                          className={styles.badgeRow}>
                         <Badge id={"profile-overview-status-badge"}

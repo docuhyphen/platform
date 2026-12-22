@@ -4,10 +4,7 @@ import {
     InformationRequestEvidenceListDto,
     InformationRequestEvidenceVersionDto,
 } from "../../models/models.tsx";
-import {
-    InformationRequestEvidenceCommandOutcome,
-    InformationRequestEvidenceContentUse,
-} from "../../../services/informationRequestEvidenceService.ts";
+import {InformationRequestEvidenceContentUse, InformationRequestEvidenceCommandOutcome} from "../../../services/types/informationRequestEvidence.ts";
 import {usePendingWorkReporter} from "../shared/respondentPendingWork.ts";
 import {Scoped, useScopeGuard, valueInScope} from "../shared/useScopeGuard.ts";
 import {useServerRead} from "../shared/useServerRead.ts";

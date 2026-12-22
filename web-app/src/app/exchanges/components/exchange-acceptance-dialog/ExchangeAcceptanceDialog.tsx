@@ -2,9 +2,9 @@ import React from 'react';
 import {Card, Divider, Text} from '@fluentui/react-components';
 import {ExchangeDetailedDto} from '../../../models/models.tsx';
 import {useExchangeAcceptanceDialogStyles} from './ExchangeAcceptanceDialogStyles.tsx';
-import ExchangeAcceptanceRequestSummary from './ExchangeAcceptanceRequestSummary.tsx';
-import ExchangeAcceptanceNavigationNotice from './ExchangeAcceptanceNavigationNotice.tsx';
-import ExchangeAcceptanceDecisionControls from './ExchangeAcceptanceDecisionControls.tsx';
+import ExchangeAcceptanceRequestSummary from './exchange-acceptance-request-summary/ExchangeAcceptanceRequestSummary.tsx';
+import ExchangeAcceptanceNavigationNotice from './exchange-acceptance-navigation-notice/ExchangeAcceptanceNavigationNotice.tsx';
+import ExchangeAcceptanceDecisionControls from './exchange-acceptance-decision-controls/ExchangeAcceptanceDecisionControls.tsx';
 import {useExchangeAcceptanceDecision} from './useExchangeAcceptanceDecision.ts';
 
 interface ExchangeAcceptanceDialogProps

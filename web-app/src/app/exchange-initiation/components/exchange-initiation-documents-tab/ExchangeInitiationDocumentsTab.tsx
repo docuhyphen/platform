@@ -1,6 +1,6 @@
 import React, {useState} from 'react';
 import {Button} from "@fluentui/react-components";
-import {useExchangeInitiationStyles} from "../../ExchangeInitiationStyles.tsx";
+import {useExchangeInitiationDocumentsTabStyles} from "./ExchangeInitiationDocumentsTabStyles.tsx";
 import ExchangeInitiationDocumentsCard from "../exchange-initiation-documents-card/ExchangeInitiationDocumentsCard.tsx";
 import {
     AvailableVariablesDto,
@@ -45,7 +45,7 @@ const ExchangeInitiationDocumentsTab: React.FC<ExchangeDocumentsTabProps> = (
         informationRequestCollectsDocuments,
     }) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useExchangeInitiationDocumentsTabStyles();
     const [pickerOpen, setPickerOpen] = useState(false);
 
     const handleLibrarySelect = (entries: DocumentLibraryEntrySummaryDto[]) =>

@@ -6,9 +6,8 @@ import {showBrowserNotification} from '../services/BrowserNotificationService.ts
 import {
     createNotificationReadReceipts,
     fetchNotifications,
-    NotificationPageCursor,
-    NotificationReadReceiptRequest,
 } from '../services/notificationApi';
+import {NotificationReadReceiptRequest, NotificationPageCursor} from "../services/types/notifications.ts";
 
 export interface NotificationInboxState
 {

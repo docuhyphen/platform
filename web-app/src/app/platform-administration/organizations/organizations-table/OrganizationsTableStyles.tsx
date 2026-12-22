@@ -9,7 +9,7 @@ export const useOrganizationsTableStyles = makeStyles({
         overflow: "auto",
         overscrollBehavior: "contain",
         boxSizing: "border-box",
-        ...shorthands.border("1px", "solid", tokens.colorNeutralStroke2),
+        ...shorthands.border(tokens.strokeWidthThin, "solid", tokens.colorNeutralStroke2),
         ...shorthands.borderRadius(tokens.borderRadiusMedium),
     },
     table: {

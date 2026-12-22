@@ -42,7 +42,7 @@ export const platformAdministrationOverviewArticle: HelpArticleDefinition = {
             kind: "steps",
             items: [
                 "Select **Add admin**.",
-                "Search with **Search users by name or email**, typing at least two characters, and select each person.",
+                "Search with **Search users by name or email**, entering at least two characters, and select each person.",
                 "Confirm to grant the role. To remove someone, select **Revoke** on their row.",
             ],
         },

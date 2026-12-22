@@ -1,6 +1,5 @@
 ﻿import React from 'react';
 import {ListItem, SkeletonItem} from "@fluentui/react-components";
-import {useExchangeStyles} from "../ExchangeListStyles.tsx";
 import {useExchangeListSkeletonStyles} from "./ExchangeListSkeletonStyles.tsx";
 
 interface ExchangeListSkeletonProps
@@ -10,8 +9,7 @@ interface ExchangeListSkeletonProps
 
 const ExchangeListSkeleton: React.FC<ExchangeListSkeletonProps> = ({count}) =>
 {
-    const styles = useExchangeStyles();
-    const skeletonStyles = useExchangeListSkeletonStyles();
+    const styles = useExchangeListSkeletonStyles();
 
     const listItemCardSkeleton = () =>
     {
@@ -28,20 +26,20 @@ const ExchangeListSkeleton: React.FC<ExchangeListSkeletonProps> = ({count}) =>
                       className={styles.listCardItemDetails}>
                     <SkeletonItem id={"exchange-list-skeleton-skeleton-item-2"}
                                   size={12}
-                                  className={skeletonStyles.skeletonRecipientEmail}/>
+                                  className={styles.skeletonRecipientEmail}/>
                     <div id={"exchange-list-skeleton-div-2"}
                          className={styles.listCardItemRow}>
                         <SkeletonItem id={"exchange-list-skeleton-skeleton-item-3"}
                                       size={20}
-                                      className={skeletonStyles.skeletonExchangeName}/>
+                                      className={styles.skeletonExchangeName}/>
                         <SkeletonItem id={"exchange-list-skeleton-skeleton-item-4"}
                                       size={16}
-                                      className={skeletonStyles.skeletonCreatedDate}/>
+                                      className={styles.skeletonCreatedDate}/>
                     </div>
                     <div id={"exchange-list-skeleton-div-3"}>
                         <SkeletonItem id={"exchange-list-skeleton-skeleton-item-5"}
                                       size={16}
-                                      className={skeletonStyles.skeletonExchangeDescription}/>
+                                      className={styles.skeletonExchangeDescription}/>
                     </div>
                 </span>
             </section>

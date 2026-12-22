@@ -12,20 +12,6 @@ export const useHelpDocumentationHeaderStyles = makeStyles({
         flexDirection: "column",
         gap: tokens.spacingVerticalS,
     },
-    breadcrumbRow: {
-        display: "flex",
-        flexWrap: "wrap",
-        alignItems: "center",
-        gap: tokens.spacingHorizontalSNudge,
-        color: tokens.colorNeutralForeground3,
-        fontSize: tokens.fontSizeBase200,
-    },
-    crumbSeparator: {
-        color: tokens.colorNeutralForeground4,
-    },
-    crumbLink: {
-        fontSize: tokens.fontSizeBase200,
-    },
     titleRow: {
         display: "flex",
         alignItems: "center",

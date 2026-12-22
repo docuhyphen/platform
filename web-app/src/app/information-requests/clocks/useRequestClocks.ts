@@ -2,9 +2,9 @@ import {useRef, useState} from "react";
 import {
     changeInformationRequestClock,
     getInformationRequestClockPolicies,
-    InformationRequestClockChangePath,
     startInformationRequestClock,
 } from "../../../services/informationRequestAdministrationService.ts";
+import {InformationRequestClockChangePath} from "../../../services/types/informationRequestAdministration.ts";
 import {getInformationRequestClocks} from "../../../services/informationRequestOperationsService.ts";
 import {
     InformationRequestClockDto,

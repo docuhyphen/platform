@@ -1,8 +1,8 @@
 import {useState} from "react";
 import {Button, Field, Input, MessageBarBody, Spinner, Text} from "@fluentui/react-components";
 import {PlatformUserSubscriptionPolicy} from "../../../services/types/platformUserSubscriptions.ts";
-import UserSubscriptionEditorDialog from "./UserSubscriptionEditorDialog.tsx";
-import UserSubscriptionsTable from "./UserSubscriptionsTable.tsx";
+import UserSubscriptionEditorDialog from "./user-subscription-editor-dialog/UserSubscriptionEditorDialog.tsx";
+import UserSubscriptionsTable from "./user-subscriptions-table/UserSubscriptionsTable.tsx";
 import SubscriptionTrialDialog from "../subscription-trial-dialog/SubscriptionTrialDialog.tsx";
 import SubscriptionTrialTransitionDialog
     from "../subscription-trial-transition-dialog/SubscriptionTrialTransitionDialog.tsx";

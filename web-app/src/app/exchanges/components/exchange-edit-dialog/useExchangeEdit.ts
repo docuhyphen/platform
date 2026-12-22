@@ -52,8 +52,8 @@ export const useExchangeEdit = (
         }
         catch (error)
         {
-            setDialogErrorMessage("Error updating exchange");
-            console.error("Error updating exchange", error);
+            setDialogErrorMessage("Error updating Exchange");
+            console.error("Error updating Exchange", error);
         }
         finally
         {

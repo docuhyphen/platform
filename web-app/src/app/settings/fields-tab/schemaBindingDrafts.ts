@@ -5,7 +5,7 @@ import {
     FieldValueType,
     SchemaFieldBindingDto,
 } from '../../models/models';
-import {BindingRequest} from '../../../services/fieldsService';
+import {BindingRequest} from "../../../services/types/fields";
 
 export interface BindingDraft
 {

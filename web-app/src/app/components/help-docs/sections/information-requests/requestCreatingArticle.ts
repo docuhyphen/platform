@@ -65,7 +65,7 @@ export const requestCreatingArticle: HelpArticleDefinition = {
         },
         {
             kind: "paragraph",
-            text: "A request follows the same sharing settings as its Exchange. A person from another organization needs a trusted organization when one is required, a person added by email needs sharing with individuals to be allowed, and a group must be active. On an Exchange that requires sign-in, a person added by email must already have access to the Exchange and uses their account to open the request. See [Managing access and permissions](manage-access).",
+            text: "A request follows the same sharing settings as its Exchange. A person from another organization needs a Trusted Organization when one is required, a person added by email needs sharing with individuals to be allowed, and a group must be active. On an Exchange that requires sign-in, a person added by email must already have access to the Exchange and uses their account to open the request. See [Managing access and permissions](manage-access).",
         },
         {
             kind: "note",

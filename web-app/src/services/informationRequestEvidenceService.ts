@@ -6,34 +6,10 @@ import {
     informationRequestCommandHeaders,
     informationRequestReadHeaders,
     isStaleInformationRequestRefusal,
-    RuntimeCommandOptions,
     statedInformationRequestRefusal,
 } from "./informationRequestRuntimeService.ts";
-
-export interface InformationRequestEvidenceAttributesInput
-{
-    issuer?: string;
-    jurisdiction?: string;
-    language?: string;
-    issuedOn?: string;
-    expiresOn?: string;
-    coverageStartsOn?: string;
-    coverageEndsOn?: string;
-    certificationReference?: string;
-    signatureReference?: string;
-}
-
-export interface InformationRequestEvidenceUploadOptions extends RuntimeCommandOptions
-{
-    attributes?: InformationRequestEvidenceAttributesInput;
-    onProgress?: (percent: number) => void;
-}
-
-export type InformationRequestEvidenceCommandOutcome =
-    | { outcome: "SAVED"; result: InformationRequestEvidenceCommandResultDto }
-    | { outcome: "STALE" };
-
-export type InformationRequestEvidenceContentUse = "content" | "preview";
+import {RuntimeCommandOptions} from "./types/informationRequestRuntime.ts";
+import {InformationRequestEvidenceAttributesInput, InformationRequestEvidenceCommandOutcome, InformationRequestEvidenceContentUse, InformationRequestEvidenceUploadOptions} from "./types/informationRequestEvidence";
 
 const ENCRYPTION_MODE = "INTERNAL";
 

@@ -2,8 +2,7 @@ import {KeyboardEvent} from "react";
 import {Button, Caption1, Divider, Field, Input, Link, Spinner, Subtitle1, Text, Tooltip} from "@fluentui/react-components";
 import {ArrowLeftRegular} from "@fluentui/react-icons";
 import {useNavigate} from "react-router-dom";
-import {useSignUpStyles} from "../SignUpStyles.tsx";
-import {useAuthorizationStyles} from "../../AuthorizationStyles.tsx";
+import {useSignUpFormStyles} from "./SignUpFormStyles.tsx";
 import {useGlobalStyles} from "../../../../GlobalStyles.tsx";
 import {SignUpState} from "../useSignUp.ts";
 import SignUpErrorMessage from "../sign-up-error-message/SignUpErrorMessage.tsx";
@@ -19,8 +18,7 @@ interface SignUpFormProps
 const SignUpForm = ({signUp}: SignUpFormProps) =>
 {
     const navigate = useNavigate();
-    const signUpStyles = useSignUpStyles();
-    const authorizationStyles = useAuthorizationStyles();
+    const signUpStyles = useSignUpFormStyles();
     const globalStyles = useGlobalStyles();
 
     const onEmailKeyDown = (event: KeyboardEvent<HTMLInputElement>) =>
@@ -33,7 +31,7 @@ const SignUpForm = ({signUp}: SignUpFormProps) =>
 
     return (
         <div id={"sign-up-div-2"}
-             className={authorizationStyles.authorizationFormSection}>
+             className={signUpStyles.authorizationFormSection}>
             <Subtitle1 id={"sign-up-subtitle1-1"}
                        align={"center"}>
                 <Tooltip content="Back"

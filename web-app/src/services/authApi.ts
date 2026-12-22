@@ -19,6 +19,7 @@ import {
     SignUpOtpRegenerationRequest,
     UserSessionListResponse,
 } from "../app/models/models.tsx";
+import {OrgAuthSessionPolicyIdp, OrgAuthSessionPolicySettings, OrgAuthSessionPolicyUpdateRequest, StepUpInitiateResponse, StepUpResult} from "./types/auth";
 
 export const lookupSignInMethod = async (request: SignInLookupRequest) =>
 {
@@ -349,26 +350,7 @@ export const getOrgMemberCapacity = async (orgId: string): Promise<OrgMemberCapa
     {
         throw requestFailureOf(error);
     }
-};// -- Step-up Re-Auth --
-
-export interface StepUpInitiateResponse
-{
-    method: 'INTERNAL_EMAIL_OTP' | 'EXTERNAL_RELOGIN';
-    message: string;
-    mfaSessionId?: string;
-    provider?: string;
-    authorizeUrl?: string;
-    mfaType?: 'EMAIL' | 'GOOGLE_AUTHENTICATOR' | 'MICROSOFT_AUTHENTICATOR';
-    emailFallbackEnabled?: boolean;
-}
-
-export interface StepUpResult
-{
-    fresh: boolean;
-    message: string;
-    mfaType?: 'EMAIL' | 'GOOGLE_AUTHENTICATOR' | 'MICROSOFT_AUTHENTICATOR';
-    emailFallbackEnabled?: boolean;
-}
+};
 
 export const initiateStepUp = async (returnTo: string, action?: string | null): Promise<StepUpInitiateResponse> =>
 {
@@ -411,54 +393,6 @@ export const regenerateStepUpOtp = async (mfaSessionId: string): Promise<StepUpR
         throw e.response?.data || e.message;
     }
 };
-
-export interface OrgAuthSessionPolicyEffective
-{
-    accessTokenExpiryMinutes: number;
-    refreshTokenExpiryMinutes: number;
-    maxSessionDurationHours: number;
-    idleTimeoutMinutes: number;
-}
-
-export interface OrgAuthSessionPolicyGuardrails
-{
-    minAccessTokenExpiryMinutes: number;
-    maxAccessTokenExpiryMinutes: number;
-    minRefreshTokenExpiryMinutes: number;
-    maxRefreshTokenExpiryMinutes: number;
-    minSessionMaxDurationHours: number;
-    maxSessionMaxDurationHours: number;
-    minIdleTimeoutMinutes: number;
-    maxIdleTimeoutMinutes: number;
-}
-
-export interface OrgAuthSessionPolicyIdp
-{
-    configId: string;
-    provider: string;
-    isActive: boolean;
-    accessTokenExpiryMinutes?: number | null;
-    refreshTokenExpiryMinutes?: number | null;
-    maxSessionDurationHours?: number | null;
-    idleTimeoutMinutes?: number | null;
-}
-
-export interface OrgAuthSessionPolicySettings
-{
-    organizationId: string;
-    effective: OrgAuthSessionPolicyEffective;
-    guardrails: OrgAuthSessionPolicyGuardrails;
-    idpConfigs: OrgAuthSessionPolicyIdp[];
-    hasActiveIdpConfig: boolean;
-}
-
-export interface OrgAuthSessionPolicyUpdateRequest
-{
-    accessTokenExpiryMinutes?: number | null;
-    refreshTokenExpiryMinutes?: number | null;
-    maxSessionDurationHours?: number | null;
-    idleTimeoutMinutes?: number | null;
-}
 
 export const getOrgAuthSessionPolicy = async (orgId: string): Promise<OrgAuthSessionPolicySettings> =>
 {

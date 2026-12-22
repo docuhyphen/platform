@@ -163,7 +163,7 @@ export const useExchangeDetailsLoadingStyles = makeStyles({
         gap: tokens.spacingVerticalXS,
         boxSizing: "border-box",
         ...shorthands.padding(tokens.spacingVerticalM, tokens.spacingHorizontalM),
-        ...shorthands.borderLeft("5px", "solid", "transparent"),
+        ...shorthands.borderLeft("5px", "solid", tokens.colorTransparentStroke),
         "@media (max-width: 768px)": {
             width: "min(300px, calc(100vw - 48px))",
             minWidth: "min(300px, calc(100vw - 48px))",

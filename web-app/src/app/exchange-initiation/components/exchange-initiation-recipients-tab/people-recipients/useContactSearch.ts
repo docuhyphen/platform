@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState} from "react";
-import {searchContacts, UserContactDto} from "../../../../../services/personalContactsApi";
+import {searchContacts} from "../../../../../services/personalContactsApi";
+import {UserContactDto} from "../../../../../services/types/personalContacts";
 
 const SEARCH_DEBOUNCE_MS = 250;
 const MIN_QUERY_LENGTH = 2;

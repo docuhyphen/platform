@@ -14,20 +14,7 @@ import {
     RecordInformationRequestPrivacyRequestRequest,
     StartInformationRequestClockRequest,
 } from "../app/models/models.tsx";
-
-export type InformationRequestClockChangePath = "pauses" | "resumptions" | "extensions";
-
-export interface InformationRequestAuditSearch
-{
-    requestId?: string;
-    eventClass?: string;
-    eventType?: string;
-    actorId?: string;
-    occurredAfter?: string;
-    occurredBefore?: string;
-    limit: number;
-    offset: number;
-}
+import {InformationRequestAuditSearch, InformationRequestClockChangePath} from "./types/informationRequestAdministration";
 
 const read = async <T>(request: () => Promise<{data: T}>): Promise<T> =>
 {

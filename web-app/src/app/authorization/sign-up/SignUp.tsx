@@ -1,14 +1,14 @@
 import React from 'react';
 import AppLogo from "../../components/app-logo/AppLogo.tsx";
 import SignUpCarousel from "../carousel/SignUpCarousel.tsx";
-import {useAuthorizationStyles} from "../AuthorizationStyles.tsx";
+import {useSignUpStyles} from "./SignUpStyles.tsx";
 import {useSignUp} from "./useSignUp.ts";
 import SignUpForm from "./sign-up-form/SignUpForm.tsx";
 import SignUpSuccess from "./sign-up-success/SignUpSuccess.tsx";
 
 const SignUp: React.FC = () =>
 {
-    const authorizationStyles = useAuthorizationStyles();
+    const authorizationStyles = useSignUpStyles();
     const signUp = useSignUp();
 
     return (

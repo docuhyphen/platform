@@ -1,7 +1,7 @@
 import {Badge, Button, Text} from "@fluentui/react-components";
-import type {OrgAuthSessionPolicyIdp} from "../../../../../services/authApi.ts";
+import type {OrgAuthSessionPolicyIdp} from "../../../../../services/types/auth.ts";
 import {DraftRow, DraftValueKey} from "../securitySessionPolicyDraft.ts";
-import IdpSessionPolicyInputs from "./IdpSessionPolicyInputs.tsx";
+import IdpSessionPolicyInputs from "./idp-session-policy-inputs/IdpSessionPolicyInputs.tsx";
 import {useIdpSessionPolicyCardStyles} from "./IdpSessionPolicyCardStyles.tsx";
 
 interface IdpSessionPolicyCardProps

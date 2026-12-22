@@ -1,6 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {mergeClasses, Text} from "@fluentui/react-components";
-import {useCarouselStyles} from './CarouselStyles';
+import {useSignInSignUpTipsCarouselStyles} from "./SignInSignUpTipsCarouselStyles.tsx";
 
 interface Slide
 {
@@ -17,7 +17,7 @@ const SignInSignUpTipsCarousel: React.FC<CarouselProps> = ({slides}) =>
 {
     const [currentIndex, setCurrentIndex] = useState(0);
     const intervalRef = useRef<NodeJS.Timeout | null>(null);
-    const styles = useCarouselStyles();
+    const styles = useSignInSignUpTipsCarouselStyles();
 
     const startAutoPlay = () =>
     {

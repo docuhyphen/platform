@@ -3,7 +3,7 @@ import {act, cleanup, fireEvent, render, screen, waitFor} from "@testing-library
 import {MemoryRouter, Route, Routes} from "react-router-dom";
 import {afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi} from "vitest";
 import apiClient from "../../../services/apiClient.ts";
-import {InformationRequestEvidenceContentUse} from "../../../services/informationRequestEvidenceService.ts";
+import {InformationRequestEvidenceContentUse} from "../../../services/types/informationRequestEvidence.ts";
 import {
     openingPreviewTab,
     PreviewTabDouble,

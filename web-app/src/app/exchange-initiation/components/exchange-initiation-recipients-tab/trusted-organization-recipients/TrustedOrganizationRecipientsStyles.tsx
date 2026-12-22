@@ -9,19 +9,4 @@ export const useTrustedOrganizationRecipientsStyles = makeStyles({
     verification: {
         color: tokens.colorNeutralForeground2,
     },
-    resolver: {
-        display: "grid",
-        gap: tokens.spacingVerticalS,
-        justifyItems: "start",
-        width: "100%",
-    },
-    confirmationCard: {
-        width: "100%",
-        gap: tokens.spacingVerticalXS,
-    },
-    verificationState: {
-        display: "grid",
-        gap: tokens.spacingVerticalXS,
-        justifyItems: "start",
-    },
 });

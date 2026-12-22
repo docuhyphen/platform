@@ -1,4 +1,4 @@
-import {UserContactDto} from '../../../services/personalContactsApi';
+import {UserContactDto} from "../../../services/types/personalContacts.ts";
 import {AddGroupMembersRequest, PrincipalGroupDto, PrincipalGroupMemberDto} from '../../../services/types/dtos';
 import {PrincipalGroupRoleName} from '../../../services/types/roles';
 import {PersonPickerItem} from '../../components/person-picker/personPickerTypes.ts';

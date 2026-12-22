@@ -8,7 +8,7 @@ import {
     removePersonalGroupMember,
     updatePersonalGroup,
 } from '../../../services/meGroupsApi';
-import {UserContactDto} from '../../../services/personalContactsApi';
+import {UserContactDto} from "../../../services/types/personalContacts.ts";
 import {PrincipalGroupDto} from '../../../services/types/dtos';
 import {toAddMembersRequest} from './personalGroupContacts.ts';
 

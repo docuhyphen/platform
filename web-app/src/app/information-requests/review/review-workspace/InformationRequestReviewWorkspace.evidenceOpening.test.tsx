@@ -4,7 +4,7 @@ import {MemoryRouter, Route, Routes, useNavigate} from "react-router-dom";
 import {afterEach, beforeAll, beforeEach, describe, expect, it, vi} from "vitest";
 import * as authoring from "../../../../services/informationRequestAuthoringService.ts";
 import * as evidence from "../../../../services/informationRequestEvidenceService.ts";
-import {InformationRequestEvidenceContentUse} from "../../../../services/informationRequestEvidenceService.ts";
+import {InformationRequestEvidenceContentUse} from "../../../../services/types/informationRequestEvidence.ts";
 import * as transport from "../../../../services/informationRequestReviewService.ts";
 import {
     InformationRequestRequirementType,

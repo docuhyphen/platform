@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {Button, Title3} from "@fluentui/react-components";
-import {InformationRequestReviewAssignmentChange} from "../../../../services/informationRequestReviewService.ts";
+import {InformationRequestReviewAssignmentChange} from "../../../../services/types/informationRequestReview.ts";
 import {
     InformationRequestReviewAssignmentDto,
     InformationRequestReviewDto,

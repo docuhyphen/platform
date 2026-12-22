@@ -1,7 +1,7 @@
 ﻿import React from 'react';
 import {Menu, MenuItem, MenuList, MenuPopover, MenuTrigger, SplitButton} from "@fluentui/react-components";
 import {ShareAndroidRegular} from "@fluentui/react-icons";
-import {useExchangeInitiationStyles} from "../../ExchangeInitiationStyles.tsx";
+import {useExchangeInitiationDialogTriggerStyles} from "./ExchangeInitiationDialogTriggerStyles.tsx";
 import {InitiateFromBlueprintIcon, ReceiveDocumentsIcon, SendDocumentsIcon} from "../../../components/IconBundles.tsx";
 import {useIsMobile} from "../../../../utils/useMediaQuery.ts";
 
@@ -20,7 +20,7 @@ const ExchangeInitiationDialogTrigger = React.forwardRef<HTMLButtonElement, Exch
         ...props
     }) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useExchangeInitiationDialogTriggerStyles();
     const isMobile = useIsMobile();
 
     const {onClick: openDialog, ...triggerProps} = props as React.HTMLAttributes<HTMLElement>;

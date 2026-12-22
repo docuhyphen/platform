@@ -16,8 +16,8 @@ export const usePendingApprovalsStyles = makeStyles({
     },
     badge: {
         position: 'absolute',
-        top: '-4px',
-        right: '-4px',
+        top: `calc(-1 * ${tokens.spacingVerticalXS})`,
+        right: `calc(-1 * ${tokens.spacingHorizontalXS})`,
     },
     triggerContainer: {
         position: 'relative',

@@ -8,7 +8,7 @@ import {
     Text
 } from "@fluentui/react-components";
 import {OrganizationGroupDetailedDto} from "../../../models/models.tsx";
-import OrganizationGroupsTableRow from "./OrganizationGroupsTableRow.tsx";
+import OrganizationGroupsTableRow from "./organization-groups-table-row/OrganizationGroupsTableRow.tsx";
 import {useOrganizationGroupsTableStyles} from "./OrganizationGroupsTableStyles.tsx";
 
 interface OrganizationGroupsTableProps

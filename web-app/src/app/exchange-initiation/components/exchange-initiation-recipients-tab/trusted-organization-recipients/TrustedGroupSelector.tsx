@@ -1,6 +1,6 @@
 import React from "react";
 import {Combobox, Field, Option, Spinner, Text} from "@fluentui/react-components";
-import {PublishedExchangeGroup} from "../../../../../services/organizationTrust.ts";
+import {PublishedExchangeGroup} from "../../../../../services/types/organizationTrust.ts";
 
 interface TrustedGroupSelectorProps
 {

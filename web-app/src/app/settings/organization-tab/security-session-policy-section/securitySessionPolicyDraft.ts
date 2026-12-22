@@ -1,4 +1,4 @@
-import type {OrgAuthSessionPolicyGuardrails, OrgAuthSessionPolicyIdp} from "../../../../services/authApi.ts";
+import type {OrgAuthSessionPolicyIdp, OrgAuthSessionPolicyGuardrails} from "../../../../services/types/auth.ts";
 
 export interface DraftRow
 {

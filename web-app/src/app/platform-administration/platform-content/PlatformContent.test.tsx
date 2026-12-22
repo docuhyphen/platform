@@ -5,7 +5,7 @@ import PlatformContent from "./PlatformContent.tsx";
 
 const designerProps = vi.fn();
 
-vi.mock("./PlatformWorkflowTemplates.tsx", () => ({
+vi.mock("./platform-workflow-templates/PlatformWorkflowTemplates.tsx", () => ({
     default: ({onCreate}: {onCreate: () => void}) => (
         <button
             id={"test-create-platform-workflow"}
@@ -15,19 +15,19 @@ vi.mock("./PlatformWorkflowTemplates.tsx", () => ({
     ),
 }));
 
-vi.mock("./PlatformBlueprints.tsx", () => ({
+vi.mock("./platform-blueprints/PlatformBlueprints.tsx", () => ({
     default: () => <div id={"test-platform-blueprints"}>Platform Blueprints</div>,
 }));
 
-vi.mock("./PlatformCommunications.tsx", () => ({
+vi.mock("./platform-communications/PlatformCommunications.tsx", () => ({
     default: () => <div id={"test-platform-communications"}>Platform Communications</div>,
 }));
 
-vi.mock("./PlatformDocuments.tsx", () => ({
+vi.mock("./platform-documents/PlatformDocuments.tsx", () => ({
     default: () => <div id={"test-platform-documents"}>Platform Documents</div>,
 }));
 
-vi.mock("./PlatformFields.tsx", () => ({
+vi.mock("./platform-fields/PlatformFields.tsx", () => ({
     default: () => <div id={"test-platform-fields"}>Platform Fields</div>,
 }));
 

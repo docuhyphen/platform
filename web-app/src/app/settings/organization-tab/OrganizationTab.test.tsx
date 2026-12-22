@@ -12,7 +12,7 @@ vi.mock("../../../context/AuthContext", () => ({
     }),
 }));
 
-vi.mock("../../onboarding/organization-onboarding/OrganizationOnboardingForm.tsx", () => ({
+vi.mock("../../onboarding/organization-onboarding/organization-onboarding-form/OrganizationOnboardingForm.tsx", () => ({
     default: () => <form id={"organization-registration-form-stub"}
                          aria-label={"Organization registration"}/>,
 }));

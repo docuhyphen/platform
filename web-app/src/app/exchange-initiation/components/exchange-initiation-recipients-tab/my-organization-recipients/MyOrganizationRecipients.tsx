@@ -1,7 +1,7 @@
 import React from 'react';
 import {Field, Radio, RadioGroup, Spinner} from "@fluentui/react-components";
 import {AppUserPublicDto} from "../../../../models/models.tsx";
-import {OrganizationGroupBasicDto} from "../../../../../services/organizationApi";
+import {OrganizationGroupBasicDto} from "../../../../../services/types/organizations.ts";
 import MyOrgRecipients from "../MyOrgRecipients.tsx";
 import SinglePersonPicker from "../../../../components/person-picker/single-person-picker/SinglePersonPicker.tsx";
 import OrganizationGroupCombobox from "./organization-group-combobox/OrganizationGroupCombobox.tsx";

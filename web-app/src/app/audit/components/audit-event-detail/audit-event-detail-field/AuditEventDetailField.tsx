@@ -1,5 +1,4 @@
 import {Text} from "@fluentui/react-components";
-import {useAuditEventDetailStyles} from "../AuditEventDetailStyles.tsx";
 import {useAuditEventDetailFieldStyles} from "./AuditEventDetailFieldStyles.tsx";
 
 interface AuditEventDetailFieldProps
@@ -15,12 +14,11 @@ const AuditEventDetailField = (
     }: AuditEventDetailFieldProps
 ) =>
 {
-    const detailStyles = useAuditEventDetailStyles();
-    const styles = useAuditEventDetailFieldStyles();
+    const detailStyles = useAuditEventDetailFieldStyles();
 
     return (
         <div id={"audit-event-detail-field-div-1"}
-             className={styles.field}>
+             className={detailStyles.field}>
             <Text id={"audit-event-detail-field-text-1"}
                   size={200}
                   className={detailStyles.fieldLabel}>{label}</Text>

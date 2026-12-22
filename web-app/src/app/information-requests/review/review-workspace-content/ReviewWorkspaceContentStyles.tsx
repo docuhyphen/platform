@@ -9,10 +9,4 @@ export const useReviewWorkspaceContentStyles = makeStyles({
         maxWidth: "1100px",
         minWidth: 0,
     },
-    items: {
-        display: "flex",
-        flexDirection: "column",
-        gap: tokens.spacingVerticalM,
-        minWidth: 0,
-    },
 });

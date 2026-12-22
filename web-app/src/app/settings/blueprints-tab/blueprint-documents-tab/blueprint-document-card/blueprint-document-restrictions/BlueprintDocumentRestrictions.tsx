@@ -1,6 +1,6 @@
 import {Checkbox, Dropdown, Field, Option, OptionGroup, Switch} from '@fluentui/react-components';
 import {BlueprintDocumentConfig, DocumentType, ImageType} from '../../../../../models/models.tsx';
-import {useExchangeInitiationStyles} from '../../../../../exchange-initiation/ExchangeInitiationStyles.tsx';
+import {useBlueprintDocumentRestrictionsStyles} from "./BlueprintDocumentRestrictionsStyles.tsx";
 
 interface BlueprintDocumentRestrictionsProps
 {
@@ -11,7 +11,7 @@ interface BlueprintDocumentRestrictionsProps
 
 const BlueprintDocumentRestrictions = ({index: i, document: doc, onChange}: BlueprintDocumentRestrictionsProps) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useBlueprintDocumentRestrictionsStyles();
     const linked = !!doc.libraryDocumentId;
 
     return (

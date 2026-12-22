@@ -7,7 +7,7 @@ export const useBrowserNotificationsCardStyles = makeStyles({
         justifyContent: "space-between",
         gap: tokens.spacingHorizontalL,
         ...shorthands.padding(tokens.spacingVerticalM, 0),
-        ...shorthands.borderBottom("1px", "solid", tokens.colorNeutralStroke2),
+        ...shorthands.borderBottom(tokens.strokeWidthThin, "solid", tokens.colorNeutralStroke2),
         "@media (max-width: 640px)": {
             alignItems: "stretch",
             flexDirection: "column",

@@ -71,7 +71,7 @@ export const usePlatformAdministrationStyles = makeStyles({
             backgroundColor: tokens.colorNeutralBackground1,
             ...shorthands.gap(tokens.spacingHorizontalS),
             ...shorthands.padding(tokens.spacingVerticalSNudge, tokens.spacingHorizontalM),
-            ...shorthands.borderBottom("1px", "solid", tokens.colorNeutralStroke2),
+            ...shorthands.borderBottom(tokens.strokeWidthThin, "solid", tokens.colorNeutralStroke2),
         },
     },
     content: {

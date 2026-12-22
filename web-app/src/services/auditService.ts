@@ -8,6 +8,7 @@ import {
     AuditExportDto,
     AuditOrganizationIntegrityDto,
 } from "../app/models/models.tsx";
+import {AuditCursorParams, AuditEventSearchParams} from "./types/audit";
 
 const executeRequest = async <T>(fn: () => Promise<{ data: T }>): Promise<T> =>
 {
@@ -29,20 +30,6 @@ const executeRequest = async <T>(fn: () => Promise<{ data: T }>): Promise<T> =>
         throw error;
     }
 };
-
-export interface AuditCursorParams
-{
-    cursorOccurredAt?: string;
-    cursorEventId?: string;
-    limit?: number;
-}
-
-export interface AuditEventSearchParams extends AuditCursorParams
-{
-    categories?: string[];
-    occurredAfter?: string;
-    occurredBefore?: string;
-}
 
 const toCategoriesParam = (categories?: string[]): string | undefined =>
     categories && categories.length > 0 ? categories.join(',') : undefined;

@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {CommunicationSummaryDto, CommunicationScope} from '../../models/models';
 import {Capability} from '../../models/models';
-import CommunicationEditorDialog from './CommunicationEditorDialog';
+import CommunicationEditorDialog from './communication-editor-dialog/CommunicationEditorDialog';
 import {useAuth} from '../../../context/AuthContext';
 import {useCommunicationsTabStyles} from './CommunicationsTabStyles';
 import CommunicationsPagination from './communications-pagination/CommunicationsPagination';

@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
-import {StepUpMfaType, StepUpPrompt, subscribeStepUp} from "../../../services/stepUpBroker";
+import {subscribeStepUp} from "../../../services/stepUpBroker";
+import {StepUpPrompt, StepUpMfaType} from "../../../services/types/stepUp.ts";
 import {getOtpFriendlyMessage, normalizeApiError} from "../../../utils/apiErrorUtils";
 import {useResendCooldownError} from "./useResendCooldownError.ts";
 

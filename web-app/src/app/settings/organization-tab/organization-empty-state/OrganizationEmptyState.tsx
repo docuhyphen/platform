@@ -1,5 +1,5 @@
 import {Text} from "@fluentui/react-components";
-import OrganizationOnboardingForm from "../../../onboarding/organization-onboarding/OrganizationOnboardingForm.tsx";
+import OrganizationOnboardingForm from "../../../onboarding/organization-onboarding/organization-onboarding-form/OrganizationOnboardingForm.tsx";
 import OrganizationEmptyStateIllustration
     from "../organization-empty-state-illustration/OrganizationEmptyStateIllustration.tsx";
 import {useOrganizationEmptyStateStyles} from "./OrganizationEmptyStateStyles.tsx";

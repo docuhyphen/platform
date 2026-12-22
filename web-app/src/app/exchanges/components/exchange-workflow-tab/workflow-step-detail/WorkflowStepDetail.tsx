@@ -1,7 +1,6 @@
 import {Text} from "@fluentui/react-components";
 import {WorkflowStepInstanceDto} from "../../../../models/models.tsx";
 import {DECISION_LABELS} from "../../../../settings/workflows-tab/workflowUtils.ts";
-import {useExchangeWorkflowTabStyles} from "../ExchangeWorkflowTabStyles.tsx";
 import {formatDateTime, formatEpoch, principalLabel} from "../workflowTimelineItemFormat.ts";
 import {useWorkflowStepDetailStyles} from "./WorkflowStepDetailStyles.tsx";
 
@@ -13,7 +12,6 @@ interface WorkflowStepDetailProps
 const WorkflowStepDetail = ({step}: WorkflowStepDetailProps) =>
 {
     const styles = useWorkflowStepDetailStyles();
-    const tabStyles = useExchangeWorkflowTabStyles();
     const decisionClassName = (decision: string) =>
     {
         if (decision === "APPROVE") return styles.decisionApproveText;
@@ -28,7 +26,7 @@ const WorkflowStepDetail = ({step}: WorkflowStepDetailProps) =>
                 <div id={"workflow-timeline-item-div-3"}>
                     <Text id={"workflow-timeline-item-text-1"}
                           size={200}
-                          className={tabStyles.metaText}
+                          className={styles.metaText}
                           block>Assignees</Text>
                     {step.assignees.map((a, i) => (
                         <Text id={`workflow-timeline-item-text-2-${i}`}
@@ -45,7 +43,7 @@ const WorkflowStepDetail = ({step}: WorkflowStepDetailProps) =>
                 <div id={"workflow-timeline-item-div-4"}>
                     <Text id={"workflow-timeline-item-text-3"}
                           size={200}
-                          className={tabStyles.metaText}
+                          className={styles.metaText}
                           block>Decisions</Text>
                     {step.decisions.map((d, i) => (
                         <div id={`workflow-timeline-item-div-5-${i}`}
@@ -59,9 +57,9 @@ const WorkflowStepDetail = ({step}: WorkflowStepDetailProps) =>
                             </Text>
                             <Text id={"workflow-timeline-item-text-5"}
                                   size={200}
-                                  className={tabStyles.metaText}>
+                                  className={styles.metaText}>
                                 {principalLabel(d.displayName, d.email, d.principalId)}
-                                {" · "}{formatEpoch(d.atEpochMillis)}
+                                {" - "}{formatEpoch(d.atEpochMillis)}
                             </Text>
                             {d.reason && <Text id={"workflow-timeline-item-text-6"}
                                                size={200}>{d.reason}</Text>}
@@ -73,7 +71,7 @@ const WorkflowStepDetail = ({step}: WorkflowStepDetailProps) =>
             {step.dueAt && (
                 <Text id={"workflow-timeline-item-text-7"}
                       size={200}
-                      className={tabStyles.metaText}>
+                      className={styles.metaText}>
                     Due: {formatDateTime(step.dueAt)}
                     {new Date(step.dueAt) < new Date() && step.status === "PENDING" && " (overdue)"}
                 </Text>
@@ -82,7 +80,7 @@ const WorkflowStepDetail = ({step}: WorkflowStepDetailProps) =>
             {step.escalatedAt && (
                 <Text id={"workflow-timeline-item-text-8"}
                       size={200}
-                      className={tabStyles.metaText}>
+                      className={styles.metaText}>
                     Escalated: {formatDateTime(step.escalatedAt)}
                 </Text>
             )}
@@ -90,7 +88,7 @@ const WorkflowStepDetail = ({step}: WorkflowStepDetailProps) =>
             {step.completedAt && (
                 <Text id={"workflow-timeline-item-text-9"}
                       size={200}
-                      className={tabStyles.metaText}>
+                      className={styles.metaText}>
                     Completed: {formatDateTime(step.completedAt)}
                 </Text>
             )}

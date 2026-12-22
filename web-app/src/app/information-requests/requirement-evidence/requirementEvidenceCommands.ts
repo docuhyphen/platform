@@ -1,14 +1,12 @@
 import {InformationRequestEvidenceListDto} from "../../models/models.tsx";
 import {
-    InformationRequestEvidenceAttributesInput,
-    InformationRequestEvidenceCommandOutcome,
-    InformationRequestEvidenceContentUse,
     listInformationRequestEvidence,
     openInformationRequestEvidenceContent,
     replaceInformationRequestEvidence,
     uploadInformationRequestEvidence,
     withdrawInformationRequestEvidence,
 } from "../../../services/informationRequestEvidenceService.ts";
+import {InformationRequestEvidenceContentUse, InformationRequestEvidenceCommandOutcome, InformationRequestEvidenceAttributesInput} from "../../../services/types/informationRequestEvidence.ts";
 import {isInformationRequestAccessSessionEnded} from "../shared/informationRequestRefusal.ts";
 import {stableKeyedCommand} from "../shared/useStableIdempotencyKey.ts";
 

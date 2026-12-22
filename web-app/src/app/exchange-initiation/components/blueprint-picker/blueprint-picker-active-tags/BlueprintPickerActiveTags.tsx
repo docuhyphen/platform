@@ -1,6 +1,6 @@
 import React from 'react';
 import {Button, Tag, TagGroup} from '@fluentui/react-components';
-import {useExchangeInitiationStyles} from '../../../ExchangeInitiationStyles.tsx';
+import {useBlueprintPickerActiveTagsStyles} from "./BlueprintPickerActiveTagsStyles.tsx";
 
 interface BlueprintPickerActiveTagsProps
 {
@@ -11,7 +11,7 @@ interface BlueprintPickerActiveTagsProps
 
 const BlueprintPickerActiveTags: React.FC<BlueprintPickerActiveTagsProps> = ({selectedTags, onDismissTag, onClearAll}) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useBlueprintPickerActiveTagsStyles();
 
     return (
         <div id={"blueprint-picker-active-tags-row"}

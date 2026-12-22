@@ -3,7 +3,8 @@ import {
     DialogTitle, Field, Input, Spinner, Textarea,
 } from "@fluentui/react-components";
 import {useEffect, useRef, useState} from "react";
-import {OrganizationDirectoryEntry, searchOrganizationsForTrust} from "../../../../services/organizationTrust.ts";
+import {searchOrganizationsForTrust} from "../../../../services/organizationTrust.ts";
+import {OrganizationDirectoryEntry} from "../../../../services/types/organizationTrust.ts";
 import OrganizationSearchResults from "./organization-search-results/OrganizationSearchResults.tsx";
 import {useTrustedOrganizationRequestDialogStyles} from "./TrustedOrganizationRequestDialogStyles.tsx";
 interface TrustedOrganizationRequestDialogProps

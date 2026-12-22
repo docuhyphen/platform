@@ -1,5 +1,5 @@
 import apiClient from "./apiClient.ts";
-import {PlatformApiError} from "./platformOrganizationApi.ts";
+import {PlatformApiError} from "./types/platformOrganizations.ts";
 import {
     PlatformUserFeatureEntitlements,
     PlatformUserFeatureEntitlementsRequest,

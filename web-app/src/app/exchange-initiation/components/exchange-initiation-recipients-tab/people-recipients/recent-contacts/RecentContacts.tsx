@@ -1,6 +1,6 @@
 import React from "react";
 import {Button, Spinner, Text} from "@fluentui/react-components";
-import {UserContactDto} from "../../../../../../services/personalContactsApi";
+import {UserContactDto} from "../../../../../../services/types/personalContacts.ts";
 import PersonOption from "../../../../../components/person-picker/person-option/PersonOption.tsx";
 import {toPersonPickerItem} from "../peopleRecipientContacts.ts";
 import {useRecentContactsStyles} from "./RecentContactsStyles.tsx";

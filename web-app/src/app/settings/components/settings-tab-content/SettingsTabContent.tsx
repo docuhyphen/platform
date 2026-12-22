@@ -18,7 +18,7 @@ import DocumentLibraryTab from "../../document-library-tab/DocumentLibraryTab.ts
 import BillingTab from "../../billing-tab/BillingTab.tsx";
 import AuditWorkspace from "../../../audit/AuditWorkspace.tsx";
 import {useAuth} from "../../../../context/AuthContext.tsx";
-import {useSettingsStyles} from "../../SettingsStyles.tsx";
+import {useSettingsTabContentStyles} from "./SettingsTabContentStyles.tsx";
 import SettingsPageTransition, {
     SettingsPageTransitionDirection,
 } from "../settings-page-transition/SettingsPageTransition.tsx";
@@ -56,7 +56,7 @@ interface SettingsTabContentProps
 const SettingsTabContent = ({selectedValue, tabIds, direction}: SettingsTabContentProps) =>
 {
     const {appUserPersonOrganization} = useAuth();
-    const styles = useSettingsStyles();
+    const styles = useSettingsTabContentStyles();
     const selectedPageId = selectedValue as string;
     const managesOwnContentScroll = [
         tabIds.profile,

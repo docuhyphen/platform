@@ -1,7 +1,7 @@
 ﻿import React, {ChangeEvent} from 'react';
 import {Divider, Field, Switch} from "@fluentui/react-components";
-import {useExchangeInitiationStyles} from "../../ExchangeInitiationStyles.tsx";
-import DownloadFormatRestriction from '../../../components/share-constraints/DownloadFormatRestriction.tsx';
+import {useExchangeInitiationOptionsTabStyles} from "./ExchangeInitiationOptionsTabStyles.tsx";
+import DownloadFormatRestriction from '../../../components/share-constraints/download-format-restriction/DownloadFormatRestriction.tsx';
 
 interface SharingOptionsTabProps
 {
@@ -41,7 +41,7 @@ const SharingOptionsTab: React.FC<SharingOptionsTabProps> = (
         locked,
     }) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useExchangeInitiationOptionsTabStyles();
 
     return (
         <div id={"exchange-initiation-options-tab-div-1"}

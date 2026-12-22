@@ -1,5 +1,6 @@
 import {useEffect, useState} from "react";
-import {fetchRecentContacts, UserContactDto} from "../../../../../services/personalContactsApi";
+import {fetchRecentContacts} from "../../../../../services/personalContactsApi";
+import {UserContactDto} from "../../../../../services/types/personalContacts";
 
 export const useRecentContacts = () =>
 {

@@ -1,6 +1,6 @@
 import React from "react";
 import {Text} from "@fluentui/react-components";
-import {useLinkedAccountsTabStyles} from "../LinkedAccountsTabStyles.tsx";
+import {useLinkedAccountsSummaryStyles} from "./LinkedAccountsSummaryStyles.tsx";
 
 interface LinkedAccountsSummaryProps
 {
@@ -13,7 +13,7 @@ const LinkedAccountsSummary: React.FC<LinkedAccountsSummaryProps> = (
     }
 ) =>
 {
-    const styles = useLinkedAccountsTabStyles();
+    const styles = useLinkedAccountsSummaryStyles();
 
     return (
         <>

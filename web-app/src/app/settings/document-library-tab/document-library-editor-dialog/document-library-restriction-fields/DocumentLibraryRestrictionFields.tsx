@@ -1,5 +1,5 @@
 import {Checkbox, Dropdown, Field, Option, OptionGroup, Switch} from '@fluentui/react-components';
-import {useExchangeInitiationStyles} from '../../../../exchange-initiation/ExchangeInitiationStyles.tsx';
+import {useDocumentLibraryRestrictionFieldsStyles} from "./DocumentLibraryRestrictionFieldsStyles.tsx";
 import {documentLibraryRestrictedTypeGroups} from './documentLibraryRestrictedTypes.ts';
 
 interface DocumentLibraryRestrictionFieldsProps
@@ -21,7 +21,7 @@ const DocumentLibraryRestrictionFields = ({
     onRequiredChange,
 }: DocumentLibraryRestrictionFieldsProps) =>
 {
-    const exchangeStyles = useExchangeInitiationStyles();
+    const exchangeStyles = useDocumentLibraryRestrictionFieldsStyles();
 
     return (
         <div id={"document-library-editor-dialog-div-1"}

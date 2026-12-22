@@ -1,13 +1,13 @@
 import {useEffect, useState} from "react";
 import {useAuth} from "../../../context/AuthContext.tsx";
-import {PlatformApiError} from "../../../services/platformOrganizationApi.ts";
+import {PlatformApiError} from "../../../services/types/platformOrganizations.ts";
 import {PlatformFeatureEntitlement} from "../../../services/types/platformFeatureEntitlements.ts";
 import {
     PlatformUserSubscriptionPolicy,
     PlatformUserSubscriptionPolicyRequest
 } from "../../../services/types/platformUserSubscriptions.ts";
 import {FeatureOverrideDraft, FeatureOverrideLoader, useFeatureOverrideDraft} from "./user-feature-overrides/useFeatureOverrideDraft.ts";
-import {UserSubscriptionFieldValues} from "./UserSubscriptionFields.tsx";
+import {UserSubscriptionFieldValues} from "./user-subscription-fields/UserSubscriptionFields.tsx";
 
 export interface UserSubscriptionEditorDialogProps
 {

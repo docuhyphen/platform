@@ -4,7 +4,7 @@ export const useSessionsTableStyles = makeStyles({
     tableWrapper: {
         width: "100%",
         overflowX: "auto",
-        ...shorthands.border("1px", "solid", tokens.colorNeutralStroke2),
+        ...shorthands.border(tokens.strokeWidthThin, "solid", tokens.colorNeutralStroke2),
         ...shorthands.borderRadius(tokens.borderRadiusXLarge),
     },
 

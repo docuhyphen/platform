@@ -14,6 +14,7 @@ import {
     ResponseError,
     UpgradeInformationRequestParticipantAccountRequest,
 } from "../app/models/models.tsx";
+import {RuntimeCommandOptions, RuntimeCommandResult} from "./types/informationRequestRuntime";
 
 export const IF_MATCH_HEADER = "If-Match";
 export const IDEMPOTENCY_KEY_HEADER = "Idempotency-Key";
@@ -21,17 +22,6 @@ export const ACCESS_LINK_TOKEN_HEADER = "X-Request-Access-Token";
 export const SESSION_TOKEN_HEADER = "X-Request-Session-Token";
 const COMMAND_STALE_CODE = "COMMAND_PRECONDITION_STALE";
 const FIELDS_STALE_CODE = "FIELDS_PRECONDITION_STALE";
-
-export type RuntimeCommandResult<T> =
-    | { outcome: "SAVED"; responseETag: string; data: T }
-    | { outcome: "STALE" };
-
-export interface RuntimeCommandOptions
-{
-    expectedETag: string;
-    idempotencyKey: string;
-    accessLinkToken?: string;
-}
 
 export const informationRequestCommandHeaders = (requestId: string, options: RuntimeCommandOptions): Record<string, string> =>
 {

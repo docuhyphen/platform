@@ -14,7 +14,7 @@ export const useExchangeDocumentCommentStyles = makeStyles({
         gap: tokens.spacingHorizontalXS
     },
     commentText: {
-        border: '1px dotted',
+        border: `${tokens.strokeWidthThin} dotted`,
         borderTopColor: tokens.colorBrandForeground1,
         borderLeftColor: tokens.colorBrandForeground1,
         borderRightColor: tokens.colorBrandForeground1,

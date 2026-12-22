@@ -1,6 +1,6 @@
 import {useEffect, useMemo, useState} from "react";
 import {AppUserPublicDto} from "../../../../models/models.tsx";
-import {UserContactDto} from "../../../../../services/personalContactsApi";
+import {UserContactDto} from "../../../../../services/types/personalContacts.ts";
 import {ExchangeNewMainRecipient} from "../new-recipient/NewRecipient";
 import {useAuth} from "../../../../../context/AuthContext.tsx";
 import {PersonPickerItem} from "../../../../components/person-picker/personPickerTypes.ts";

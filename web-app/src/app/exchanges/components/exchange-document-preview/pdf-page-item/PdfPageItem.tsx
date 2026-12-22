@@ -35,7 +35,7 @@ const PdfPageItem = (
                       loading={
                           <div id={"exchange-document-previewer-div-8"}
                                className={styles.pdfPagePlaceholder}>
-                              Loading page {pageNumber}…
+                              Loading page {pageNumber}...
                           </div>
                       }
                 />

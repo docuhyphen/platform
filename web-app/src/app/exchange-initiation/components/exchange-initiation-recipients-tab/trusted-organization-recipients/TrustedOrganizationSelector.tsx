@@ -1,6 +1,6 @@
 import React from "react";
 import {Combobox, Field, Option, Spinner} from "@fluentui/react-components";
-import {OrganizationTrustRelationship} from "../../../../../services/organizationTrust.ts";
+import {OrganizationTrustRelationship} from "../../../../../services/types/organizationTrust.ts";
 
 interface TrustedOrganizationSelectorProps
 {

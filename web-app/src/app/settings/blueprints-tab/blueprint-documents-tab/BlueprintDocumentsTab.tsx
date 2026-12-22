@@ -1,6 +1,6 @@
 import {Button} from '@fluentui/react-components';
 import {DocumentAddIcon, PickFromLibraryIcon} from '../../../components/IconBundles.tsx';
-import {useExchangeInitiationStyles} from '../../../exchange-initiation/ExchangeInitiationStyles.tsx';
+import {useBlueprintDocumentsTabStyles} from "./BlueprintDocumentsTabStyles.tsx";
 import {BlueprintEditorForm} from '../useBlueprintEditorForm.ts';
 import BlueprintDocumentCard from './blueprint-document-card/BlueprintDocumentCard.tsx';
 
@@ -11,7 +11,7 @@ interface BlueprintDocumentsTabProps
 
 const BlueprintDocumentsTab = ({form}: BlueprintDocumentsTabProps) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useBlueprintDocumentsTabStyles();
     const {values, availableVariables, updateDocument, removeDocument, addDocument, setPickerOpen} = form;
 
     return (

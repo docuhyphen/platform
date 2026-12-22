@@ -25,7 +25,7 @@ export const useNoAuthExchangeDocumentThumbnailStyles = makeStyles({
         overflow: "hidden",
         boxSizing: "border-box",
         backgroundColor: tokens.colorNeutralBackground3,
-        ...shorthands.border("1px", "solid", tokens.colorNeutralStroke2),
+        ...shorthands.border(tokens.strokeWidthThin, "solid", tokens.colorNeutralStroke2),
         borderRadius: tokens.borderRadiusMedium,
         flexShrink: 0,
         '@media (max-width: 640px)': {

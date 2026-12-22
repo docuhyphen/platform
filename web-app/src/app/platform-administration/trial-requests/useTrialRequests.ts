@@ -1,12 +1,8 @@
 import {useCallback, useEffect, useState} from "react";
 import {
     fetchPlatformSubscriptionTrialRequests,
-    SubscriptionTrialRequestApiError,
 } from "../../../services/subscriptionTrialRequestApi.ts";
-import {
-    SubscriptionTrialRequest,
-    SubscriptionTrialRequestStatus,
-} from "../../../services/types/subscriptionTrialRequests.ts";
+import {SubscriptionTrialRequestApiError, SubscriptionTrialRequest, SubscriptionTrialRequestStatus} from "../../../services/types/subscriptionTrialRequests.ts";
 
 export const useTrialRequests = () =>
 {

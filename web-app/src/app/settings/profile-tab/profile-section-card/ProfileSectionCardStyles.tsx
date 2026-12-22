@@ -7,9 +7,9 @@ export const useProfileSectionCardStyles = makeStyles({
         gap: tokens.spacingHorizontalL,
         minHeight: "100%",
         ...shorthands.padding(tokens.spacingHorizontalXL),
-        ...shorthands.border("1px", "solid", tokens.colorNeutralStroke2),
+        ...shorthands.border(tokens.strokeWidthThin, "solid", tokens.colorNeutralStroke2),
         boxShadow: "none",
-        backgroundColor: "transparent",
+        backgroundColor: tokens.colorTransparentBackground,
     },
 
     header: {

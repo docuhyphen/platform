@@ -7,26 +7,7 @@ import {
     RenderedCommunication,
     UpdateCommunicationRequest,
 } from '../app/models/models';
-
-export interface ListCommunicationsParams
-{
-    scope?: string;
-}
-
-export interface PatchCommunicationStatusRequest
-{
-    isActive: boolean;
-}
-
-export interface PatchCommunicationPublishedRequest
-{
-    isPublished: boolean;
-}
-
-export interface PreviewCommunicationRequest
-{
-    sampleVariables?: Record<string, string>;
-}
+import {ListCommunicationsParams, PatchCommunicationPublishedRequest, PatchCommunicationStatusRequest, PreviewCommunicationRequest} from "./types/communications";
 
 const executeRequest = async <T>(fn: () => Promise<{ data: T }>): Promise<T> =>
 {

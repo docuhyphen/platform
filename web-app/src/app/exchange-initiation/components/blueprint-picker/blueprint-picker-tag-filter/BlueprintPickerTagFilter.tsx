@@ -10,7 +10,7 @@ import {
     Tooltip,
 } from '@fluentui/react-components';
 import {FilterIcon} from "../../../../components/IconBundles.tsx";
-import {useExchangeInitiationStyles} from '../../../ExchangeInitiationStyles.tsx';
+import {useBlueprintPickerTagFilterStyles} from "./BlueprintPickerTagFilterStyles.tsx";
 
 interface BlueprintPickerTagFilterProps
 {
@@ -21,7 +21,7 @@ interface BlueprintPickerTagFilterProps
 
 const BlueprintPickerTagFilter: React.FC<BlueprintPickerTagFilterProps> = ({tags, selectedTags, onToggleTag}) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useBlueprintPickerTagFilterStyles();
     const [filterSearch, setFilterSearch] = useState('');
 
     const filteredTagOptions = useMemo(() =>

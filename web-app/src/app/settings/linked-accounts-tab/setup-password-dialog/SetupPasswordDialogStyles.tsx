@@ -6,12 +6,4 @@ export const useSetupPasswordDialogStyles = makeStyles({
         flexDirection: "column",
         gap: tokens.spacingVerticalM,
     },
-    guidance: {
-        color: tokens.colorNeutralForeground3,
-    },
-    successContent: {
-        display: "flex",
-        flexDirection: "column",
-        gap: tokens.spacingVerticalM,
-    },
 });

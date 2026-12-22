@@ -75,7 +75,7 @@ const BasicDetailsEditDialog: React.FC<BasicDetailsEditDialogProps> = (
                             onClick={form.onUpdate}>
                         {form.updatingProfile && <Spinner id={"basic-details-edit-dialog-spinner-1"}
                                                           size={"tiny"}/>}
-                        {form.updatingProfile ? "Updating…" : "Update"}
+                        {form.updatingProfile ? "Updating..." : "Update"}
                     </Button>
                     <DialogTrigger disableButtonEnhancement>
                         <Button id={"button-basic-details-close"}

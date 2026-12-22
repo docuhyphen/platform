@@ -1,19 +1,16 @@
 import {ChangeEvent, useRef} from "react";
 import {
-    Avatar,
-    Button,
     Dialog,
-    DialogActions,
     DialogBody,
     DialogContent,
     DialogSurface,
     DialogTitle,
-    Spinner,
     Text
 } from "@fluentui/react-components";
-import {ArrowUploadRegular, PersonCircleRegular} from "@fluentui/react-icons";
 import {useProfilePicture} from "./useProfilePicture.ts";
-import ProfilePictureActions from "./ProfilePictureActions.tsx";
+import ProfilePictureActions from "./profile-picture-actions/ProfilePictureActions.tsx";
+import ProfilePicturePreview from "./profile-picture-preview/ProfilePicturePreview.tsx";
+import ProfilePictureDialogActions from "./profile-picture-dialog-actions/ProfilePictureDialogActions.tsx";
 import {useProfilePictureDialogStyles} from "./ProfilePictureDialogStyles.tsx";
 
 interface ProfilePictureDialogProps
@@ -79,23 +76,9 @@ const ProfilePictureDialog = (
                 <DialogTitle id={"profile-picture-dialog-title"}>Profile picture</DialogTitle>
                 <DialogContent id={"profile-picture-dialog-dialog-content-1"}
                                className={styles.content}>
-                    <Avatar
-                        id={"profile-picture-dialog-preview"}
-                        name={picture.avatarName}
-                        size={128}
-                        icon={<PersonCircleRegular/>}
-                        image={{src: previewSrc}}
-                    />
-
-                    <Text
-                        id={"profile-picture-dialog-helper"}
-                        size={200}
-                        className={styles.helperText}
-                    >
-                        {picture.hasSelection
-                            ? "Preview how your new picture will look, then upload to save it."
-                            : "Choose a PNG, JPG, WEBP or GIF image up to 5 MB."}
-                    </Text>
+                    <ProfilePicturePreview avatarName={picture.avatarName}
+                                           previewSrc={previewSrc}
+                                           hasSelection={picture.hasSelection}/>
 
                     <ProfilePictureActions hasSelection={picture.hasSelection}
                                            hasExistingAvatar={picture.hasExistingAvatar}
@@ -121,28 +104,10 @@ const ProfilePictureDialog = (
                         onChange={onFileChange}
                     />
                 </DialogContent>
-                <DialogActions id={"profile-picture-dialog-dialog-actions-1"}>
-                    <Button
-                        id={"button-upload-profile-picture"}
-                        appearance={"primary"}
-                        shape={"circular"}
-                        icon={picture.isBusy ? <Spinner id={"profile-picture-dialog-spinner-1"}
-                                                        size={"tiny"}/> : <ArrowUploadRegular/>}
-                        disabled={picture.isBusy || !picture.hasSelection}
-                        onClick={onUpload}
-                    >
-                        Upload
-                    </Button>
-                    <Button
-                        id={"button-cancel-profile-picture"}
-                        appearance={"secondary"}
-                        shape={"circular"}
-                        disabled={picture.isBusy}
-                        onClick={handleClose}
-                    >
-                        Cancel
-                    </Button>
-                </DialogActions>
+                <ProfilePictureDialogActions isBusy={picture.isBusy}
+                                             hasSelection={picture.hasSelection}
+                                             onUpload={onUpload}
+                                             onCancel={handleClose}/>
             </DialogBody>
         </DialogSurface>
     </Dialog>;

@@ -1,5 +1,5 @@
 import MultiPersonPicker from '../../../components/person-picker/multi-person-picker/MultiPersonPicker.tsx';
-import {UserContactDto} from '../../../../services/personalContactsApi';
+import {UserContactDto} from "../../../../services/types/personalContacts.ts";
 import {toPersonPickerItem} from '../personalGroupContacts.ts';
 import {GroupMemberSearch} from '../useGroupMemberSearch.ts';
 

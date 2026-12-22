@@ -1,6 +1,6 @@
 import React from 'react';
 import {Badge, Button} from "@fluentui/react-components";
-import {useExchangeInitiationStyles} from "../../../ExchangeInitiationStyles.tsx";
+import {useDocumentLinkedBadgeRowStyles} from "./DocumentLinkedBadgeRowStyles.tsx";
 import {LinkDismissIcon} from "../../../../components/IconBundles.tsx";
 
 interface DocumentLinkedBadgeRowProps
@@ -11,7 +11,7 @@ interface DocumentLinkedBadgeRowProps
 
 const DocumentLinkedBadgeRow: React.FC<DocumentLinkedBadgeRowProps> = ({index, onUnlink}) =>
 {
-    const styles = useExchangeInitiationStyles();
+    const styles = useDocumentLinkedBadgeRowStyles();
 
     return (
         <div id={"exchange-initiation-documents-card-div-3"}

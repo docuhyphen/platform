@@ -1,4 +1,5 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
+import {auditEventDetailSharedStyles} from "../AuditEventDetailSharedStyles.tsx";
 
 export const useCopyableFieldLabelStyles = makeStyles({
     row: {
@@ -18,4 +19,5 @@ export const useCopyableFieldLabelStyles = makeStyles({
         insetBlockStart: "0",
         opacity: 0,
     },
+    fieldLabel: auditEventDetailSharedStyles.fieldLabel,
 });

@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {Button} from "@fluentui/react-components";
-import {InformationRequestClockChangePath} from "../../../../services/informationRequestAdministrationService.ts";
+import {InformationRequestClockChangePath} from "../../../../services/types/informationRequestAdministration.ts";
 import {InformationRequestClockDto, InformationRequestClockState} from "../../../models/models.tsx";
 import {humanizedKey} from "../../submission/submissionLabels.ts";
 import ClockChangeDialog from "../clock-change-dialog/ClockChangeDialog.tsx";

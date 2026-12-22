@@ -1,14 +1,12 @@
 import {useCallback, useEffect, useRef, useState} from "react";
 import {OrganizationBasicDto, Capability} from "../../../../models/models.tsx";
-import {OrganizationGroupBasicDto} from "../../../../../services/organizationApi.ts";
+import {OrganizationGroupBasicDto} from "../../../../../services/types/organizations.ts";
 import {
-    ExternalIdentityResolution,
     fetchPublishedExchangeGroups,
     fetchTrustRelationships,
-    OrganizationTrustRelationship,
-    PublishedExchangeGroup,
     resolveExternalIdentity,
 } from "../../../../../services/organizationTrust.ts";
+import {ExternalIdentityResolution, PublishedExchangeGroup, OrganizationTrustRelationship} from "../../../../../services/types/organizationTrust.ts";
 import {useAuth} from "../../../../../context/AuthContext.tsx";
 import {TrustedRecipientMethod} from "./TrustedRecipientMethodSelector.tsx";
 

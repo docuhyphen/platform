@@ -2,7 +2,7 @@
 
 import {act, renderHook, waitFor} from "@testing-library/react";
 import {beforeEach, describe, expect, it, vi} from "vitest";
-import {OrganizationTrustRelationship} from "../../../services/organizationTrust.ts";
+import {OrganizationTrustRelationship} from "../../../services/types/organizationTrust.ts";
 import {useTrustedOrganizations} from "./useTrustedOrganizations.ts";
 
 const state = vi.hoisted(() => ({

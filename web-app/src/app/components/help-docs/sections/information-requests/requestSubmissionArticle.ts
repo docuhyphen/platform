@@ -38,7 +38,7 @@ export const requestSubmissionArticle: HelpArticleDefinition = {
         {kind: "heading", text: "Save your work"},
         {
             kind: "paragraph",
-            text: "Answers save automatically a couple of seconds after you stop typing. Select **Save responses** to save at once. The status beside it tells you whether changes are waiting or saved. If a save is refused, the message names each answer affected and links to it.",
+            text: "Answers save automatically a couple of seconds after your last change. Select **Save responses** to save at once. The status beside it tells you whether changes are waiting or saved. If a save is refused, the message names each answer affected and links to it.",
         },
         {
             kind: "paragraph",

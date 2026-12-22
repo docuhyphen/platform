@@ -1,6 +1,6 @@
 ﻿import React, {ChangeEvent} from 'react';
 import {Field, Input, InputOnChangeData, Textarea} from "@fluentui/react-components";
-import {useExchangeInitiationStyles} from "../../ExchangeInitiationStyles.tsx";
+import {useExchangeInitiationDetailsTabStyles} from "./ExchangeInitiationDetailsTabStyles.tsx";
 import {AvailableVariablesDto} from "../../../models/models.tsx";
 import VariableTokenInput from "../../../../components/variable-token-input/VariableTokenInput.tsx";
 
@@ -44,7 +44,7 @@ const ExchangeInitiationDetailsTab: React.FC<ExchangeDetailsTabProps> = (
         setMessageGroupMessages([]);
     };
 
-    const styles = useExchangeInitiationStyles();
+    const styles = useExchangeInitiationDetailsTabStyles();
 
     return (
         <div id={"exchange-initiation-details-tab-div-1"}

@@ -3,7 +3,7 @@ import MultiPersonPicker from "../../../components/person-picker/multi-person-pi
 import {GroupMembersEditorIds} from "./groupMembersEditorIds.ts";
 import {toPersonPickerItem} from "./groupMembersSelection.ts";
 import {GroupMembersSelection} from "./useGroupMembersSelection.ts";
-import GroupMembersTable from "./GroupMembersTable.tsx";
+import GroupMembersTable from "./group-members-table/GroupMembersTable.tsx";
 import {useGroupMembersEditorStyles} from "./GroupMembersEditorStyles.tsx";
 
 interface GroupMembersEditorProps

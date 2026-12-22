@@ -1,8 +1,8 @@
 import {useEffect, useLayoutEffect, useRef, useState} from "react";
 import {
-    InformationRequestEvidenceContentUse,
     openInformationRequestSubmittedEvidenceContent,
 } from "../../../../services/informationRequestEvidenceService.ts";
+import {InformationRequestEvidenceContentUse} from "../../../../services/types/informationRequestEvidence.ts";
 import {InformationRequestReviewItemDto, InformationRequestSubmissionEvidenceDto} from "../../../models/models.tsx";
 import {Scoped, useScopeGuard, valueInScope} from "../../shared/useScopeGuard.ts";
 import {useStillMounted} from "../../shared/useStillMounted.ts";

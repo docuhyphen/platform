@@ -6,10 +6,9 @@ import {
     informationRequestCommandHeaders,
     informationRequestReadHeaders,
     isStaleInformationRequestRefusal,
-    RuntimeCommandOptions,
-    RuntimeCommandResult,
     statedInformationRequestRefusal,
 } from "./informationRequestRuntimeService.ts";
+import {RuntimeCommandOptions, RuntimeCommandResult} from "./types/informationRequestRuntime.ts";
 import {
     InformationRequestAmendmentDto,
     InformationRequestCarryForwardDto,

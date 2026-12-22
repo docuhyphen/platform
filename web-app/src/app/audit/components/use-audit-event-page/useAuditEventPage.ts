@@ -1,6 +1,6 @@
 import {useCallback, useEffect, useRef, useState} from "react";
 import {AuditEventCursorDto, AuditEventDto, AuditEventPageDto} from "../../../models/models.tsx";
-import {AuditCursorParams} from "../../../../services/auditService.ts";
+import {AuditCursorParams} from "../../../../services/types/audit.ts";
 import {normalizeApiError} from "../../../../utils/apiErrorUtils.ts";
 
 export interface UseAuditEventPageResult

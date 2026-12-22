@@ -12,8 +12,8 @@ import {
 import {setupPassword} from "../../../../services/authApi.ts";
 import {ResponseError} from "../../../models/models.tsx";
 import {useSetupPasswordDialogStyles} from "./SetupPasswordDialogStyles.tsx";
-import SetupPasswordSuccess from "./SetupPasswordSuccess.tsx";
-import SetupPasswordFields from "./SetupPasswordFields.tsx";
+import SetupPasswordSuccess from "./setup-password-success/SetupPasswordSuccess.tsx";
+import SetupPasswordFields from "./setup-password-fields/SetupPasswordFields.tsx";
 
 interface SetupPasswordDialogProps
 {

@@ -8,8 +8,8 @@ import {
     DialogTitle,
 } from "@fluentui/react-components";
 import {PlatformOrganizationSummary} from "../../../../services/types/platformOrganizations.ts";
-import OrganizationEditorForm, {OrganizationEditorSaveContent} from "./OrganizationEditorForm.tsx";
-import {useOrganizationEditorStyles} from "./OrganizationEditorStyles.tsx";
+import OrganizationEditorForm, {OrganizationEditorSaveContent} from "./organization-editor-form/OrganizationEditorForm.tsx";
+import {useOrganizationEditorDialogStyles} from "./OrganizationEditorDialogStyles.tsx";
 import {useOrganizationEditor} from "./useOrganizationEditor.ts";
 import {useAuth} from "../../../../context/AuthContext.tsx";
 import {useState} from "react";
@@ -32,7 +32,7 @@ interface OrganizationEditorDialogProps
 
 const OrganizationEditorDialog = ({organization, onDismiss, onSaved}: OrganizationEditorDialogProps) =>
 {
-    const styles = useOrganizationEditorStyles();
+    const styles = useOrganizationEditorDialogStyles();
     const {refreshCurrentSession} = useAuth();
     const editor = useOrganizationEditor(organization, onSaved, refreshCurrentSession);
     const [trialOpen, setTrialOpen] = useState(false);

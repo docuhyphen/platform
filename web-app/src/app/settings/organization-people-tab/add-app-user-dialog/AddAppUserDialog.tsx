@@ -100,7 +100,7 @@ const AddAppUserDialog: React.FC<AddUserDialogProps> = (
                         >
                             {form.savingData && <Spinner id={"add-app-user-dialog-spinner-1"}
                                                          size="tiny"/>}
-                            {form.savingData ? "Adding…" : "Add user"}
+                            {form.savingData ? "Adding..." : "Add user"}
                         </Button>
                         <DialogTrigger disableButtonEnhancement>
                             <Button

@@ -1,4 +1,4 @@
-import {makeStyles, shorthands, tokens} from '@fluentui/react-components';
+import {makeStyles, tokens} from '@fluentui/react-components';
 
 export const useTrustedParticipantPanelStyles = makeStyles({
     form: {
@@ -11,11 +11,5 @@ export const useTrustedParticipantPanelStyles = makeStyles({
     },
     hint: {
         color: tokens.colorNeutralForeground3,
-    },
-    actions: {
-        display: 'flex',
-        justifyContent: 'flex-end',
-        flexWrap: 'wrap',
-        ...shorthands.gap(tokens.spacingHorizontalS),
     },
 });

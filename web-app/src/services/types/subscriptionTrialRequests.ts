@@ -41,3 +41,9 @@ export interface SubscriptionTrialRequestDecision
     seatCapacity?: number;
     reason: string;
 }
+
+export interface SubscriptionTrialRequestApiError
+{
+    status?: number;
+    errorMessage: string;
+}

@@ -10,7 +10,7 @@ export const useExchangeListBodyStyles = makeStyles({
         paddingTop: tokens.spacingVerticalXXS,
         boxSizing: "border-box",
         scrollbarWidth: "thin",
-        scrollbarColor: `${tokens.colorNeutralStroke1} transparent`,
+        scrollbarColor: `${tokens.colorNeutralStroke1} ${tokens.colorTransparentBackground}`,
         flex: 1,
         minWidth: "380px",
         "@media (max-width: 768px)": {
@@ -25,7 +25,7 @@ export const useExchangeListBodyStyles = makeStyles({
             borderRadius: tokens.borderRadiusCircular,
         },
         "&::-webkit-scrollbar-track": {
-            backgroundColor: "transparent",
+            backgroundColor: tokens.colorTransparentBackground,
         },
     },
 });

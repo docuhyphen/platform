@@ -56,18 +56,6 @@ export const updateOrganizationSettings = async (organizationId: string, setting
     }
 };
 
-export interface OrganizationGroupBasicDto
-{
-    id: string;
-    name: string;
-    description?: string;
-    organizationId?: string;
-    members: Array<{
-        user?: AppUserPublicDto;
-        groupRole?: PrincipalGroupRoleName;
-    }>;
-}
-
 export const fetchOrganizationGroups = async (organizationId: string, token?: string) =>
 {
     try

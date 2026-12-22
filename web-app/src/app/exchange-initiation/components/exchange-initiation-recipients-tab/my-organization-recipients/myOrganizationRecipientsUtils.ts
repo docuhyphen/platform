@@ -1,5 +1,5 @@
 import {AppUserPublicDto} from "../../../../models/models.tsx";
-import {OrganizationGroupBasicDto} from "../../../../../services/organizationApi";
+import {OrganizationGroupBasicDto} from "../../../../../services/types/organizations.ts";
 import {PersonPickerItem} from "../../../../components/person-picker/personPickerTypes.ts";
 
 export const MAX_VISIBLE_GROUPS = 10;

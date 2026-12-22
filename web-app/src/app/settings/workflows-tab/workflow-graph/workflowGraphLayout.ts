@@ -45,7 +45,7 @@ export function layoutWorkflowGraph(
     for (const e of sortedEdges)
     {
         if (!nodeIds.has(e.source) || !nodeIds.has(e.target)) continue;
-        if (e.source === e.target) continue; // self-loops: skip
+        if (e.source === e.target) continue;
         children.get(e.source)!.push(e.target);
         inDegree.set(e.target, (inDegree.get(e.target) ?? 0) + 1);
     }

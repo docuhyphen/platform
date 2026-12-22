@@ -9,7 +9,7 @@ import {
 } from "@fluentui/react-components";
 import {Dispatch, SetStateAction} from "react";
 import {handleCheckboxChange} from "../../../../exchange-initiation/formHandlers.tsx";
-import DownloadFormatRestriction from "../../../../components/share-constraints/DownloadFormatRestriction.tsx";
+import DownloadFormatRestriction from "../../../../components/share-constraints/download-format-restriction/DownloadFormatRestriction.tsx";
 import ExchangeAccessPanel from "../exchange-access-panel/ExchangeAccessPanel.tsx";
 import {useAccessPermissionsPanelStyles} from "./AccessPermissionsPanelStyles.tsx";
 

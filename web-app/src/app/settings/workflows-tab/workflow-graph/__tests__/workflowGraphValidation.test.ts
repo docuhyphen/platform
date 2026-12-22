@@ -83,7 +83,7 @@ describe("validateWorkflowGraph: cycles", () =>
             edges: [
                 { id: "e1", source: "start", target: "s0", outcome: "DEFAULT", state: "DEFAULT" },
                 { id: "e2", source: "s0", target: "s1", outcome: "APPROVE", state: "DEFAULT" },
-                { id: "e3", source: "s1", target: "s0", outcome: "REJECT", state: "DEFAULT" }, // cycle
+                { id: "e3", source: "s1", target: "s0", outcome: "REJECT", state: "DEFAULT" },
                 { id: "e4", source: "s1", target: "end", outcome: "APPROVE", state: "DEFAULT" },
             ],
         }));
@@ -121,7 +121,7 @@ describe("validateWorkflowGraph: ambiguous transitions", () =>
             edges: [
                 { id: "e1", source: "start", target: "s0", outcome: "DEFAULT", state: "DEFAULT" },
                 { id: "e2", source: "s0", target: "s1", outcome: "APPROVE", state: "DEFAULT" },
-                { id: "e3", source: "s0", target: "end", outcome: "APPROVE", state: "DEFAULT" }, // conflicting APPROVE
+                { id: "e3", source: "s0", target: "end", outcome: "APPROVE", state: "DEFAULT" },
                 { id: "e4", source: "s1", target: "end", outcome: "APPROVE", state: "DEFAULT" },
             ],
         }));
@@ -160,7 +160,7 @@ describe("validateWorkflowGraph: cycle without a path to End", () =>
             edges: [
                 { id: "e1", source: "start", target: "s0", outcome: "DEFAULT", state: "DEFAULT" },
                 { id: "e2", source: "s0", target: "s1", outcome: "APPROVE", state: "DEFAULT" },
-                { id: "e3", source: "s1", target: "s0", outcome: "APPROVE", state: "DEFAULT" }, // closed loop, never reaches End
+                { id: "e3", source: "s1", target: "s0", outcome: "APPROVE", state: "DEFAULT" },
             ],
         }));
         expect(result.warnings.some(w => w.toLowerCase().includes("cycle"))).toBe(true);

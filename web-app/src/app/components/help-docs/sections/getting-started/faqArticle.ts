@@ -8,10 +8,10 @@ export const faqArticle: HelpArticleDefinition = {
     audiences: ["everyone"],
     related: ["plans-and-allowances", "workspaces", "exchange-lifecycle", "key-concepts"],
     blocks: [
-        {kind: "heading", text: "Why don't I see Blueprints, Document Library, Workflows, or Information Requests?"},
+        {kind: "heading", text: "Why don't I see blueprints, Document Library, workflows, or Information Requests?"},
         {
             kind: "paragraph",
-            text: "Two things decide this: your plan and your workspace. Free does not include Blueprints, Document Library, variables, or Information Requests. Workflows and communications need an organization on the Business plan. Organization content appears only while you are in that organization. Check the workspace in the account menu, then see [Plans and allowances](plans-and-allowances) and [Personal and organization workspaces](workspaces).",
+            text: "Two things decide this: your plan and your workspace. Free does not include blueprints, Document Library, variables, or Information Requests. Workflows and communications need an organization on the Business plan. Organization content appears only while you are in that organization. Check the workspace in the account menu, then see [Plans and allowances](plans-and-allowances) and [Personal and organization workspaces](workspaces).",
         },
         {kind: "heading", text: "Why is my Exchange still Pending?"},
         {

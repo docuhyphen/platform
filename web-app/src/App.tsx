@@ -11,13 +11,13 @@ import OrganizationOnboarding from "./app/onboarding/organization-onboarding/Org
 import SignIn from "./app/authorization/sign-in/SignIn.tsx";
 import AccountRecovery from "./app/authorization/account-recovery/AccountRecovery.tsx";
 import SignUp from "./app/authorization/sign-up/SignUp.tsx";
-import SignUpEmailConfirm from "./app/authorization/sign-up/SignUpEmailConfirm.tsx";
+import SignUpEmailConfirm from "./app/authorization/sign-up/sign-up-email-confirm/SignUpEmailConfirm.tsx";
 import ProtectedRoute from "./app/components/protected-routes/ProtectedRoutes.tsx";
 import AppSessionExpired from "./app/app-session-expired/AppSessionExpired.tsx";
 import {NotificationProvider} from "./context/NotificationContext.tsx";
 import Home from "./app/home/Home.tsx";
-import OAuthCallback from "./app/authorization/oauth/OAuthCallback.tsx";
-import OAuthLinkConfirm from "./app/authorization/oauth/OAuthLinkConfirm.tsx";
+import OAuthCallback from "./app/authorization/oauth/oauth-callback/OAuthCallback.tsx";
+import OAuthLinkConfirm from "./app/authorization/oauth/oauth-link-confirm/OAuthLinkConfirm.tsx";
 import StepUpCompletion from "./app/authorization/step-up/StepUpCompletion.tsx";
 import StepUpModal from "./app/components/step-up/StepUpModal.tsx";
 import ThemeSync from "./app/components/ThemeSync.tsx";

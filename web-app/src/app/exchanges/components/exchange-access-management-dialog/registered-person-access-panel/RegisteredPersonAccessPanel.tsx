@@ -10,7 +10,7 @@ import {
 import RegisteredPersonConstraints from './RegisteredPersonConstraints.tsx';
 import {useRegisteredPersonAccess} from './useRegisteredPersonAccess.ts';
 import {useRegisteredPersonAccessPanelStyles} from './RegisteredPersonAccessPanelStyles.tsx';
-import {UserContactDto} from '../../../../../services/personalContactsApi.ts';
+import {UserContactDto} from "../../../../../services/types/personalContacts.ts";
 import DismissibleMessageBar from '../../../../components/dismissible-message-bar/DismissibleMessageBar.tsx';
 
 interface RegisteredPersonAccessPanelProps

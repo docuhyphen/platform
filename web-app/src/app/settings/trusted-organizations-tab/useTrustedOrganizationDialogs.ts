@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {OrganizationTrustRelationship} from "../../../services/organizationTrust.ts";
+import {OrganizationTrustRelationship} from "../../../services/types/organizationTrust.ts";
 import {TrustRelationshipAction, useTrustedOrganizations} from "./useTrustedOrganizations.ts";
 
 interface PendingTrustAction

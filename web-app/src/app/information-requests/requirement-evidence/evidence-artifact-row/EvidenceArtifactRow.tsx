@@ -5,7 +5,7 @@ import {
     InformationRequestEvidenceCollectionState,
     InformationRequestEvidenceVersionDto,
 } from "../../../models/models.tsx";
-import {InformationRequestEvidenceContentUse} from "../../../../services/informationRequestEvidenceService.ts";
+import {InformationRequestEvidenceContentUse} from "../../../../services/types/informationRequestEvidence.ts";
 import EvidenceFileButton from "../evidence-file-button/EvidenceFileButton.tsx";
 import {statedEvidenceDetails} from "../evidenceDetails.ts";
 import {

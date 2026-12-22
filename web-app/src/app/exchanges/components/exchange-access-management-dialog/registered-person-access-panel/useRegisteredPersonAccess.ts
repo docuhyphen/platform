@@ -1,7 +1,8 @@
 import {useEffect, useMemo, useState} from 'react';
 import {grantExchangeAccess} from '../../../../../services/exchangeApi.ts';
 import {ExchangeShareRoleName} from '../../../../../services/types/roles.ts';
-import {searchContacts, UserContactDto} from '../../../../../services/personalContactsApi.ts';
+import {searchContacts} from '../../../../../services/personalContactsApi.ts';
+import {UserContactDto} from "../../../../../services/types/personalContacts.ts";
 import {
     ConstraintTag,
     constraintsFromTags,

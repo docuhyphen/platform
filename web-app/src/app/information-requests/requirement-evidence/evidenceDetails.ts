@@ -4,7 +4,7 @@ import {
     InformationRequestEvidenceVersionDto,
     InformationRequestTemplateEvidencePolicyDto,
 } from "../../models/models.tsx";
-import {InformationRequestEvidenceAttributesInput} from "../../../services/informationRequestEvidenceService.ts";
+import {InformationRequestEvidenceAttributesInput} from "../../../services/types/informationRequestEvidence.ts";
 
 export type EvidenceDetails = InformationRequestEvidenceAttributesInput;
 

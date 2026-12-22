@@ -1,4 +1,5 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
+import {auditEventDetailSharedStyles} from "../AuditEventDetailSharedStyles.tsx";
 
 export const useAuditEventDetailCardStyles = makeStyles({
     card: {
@@ -22,4 +23,6 @@ export const useAuditEventDetailCardStyles = makeStyles({
         minWidth: 0,
         flexGrow: 1,
     },
+    fieldLabel: auditEventDetailSharedStyles.fieldLabel,
+    fieldValue: auditEventDetailSharedStyles.fieldValue,
 });

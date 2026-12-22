@@ -173,7 +173,7 @@ describe("buildDefinitionGraph: backward branch", () =>
         const graph = buildDefinitionGraph(
             baseState([
                 approvalStep({ onApprove: { nextStep: "1" } }),
-                approvalStep({ onApprove: { nextStep: "0" }, onReject: { nextStep: "END" } }), // backward to step 0
+                approvalStep({ onApprove: { nextStep: "0" }, onReject: { nextStep: "END" } }),
             ]),
         );
         const backEdge = graph.edges.find(
@@ -235,7 +235,7 @@ describe("buildDefinitionGraph: webhook detection", () =>
     it("classifies future WEBHOOK step type as WEBHOOK graph node", () =>
     {
         const webhookStep: WorkflowStepSpecDraft = {
-            type: "WEBHOOK" as never, // future type, not in current enum
+            type: "WEBHOOK" as never,
             assignees: [],
             quorum: { kind: "ANY" },
             addons: [],
