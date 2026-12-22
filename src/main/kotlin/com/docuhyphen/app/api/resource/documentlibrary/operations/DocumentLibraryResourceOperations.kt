@@ -11,7 +11,7 @@ import jakarta.ws.rs.core.Response
 import org.jboss.resteasy.reactive.RestForm
 import java.io.File
 
-@Path("/document-library")
+@Path("/document-library-entries")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
 interface DocumentLibraryResourceOperations {
@@ -28,7 +28,7 @@ interface DocumentLibraryResourceOperations {
     @Path("/{id}")
     fun getEntry(@PathParam("id") id: String): Response
 
-    @PUT
+    @PATCH
     @Path("/{id}")
     fun updateEntry(@PathParam("id") id: String, request: UpdateDocumentLibraryEntryRequest): Response
 

@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.resource.recordpreservation
 
 import com.docuhyphen.app.api.exception.RecordPreservationRequestException
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
-import com.docuhyphen.app.api.resource.model.PublishRecordRetentionScheduleRequest
+import com.docuhyphen.app.api.model.api.PublishRecordRetentionScheduleRequest
 import com.docuhyphen.app.api.resource.recordpreservation.operations.RecordRetentionScheduleResourceOperations
 import com.docuhyphen.app.api.service.recordpreservation.RecordPreservationAdministration
 import jakarta.inject.Inject

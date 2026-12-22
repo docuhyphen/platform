@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.informationrequest.notice.operations
 
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
-import com.docuhyphen.app.api.resource.model.SendInformationRequestRemindersRequest
+import com.docuhyphen.app.api.model.api.SendInformationRequestRemindersRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response

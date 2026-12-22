@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.user.operations
 
 import com.docuhyphen.app.api.resource.RequestHeaders
-import com.docuhyphen.app.api.resource.model.PlatformUserFeatureEntitlementsUpdateRequest
+import com.docuhyphen.app.api.model.api.PlatformUserFeatureEntitlementsUpdateRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response

@@ -4,7 +4,7 @@ import com.docuhyphen.app.api.exception.AppUserNotFoundException
 import com.docuhyphen.app.api.exception.OrganizationGroupNotFoundException
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.exchange.ResolvedExchangeRecipientSelection
-import com.docuhyphen.app.api.resource.model.*
+import com.docuhyphen.app.api.model.api.*
 import com.docuhyphen.app.api.service.identity.ExternalIdentityResolutionService
 import com.docuhyphen.app.api.service.organization.*
 import com.docuhyphen.app.api.service.user.AppUserService

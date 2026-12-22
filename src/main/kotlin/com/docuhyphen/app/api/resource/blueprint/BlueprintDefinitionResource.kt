@@ -7,7 +7,7 @@ import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.dto.*
 import com.docuhyphen.app.api.resource.RequestGuards
 import com.docuhyphen.app.api.resource.blueprint.operations.BlueprintDefinitionResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.blueprint.BlueprintDefinitionService
 import io.quarkus.security.ForbiddenException
 import io.quarkus.security.UnauthorizedException

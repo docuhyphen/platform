@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.organization.operations
 
-import com.docuhyphen.app.api.resource.model.OrganizationRegistrationRequest
-import com.docuhyphen.app.api.resource.model.PersonRegistrationRequest
+import com.docuhyphen.app.api.model.api.OrganizationRegistrationRequest
+import com.docuhyphen.app.api.model.api.PersonRegistrationRequest
 import jakarta.ws.rs.POST
 import jakarta.ws.rs.Path
 import jakarta.ws.rs.Produces

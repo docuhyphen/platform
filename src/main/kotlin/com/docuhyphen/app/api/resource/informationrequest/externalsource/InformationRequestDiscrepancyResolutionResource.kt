@@ -5,7 +5,7 @@ import com.docuhyphen.app.api.model.InformationRequestExternalSourceDtoMapper
 import com.docuhyphen.app.api.model.informationrequest.externalsource.ResolveInformationRequestDiscrepancyCommand
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.externalsource.operations.InformationRequestDiscrepancyResolutionResourceOperations
-import com.docuhyphen.app.api.resource.model.ResolveInformationRequestDiscrepancyRequest
+import com.docuhyphen.app.api.model.api.ResolveInformationRequestDiscrepancyRequest
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.externalsource.InformationRequestImportedValueReconciliationService
 import jakarta.inject.Inject

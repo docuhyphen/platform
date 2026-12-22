@@ -1,9 +1,9 @@
 package com.docuhyphen.app.api.resource.organization
 
-import com.docuhyphen.app.api.resource.model.AddPersonalGroupMembersRequest
-import com.docuhyphen.app.api.resource.model.CreatePersonalGroupRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.UpdatePersonalGroupRequest
+import com.docuhyphen.app.api.model.api.AddPersonalGroupMembersRequest
+import com.docuhyphen.app.api.model.api.CreatePersonalGroupRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.UpdatePersonalGroupRequest
 import com.docuhyphen.app.api.resource.organization.operations.PersonalGroupResourceOperations
 import com.docuhyphen.app.api.service.organization.PersonalGroupNotFoundException
 import com.docuhyphen.app.api.service.organization.PersonalGroupService

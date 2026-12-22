@@ -2,10 +2,10 @@ package com.docuhyphen.app.api.resource.organization
 
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.model.organization.OrganizationIdpSecretLifecycleDtoMapper
-import com.docuhyphen.app.api.resource.model.OrganizationIdpSecretActivateRequest
-import com.docuhyphen.app.api.resource.model.OrganizationIdpSecretRetireRequest
-import com.docuhyphen.app.api.resource.model.OrganizationIdpSecretRotateRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.OrganizationIdpSecretActivateRequest
+import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRetireRequest
+import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRotateRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.resource.organization.operations.OrganizationIdentityProviderSecretResourceOperations
 import com.docuhyphen.app.api.service.identity.OrganizationIdpSecretLifecycleService

@@ -7,7 +7,7 @@ import com.docuhyphen.app.api.model.informationrequest.party.InformationRequestS
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.party.operations.InformationRequestSubjectPartyResourceOperations
-import com.docuhyphen.app.api.resource.model.AssignInformationRequestSubjectRequest
+import com.docuhyphen.app.api.model.api.AssignInformationRequestSubjectRequest
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.party.InformationRequestSubjectService
 import jakarta.inject.Inject

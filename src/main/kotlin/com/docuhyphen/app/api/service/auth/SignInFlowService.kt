@@ -9,7 +9,7 @@ import com.docuhyphen.app.api.model.auth.IssuedSessionTokens
 import com.docuhyphen.app.api.model.auth.SessionCookies
 import com.docuhyphen.app.api.model.entity.SecurityIncidentSeverity
 import com.docuhyphen.app.api.model.entity.SecurityIncidentType
-import com.docuhyphen.app.api.resource.model.*
+import com.docuhyphen.app.api.model.api.*
 import com.docuhyphen.app.api.service.config.ConfigurationService
 import com.docuhyphen.app.api.service.security.SecurityIncidentService
 import com.docuhyphen.app.api.service.user.AppUserService

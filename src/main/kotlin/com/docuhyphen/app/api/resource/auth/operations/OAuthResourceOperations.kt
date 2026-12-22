@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.auth.operations
 
 import com.docuhyphen.app.api.resource.RequestHeaders.REQUEST_ID
-import com.docuhyphen.app.api.resource.model.OAuthLinkConfirmRequest
-import com.docuhyphen.app.api.resource.model.OAuthTokenExchangeRequest
+import com.docuhyphen.app.api.model.api.OAuthLinkConfirmRequest
+import com.docuhyphen.app.api.model.api.OAuthTokenExchangeRequest
 import io.vertx.core.http.HttpServerRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.Context

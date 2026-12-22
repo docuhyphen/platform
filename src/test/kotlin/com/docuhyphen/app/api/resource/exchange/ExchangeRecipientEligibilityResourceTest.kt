@@ -3,8 +3,8 @@ package com.docuhyphen.app.api.resource.exchange
 import com.docuhyphen.app.api.exception.ExchangeRecipientEligibilityException
 import com.docuhyphen.app.api.model.entity.ExchangeAcceptanceDecision
 import com.docuhyphen.app.api.model.entity.ExchangeStatus
-import com.docuhyphen.app.api.resource.model.ExchangeAcceptanceDecisionRequest
-import com.docuhyphen.app.api.resource.model.UpdateNoAuthExchange
+import com.docuhyphen.app.api.model.api.ExchangeAcceptanceDecisionRequest
+import com.docuhyphen.app.api.model.api.UpdateNoAuthExchange
 import com.docuhyphen.app.api.service.exchange.ExchangeAcceptanceService
 import com.docuhyphen.app.api.service.exchange.ExchangeDocumentDetailsViewService
 import com.docuhyphen.app.api.service.exchange.ExchangeDocumentService
@@ -43,7 +43,7 @@ class ExchangeRecipientEligibilityResourceTest
         assertEquals(Response.Status.CONFLICT.statusCode, response.status)
         assertEquals(
             "This Exchange can no longer be accepted",
-            (response.entity as com.docuhyphen.app.api.resource.model.ResponseError).errorMessage,
+            (response.entity as com.docuhyphen.app.api.model.api.ResponseError).errorMessage,
         )
     }
 
@@ -84,7 +84,7 @@ class ExchangeRecipientEligibilityResourceTest
         assertEquals(Response.Status.CONFLICT.statusCode, response.status)
         assertEquals(
             "This Exchange can no longer be accepted",
-            (response.entity as com.docuhyphen.app.api.resource.model.ResponseError).errorMessage,
+            (response.entity as com.docuhyphen.app.api.model.api.ResponseError).errorMessage,
         )
     }
 }

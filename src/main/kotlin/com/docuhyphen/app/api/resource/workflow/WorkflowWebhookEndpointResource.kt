@@ -3,8 +3,8 @@ package com.docuhyphen.app.api.resource.workflow
 import com.docuhyphen.app.api.exception.RequestValidationException
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.resource.RequestGuards
-import com.docuhyphen.app.api.resource.model.RegisterWebhookRequestBody
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.RegisterWebhookRequestBody
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.workflow.handler.WorkflowWebhookEndpointRequestHandler
 import com.docuhyphen.app.api.resource.workflow.operations.WorkflowWebhookEndpointResourceOperations
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory

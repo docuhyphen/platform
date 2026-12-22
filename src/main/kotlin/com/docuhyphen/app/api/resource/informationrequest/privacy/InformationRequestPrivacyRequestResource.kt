@@ -7,7 +7,7 @@ import com.docuhyphen.app.api.model.informationrequest.privacy.InformationReques
 import com.docuhyphen.app.api.model.informationrequest.privacy.RecordInformationRequestPrivacyRequestCommand
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.privacy.operations.InformationRequestPrivacyRequestResourceOperations
-import com.docuhyphen.app.api.resource.model.RecordInformationRequestPrivacyRequestRequest
+import com.docuhyphen.app.api.model.api.RecordInformationRequestPrivacyRequestRequest
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.privacy.InformationRequestPrivacyService
 import jakarta.inject.Inject

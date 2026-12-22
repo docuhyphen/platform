@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.auth
 
 import com.docuhyphen.app.api.resource.auth.operations.SessionActivityResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.auth.SessionActivityService
 import io.quarkus.security.UnauthorizedException
 import jakarta.inject.Inject

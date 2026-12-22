@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.resource.informationrequest.noauth.operations
 
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp.ACCESS_LINK_TOKEN_HEADER
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp.SESSION_TOKEN_HEADER
-import com.docuhyphen.app.api.resource.model.VerifyInformationRequestContactProofRequest
+import com.docuhyphen.app.api.model.api.VerifyInformationRequestContactProofRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response

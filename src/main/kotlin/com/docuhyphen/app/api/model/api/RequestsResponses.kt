@@ -1,4 +1,4 @@
-﻿package com.docuhyphen.app.api.resource.model
+﻿package com.docuhyphen.app.api.model.api
 
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.fields.FieldValueEntry

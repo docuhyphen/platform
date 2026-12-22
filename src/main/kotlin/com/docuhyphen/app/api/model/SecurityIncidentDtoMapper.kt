@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.model
 
 import com.docuhyphen.app.api.model.entity.SecurityIncident
-import com.docuhyphen.app.api.resource.model.SecurityIncidentResponse
+import com.docuhyphen.app.api.model.api.SecurityIncidentResponse
 
 object SecurityIncidentDtoMapper
 {

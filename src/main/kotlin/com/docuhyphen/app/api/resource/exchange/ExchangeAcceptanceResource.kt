@@ -2,8 +2,8 @@ package com.docuhyphen.app.api.resource.exchange
 
 import com.docuhyphen.app.api.exception.*
 import com.docuhyphen.app.api.resource.exchange.operations.ExchangeAcceptanceResourceOperations
-import com.docuhyphen.app.api.resource.model.ExchangeAcceptanceDecisionRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ExchangeAcceptanceDecisionRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.exchange.ExchangeAcceptanceService
 import io.quarkus.security.ForbiddenException
 import jakarta.inject.Inject

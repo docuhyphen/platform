@@ -5,7 +5,7 @@ import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.model.informationrequest.evidence.*
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
 import com.docuhyphen.app.api.resource.informationrequest.evidence.InformationRequestEvidenceHttp
-import com.docuhyphen.app.api.resource.model.InformationRequestEvidenceAttributeForm
+import com.docuhyphen.app.api.model.api.InformationRequestEvidenceAttributeForm
 import com.docuhyphen.app.api.service.informationrequest.evidence.InformationRequestEvidenceCollectionService
 import com.docuhyphen.app.api.service.informationrequest.evidence.InformationRequestEvidenceQueryService
 import com.docuhyphen.app.api.service.informationrequest.evidence.InformationRequestEvidenceUploadService

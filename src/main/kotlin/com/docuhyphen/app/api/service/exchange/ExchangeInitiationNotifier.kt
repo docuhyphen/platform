@@ -6,7 +6,7 @@ import com.docuhyphen.app.api.model.entity.ExchangeRecipientType.GROUP
 import com.docuhyphen.app.api.model.exchange.ExchangeEmailDelivery
 import com.docuhyphen.app.api.model.exchange.ExchangeInAppDelivery
 import com.docuhyphen.app.api.model.exchange.ExchangeResolvedParticipant
-import com.docuhyphen.app.api.resource.model.ExternalEmailRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.ExternalEmailRecipientSelectionRequest
 import com.docuhyphen.app.api.service.communication.EmailTemplateService
 import com.docuhyphen.app.api.service.communication.OtpService
 import com.docuhyphen.app.api.service.config.ConfigurationService

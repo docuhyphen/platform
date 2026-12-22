@@ -7,7 +7,7 @@ import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.dto.CreateVariableRequest
 import com.docuhyphen.app.api.model.dto.UpdateVariableRequest
 import com.docuhyphen.app.api.resource.RequestGuards
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.variable.operations.VariableDefinitionResourceOperations
 import com.docuhyphen.app.api.service.variable.AvailableVariablesService
 import com.docuhyphen.app.api.service.variable.VariableDefinitionService

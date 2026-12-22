@@ -27,7 +27,7 @@ interface WorkflowDefinitionResourceOperations {
     @Path("/definitions/{id}")
     fun getDefinition(@PathParam("id") id: String): Response
 
-    @PUT
+    @PATCH
     @Path("/definitions/{id}")
     fun updateDefinition(
         @PathParam("id") id: String,

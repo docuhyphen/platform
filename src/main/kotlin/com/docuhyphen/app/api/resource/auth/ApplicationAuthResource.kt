@@ -1,9 +1,9 @@
 package com.docuhyphen.app.api.resource.auth
 
 import com.docuhyphen.app.api.resource.auth.operations.ApplicationAuthResourceOperations
-import com.docuhyphen.app.api.resource.model.ApplicationTokenRequest
-import com.docuhyphen.app.api.resource.model.ApplicationTokenResponse
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ApplicationTokenRequest
+import com.docuhyphen.app.api.model.api.ApplicationTokenResponse
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.application.ApplicationService
 import jakarta.inject.Inject
 import jakarta.ws.rs.core.Response

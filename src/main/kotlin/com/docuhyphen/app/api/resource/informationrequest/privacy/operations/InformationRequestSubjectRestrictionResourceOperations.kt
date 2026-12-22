@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.informationrequest.privacy.operations
 
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
-import com.docuhyphen.app.api.resource.model.LiftInformationRequestSubjectRestrictionRequest
+import com.docuhyphen.app.api.model.api.LiftInformationRequestSubjectRestrictionRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response

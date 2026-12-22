@@ -14,8 +14,8 @@ import com.docuhyphen.app.api.model.informationrequest.execution.InformationRequ
 import com.docuhyphen.app.api.model.informationrequest.lifecycle.*
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.lifecycle.operations.InformationRequestRefreshRuleResourceOperations
-import com.docuhyphen.app.api.resource.model.DefineInformationRequestRefreshRuleRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.DefineInformationRequestRefreshRuleRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef

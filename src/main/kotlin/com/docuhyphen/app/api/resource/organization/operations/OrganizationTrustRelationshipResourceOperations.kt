@@ -1,11 +1,11 @@
 package com.docuhyphen.app.api.resource.organization.operations
 
-import com.docuhyphen.app.api.resource.model.OrganizationTrustDecisionRequest
-import com.docuhyphen.app.api.resource.model.OrganizationTrustPolicyUpdateRequest
-import com.docuhyphen.app.api.resource.model.OrganizationTrustRelationshipCreateRequest
-import com.docuhyphen.app.api.resource.model.OrganizationTrustSuspensionRequest
-import com.docuhyphen.app.api.resource.model.OrganizationTrustTerminationRequest
-import com.docuhyphen.app.api.resource.model.OrganizationTrustWithdrawalRequest
+import com.docuhyphen.app.api.model.api.OrganizationTrustDecisionRequest
+import com.docuhyphen.app.api.model.api.OrganizationTrustPolicyUpdateRequest
+import com.docuhyphen.app.api.model.api.OrganizationTrustRelationshipCreateRequest
+import com.docuhyphen.app.api.model.api.OrganizationTrustSuspensionRequest
+import com.docuhyphen.app.api.model.api.OrganizationTrustTerminationRequest
+import com.docuhyphen.app.api.model.api.OrganizationTrustWithdrawalRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response

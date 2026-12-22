@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.informationrequest.clock.operations
 
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp.IDEMPOTENCY_KEY_HEADER
-import com.docuhyphen.app.api.resource.model.ChangeInformationRequestClockRequest
-import com.docuhyphen.app.api.resource.model.StartInformationRequestClockRequest
+import com.docuhyphen.app.api.model.api.ChangeInformationRequestClockRequest
+import com.docuhyphen.app.api.model.api.StartInformationRequestClockRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.HttpHeaders.IF_MATCH
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON

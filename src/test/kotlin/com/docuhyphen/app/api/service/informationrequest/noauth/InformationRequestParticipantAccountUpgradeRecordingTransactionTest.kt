@@ -6,8 +6,8 @@ import com.docuhyphen.app.api.model.dto.InformationRequestParticipantAccountUpgr
 import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.model.informationrequest.noauth.UpgradeInformationRequestParticipantAccountCommand
 import com.docuhyphen.app.api.resource.informationrequest.noauth.InformationRequestParticipantAccountLinkResource
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.UpgradeInformationRequestParticipantAccountRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.UpgradeInformationRequestParticipantAccountRequest
 import com.docuhyphen.app.api.service.audit.AuditCaptureFailedException
 import com.docuhyphen.app.api.model.audit.AuditCaptureResult
 import com.docuhyphen.app.api.model.audit.AuditEventDraft

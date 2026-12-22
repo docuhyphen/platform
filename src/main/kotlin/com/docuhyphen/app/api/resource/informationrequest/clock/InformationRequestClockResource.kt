@@ -4,8 +4,8 @@ import com.docuhyphen.app.api.model.informationrequest.clock.InformationRequestC
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.clock.handler.InformationRequestClockRequestHandler
 import com.docuhyphen.app.api.resource.informationrequest.clock.operations.InformationRequestClockResourceOperations
-import com.docuhyphen.app.api.resource.model.ChangeInformationRequestClockRequest
-import com.docuhyphen.app.api.resource.model.StartInformationRequestClockRequest
+import com.docuhyphen.app.api.model.api.ChangeInformationRequestClockRequest
+import com.docuhyphen.app.api.model.api.StartInformationRequestClockRequest
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.clock.InformationRequestClockPolicyService
 import com.docuhyphen.app.api.service.informationrequest.clock.InformationRequestClockService

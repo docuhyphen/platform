@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.organization
 
 import com.docuhyphen.app.api.model.organization.OrganizationIdentityProviderConfigDtoMapper
-import com.docuhyphen.app.api.resource.model.OrganizationAuthSessionPolicyUpdateRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.OrganizationAuthSessionPolicyUpdateRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.resource.organization.operations.OrganizationAuthSessionPolicyResourceOperations
 import com.docuhyphen.app.api.service.identity.OrganizationIdentityProviderConfigService

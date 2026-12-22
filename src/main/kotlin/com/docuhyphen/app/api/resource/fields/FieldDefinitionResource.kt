@@ -4,9 +4,9 @@ import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.entity.FieldLifecycleStatus
 import com.docuhyphen.app.api.resource.fields.operations.FieldDefinitionResourceOperations
-import com.docuhyphen.app.api.resource.model.CreateFieldDefinitionRequest
-import com.docuhyphen.app.api.resource.model.FieldContractRequest
-import com.docuhyphen.app.api.resource.model.FieldStatusRequest
+import com.docuhyphen.app.api.model.api.CreateFieldDefinitionRequest
+import com.docuhyphen.app.api.model.api.FieldContractRequest
+import com.docuhyphen.app.api.model.api.FieldStatusRequest
 import com.docuhyphen.app.api.service.fields.FieldDefinitionService
 import com.docuhyphen.app.api.service.fields.FieldValidationException
 import jakarta.inject.Inject

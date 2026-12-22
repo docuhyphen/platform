@@ -102,7 +102,7 @@ class ExchangeStatusTransitionHttpTest {
         val response = viewer.authorized()
             .contentType(ContentType.JSON)
             .body("""{"rejectionReason":"Replaced by a viewer"}""")
-            .put("/exchanges/${request.exchangeId}")
+            .patch("/exchanges/${request.exchangeId}")
 
         assertEquals(400, response.statusCode, response.asString())
         assertEquals("", rejectionReasonOf(request.exchangeId))
@@ -167,7 +167,7 @@ class ExchangeStatusTransitionHttpTest {
         val ended = owner.authorized()
             .contentType(ContentType.JSON)
             .body("""{"status":"ENDED","cancelRemainingInformationRequests":true}""")
-            .put("/exchanges/${request.exchangeId}")
+            .patch("/exchanges/${request.exchangeId}")
 
         assertEquals(200, ended.statusCode, ended.asString())
         assertEquals("ENDED", statusOf(request.exchangeId))
@@ -190,7 +190,7 @@ class ExchangeStatusTransitionHttpTest {
         val response = owner.authorized()
             .contentType(ContentType.JSON)
             .body("""{"requireRecipientSignIn":true,"noAuthAccessValidityDays":3}""")
-            .put("/exchanges/${request.exchangeId}")
+            .patch("/exchanges/${request.exchangeId}")
 
         assertEquals(200, response.statusCode, response.asString())
         dataSource.connection.use { connection ->
@@ -213,7 +213,7 @@ class ExchangeStatusTransitionHttpTest {
         caller.authorized()
             .contentType(ContentType.JSON)
             .body("""{"status":"$status"}""")
-            .put("/exchanges/$exchangeId")
+            .patch("/exchanges/$exchangeId")
 
     private fun exchangeShareHolder(exchangeId: UUID, role: String): UUID {
         val userId = support.outsider()

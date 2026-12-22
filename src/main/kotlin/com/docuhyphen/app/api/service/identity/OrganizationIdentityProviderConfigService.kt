@@ -6,8 +6,8 @@ import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.entity.Organization
 import com.docuhyphen.app.api.model.entity.OrganizationIdentityProviderConfig
 import com.docuhyphen.app.api.repository.identity.OrganizationIdentityProviderConfigRepository
-import com.docuhyphen.app.api.resource.model.OrganizationAuthSessionPolicyUpdateRequest
-import com.docuhyphen.app.api.resource.model.OrganizationIdpConfigRequest
+import com.docuhyphen.app.api.model.api.OrganizationAuthSessionPolicyUpdateRequest
+import com.docuhyphen.app.api.model.api.OrganizationIdpConfigRequest
 import com.docuhyphen.app.api.service.auth.AuthAuditService
 import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.service.config.ConfigurationService

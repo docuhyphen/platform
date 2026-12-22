@@ -2,8 +2,8 @@ package com.docuhyphen.app.api.model
 
 import com.docuhyphen.app.api.model.entity.AppRoleAssignment
 import com.docuhyphen.app.api.model.entity.AppUser
-import com.docuhyphen.app.api.resource.model.AppAdminDto
-import com.docuhyphen.app.api.resource.model.AppUserSearchResultDto
+import com.docuhyphen.app.api.model.api.AppAdminDto
+import com.docuhyphen.app.api.model.api.AppUserSearchResultDto
 
 object AppRoleDtoMapper
 {

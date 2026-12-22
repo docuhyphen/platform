@@ -17,7 +17,6 @@ import com.docuhyphen.app.api.service.auth.authz.Action
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
 import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
-import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
 import com.docuhyphen.app.api.service.workflow.model.WorkflowTenantFixture
 import io.quarkus.security.ForbiddenException
 import org.junit.jupiter.api.Assertions.*
@@ -75,14 +74,7 @@ class WorkflowTenantBoundaryTest
             service = WorkflowDefinitionService(
                 definitionRepository = definitionRepository,
                 instanceRepository = instanceRepository,
-                stepRepository = mock(),
-                transitionRepository = mock(),
-                assigneeRepository = mock(),
-                decisionRepository = mock(),
                 triggerEventRepository = mock(),
-                userContactService = mock(),
-                principalGroupLookupService = PrincipalGroupLookupService(mock()),
-                appUserService = mock(),
                 exchangeLookupService = ExchangeLookupService(mock()),
                 authorizationService = authorizationService(*allowedActions),
                 authorizationContextFactory = contextFactory(context),
@@ -91,6 +83,16 @@ class WorkflowTenantBoundaryTest
                 workflowSpecValidator = mock(),
                 auditRecorder = mock(),
                 subscriptionGuard = mock(),
+            ),
+            instanceQueryService = WorkflowInstanceQueryService(
+                definitionRepository = definitionRepository,
+                instanceRepository = instanceRepository,
+                stepRepository = mock(),
+                transitionRepository = mock(),
+                assigneeRepository = mock(),
+                decisionRepository = mock(),
+                appUserService = mock(),
+                authorizationContextFactory = contextFactory(context),
             ),
             definitionRepository = definitionRepository,
             instanceRepository = instanceRepository,
@@ -318,7 +320,7 @@ class WorkflowTenantBoundaryTest
         whenever(fixture.instanceRepository.findById(instance.id)).thenReturn(instance)
 
         assertThrows<ForbiddenException> {
-            fixture.service.getInstanceDetail(instance.id)
+            fixture.instanceQueryService.getInstanceDetail(instance.id)
         }
     }
 
@@ -333,7 +335,7 @@ class WorkflowTenantBoundaryTest
         whenever(fixture.instanceRepository.findById(instance.id)).thenReturn(instance)
 
         assertThrows<ForbiddenException> {
-            fixture.service.getInstanceDetail(instance.id)
+            fixture.instanceQueryService.getInstanceDetail(instance.id)
         }
     }
 }

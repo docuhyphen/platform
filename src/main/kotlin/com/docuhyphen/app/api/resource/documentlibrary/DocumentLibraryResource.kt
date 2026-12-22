@@ -6,7 +6,7 @@ import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.dto.*
 import com.docuhyphen.app.api.resource.RequestGuards
 import com.docuhyphen.app.api.resource.documentlibrary.operations.DocumentLibraryResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.documentlibrary.DocumentLibraryService
 import io.quarkus.security.ForbiddenException
 import io.quarkus.security.UnauthorizedException

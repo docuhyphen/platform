@@ -8,8 +8,8 @@ import com.docuhyphen.app.api.resource.command.CommandPreconditionResponse
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.response.handler.InformationRequestResponseRequestHandler
 import com.docuhyphen.app.api.resource.informationrequest.response.operations.InformationRequestResponseResourceOperations
-import com.docuhyphen.app.api.resource.model.PatchInformationRequestResponsesRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.PatchInformationRequestResponsesRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.command.CommandPreconditionException
 import com.docuhyphen.app.api.service.command.CommandReceiptConflictException
 import com.docuhyphen.app.api.service.fields.FieldValidationException

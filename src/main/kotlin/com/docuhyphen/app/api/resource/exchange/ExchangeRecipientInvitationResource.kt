@@ -3,8 +3,8 @@ package com.docuhyphen.app.api.resource.exchange
 import com.docuhyphen.app.api.exception.OrganizationTrustException
 import com.docuhyphen.app.api.model.dto.ExchangeRecipientInvitationDto
 import com.docuhyphen.app.api.resource.exchange.operations.ExchangeRecipientInvitationResourceOperations
-import com.docuhyphen.app.api.resource.model.ExchangeRecipientInvitationDecisionRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ExchangeRecipientInvitationDecisionRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.exchange.ExchangeRecipientInvitationService
 import io.quarkus.security.ForbiddenException
 import jakarta.inject.Inject

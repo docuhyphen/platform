@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.recordpreservation.operations
 
-import com.docuhyphen.app.api.resource.model.ChangeRecordPreservationHoldScopeRequest
-import com.docuhyphen.app.api.resource.model.PlaceRecordPreservationHoldRequest
-import com.docuhyphen.app.api.resource.model.ReleaseRecordPreservationHoldRequest
+import com.docuhyphen.app.api.model.api.ChangeRecordPreservationHoldScopeRequest
+import com.docuhyphen.app.api.model.api.PlaceRecordPreservationHoldRequest
+import com.docuhyphen.app.api.model.api.ReleaseRecordPreservationHoldRequest
 import com.docuhyphen.app.api.resource.recordpreservation.RecordPreservationHttp
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON

@@ -28,7 +28,7 @@ interface CommunicationResourceOperations {
     @Path("/{id}")
     fun getTemplate(@PathParam("id") id: String): Response
 
-    @PUT
+    @PATCH
     @Path("/{id}")
     fun updateTemplate(@PathParam("id") id: String, request: UpdateCommunicationRequest): Response
 

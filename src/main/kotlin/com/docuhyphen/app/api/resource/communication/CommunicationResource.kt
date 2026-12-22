@@ -6,7 +6,7 @@ import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.dto.*
 import com.docuhyphen.app.api.resource.RequestGuards
 import com.docuhyphen.app.api.resource.communication.operations.CommunicationResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.communication.CommunicationService
 import io.quarkus.security.ForbiddenException
 import io.quarkus.security.UnauthorizedException

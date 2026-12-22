@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.model
 
 import com.docuhyphen.app.api.model.dto.MfaSessionDto
-import com.docuhyphen.app.api.resource.model.SignInResponse
+import com.docuhyphen.app.api.model.api.SignInResponse
 
 object SignInResponseMapper
 {

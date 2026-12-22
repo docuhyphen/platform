@@ -40,7 +40,7 @@ export const updateWorkflowDefinition = (
     id: string,
     request: UpdateWorkflowDefinitionRequest,
 ): Promise<WorkflowDefinitionDto> =>
-    executeRequest(() => apiClient.put(`/workflows/definitions/${id}`, request));
+    executeRequest(() => apiClient.patch(`/workflows/definitions/${id}`, request));
 
 export const patchWorkflowDefinitionStatus = (
     id: string,

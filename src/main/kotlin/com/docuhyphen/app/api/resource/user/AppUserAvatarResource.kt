@@ -1,6 +1,6 @@
 package com.docuhyphen.app.api.resource.user
 
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.user.operations.AppUserAvatarResourceOperations
 import com.docuhyphen.app.api.service.user.AppUserAvatarService
 import io.quarkus.security.UnauthorizedException

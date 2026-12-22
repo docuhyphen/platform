@@ -4,7 +4,7 @@ import com.docuhyphen.app.api.model.InformationRequestReminderDtoMapper
 import com.docuhyphen.app.api.model.informationrequest.notice.SendInformationRequestRemindersCommand
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.notice.operations.InformationRequestReminderResourceOperations
-import com.docuhyphen.app.api.resource.model.SendInformationRequestRemindersRequest
+import com.docuhyphen.app.api.model.api.SendInformationRequestRemindersRequest
 import com.docuhyphen.app.api.service.informationrequest.notice.InformationRequestReminderService
 import jakarta.inject.Inject
 import jakarta.ws.rs.core.Response

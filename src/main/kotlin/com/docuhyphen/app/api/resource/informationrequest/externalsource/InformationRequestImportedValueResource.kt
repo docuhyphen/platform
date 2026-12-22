@@ -6,8 +6,8 @@ import com.docuhyphen.app.api.model.informationrequest.externalsource.DecideInfo
 import com.docuhyphen.app.api.model.informationrequest.externalsource.ProposeInformationRequestImportedValueCommand
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.externalsource.operations.InformationRequestImportedValueResourceOperations
-import com.docuhyphen.app.api.resource.model.DecideInformationRequestImportedValueRequest
-import com.docuhyphen.app.api.resource.model.ProposeInformationRequestImportedValueRequest
+import com.docuhyphen.app.api.model.api.DecideInformationRequestImportedValueRequest
+import com.docuhyphen.app.api.model.api.ProposeInformationRequestImportedValueRequest
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.externalsource.InformationRequestImportedValueDecisionService
 import com.docuhyphen.app.api.service.informationrequest.externalsource.InformationRequestImportedValueIntakeService

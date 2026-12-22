@@ -10,7 +10,7 @@ import com.docuhyphen.app.api.model.informationrequest.audit.*
 import com.docuhyphen.app.api.resource.informationrequest.audit.operations.InformationRequestAuditEventResourceOperations
 import com.docuhyphen.app.api.resource.informationrequest.audit.operations.InformationRequestAuditReconciliationResourceOperations
 import com.docuhyphen.app.api.resource.informationrequest.audit.operations.InformationRequestAuditSearchResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog

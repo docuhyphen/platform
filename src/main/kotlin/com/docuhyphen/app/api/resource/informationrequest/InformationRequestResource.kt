@@ -16,10 +16,10 @@ import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
 import com.docuhyphen.app.api.resource.command.CommandPreconditionResponse
 import com.docuhyphen.app.api.resource.informationrequest.operations.InformationRequestResourceOperations
 import com.docuhyphen.app.api.resource.informationrequest.template.InformationRequestTemplateRefusalResponse
-import com.docuhyphen.app.api.resource.model.CancelInformationRequestRequest
-import com.docuhyphen.app.api.resource.model.CreateInformationRequestDraftRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.SupersedeInformationRequestRequest
+import com.docuhyphen.app.api.model.api.CancelInformationRequestRequest
+import com.docuhyphen.app.api.model.api.CreateInformationRequestDraftRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.SupersedeInformationRequestRequest
 import com.docuhyphen.app.api.service.command.CommandPreconditionException
 import com.docuhyphen.app.api.service.command.CommandReceiptConflictException
 import com.docuhyphen.app.api.service.fields.FieldValidationException

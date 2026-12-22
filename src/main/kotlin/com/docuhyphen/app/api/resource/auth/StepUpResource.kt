@@ -5,10 +5,10 @@ import com.docuhyphen.app.api.exception.MaxAttemptsOTPExceededException
 import com.docuhyphen.app.api.exception.OTPExpiredException
 import com.docuhyphen.app.api.exception.TooManyRequestsException
 import com.docuhyphen.app.api.resource.auth.operations.StepUpResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.StepUpCompleteRequest
-import com.docuhyphen.app.api.resource.model.StepUpInitiateRequest
-import com.docuhyphen.app.api.resource.model.StepUpOtpRegenerationRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.StepUpCompleteRequest
+import com.docuhyphen.app.api.model.api.StepUpInitiateRequest
+import com.docuhyphen.app.api.model.api.StepUpOtpRegenerationRequest
 import com.docuhyphen.app.api.service.auth.AuthRequestRateLimitedException
 import com.docuhyphen.app.api.service.auth.StepUpFlowService
 import com.docuhyphen.app.api.service.auth.StepUpMfaRateLimitedException

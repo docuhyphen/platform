@@ -31,7 +31,7 @@ interface BlueprintDefinitionResourceOperations {
     @Path("/{id}")
     fun getBlueprint(@PathParam("id") id: String): Response
 
-    @PUT
+    @PATCH
     @Path("/{id}")
     fun updateBlueprint(
         @PathParam("id") id: String,

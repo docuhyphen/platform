@@ -3,8 +3,8 @@ package com.docuhyphen.app.api.resource.organization
 import com.docuhyphen.app.api.exception.OrganizationTrustException
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.model.dto.OrganizationDirectoryEntryDto
-import com.docuhyphen.app.api.resource.model.OrganizationDirectorySearchRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.OrganizationDirectorySearchRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.organization.operations.OrganizationDirectorySearchResourceOperations
 import com.docuhyphen.app.api.service.organization.OrganizationDirectorySearchService
 import jakarta.inject.Inject

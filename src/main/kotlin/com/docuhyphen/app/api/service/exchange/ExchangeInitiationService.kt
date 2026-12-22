@@ -4,8 +4,8 @@ import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
-import com.docuhyphen.app.api.resource.model.ExchangeInitiationDto
-import com.docuhyphen.app.api.resource.model.ExternalEmailRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.ExchangeInitiationDto
+import com.docuhyphen.app.api.model.api.ExternalEmailRecipientSelectionRequest
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import jakarta.persistence.EntityManager

@@ -2,8 +2,8 @@ package com.docuhyphen.app.api.resource.organization
 
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.model.organization.OrganizationIdentityProviderConfigDtoMapper
-import com.docuhyphen.app.api.resource.model.OrganizationIdpConfigRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.OrganizationIdpConfigRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.resource.organization.operations.OrganizationIdentityProviderConfigResourceOperations
 import com.docuhyphen.app.api.service.identity.OrganizationIdentityProviderConfigService

@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.service.auth
 
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.UserSessionDtoMapper
-import com.docuhyphen.app.api.resource.model.UserSessionDto
+import com.docuhyphen.app.api.model.api.UserSessionDto
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import java.time.Instant

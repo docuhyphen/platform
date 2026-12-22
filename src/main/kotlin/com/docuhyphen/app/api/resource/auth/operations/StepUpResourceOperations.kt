@@ -1,9 +1,9 @@
 package com.docuhyphen.app.api.resource.auth.operations
 
 import com.docuhyphen.app.api.resource.RequestHeaders.REQUEST_ID
-import com.docuhyphen.app.api.resource.model.StepUpCompleteRequest
-import com.docuhyphen.app.api.resource.model.StepUpInitiateRequest
-import com.docuhyphen.app.api.resource.model.StepUpOtpRegenerationRequest
+import com.docuhyphen.app.api.model.api.StepUpCompleteRequest
+import com.docuhyphen.app.api.model.api.StepUpInitiateRequest
+import com.docuhyphen.app.api.model.api.StepUpOtpRegenerationRequest
 import io.vertx.core.http.HttpServerRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.Context

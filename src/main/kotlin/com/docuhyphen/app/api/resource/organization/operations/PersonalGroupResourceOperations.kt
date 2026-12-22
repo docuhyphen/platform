@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.organization.operations
 
-import com.docuhyphen.app.api.resource.model.AddPersonalGroupMembersRequest
-import com.docuhyphen.app.api.resource.model.CreatePersonalGroupRequest
-import com.docuhyphen.app.api.resource.model.UpdatePersonalGroupRequest
+import com.docuhyphen.app.api.model.api.AddPersonalGroupMembersRequest
+import com.docuhyphen.app.api.model.api.CreatePersonalGroupRequest
+import com.docuhyphen.app.api.model.api.UpdatePersonalGroupRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON

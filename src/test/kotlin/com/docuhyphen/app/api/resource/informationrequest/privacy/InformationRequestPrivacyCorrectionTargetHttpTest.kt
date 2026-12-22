@@ -8,8 +8,8 @@ import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.auth.authz.ResourceRef
 import com.docuhyphen.app.api.model.entity.InformationRequestPrivacyRequestKind
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestSignedInCaller
-import com.docuhyphen.app.api.resource.model.InformationRequestItemCorrectionRequest
-import com.docuhyphen.app.api.resource.model.RecordInformationRequestPrivacyRequestRequest
+import com.docuhyphen.app.api.model.api.InformationRequestItemCorrectionRequest
+import com.docuhyphen.app.api.model.api.RecordInformationRequestPrivacyRequestRequest
 import com.docuhyphen.app.api.service.auth.authz.Action
 import com.docuhyphen.app.api.service.auth.authz.DefaultAuthorizationService
 import com.docuhyphen.app.api.service.exchange.DocumentVersionStoragePostgreSQLResource

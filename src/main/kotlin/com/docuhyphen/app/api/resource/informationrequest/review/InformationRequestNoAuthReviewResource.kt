@@ -4,8 +4,8 @@ import com.docuhyphen.app.api.model.entity.InformationRequestReviewKind
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.review.handler.InformationRequestReviewRequestHandler
 import com.docuhyphen.app.api.resource.informationrequest.review.operations.InformationRequestNoAuthReviewResourceOperations
-import com.docuhyphen.app.api.resource.model.RecordInformationRequestReviewCommentRequest
-import com.docuhyphen.app.api.resource.model.ReopenInformationRequestReviewRequest
+import com.docuhyphen.app.api.model.api.RecordInformationRequestReviewCommentRequest
+import com.docuhyphen.app.api.model.api.ReopenInformationRequestReviewRequest
 import com.docuhyphen.app.api.service.informationrequest.noauth.InformationRequestNoAuthReadAccessService
 import com.docuhyphen.app.api.service.informationrequest.review.*
 import jakarta.inject.Inject

@@ -6,8 +6,8 @@ import com.docuhyphen.app.api.model.informationrequest.evidence.InformationReque
 import com.docuhyphen.app.api.model.informationrequest.evidence.InformationRequestEvidenceSurface
 import com.docuhyphen.app.api.resource.informationrequest.evidence.handler.InformationRequestEvidenceRequestHandler
 import com.docuhyphen.app.api.resource.informationrequest.evidence.operations.InformationRequestNoAuthEvidenceResourceOperations
-import com.docuhyphen.app.api.resource.model.InformationRequestEvidenceAttributeForm
-import com.docuhyphen.app.api.resource.model.InformationRequestEvidenceStateChangeRequest
+import com.docuhyphen.app.api.model.api.InformationRequestEvidenceAttributeForm
+import com.docuhyphen.app.api.model.api.InformationRequestEvidenceStateChangeRequest
 import com.docuhyphen.app.api.service.informationrequest.evidence.InformationRequestEvidenceCollectionService
 import com.docuhyphen.app.api.service.informationrequest.evidence.InformationRequestEvidenceQueryService
 import com.docuhyphen.app.api.service.informationrequest.evidence.InformationRequestEvidenceUploadService

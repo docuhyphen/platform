@@ -27,10 +27,10 @@ import com.docuhyphen.app.api.model.informationrequest.lifecycle.IssueInformatio
 import com.docuhyphen.app.api.model.informationrequest.lifecycle.SupersedeInformationRequestCommand
 import com.docuhyphen.app.api.model.informationrequest.response.InformationRequestWorkspacePurpose
 import com.docuhyphen.app.api.resource.informationrequest.operations.InformationRequestResourceOperations
-import com.docuhyphen.app.api.resource.model.CancelInformationRequestRequest
-import com.docuhyphen.app.api.resource.model.CreateInformationRequestDraftRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.SupersedeInformationRequestRequest
+import com.docuhyphen.app.api.model.api.CancelInformationRequestRequest
+import com.docuhyphen.app.api.model.api.CreateInformationRequestDraftRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.SupersedeInformationRequestRequest
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog

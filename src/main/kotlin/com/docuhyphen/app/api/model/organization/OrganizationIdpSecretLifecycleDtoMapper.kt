@@ -3,9 +3,9 @@ package com.docuhyphen.app.api.model.organization
 import com.docuhyphen.app.api.model.identity.OrganizationIdpSecretRollbackOutcome
 import com.docuhyphen.app.api.model.identity.OrganizationIdpSecretRotationOutcome
 import com.docuhyphen.app.api.model.identity.OrganizationIdpSecretStatusOutcome
-import com.docuhyphen.app.api.resource.model.OrganizationIdpSecretRollbackResponse
-import com.docuhyphen.app.api.resource.model.OrganizationIdpSecretRotationResponse
-import com.docuhyphen.app.api.resource.model.OrganizationIdpSecretStatusResponse
+import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRollbackResponse
+import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRotationResponse
+import com.docuhyphen.app.api.model.api.OrganizationIdpSecretStatusResponse
 
 object OrganizationIdpSecretLifecycleDtoMapper
 {

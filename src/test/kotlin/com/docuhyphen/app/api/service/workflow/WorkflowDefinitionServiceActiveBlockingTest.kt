@@ -10,7 +10,6 @@ import com.docuhyphen.app.api.repository.workflow.WorkflowInstanceRepository
 import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
 import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
-import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.*
@@ -29,14 +28,7 @@ class WorkflowDefinitionServiceActiveBlockingTest
     private val service = WorkflowDefinitionService(
         definitionRepository = definitionRepository,
         instanceRepository = instanceRepository,
-        stepRepository = mock(),
-        transitionRepository = mock(),
-        assigneeRepository = mock(),
-        decisionRepository = mock(),
         triggerEventRepository = mock(),
-        userContactService = mock(),
-        principalGroupLookupService = PrincipalGroupLookupService(mock()),
-        appUserService = mock(),
         exchangeLookupService = ExchangeLookupService(mock()),
         authorizationService = mock(),
         authorizationContextFactory = authorizationContextFactory,

@@ -1,9 +1,9 @@
 package com.docuhyphen.app.api.resource.exchange.operations
 
 import com.docuhyphen.app.api.model.entity.DocumentEncryptionMode
-import com.docuhyphen.app.api.resource.model.AddExchangeDocumentRequest
-import com.docuhyphen.app.api.resource.model.DownloadDocumentsZipRequest
-import com.docuhyphen.app.api.resource.model.UpdateShareSessionDocumentRequest
+import com.docuhyphen.app.api.model.api.AddExchangeDocumentRequest
+import com.docuhyphen.app.api.model.api.DownloadDocumentsZipRequest
+import com.docuhyphen.app.api.model.api.UpdateShareSessionDocumentRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.HttpHeaders
 import jakarta.ws.rs.core.MediaType

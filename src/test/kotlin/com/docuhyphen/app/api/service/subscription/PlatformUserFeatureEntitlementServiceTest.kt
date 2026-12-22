@@ -6,8 +6,8 @@ import com.docuhyphen.app.api.model.entity.Application
 import com.docuhyphen.app.api.model.entity.AuthToken
 import com.docuhyphen.app.api.model.entity.SubscriptionFeatureEntitlement
 import com.docuhyphen.app.api.repository.subscription.SubscriptionFeatureEntitlementRepository
-import com.docuhyphen.app.api.resource.model.PlatformUserFeatureEntitlementDto
-import com.docuhyphen.app.api.resource.model.PlatformUserFeatureEntitlementsUpdateRequest
+import com.docuhyphen.app.api.model.api.PlatformUserFeatureEntitlementDto
+import com.docuhyphen.app.api.model.api.PlatformUserFeatureEntitlementsUpdateRequest
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.auth.AuthAuditService
 import com.docuhyphen.app.api.service.auth.UserRoleService

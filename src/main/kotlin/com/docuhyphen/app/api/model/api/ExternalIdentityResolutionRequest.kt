@@ -1,4 +1,4 @@
-package com.docuhyphen.app.api.resource.model
+package com.docuhyphen.app.api.model.api
 
 import kotlinx.serialization.Serializable
 

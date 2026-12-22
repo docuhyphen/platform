@@ -5,7 +5,7 @@ import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.model.informationrequest.amendment.AmendInformationRequestCommand
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
-import com.docuhyphen.app.api.resource.model.AmendInformationRequestRequest
+import com.docuhyphen.app.api.model.api.AmendInformationRequestRequest
 import com.docuhyphen.app.api.service.informationrequest.amendment.InformationRequestAmendmentQueryService
 import com.docuhyphen.app.api.service.informationrequest.amendment.InformationRequestAmendmentService
 import jakarta.ws.rs.core.Response

@@ -1,9 +1,9 @@
 package com.docuhyphen.app.api.resource.informationrequest.operations
 
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp.IDEMPOTENCY_KEY_HEADER
-import com.docuhyphen.app.api.resource.model.CancelInformationRequestRequest
-import com.docuhyphen.app.api.resource.model.CreateInformationRequestDraftRequest
-import com.docuhyphen.app.api.resource.model.SupersedeInformationRequestRequest
+import com.docuhyphen.app.api.model.api.CancelInformationRequestRequest
+import com.docuhyphen.app.api.model.api.CreateInformationRequestDraftRequest
+import com.docuhyphen.app.api.model.api.SupersedeInformationRequestRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.HttpHeaders.IF_MATCH
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON

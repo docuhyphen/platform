@@ -2,9 +2,9 @@ package com.docuhyphen.app.api.service.exchange
 
 import com.docuhyphen.app.api.model.entity.ExchangeRecipientSelectionType
 import com.docuhyphen.app.api.model.exchange.ResolvedExchangeRecipientSelection
-import com.docuhyphen.app.api.resource.model.ExchangeRecipientSelectionRequest
-import com.docuhyphen.app.api.resource.model.TrustedGroupRecipientSelectionRequest
-import com.docuhyphen.app.api.resource.model.TrustedPersonRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.ExchangeRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.TrustedGroupRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.TrustedPersonRecipientSelectionRequest
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import java.util.*

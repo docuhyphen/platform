@@ -5,7 +5,7 @@ import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.model.informationrequest.submission.RecordInformationRequestSubmissionAttestationCommand
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
-import com.docuhyphen.app.api.resource.model.RecordInformationRequestAttestationRequest
+import com.docuhyphen.app.api.model.api.RecordInformationRequestAttestationRequest
 import com.docuhyphen.app.api.service.informationrequest.attestation.InformationRequestSubmissionAttestationService
 import jakarta.ws.rs.core.Response
 import java.util.*

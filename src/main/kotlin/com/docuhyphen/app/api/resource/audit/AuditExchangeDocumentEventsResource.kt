@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.resource.audit
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.model.dto.AuditProjectionDtoMapper
 import com.docuhyphen.app.api.resource.audit.operations.AuditExchangeDocumentEventsResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.audit.AuditProjectionAccessDeniedException
 import com.docuhyphen.app.api.service.audit.AuditProjectionAccessService
 import com.docuhyphen.app.api.service.audit.AuditProjectionNotFoundException

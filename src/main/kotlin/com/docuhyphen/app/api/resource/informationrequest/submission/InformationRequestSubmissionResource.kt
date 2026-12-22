@@ -3,8 +3,8 @@ package com.docuhyphen.app.api.resource.informationrequest.submission
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.submission.handler.InformationRequestSubmissionRequestHandler
 import com.docuhyphen.app.api.resource.informationrequest.submission.operations.InformationRequestSubmissionResourceOperations
-import com.docuhyphen.app.api.resource.model.SubmitInformationRequestPackageRequest
-import com.docuhyphen.app.api.resource.model.WithdrawInformationRequestPackageRequest
+import com.docuhyphen.app.api.model.api.SubmitInformationRequestPackageRequest
+import com.docuhyphen.app.api.model.api.WithdrawInformationRequestPackageRequest
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.submission.InformationRequestSubmissionQueryService
 import com.docuhyphen.app.api.service.informationrequest.submission.InformationRequestSubmissionService

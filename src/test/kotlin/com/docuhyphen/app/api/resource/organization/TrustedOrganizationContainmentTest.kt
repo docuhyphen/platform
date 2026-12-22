@@ -4,8 +4,8 @@ import com.docuhyphen.app.api.resource.exchange.operations.PublishedExchangeGrou
 import com.docuhyphen.app.api.resource.organization.operations.OrganizationResourceOperations
 
 import com.docuhyphen.app.api.model.dto.PublishedExchangeGroupDto
-import com.docuhyphen.app.api.resource.model.ExchangeInitiationDto
-import com.docuhyphen.app.api.resource.model.TrustedGroupRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.ExchangeInitiationDto
+import com.docuhyphen.app.api.model.api.TrustedGroupRecipientSelectionRequest
 import jakarta.ws.rs.Path
 import kotlinx.serialization.json.Json
 import org.junit.jupiter.api.Assertions.assertEquals

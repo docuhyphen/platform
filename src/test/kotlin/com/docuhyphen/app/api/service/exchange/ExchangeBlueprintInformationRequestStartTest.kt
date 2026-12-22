@@ -13,10 +13,10 @@ import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.repository.informationrequest.template.InformationRequestTemplateDefinitionRepository
 import com.docuhyphen.app.api.repository.informationrequest.template.InformationRequestTemplateVersionCapabilityRepository
 import com.docuhyphen.app.api.repository.informationrequest.template.InformationRequestTemplateVersionRepository
-import com.docuhyphen.app.api.resource.model.ExchangeInitiationDto
-import com.docuhyphen.app.api.resource.model.ExchangeParticipantRequest
-import com.docuhyphen.app.api.resource.model.ExchangeRequestDocumentRequest
-import com.docuhyphen.app.api.resource.model.RegisteredUserRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.ExchangeInitiationDto
+import com.docuhyphen.app.api.model.api.ExchangeParticipantRequest
+import com.docuhyphen.app.api.model.api.ExchangeRequestDocumentRequest
+import com.docuhyphen.app.api.model.api.RegisteredUserRecipientSelectionRequest
 import com.docuhyphen.app.api.service.auth.AdminActionGuardService
 import com.docuhyphen.app.api.service.blueprint.BlueprintDefinitionService
 import com.docuhyphen.app.api.service.documentlibrary.DocumentLibraryService

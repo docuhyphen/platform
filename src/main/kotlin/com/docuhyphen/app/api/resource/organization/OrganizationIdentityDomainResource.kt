@@ -2,8 +2,8 @@ package com.docuhyphen.app.api.resource.organization
 
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.model.organization.OrganizationIdentityDomainDtoMapper
-import com.docuhyphen.app.api.resource.model.OrganizationIdentityDomainCreateRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.OrganizationIdentityDomainCreateRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.organization.operations.OrganizationIdentityDomainResourceOperations
 import com.docuhyphen.app.api.service.identity.OrganizationIdentityDomainService
 import io.quarkus.security.UnauthorizedException

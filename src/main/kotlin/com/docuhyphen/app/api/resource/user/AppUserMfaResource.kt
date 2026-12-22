@@ -1,9 +1,9 @@
 package com.docuhyphen.app.api.resource.user
 
-import com.docuhyphen.app.api.resource.model.AuthenticatorEnrollmentRequest
-import com.docuhyphen.app.api.resource.model.AuthenticatorEnrollmentVerificationRequest
-import com.docuhyphen.app.api.resource.model.MfaConfigurationUpdateRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.AuthenticatorEnrollmentRequest
+import com.docuhyphen.app.api.model.api.AuthenticatorEnrollmentVerificationRequest
+import com.docuhyphen.app.api.model.api.MfaConfigurationUpdateRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.user.operations.AppUserMfaResourceOperations
 import com.docuhyphen.app.api.service.user.AppUserMfaService
 import io.quarkus.security.UnauthorizedException

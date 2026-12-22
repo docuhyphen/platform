@@ -1,9 +1,9 @@
 package com.docuhyphen.app.api.resource.fields.operations
 
-import com.docuhyphen.app.api.resource.model.CreateSchemaRequest
-import com.docuhyphen.app.api.resource.model.FieldStatusRequest
-import com.docuhyphen.app.api.resource.model.PublishSchemaRequest
-import com.docuhyphen.app.api.resource.model.UpdateBindingsRequest
+import com.docuhyphen.app.api.model.api.CreateSchemaRequest
+import com.docuhyphen.app.api.model.api.FieldStatusRequest
+import com.docuhyphen.app.api.model.api.PublishSchemaRequest
+import com.docuhyphen.app.api.model.api.UpdateBindingsRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response

@@ -4,7 +4,7 @@ import com.docuhyphen.app.api.exception.RequestValidationException
 import com.docuhyphen.app.api.model.dto.PublishedExchangeGroupDto
 import com.docuhyphen.app.api.resource.RequestGuards
 import com.docuhyphen.app.api.resource.exchange.operations.PublishedExchangeGroupResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.organization.TrustedExternalGroupQueryService
 import io.quarkus.security.ForbiddenException
 import jakarta.inject.Inject

@@ -3,8 +3,8 @@ package com.docuhyphen.app.api.resource.informationrequest.template.operations
 import com.docuhyphen.app.api.model.dto.CreateInformationRequestTemplateRequest
 import com.docuhyphen.app.api.model.dto.InformationRequestTemplateConfigurationRequest
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp.IDEMPOTENCY_KEY_HEADER
-import com.docuhyphen.app.api.resource.model.CloneInformationRequestTemplateRequest
-import com.docuhyphen.app.api.resource.model.InformationRequestTemplateNewVersionRequest
+import com.docuhyphen.app.api.model.api.CloneInformationRequestTemplateRequest
+import com.docuhyphen.app.api.model.api.InformationRequestTemplateNewVersionRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.HttpHeaders.IF_MATCH
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON

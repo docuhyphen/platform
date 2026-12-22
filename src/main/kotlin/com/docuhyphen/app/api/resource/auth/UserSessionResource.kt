@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.auth
 
 import com.docuhyphen.app.api.resource.auth.operations.UserSessionResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.UserSessionListResponse
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.UserSessionListResponse
 import com.docuhyphen.app.api.service.auth.UserSessionManagementService
 import com.docuhyphen.app.api.service.auth.UserSessionNotFoundException
 import jakarta.inject.Inject

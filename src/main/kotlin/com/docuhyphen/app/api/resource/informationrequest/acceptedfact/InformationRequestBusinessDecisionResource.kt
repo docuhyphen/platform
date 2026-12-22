@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.resource.informationrequest.acceptedfact
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.acceptedfact.handler.InformationRequestAcceptedFactRequestHandler
 import com.docuhyphen.app.api.resource.informationrequest.acceptedfact.operations.InformationRequestBusinessDecisionResourceOperations
-import com.docuhyphen.app.api.resource.model.RecordInformationRequestBusinessDecisionRequest
+import com.docuhyphen.app.api.model.api.RecordInformationRequestBusinessDecisionRequest
 import com.docuhyphen.app.api.service.informationrequest.acceptedfact.InformationRequestAcceptedFactQueryService
 import com.docuhyphen.app.api.service.informationrequest.acceptedfact.InformationRequestAcceptedFactService
 import com.docuhyphen.app.api.service.informationrequest.acceptedfact.InformationRequestBusinessDecisionService

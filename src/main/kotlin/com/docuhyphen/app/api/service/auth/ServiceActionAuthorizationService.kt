@@ -13,7 +13,6 @@ class ServiceActionAuthorizationService @Inject constructor(
 {
     fun validateAppUserPhoneNumberModification(appUser: AppUser)
     {
-        //ToDO: admins must be able to update org phone numbers
     }
 
     fun validateAppUserEmailModification(appUser: AppUser)

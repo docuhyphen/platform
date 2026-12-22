@@ -7,8 +7,8 @@ import com.docuhyphen.app.api.model.informationrequest.occurrence.InformationReq
 import com.docuhyphen.app.api.model.informationrequest.occurrence.RemoveInformationRequestGroupOccurrenceCommand
 import com.docuhyphen.app.api.model.informationrequest.occurrence.ReorderInformationRequestGroupOccurrencesCommand
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
-import com.docuhyphen.app.api.resource.model.CreateInformationRequestGroupOccurrenceRequest
-import com.docuhyphen.app.api.resource.model.ReorderInformationRequestGroupOccurrencesRequest
+import com.docuhyphen.app.api.model.api.CreateInformationRequestGroupOccurrenceRequest
+import com.docuhyphen.app.api.model.api.ReorderInformationRequestGroupOccurrencesRequest
 import com.docuhyphen.app.api.service.informationrequest.occurrence.InformationRequestGroupOccurrenceService
 import jakarta.ws.rs.core.Response
 import java.util.*

@@ -1,6 +1,6 @@
 package com.docuhyphen.app.api.resource.recordpreservation.operations
 
-import com.docuhyphen.app.api.resource.model.PublishRecordRetentionScheduleRequest
+import com.docuhyphen.app.api.model.api.PublishRecordRetentionScheduleRequest
 import com.docuhyphen.app.api.resource.recordpreservation.RecordPreservationHttp
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON

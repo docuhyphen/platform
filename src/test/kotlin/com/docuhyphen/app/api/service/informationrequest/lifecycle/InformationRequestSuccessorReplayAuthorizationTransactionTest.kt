@@ -17,7 +17,7 @@ import com.docuhyphen.app.api.model.informationrequest.submission.RecordInformat
 import com.docuhyphen.app.api.model.informationrequest.submission.SubmitInformationRequestPackageCommand
 import com.docuhyphen.app.api.repository.informationrequest.InformationRequestRepository
 import com.docuhyphen.app.api.resource.informationrequest.lifecycle.InformationRequestSuccessorResource
-import com.docuhyphen.app.api.resource.model.CreateInformationRequestSuccessorRequest
+import com.docuhyphen.app.api.model.api.CreateInformationRequestSuccessorRequest
 import com.docuhyphen.app.api.service.auth.authz.*
 import com.docuhyphen.app.api.service.exchange.DocumentVersionStoragePostgreSQLResource
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestETag

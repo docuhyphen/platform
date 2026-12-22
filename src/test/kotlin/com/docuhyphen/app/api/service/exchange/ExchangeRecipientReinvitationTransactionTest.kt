@@ -9,7 +9,7 @@ import com.docuhyphen.app.api.model.informationrequest.party.AssignInformationRe
 import com.docuhyphen.app.api.model.informationrequest.party.RevokeInformationRequestPartyCommand
 import com.docuhyphen.app.api.model.organization.PrincipalGroupMemberSpec
 import com.docuhyphen.app.api.repository.informationrequest.InformationRequestRepository
-import com.docuhyphen.app.api.resource.model.TrustedGroupRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.TrustedGroupRecipientSelectionRequest
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.communication.EmailService

@@ -1,6 +1,6 @@
 package com.docuhyphen.app.api.resource.application.operations
 
-import com.docuhyphen.app.api.resource.model.GrantAppAdminRequest
+import com.docuhyphen.app.api.model.api.GrantAppAdminRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response

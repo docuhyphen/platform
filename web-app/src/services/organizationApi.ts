@@ -30,7 +30,7 @@ export const updateOrganization = async (organizationId: string, data: {
 {
     try
     {
-        const response = await apiClient.put(`/organizations/${organizationId}`, data, {
+        const response = await apiClient.patch(`/organizations/${organizationId}`, data, {
             headers: token ? {Authorization: addBearerToHeaderToken(token)} : undefined
         });
         return response.data;
@@ -240,7 +240,7 @@ export const updateOrganizationUser = async (
 {
     try
     {
-        const response = await apiClient.put(`/organizations/${organizationId}/app-users/${appUserId}`, data, {
+        const response = await apiClient.patch(`/organizations/${organizationId}/app-users/${appUserId}`, data, {
             headers: token ? {Authorization: addBearerToHeaderToken(token)} : undefined
         });
         return response.data;

@@ -9,8 +9,8 @@ import com.docuhyphen.app.api.model.entity.RequestAccessSessionVerificationStren
 import com.docuhyphen.app.api.model.informationrequest.noauth.InformationRequestAccessSessionStepUp
 import com.docuhyphen.app.api.model.informationrequest.noauth.InformationRequestNoAuthAttempt
 import com.docuhyphen.app.api.resource.informationrequest.noauth.operations.InformationRequestNoAuthAccessResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.VerifyInformationRequestContactProofRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.VerifyInformationRequestContactProofRequest
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog
 import com.docuhyphen.app.api.service.informationrequest.lifecycle.InformationRequestLifecycleException
 import com.docuhyphen.app.api.service.informationrequest.noauth.InformationRequestAccessSessionStepUpService

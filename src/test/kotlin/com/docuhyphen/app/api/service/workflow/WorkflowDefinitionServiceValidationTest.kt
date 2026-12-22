@@ -13,7 +13,6 @@ import com.docuhyphen.app.api.service.communication.CommunicationLookupService
 import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
 import com.docuhyphen.app.api.service.fields.ExchangeFieldQueryService
 import com.docuhyphen.app.api.service.fields.FieldTypeRegistry
-import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
 import org.junit.jupiter.api.Assertions.assertDoesNotThrow
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test
@@ -37,14 +36,7 @@ class WorkflowDefinitionServiceValidationTest
     private val service = WorkflowDefinitionService(
         definitionRepository = definitionRepository,
         instanceRepository = instanceRepository,
-        stepRepository = mock(),
-        transitionRepository = mock(),
-        assigneeRepository = mock(),
-        decisionRepository = mock(),
         triggerEventRepository = triggerRepository,
-        userContactService = mock(),
-        principalGroupLookupService = PrincipalGroupLookupService(mock()),
-        appUserService = mock(),
         exchangeLookupService = ExchangeLookupService(mock()),
         authorizationService = mock(),
         authorizationContextFactory = authorizationContextFactory,

@@ -38,7 +38,7 @@ export const updateBlueprint = (
     id: string,
     request: UpdateBlueprintRequest,
 ): Promise<BlueprintDefinitionDto> =>
-    executeRequest(() => apiClient.put(`/blueprints/${id}`, request));
+    executeRequest(() => apiClient.patch(`/blueprints/${id}`, request));
 
 export const patchBlueprintStatus = (
     id: string,

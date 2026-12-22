@@ -11,9 +11,9 @@ import com.docuhyphen.app.api.model.informationrequest.clock.*
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.clock.handler.InformationRequestClockRequestHandler
 import com.docuhyphen.app.api.resource.informationrequest.clock.operations.InformationRequestClockResourceOperations
-import com.docuhyphen.app.api.resource.model.ChangeInformationRequestClockRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.StartInformationRequestClockRequest
+import com.docuhyphen.app.api.model.api.ChangeInformationRequestClockRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.StartInformationRequestClockRequest
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.command.CommandPreconditionException

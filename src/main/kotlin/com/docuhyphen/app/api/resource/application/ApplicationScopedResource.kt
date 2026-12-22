@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.application
 
 import com.docuhyphen.app.api.resource.application.operations.ApplicationScopedResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.application.ApplicationScopeProbeService
 import jakarta.inject.Inject
 import jakarta.ws.rs.WebApplicationException

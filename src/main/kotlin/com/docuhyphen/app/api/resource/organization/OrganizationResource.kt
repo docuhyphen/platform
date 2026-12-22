@@ -4,8 +4,8 @@ import com.docuhyphen.app.api.exception.DataIntegrityException
 import com.docuhyphen.app.api.exception.OrganizationNotFoundException
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.model.dto.OrganizationSettingsDto
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.UpdateOrganizationRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.UpdateOrganizationRequest
 import com.docuhyphen.app.api.resource.organization.operations.OrganizationResourceOperations
 import com.docuhyphen.app.api.service.application.SettingsService
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext

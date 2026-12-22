@@ -7,9 +7,9 @@ import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.AuthToken
 import com.docuhyphen.app.api.model.entity.SchemaAssignmentSource
 import com.docuhyphen.app.api.model.fields.FieldsAccessContext
-import com.docuhyphen.app.api.resource.model.AssignSchemaRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.SetFieldValuesRequest
+import com.docuhyphen.app.api.model.api.AssignSchemaRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.SetFieldValuesRequest
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.fields.FieldsAccessContextFactory

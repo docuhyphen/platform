@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.service.exchange
 
 import com.docuhyphen.app.api.model.auth.authz.ShareConstraints
-import com.docuhyphen.app.api.resource.model.UpdateExchangeRequest
+import com.docuhyphen.app.api.model.api.UpdateExchangeRequest
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import java.util.*

@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.auth.operations
 
-import com.docuhyphen.app.api.resource.model.PasswordResetCompletionRequest
-import com.docuhyphen.app.api.resource.model.PasswordResetInitiationRequest
+import com.docuhyphen.app.api.model.api.PasswordResetCompletionRequest
+import com.docuhyphen.app.api.model.api.PasswordResetInitiationRequest
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
 import jakarta.ws.rs.Path

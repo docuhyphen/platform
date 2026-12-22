@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.resource.exchange.handler
 
 import com.docuhyphen.app.api.model.dto.DocumentThumbnailResult
 import com.docuhyphen.app.api.model.entity.DocumentEncryptionMode
-import com.docuhyphen.app.api.resource.model.UpdateShareSessionDocumentRequest
+import com.docuhyphen.app.api.model.api.UpdateShareSessionDocumentRequest
 import com.docuhyphen.app.api.service.exchange.ExchangeDocumentDetailsViewService
 import com.docuhyphen.app.api.service.exchange.ExchangeDocumentService
 import jakarta.ws.rs.core.Response

@@ -8,9 +8,9 @@ import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.informationrequest.InformationRequestAuditActor
 import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
-import com.docuhyphen.app.api.resource.model.ExchangeRecipientSelectionRequest
-import com.docuhyphen.app.api.resource.model.TrustedGroupRecipientSelectionRequest
-import com.docuhyphen.app.api.resource.model.TrustedPersonRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.ExchangeRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.TrustedGroupRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.TrustedPersonRecipientSelectionRequest
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
 import com.docuhyphen.app.api.service.identity.ExternalIdentityResolutionService
 import com.docuhyphen.app.api.service.informationrequest.parent.InformationRequestParentLifecycleService

@@ -1,7 +1,6 @@
-package com.docuhyphen.app.api.messaging
+package com.docuhyphen.app.api.service.organization
 
 import com.docuhyphen.app.api.model.entity.Organization
-import com.docuhyphen.app.api.service.organization.OrganizationVerificationService
 import jakarta.enterprise.context.ApplicationScoped
 import org.slf4j.LoggerFactory
 

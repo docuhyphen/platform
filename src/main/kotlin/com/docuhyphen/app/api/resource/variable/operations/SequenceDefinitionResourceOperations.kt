@@ -24,7 +24,7 @@ interface SequenceDefinitionResourceOperations {
     @Path("/{id}")
     fun getSequence(@PathParam("id") id: String): Response
 
-    @PUT
+    @PATCH
     @Path("/{id}")
     fun updateSequence(
         @PathParam("id") id: String,

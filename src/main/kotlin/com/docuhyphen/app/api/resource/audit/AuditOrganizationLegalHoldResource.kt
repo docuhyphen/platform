@@ -5,7 +5,7 @@ import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.model.dto.AuditLegalHoldCreateRequestDto
 import com.docuhyphen.app.api.resource.audit.handler.AuditLegalHoldRequestHandler
 import com.docuhyphen.app.api.resource.audit.operations.AuditOrganizationLegalHoldResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.recordpreservation.RecordPreservationHttp
 import com.docuhyphen.app.api.service.audit.AuditLegalHoldAccessService
 import com.docuhyphen.app.api.service.audit.AuditLegalHoldNotFoundException

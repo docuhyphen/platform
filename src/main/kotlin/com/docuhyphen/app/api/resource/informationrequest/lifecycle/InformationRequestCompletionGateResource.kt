@@ -5,7 +5,7 @@ import com.docuhyphen.app.api.model.informationrequest.lifecycle.ChangeInformati
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.lifecycle.operations.InformationRequestCompletionGateResourceOperations
-import com.docuhyphen.app.api.resource.model.ChangeInformationRequestCompletionGateRequest
+import com.docuhyphen.app.api.model.api.ChangeInformationRequestCompletionGateRequest
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestHeaderProjectionService
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.lifecycle.InformationRequestCompletionGateService

@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.model
 
-import com.docuhyphen.app.api.resource.model.PlatformSubscriptionTrialResponse
-import com.docuhyphen.app.api.resource.model.PlatformSubscriptionTrialTransitionResponse
+import com.docuhyphen.app.api.model.api.PlatformSubscriptionTrialResponse
+import com.docuhyphen.app.api.model.api.PlatformSubscriptionTrialTransitionResponse
 import com.docuhyphen.app.api.model.subscription.SubscriptionTrialMutation
 import com.docuhyphen.app.api.model.subscription.SubscriptionTrialTransition
 import jakarta.enterprise.context.ApplicationScoped

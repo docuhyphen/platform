@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.command
 
 import com.docuhyphen.app.api.model.command.CommandPrecondition
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.command.CommandPreconditionException
 import com.docuhyphen.app.api.service.command.RevisionETag
 import jakarta.ws.rs.core.Response

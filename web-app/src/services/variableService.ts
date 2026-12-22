@@ -34,7 +34,7 @@ export const createSequence = (request: CreateSequenceRequest): Promise<Sequence
     executeRequest(() => apiClient.post('/sequences', request));
 
 export const updateSequence = (id: string, request: UpdateSequenceRequest): Promise<SequenceDefinitionDto> =>
-    executeRequest(() => apiClient.put(`/sequences/${id}`, request));
+    executeRequest(() => apiClient.patch(`/sequences/${id}`, request));
 
 export const deleteSequence = (id: string): Promise<void> =>
     executeRequest(() => apiClient.delete(`/sequences/${id}`));
@@ -49,7 +49,7 @@ export const createVariable = (request: CreateVariableRequest): Promise<Variable
     executeRequest(() => apiClient.post('/variables', request));
 
 export const updateVariable = (id: string, request: UpdateVariableRequest): Promise<VariableDefinitionDto> =>
-    executeRequest(() => apiClient.put(`/variables/${id}`, request));
+    executeRequest(() => apiClient.patch(`/variables/${id}`, request));
 
 export const deleteVariable = (id: string): Promise<void> =>
     executeRequest(() => apiClient.delete(`/variables/${id}`));

@@ -6,7 +6,7 @@ import com.docuhyphen.app.api.exception.OrganizationNotFoundException
 import com.docuhyphen.app.api.model.DetailedEntityToDtoTransformer
 import com.docuhyphen.app.api.model.dto.AppUserSettingsDto
 import com.docuhyphen.app.api.model.dto.PersonBasicDto
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.user.operations.AppUserResourceOperations
 import com.docuhyphen.app.api.service.auth.SessionService
 import com.docuhyphen.app.api.service.organization.OrganizationGroupService

@@ -5,9 +5,9 @@ import com.docuhyphen.app.api.model.entity.FieldScopeKind
 import com.docuhyphen.app.api.model.entity.FieldValueType
 import com.docuhyphen.app.api.model.entity.OrganizationRoleName
 import com.docuhyphen.app.api.repository.fields.*
-import com.docuhyphen.app.api.resource.model.CreateFieldDefinitionRequest
-import com.docuhyphen.app.api.resource.model.CreateSchemaRequest
-import com.docuhyphen.app.api.resource.model.FieldContractRequest
+import com.docuhyphen.app.api.model.api.CreateFieldDefinitionRequest
+import com.docuhyphen.app.api.model.api.CreateSchemaRequest
+import com.docuhyphen.app.api.model.api.FieldContractRequest
 import com.docuhyphen.app.api.service.audit.AuditRecorder
 import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext

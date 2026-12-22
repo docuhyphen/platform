@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.exchange
 
 import com.docuhyphen.app.api.exception.NoAuthOtpException
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.exchange.NoAuthExchangeAccessExpiredException
 import jakarta.ws.rs.core.Response
 import jakarta.ws.rs.core.Response.Status.*

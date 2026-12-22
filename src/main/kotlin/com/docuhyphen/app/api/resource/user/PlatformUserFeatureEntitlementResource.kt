@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.user
 
 import com.docuhyphen.app.api.model.PlatformUserFeatureEntitlementDtoMapper
-import com.docuhyphen.app.api.resource.model.PlatformUserFeatureEntitlementsUpdateRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.PlatformUserFeatureEntitlementsUpdateRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.user.operations.PlatformUserFeatureEntitlementResourceOperations
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.subscription.PlatformUserFeatureEntitlementService

@@ -9,7 +9,7 @@ import com.docuhyphen.app.api.model.dto.AuditLegalHoldCreateRequestDto
 import com.docuhyphen.app.api.model.dto.AuditRetentionPolicyUpdateRequestDto
 import com.docuhyphen.app.api.resource.audit.handler.AuditLegalHoldRequestHandler
 import com.docuhyphen.app.api.resource.audit.operations.AuditGovernanceResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.recordpreservation.RecordPreservationHttp
 import com.docuhyphen.app.api.service.audit.AuditAccessAuthorizer
 import com.docuhyphen.app.api.service.audit.AuditAnalyticsReconciliationService

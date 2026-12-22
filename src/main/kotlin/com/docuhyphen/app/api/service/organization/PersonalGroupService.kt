@@ -11,7 +11,7 @@ import com.docuhyphen.app.api.model.entity.PrincipalGroupScope
 import com.docuhyphen.app.api.model.entity.PrincipalKind
 import com.docuhyphen.app.api.model.organization.PersonalGroupDtoMapper
 import com.docuhyphen.app.api.model.organization.PrincipalGroupMemberSpec
-import com.docuhyphen.app.api.resource.model.PersonalGroupMemberEntry
+import com.docuhyphen.app.api.model.api.PersonalGroupMemberEntry
 import com.docuhyphen.app.api.service.auth.authz.Action
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationService

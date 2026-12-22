@@ -1,6 +1,6 @@
 package com.docuhyphen.app.api.service.exchange.permutation
 
-import com.docuhyphen.app.api.resource.model.ExternalEmailRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.ExternalEmailRecipientSelectionRequest
 import com.docuhyphen.app.api.model.entity.Person
 import com.docuhyphen.app.api.model.exchange.ExchangeEmailDelivery
 import com.docuhyphen.app.api.model.exchange.ExchangeInAppDelivery

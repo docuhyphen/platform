@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.resource.informationrequest.acceptedfact.operatio
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp.ACCESS_LINK_TOKEN_HEADER
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp.IDEMPOTENCY_KEY_HEADER
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp.SESSION_TOKEN_HEADER
-import com.docuhyphen.app.api.resource.model.RecertifyInformationRequestAcceptedFactRequest
+import com.docuhyphen.app.api.model.api.RecertifyInformationRequestAcceptedFactRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.HttpHeaders.IF_MATCH
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON

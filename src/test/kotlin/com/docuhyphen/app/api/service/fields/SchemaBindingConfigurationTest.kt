@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.service.fields
 import com.docuhyphen.app.api.model.auth.authz.Decision
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.fields.*
-import com.docuhyphen.app.api.resource.model.BindingRequest
+import com.docuhyphen.app.api.model.api.BindingRequest
 import com.docuhyphen.app.api.service.audit.AuditRecorder
 import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext

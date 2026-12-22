@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.informationrequest.externalsource.operations
 
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp.IDEMPOTENCY_KEY_HEADER
-import com.docuhyphen.app.api.resource.model.DecideInformationRequestImportedValueRequest
-import com.docuhyphen.app.api.resource.model.ProposeInformationRequestImportedValueRequest
+import com.docuhyphen.app.api.model.api.DecideInformationRequestImportedValueRequest
+import com.docuhyphen.app.api.model.api.ProposeInformationRequestImportedValueRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response

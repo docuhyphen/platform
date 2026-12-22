@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.interceptor.informationrequest
 
 import com.docuhyphen.app.api.model.informationrequest.evidence.InformationRequestEvidenceSurface
 import com.docuhyphen.app.api.model.informationrequest.evidence.InformationRequestEvidenceUploadLimits
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog
 import jakarta.ws.rs.container.ContainerRequestContext
 import jakarta.ws.rs.container.PreMatching

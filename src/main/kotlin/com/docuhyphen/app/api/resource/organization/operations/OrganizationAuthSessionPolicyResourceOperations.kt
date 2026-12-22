@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.organization.operations
 
 import com.docuhyphen.app.api.resource.RequestHeaders
-import com.docuhyphen.app.api.resource.model.OrganizationAuthSessionPolicyUpdateRequest
+import com.docuhyphen.app.api.model.api.OrganizationAuthSessionPolicyUpdateRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response

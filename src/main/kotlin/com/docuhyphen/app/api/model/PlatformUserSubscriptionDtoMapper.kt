@@ -1,6 +1,6 @@
 package com.docuhyphen.app.api.model
 
-import com.docuhyphen.app.api.resource.model.PlatformUserSubscriptionPolicyResponse
+import com.docuhyphen.app.api.model.api.PlatformUserSubscriptionPolicyResponse
 import com.docuhyphen.app.api.model.subscription.UserSubscriptionPolicyResult
 import jakarta.enterprise.context.ApplicationScoped
 

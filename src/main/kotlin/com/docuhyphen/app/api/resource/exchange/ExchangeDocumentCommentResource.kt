@@ -3,8 +3,8 @@ package com.docuhyphen.app.api.resource.exchange
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.model.DetailedEntityToDtoTransformer
 import com.docuhyphen.app.api.resource.exchange.operations.ExchangeDocumentCommentResourceOperations
-import com.docuhyphen.app.api.resource.model.CommentRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.CommentRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.exchange.ExchangeDocumentCommentsService
 import jakarta.inject.Inject
 import jakarta.ws.rs.WebApplicationException

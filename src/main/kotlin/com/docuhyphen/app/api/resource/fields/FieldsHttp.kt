@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.resource.fields
 
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.entity.FieldScopeKind
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.fields.FieldValidationException
 import com.docuhyphen.app.api.service.fields.FieldsPreconditionException
 import com.docuhyphen.app.api.service.fields.SchemaAssignmentConflictException

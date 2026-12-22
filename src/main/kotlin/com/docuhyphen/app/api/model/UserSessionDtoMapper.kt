@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.model
 
 import com.docuhyphen.app.api.model.entity.UserSession
-import com.docuhyphen.app.api.resource.model.UserSessionDto
+import com.docuhyphen.app.api.model.api.UserSessionDto
 import java.time.Instant
 
 object UserSessionDtoMapper

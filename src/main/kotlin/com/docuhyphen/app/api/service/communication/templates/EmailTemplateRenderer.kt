@@ -1,6 +1,6 @@
 package com.docuhyphen.app.api.service.communication.templates
 
-import com.docuhyphen.app.api.configuration.FreeMarkerConfig
+import com.docuhyphen.app.api.config.FreeMarkerConfig
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import java.io.StringWriter

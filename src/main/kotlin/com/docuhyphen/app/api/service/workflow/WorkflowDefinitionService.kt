@@ -14,7 +14,6 @@ import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.workflow.*
 import com.docuhyphen.app.api.repository.workflow.WorkflowDefinitionRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowInstanceRepository
-import com.docuhyphen.app.api.repository.workflow.WorkflowStepInstanceRepository
 import com.docuhyphen.app.api.repository.workflow.WorkflowTriggerEventRepository
 import com.docuhyphen.app.api.service.audit.AuditCaptureFailedException
 import com.docuhyphen.app.api.service.audit.AuditDraftInvalidException
@@ -26,10 +25,7 @@ import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.service.auth.authz.Action
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
-import com.docuhyphen.app.api.service.contactdetails.UserContactService
 import com.docuhyphen.app.api.service.exchange.ExchangeLookupService
-import com.docuhyphen.app.api.service.organization.PrincipalGroupLookupService
-import com.docuhyphen.app.api.service.user.AppUserService
 import io.quarkus.security.ForbiddenException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
@@ -43,14 +39,7 @@ import java.util.*
 class WorkflowDefinitionService @Inject constructor(
     private val definitionRepository: WorkflowDefinitionRepository,
     private val instanceRepository: WorkflowInstanceRepository,
-    private val stepRepository: WorkflowStepInstanceRepository,
-    private val transitionRepository: com.docuhyphen.app.api.repository.workflow.WorkflowStepTransitionRepository,
-    private val assigneeRepository: com.docuhyphen.app.api.repository.workflow.WorkflowStepAssigneeRepository,
-    private val decisionRepository: com.docuhyphen.app.api.repository.workflow.WorkflowStepDecisionRepository,
     private val triggerEventRepository: WorkflowTriggerEventRepository,
-    private val userContactService: UserContactService,
-    private val principalGroupLookupService: PrincipalGroupLookupService,
-    private val appUserService: AppUserService,
     private val exchangeLookupService: ExchangeLookupService,
     private val authorizationService: AuthorizationService,
     private val authorizationContextFactory: AuthorizationContextFactory,
@@ -305,97 +294,6 @@ class WorkflowDefinitionService @Inject constructor(
     fun listTriggers(): List<WorkflowTriggerEventResponseDto> =
         triggerEventRepository.findAll().map(WorkflowDefinitionDtoMapper::toTriggerDto)
 
-    fun listInstances(
-        status: String?,
-        subjectResourceType: String?,
-        page: Int,
-        pageSize: Int,
-    ): List<WorkflowInstanceListItemDto>
-    {
-        val activeOrgId = currentContext().activeOrgId
-            ?: throw ForbiddenException("Organization membership required to view workflow instances")
-
-        val statusEnum = status?.let {
-            runCatching { WorkflowInstanceStatus.valueOf(it.uppercase()) }.getOrElse {
-                throw IllegalArgumentException("Invalid status filter: $it")
-            }
-        }
-        return instanceRepository.findForOrg(activeOrgId, statusEnum, subjectResourceType, page, pageSize)
-            .map { instance ->
-                val defName = runCatching { definitionRepository.findById(instance.definitionId)?.name }.getOrNull()
-                WorkflowDefinitionDtoMapper.toInstanceListItemDto(instance, defName)
-            }
-    }
-
-    fun listInstancesForSubject(resourceType: String, resourceId: UUID): List<WorkflowInstanceListItemDto> =
-        instanceRepository.findForSubject(resourceType, resourceId)
-            .map { instance ->
-                val defName = runCatching { definitionRepository.findById(instance.definitionId)?.name }.getOrNull()
-                WorkflowDefinitionDtoMapper.toInstanceListItemDto(instance, defName)
-            }
-
-    fun listInstancesForSubject(
-        resourceType: String,
-        resourceId: UUID,
-        organizationId: UUID
-    ): List<WorkflowInstanceListItemDto> =
-        instanceRepository.findForSubject(resourceType, resourceId, organizationId)
-            .map { instance ->
-                val defName = runCatching { definitionRepository.findById(instance.definitionId)?.name }.getOrNull()
-                WorkflowDefinitionDtoMapper.toInstanceListItemDto(instance, defName)
-            }
-
-    fun listInstancesForSubject(
-        resourceType: String,
-        resourceId: UUID,
-        organizationId: UUID,
-        callerId: UUID,
-    ): List<WorkflowInstanceListItemDto> =
-        instanceRepository.findForSubjectIncludingCrossOrgPendingAssignee(
-            resourceType,
-            resourceId,
-            organizationId,
-            callerId
-        )
-            .map { instance ->
-                val defName = runCatching { definitionRepository.findById(instance.definitionId)?.name }.getOrNull()
-                WorkflowDefinitionDtoMapper.toInstanceListItemDto(instance, defName)
-            }
-
-    fun getExchangeClearanceStatus(exchangeId: UUID, callerOrgId: UUID): ExchangeClearanceStatusDto
-    {
-        val myInstances = instanceRepository.findForSubject("EXCHANGE", exchangeId, callerOrgId)
-        val counterpartyInstances = instanceRepository.findForSubjectExcludingOrg("EXCHANGE", exchangeId, callerOrgId)
-
-        return WorkflowDefinitionDtoMapper.toClearanceStatusDto(myInstances, counterpartyInstances)
-    }
-
-    fun getInstanceDetail(id: UUID): WorkflowInstanceDetailResponseDto
-    {
-        val activeOrgId = currentContext().activeOrgId
-
-        val instance = instanceRepository.findById(id)
-            ?: throw IllegalArgumentException("Workflow instance not found: $id")
-
-        if (activeOrgId == null || instance.organizationId != activeOrgId)
-        {
-            throw ForbiddenException("Access denied to workflow instance $id")
-        }
-
-        val steps = stepRepository.findByInstance(instance.id)
-        val transitions = transitionRepository.findByInstanceId(instance.id)
-        val defName = runCatching { definitionRepository.findById(instance.definitionId)?.name }.getOrNull()
-        val stepDtos = steps.map { step ->
-            WorkflowDefinitionDtoMapper.toStepDto(
-                step,
-                assigneeRepository.findAllByStepInstanceId(step.id),
-                decisionRepository.findAllByStepInstanceId(step.id),
-                ::resolveDisplayInfo,
-            )
-        }
-        return WorkflowDefinitionDtoMapper.toInstanceDetailDto(instance, defName, stepDtos, transitions)
-    }
-
     private fun checkReadAccess(def: WorkflowDefinition, principal: PrincipalRef, context: AuthorizationContext)
     {
         when (def.scope)
@@ -580,18 +478,6 @@ class WorkflowDefinitionService @Inject constructor(
     private fun encodeTags(tags: List<String>): String =
         json.encodeToString(ListSerializer(String.serializer()), tags)
 
-    private fun resolveDisplayInfo(kind: String, id: String): Pair<String?, String?>
-    {
-        if (kind != "USER" && kind != "APP_USER" && kind != "PRINCIPAL") return Pair(null, null)
-        return runCatching {
-            val uuid = UUID.fromString(id)
-            val user = appUserService.getById(uuid) ?: return Pair(null, null)
-            val name = listOfNotNull(user.person?.firstName, user.person?.lastName)
-                .joinToString(" ").ifBlank { null }
-            Pair(name, user.email)
-        }.getOrDefault(Pair(null, null))
-    }
-
     private fun findBlockingInstances(definitionId: UUID): List<WorkflowInstance> =
         instanceRepository.findActiveForDefinition(definitionId)
             .filterNot(::isDeletedExchangeInstance)
@@ -643,25 +529,6 @@ class WorkflowDefinitionService @Inject constructor(
             ?.name
             ?.trim()
             ?.ifBlank { null }
-
-    fun entityLookup(actor: AppUser, lookupType: String, query: String?): List<WorkflowEntityRefDto>
-    {
-        val q = query?.trim()?.takeIf { it.isNotEmpty() } ?: return emptyList()
-        return when (lookupType)
-        {
-            "APP_USER" ->
-                userContactService.searchContacts(actor.id, q, 20)
-                    .filter { it.contactAppUserId != null }
-                    .map { WorkflowDefinitionDtoMapper.toEntityRefDto(it) }
-
-            "GROUP" ->
-                principalGroupLookupService.findByOwnerUser(actor.id)
-                    .filter { it.name.contains(q, ignoreCase = true) }
-                    .map { WorkflowDefinitionDtoMapper.toEntityRefDto(it) }
-
-            else -> emptyList()
-        }
-    }
 
     private fun validateStepsJson(
         stepsJson: String,

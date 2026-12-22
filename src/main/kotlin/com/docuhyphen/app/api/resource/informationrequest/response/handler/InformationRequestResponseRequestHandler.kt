@@ -6,8 +6,8 @@ import com.docuhyphen.app.api.model.InformationRequestResponsePatchRequestMapper
 import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.model.informationrequest.response.PatchInformationRequestResponsesCommand
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
-import com.docuhyphen.app.api.resource.model.PatchInformationRequestResponsesRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.PatchInformationRequestResponsesRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestItemRefusalException
 import com.docuhyphen.app.api.service.informationrequest.response.InformationRequestResponseDraftService
 import jakarta.ws.rs.core.Response

@@ -6,7 +6,7 @@ import com.docuhyphen.app.api.model.informationrequest.lifecycle.CreateInformati
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.lifecycle.operations.InformationRequestSuccessorResourceOperations
-import com.docuhyphen.app.api.resource.model.CreateInformationRequestSuccessorRequest
+import com.docuhyphen.app.api.model.api.CreateInformationRequestSuccessorRequest
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestHeaderProjectionService
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.lifecycle.InformationRequestLineageQueryService

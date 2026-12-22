@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.resource.informationrequest.attestation
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.attestation.handler.InformationRequestAttestationRequestHandler
 import com.docuhyphen.app.api.resource.informationrequest.attestation.operations.InformationRequestAttestationResourceOperations
-import com.docuhyphen.app.api.resource.model.RecordInformationRequestAttestationRequest
+import com.docuhyphen.app.api.model.api.RecordInformationRequestAttestationRequest
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.attestation.InformationRequestSubmissionAttestationService
 import jakarta.inject.Inject

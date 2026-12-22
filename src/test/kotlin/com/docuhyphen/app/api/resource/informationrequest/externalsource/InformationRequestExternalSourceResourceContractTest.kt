@@ -10,7 +10,7 @@ import com.docuhyphen.app.api.resource.informationrequest.externalsource.operati
 import com.docuhyphen.app.api.resource.informationrequest.externalsource.operations.InformationRequestImportedValueResourceOperations
 import com.docuhyphen.app.api.resource.informationrequest.record.InformationRequestGeneratedOutputResource
 import com.docuhyphen.app.api.resource.informationrequest.record.operations.InformationRequestGeneratedOutputResourceOperations
-import com.docuhyphen.app.api.resource.model.*
+import com.docuhyphen.app.api.model.api.*
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog

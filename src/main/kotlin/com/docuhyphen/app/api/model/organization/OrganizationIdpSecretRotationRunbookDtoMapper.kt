@@ -5,11 +5,11 @@ import com.docuhyphen.app.api.model.identity.OrganizationIdpRotationPreviewResul
 import com.docuhyphen.app.api.model.identity.OrganizationIdpRotationRunResult
 import com.docuhyphen.app.api.model.identity.OrganizationIdpRotationStatusItem
 import com.docuhyphen.app.api.model.identity.OrganizationIdpRotationStatusResult
-import com.docuhyphen.app.api.resource.model.OrganizationIdpSecretRotationPreviewCandidate
-import com.docuhyphen.app.api.resource.model.OrganizationIdpSecretRotationPreviewResponse
-import com.docuhyphen.app.api.resource.model.OrganizationIdpSecretRotationRunResponse
-import com.docuhyphen.app.api.resource.model.OrganizationIdpSecretRotationStatusItemResponse
-import com.docuhyphen.app.api.resource.model.OrganizationIdpSecretRotationStatusResponse
+import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRotationPreviewCandidate
+import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRotationPreviewResponse
+import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRotationRunResponse
+import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRotationStatusItemResponse
+import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRotationStatusResponse
 
 object OrganizationIdpSecretRotationRunbookDtoMapper
 {

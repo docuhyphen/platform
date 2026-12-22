@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.service.exchange
 import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.exchange.ExchangeInitiationTexts
 import com.docuhyphen.app.api.model.variable.VariableResolutionContext
-import com.docuhyphen.app.api.resource.model.ExchangeInitiationDto
+import com.docuhyphen.app.api.model.api.ExchangeInitiationDto
 import com.docuhyphen.app.api.service.organization.OrganizationService
 import com.docuhyphen.app.api.service.variable.TemplateVariableInterpolator
 import jakarta.enterprise.context.ApplicationScoped

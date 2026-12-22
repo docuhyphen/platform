@@ -6,10 +6,10 @@ import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.model.informationrequest.clock.*
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
-import com.docuhyphen.app.api.resource.model.ChangeInformationRequestClockRequest
-import com.docuhyphen.app.api.resource.model.DefineInformationRequestClockPolicyRequest
-import com.docuhyphen.app.api.resource.model.InformationRequestClockPolicyDefinitionRequest
-import com.docuhyphen.app.api.resource.model.StartInformationRequestClockRequest
+import com.docuhyphen.app.api.model.api.ChangeInformationRequestClockRequest
+import com.docuhyphen.app.api.model.api.DefineInformationRequestClockPolicyRequest
+import com.docuhyphen.app.api.model.api.InformationRequestClockPolicyDefinitionRequest
+import com.docuhyphen.app.api.model.api.StartInformationRequestClockRequest
 import com.docuhyphen.app.api.service.informationrequest.clock.InformationRequestClockPolicyService
 import com.docuhyphen.app.api.service.informationrequest.clock.InformationRequestClockService
 import jakarta.ws.rs.core.Response

@@ -24,7 +24,7 @@ interface VariableDefinitionResourceOperations {
         @HeaderParam(RequestHeaders.REQUEST_ID) requestId: String?,
     ): Response
 
-    @PUT
+    @PATCH
     @Path("/{id}")
     fun updateVariable(
         @PathParam("id") id: String,

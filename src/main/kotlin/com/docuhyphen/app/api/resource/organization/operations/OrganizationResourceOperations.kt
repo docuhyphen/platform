@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.resource.organization.operations
 
 import com.docuhyphen.app.api.model.dto.OrganizationSettingsDto
 import com.docuhyphen.app.api.resource.RequestHeaders
-import com.docuhyphen.app.api.resource.model.UpdateOrganizationRequest
+import com.docuhyphen.app.api.model.api.UpdateOrganizationRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response
@@ -12,7 +12,7 @@ import jakarta.ws.rs.core.Response
 @Consumes(APPLICATION_JSON)
 interface OrganizationResourceOperations {
     @Path("/{organizationId}")
-    @PUT
+    @PATCH
     fun updateOrganization(
         @PathParam("organizationId") organizationId: String?,
         @HeaderParam(RequestHeaders.REQUEST_ID) requestId: String?,

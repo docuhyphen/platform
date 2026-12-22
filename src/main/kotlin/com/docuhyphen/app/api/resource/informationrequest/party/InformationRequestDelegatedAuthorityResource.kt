@@ -8,9 +8,9 @@ import com.docuhyphen.app.api.resource.command.CommandIdempotencyKeyHeader
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.party.operations.InformationRequestDelegatedAuthorityResourceOperations
-import com.docuhyphen.app.api.resource.model.GrantInformationRequestDelegatedAuthorityRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.RevokeInformationRequestDelegatedAuthorityRequest
+import com.docuhyphen.app.api.model.api.GrantInformationRequestDelegatedAuthorityRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.RevokeInformationRequestDelegatedAuthorityRequest
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.party.InformationRequestDelegatedAuthorityService

@@ -5,7 +5,7 @@ import com.docuhyphen.app.api.model.dto.InformationRequestReminderResultDto
 import com.docuhyphen.app.api.model.informationrequest.notice.InformationRequestReminderResult
 import com.docuhyphen.app.api.model.informationrequest.notice.SendInformationRequestRemindersCommand
 import com.docuhyphen.app.api.resource.informationrequest.notice.operations.InformationRequestReminderResourceOperations
-import com.docuhyphen.app.api.resource.model.SendInformationRequestRemindersRequest
+import com.docuhyphen.app.api.model.api.SendInformationRequestRemindersRequest
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog
 import com.docuhyphen.app.api.service.informationrequest.lifecycle.InformationRequestLifecycleException
 import com.docuhyphen.app.api.service.informationrequest.notice.InformationRequestReminderService

@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.exchange
 
 import com.docuhyphen.app.api.model.entity.ExchangeShareRoleName
-import com.docuhyphen.app.api.resource.model.*
+import com.docuhyphen.app.api.model.api.*
 import com.docuhyphen.app.api.service.exchange.*
 import jakarta.ws.rs.core.Response
 import org.junit.jupiter.api.Assertions.assertEquals

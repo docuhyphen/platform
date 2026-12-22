@@ -114,7 +114,7 @@ export const fetchNoAuthExchange = (exchangeId: string | null): Promise<NoAuthEx
 
 export const updateNoAuthExchange = (exchangeId: string, request: UpdateNoAuthExchangeRequest) =>
     executeRequest(() =>
-        apiClient.put(`no-auth/exchanges/${exchangeId}`, request, {
+        apiClient.patch(`no-auth/exchanges/${exchangeId}`, request, {
             headers: getNoAuthAccessHeaders(exchangeId),
         })
     );
@@ -132,7 +132,7 @@ export const updateExchange = (exchangeId: string, request: UpdateExchangeReques
     }
 
     return executeRequest(() =>
-        apiClient.put(`/exchanges/${exchangeId}`, request)
+        apiClient.patch(`/exchanges/${exchangeId}`, request)
     );
 };
 
@@ -246,7 +246,7 @@ export const downloadNoAuthExchangeDocumentThumbnail = (
 ));
 
 export const requestNoAuthExchangeOtp = (exchangeId: string) =>
-    executeRequest(() => apiClient.post(`no-auth/exchanges/${exchangeId}/otp`, undefined, {
+    executeRequest(() => apiClient.post(`no-auth/exchanges/${exchangeId}/otp-challenges`, undefined, {
         headers: getNoAuthAccessHeaders(exchangeId),
     }));
 
@@ -256,7 +256,7 @@ export const verifyNoAuthExchangeAccessCode = (exchangeId: string, otp: string) 
     }));
 
 export const requestExchangeRecipientOtp = (exchangeId: string) =>
-    executeRequest(() => apiClient.post(`/exchanges/${exchangeId}/recipient-otp`));
+    executeRequest(() => apiClient.post(`/exchanges/${exchangeId}/recipient-otp-challenges`));
 
 export const resendNoAuthExchangeInvitation = (exchangeId: string): Promise<void> =>
     executeRequest(() => apiClient.post(`/exchanges/${exchangeId}/recipient-invitations/primary/resend`));

@@ -8,7 +8,7 @@ import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.model.informationrequest.lifecycle.InformationRequestCarryForwardOffer
 import com.docuhyphen.app.api.resource.informationrequest.lifecycle.handler.InformationRequestCarryForwardRequestHandler
 import com.docuhyphen.app.api.resource.informationrequest.lifecycle.operations.InformationRequestCarryForwardResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog

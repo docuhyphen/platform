@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.organization
 
 import com.docuhyphen.app.api.model.PlatformOrganizationDtoMapper
-import com.docuhyphen.app.api.resource.model.PlatformOrganizationSubscriptionPolicyListResponse
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.PlatformOrganizationSubscriptionPolicyListResponse
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.organization.operations.PlatformOrganizationSubscriptionPolicyCollectionResourceOperations
 import com.docuhyphen.app.api.service.subscription.PlatformOrganizationSubscriptionPolicyService
 import io.quarkus.security.ForbiddenException

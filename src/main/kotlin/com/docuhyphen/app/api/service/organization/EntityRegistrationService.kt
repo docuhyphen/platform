@@ -5,7 +5,6 @@ import com.docuhyphen.app.api.exception.InvalidPersonRegistrationException
 import com.docuhyphen.app.api.exception.OrganizationAlreadyExistsException
 import com.docuhyphen.app.api.exception.PersonAlreadyExistsException
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
-import com.docuhyphen.app.api.messaging.OrganizationVerificationProducer
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.organization.OrganizationRepository
 import com.docuhyphen.app.api.service.communication.EmailService

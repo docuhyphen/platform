@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.resource.exchange.operations
 
 import com.docuhyphen.app.api.model.entity.DocumentEncryptionMode
 import com.docuhyphen.app.api.resource.exchange.NoAuthExchangeHttp
-import com.docuhyphen.app.api.resource.model.UpdateNoAuthExchange
+import com.docuhyphen.app.api.model.api.UpdateNoAuthExchange
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.HttpHeaders
 import jakarta.ws.rs.core.MediaType
@@ -23,7 +23,7 @@ interface NoAuthExchangeResourceOperations {
     ): Response
 
     @POST
-    @Path("/{exchangeId}/otp")
+    @Path("/{exchangeId}/otp-challenges")
     fun issueNoAuthExchangeOtp(
         @PathParam("exchangeId") exchangeId: String,
         @HeaderParam(NoAuthExchangeHttp.ACCESS_TOKEN_HEADER) noAuthAccessToken: String?,
@@ -37,7 +37,7 @@ interface NoAuthExchangeResourceOperations {
         request: UpdateNoAuthExchange,
     ): Response
 
-    @PUT
+    @PATCH
     @Path("/{exchangeId}")
     fun updateNoAuthExchange(
         @PathParam("exchangeId") exchangeId: String,

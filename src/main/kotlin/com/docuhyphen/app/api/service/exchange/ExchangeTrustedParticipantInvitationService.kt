@@ -5,7 +5,7 @@ import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.auth.authz.ShareConstraints
 import com.docuhyphen.app.api.model.dto.SessionAccessEntryDto
 import com.docuhyphen.app.api.model.entity.*
-import com.docuhyphen.app.api.resource.model.ExchangeRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.ExchangeRecipientSelectionRequest
 import com.docuhyphen.app.api.service.identity.ExternalIdentityResolutionService
 import io.quarkus.security.ForbiddenException
 import jakarta.enterprise.context.ApplicationScoped

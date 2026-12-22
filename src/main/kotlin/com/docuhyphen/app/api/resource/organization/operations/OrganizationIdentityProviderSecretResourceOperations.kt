@@ -1,9 +1,9 @@
 package com.docuhyphen.app.api.resource.organization.operations
 
 import com.docuhyphen.app.api.resource.RequestHeaders
-import com.docuhyphen.app.api.resource.model.OrganizationIdpSecretActivateRequest
-import com.docuhyphen.app.api.resource.model.OrganizationIdpSecretRetireRequest
-import com.docuhyphen.app.api.resource.model.OrganizationIdpSecretRotateRequest
+import com.docuhyphen.app.api.model.api.OrganizationIdpSecretActivateRequest
+import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRetireRequest
+import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRotateRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response

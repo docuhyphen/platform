@@ -4,7 +4,7 @@ import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.model.dto.AuditEngagementCreateRequestDto
 import com.docuhyphen.app.api.model.dto.AuditEngagementDtoMapper
 import com.docuhyphen.app.api.resource.audit.operations.AuditOrganizationEngagementResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.audit.AuditAccessAuthorizer
 import com.docuhyphen.app.api.service.audit.AuditEngagementNotFoundException
 import com.docuhyphen.app.api.service.audit.AuditEngagementService

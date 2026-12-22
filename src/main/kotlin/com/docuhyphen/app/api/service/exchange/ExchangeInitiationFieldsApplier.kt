@@ -6,7 +6,7 @@ import com.docuhyphen.app.api.model.fields.FieldValueWriteCommand
 import com.docuhyphen.app.api.model.fields.FieldsResourceRef
 import com.docuhyphen.app.api.model.fields.SchemaAssignmentCommand
 import com.docuhyphen.app.api.model.fields.SchemaAssignmentOperation
-import com.docuhyphen.app.api.resource.model.ExchangeInitiationDto
+import com.docuhyphen.app.api.model.api.ExchangeInitiationDto
 import com.docuhyphen.app.api.service.fields.FieldsAccessContextFactory
 import com.docuhyphen.app.api.service.fields.SchemaAssignmentService
 import jakarta.enterprise.context.ApplicationScoped

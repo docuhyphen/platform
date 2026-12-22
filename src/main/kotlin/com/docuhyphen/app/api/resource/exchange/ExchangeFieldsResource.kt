@@ -6,8 +6,8 @@ import com.docuhyphen.app.api.model.fields.*
 import com.docuhyphen.app.api.resource.exchange.operations.ExchangeFieldsResourceOperations
 import com.docuhyphen.app.api.resource.fields.FieldsHttp
 import com.docuhyphen.app.api.resource.fields.FieldsPreconditionHeader
-import com.docuhyphen.app.api.resource.model.AssignSchemaRequest
-import com.docuhyphen.app.api.resource.model.SetFieldValuesRequest
+import com.docuhyphen.app.api.model.api.AssignSchemaRequest
+import com.docuhyphen.app.api.model.api.SetFieldValuesRequest
 import com.docuhyphen.app.api.service.fields.FieldsAccessContextFactory
 import com.docuhyphen.app.api.service.fields.SchemaAssignmentService
 import jakarta.inject.Inject

@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.auth
 
 import com.docuhyphen.app.api.resource.auth.operations.RealtimeTicketResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.auth.RealtimeTicketService
 import io.quarkus.security.UnauthorizedException
 import jakarta.inject.Inject

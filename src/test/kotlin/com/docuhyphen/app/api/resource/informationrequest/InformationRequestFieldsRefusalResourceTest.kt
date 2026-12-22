@@ -3,10 +3,10 @@ package com.docuhyphen.app.api.resource.informationrequest
 import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.resource.informationrequest.occurrence.InformationRequestGroupOccurrenceResource
 import com.docuhyphen.app.api.resource.informationrequest.response.InformationRequestResponseResource
-import com.docuhyphen.app.api.resource.model.CreateInformationRequestGroupOccurrenceRequest
-import com.docuhyphen.app.api.resource.model.InformationRequestResponsePatchRequest
-import com.docuhyphen.app.api.resource.model.PatchInformationRequestResponsesRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.CreateInformationRequestGroupOccurrenceRequest
+import com.docuhyphen.app.api.model.api.InformationRequestResponsePatchRequest
+import com.docuhyphen.app.api.model.api.PatchInformationRequestResponsesRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.fields.FieldValidationException

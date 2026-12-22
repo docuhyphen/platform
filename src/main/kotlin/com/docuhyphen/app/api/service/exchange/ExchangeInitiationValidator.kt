@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.service.exchange
 import com.docuhyphen.app.api.exception.InvalidEmailException
 import com.docuhyphen.app.api.extension.normalizeEmailOrNull
 import com.docuhyphen.app.api.model.entity.AppUser
-import com.docuhyphen.app.api.resource.model.*
+import com.docuhyphen.app.api.model.api.*
 import com.docuhyphen.app.api.service.auth.AuthenticationService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject

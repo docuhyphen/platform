@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.resource.audit
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.model.dto.AuditGovernanceDtoMapper
 import com.docuhyphen.app.api.resource.audit.operations.AuditOrganizationAnalyticsResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.audit.AuditAccessAuthorizer
 import com.docuhyphen.app.api.service.audit.AuditAnalyticsReconciliationService
 import com.docuhyphen.app.api.service.auth.authz.Action

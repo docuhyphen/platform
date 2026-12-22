@@ -10,10 +10,10 @@ import com.docuhyphen.app.api.resource.informationrequest.acceptedfact.operation
 import com.docuhyphen.app.api.resource.informationrequest.acceptedfact.operations.InformationRequestAcceptedFactResourceOperations
 import com.docuhyphen.app.api.resource.informationrequest.acceptedfact.operations.InformationRequestBusinessDecisionResourceOperations
 import com.docuhyphen.app.api.resource.informationrequest.acceptedfact.operations.InformationRequestNoAuthAcceptedFactOfferResourceOperations
-import com.docuhyphen.app.api.resource.model.PromoteInformationRequestAcceptedFactRequest
-import com.docuhyphen.app.api.resource.model.RecordInformationRequestBusinessDecisionRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.RevokeInformationRequestAcceptedFactRequest
+import com.docuhyphen.app.api.model.api.PromoteInformationRequestAcceptedFactRequest
+import com.docuhyphen.app.api.model.api.RecordInformationRequestBusinessDecisionRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.RevokeInformationRequestAcceptedFactRequest
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog

@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.resource.auth
 
 import com.docuhyphen.app.api.model.auth.SignOutCommand
 import com.docuhyphen.app.api.resource.auth.operations.SignOutResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.auth.AuthRequestRateLimitedException
 import com.docuhyphen.app.api.service.auth.ClientIpResolver
 import com.docuhyphen.app.api.service.auth.CsrfValidationFailedException

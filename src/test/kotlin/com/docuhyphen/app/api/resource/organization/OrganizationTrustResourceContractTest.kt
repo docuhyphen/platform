@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.resource.organization
 import com.docuhyphen.app.api.resource.identity.operations.ExternalIdentityResolutionResourceOperations
 import com.docuhyphen.app.api.model.dto.OrganizationDirectoryEntryDto
 import com.docuhyphen.app.api.model.dto.OrganizationTrustRelationshipDto
-import com.docuhyphen.app.api.resource.model.OrganizationDirectorySearchRequest
+import com.docuhyphen.app.api.model.api.OrganizationDirectorySearchRequest
 import com.docuhyphen.app.api.resource.organization.operations.OrganizationDirectorySearchResourceOperations
 import com.docuhyphen.app.api.resource.organization.operations.OrganizationTrustRelationshipResourceOperations
 import com.docuhyphen.app.api.service.organization.OrganizationDirectorySearchService

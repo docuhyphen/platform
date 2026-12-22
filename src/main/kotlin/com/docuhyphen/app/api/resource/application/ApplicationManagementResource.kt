@@ -3,9 +3,9 @@ package com.docuhyphen.app.api.resource.application
 import com.docuhyphen.app.api.exception.ApplicationNotFoundException
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.resource.application.operations.ApplicationManagementResourceOperations
-import com.docuhyphen.app.api.resource.model.CreateApplicationRequestBody
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.UpdateCapabilitiesRequestBody
+import com.docuhyphen.app.api.model.api.CreateApplicationRequestBody
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.UpdateCapabilitiesRequestBody
 import com.docuhyphen.app.api.service.application.ApplicationAdministrationService
 import jakarta.inject.Inject
 import jakarta.ws.rs.WebApplicationException

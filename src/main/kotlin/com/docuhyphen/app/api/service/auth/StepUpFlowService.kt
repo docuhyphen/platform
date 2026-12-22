@@ -4,9 +4,9 @@ import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.dto.StepUpInitiateResponse
 import com.docuhyphen.app.api.model.dto.StepUpResponse
 import com.docuhyphen.app.api.model.entity.IdentityProviderType
-import com.docuhyphen.app.api.resource.model.StepUpCompleteRequest
-import com.docuhyphen.app.api.resource.model.StepUpInitiateRequest
-import com.docuhyphen.app.api.resource.model.StepUpOtpRegenerationRequest
+import com.docuhyphen.app.api.model.api.StepUpCompleteRequest
+import com.docuhyphen.app.api.model.api.StepUpInitiateRequest
+import com.docuhyphen.app.api.model.api.StepUpOtpRegenerationRequest
 import com.docuhyphen.app.api.service.auth.idp.IdentityProviderRegistry
 import com.docuhyphen.app.api.service.config.ConfigurationService
 import com.docuhyphen.app.api.service.identity.OrganizationIdentityPolicyService

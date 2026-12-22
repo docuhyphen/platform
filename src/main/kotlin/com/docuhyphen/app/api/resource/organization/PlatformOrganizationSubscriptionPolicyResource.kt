@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.organization
 
 import com.docuhyphen.app.api.model.PlatformOrganizationDtoMapper
-import com.docuhyphen.app.api.resource.model.PlatformOrganizationSubscriptionPolicyRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.PlatformOrganizationSubscriptionPolicyRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.resource.organization.operations.PlatformOrganizationSubscriptionPolicyResourceOperations
 import com.docuhyphen.app.api.service.subscription.PlatformOrganizationSubscriptionPolicyService

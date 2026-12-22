@@ -6,9 +6,9 @@ import com.docuhyphen.app.api.exception.OrganizationAlreadyExistsException
 import com.docuhyphen.app.api.exception.PersonAlreadyExistsException
 import com.docuhyphen.app.api.model.BasicEntityToDtoTransformer
 import com.docuhyphen.app.api.model.DetailedEntityToDtoTransformer
-import com.docuhyphen.app.api.resource.model.OrganizationRegistrationRequest
-import com.docuhyphen.app.api.resource.model.PersonRegistrationRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.OrganizationRegistrationRequest
+import com.docuhyphen.app.api.model.api.PersonRegistrationRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.organization.operations.EntityRegistrationResourceOperations
 import com.docuhyphen.app.api.service.organization.EntityRegistrationService
 import jakarta.inject.Inject

@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.model.organization
 
 import com.docuhyphen.app.api.model.dto.OrgMemberCapacityDto
-import com.docuhyphen.app.api.resource.model.OrgMemberCapacityResponse
+import com.docuhyphen.app.api.model.api.OrgMemberCapacityResponse
 
 object OrganizationMemberCapacityDtoMapper
 {

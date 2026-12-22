@@ -6,23 +6,17 @@ import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.auth.authz.ResourceRef
-import com.docuhyphen.app.api.model.blueprint.BlueprintDocumentInstantiationDefault
 import com.docuhyphen.app.api.model.blueprint.BlueprintInformationRequestInstantiationSnapshot
 import com.docuhyphen.app.api.model.dto.*
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.informationrequest.template.InformationRequestTemplateHolder
 import com.docuhyphen.app.api.model.informationrequest.template.InformationRequestTemplateVersionReference
 import com.docuhyphen.app.api.repository.blueprint.BlueprintDefinitionRepository
-import com.docuhyphen.app.api.repository.blueprint.BlueprintDocumentDefaultRepository
-import com.docuhyphen.app.api.repository.blueprint.BlueprintFieldDefaultRepository
-import com.docuhyphen.app.api.repository.blueprint.BlueprintParticipantDefaultRepository
 import com.docuhyphen.app.api.service.auth.AdminActionGuardService
 import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.service.auth.authz.Action
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
-import com.docuhyphen.app.api.service.documentlibrary.DocumentLibraryEntryService
-import com.docuhyphen.app.api.service.fields.SchemaDefinitionService
 import com.docuhyphen.app.api.service.informationrequest.template.InformationRequestTemplateReferenceService
 import com.docuhyphen.app.api.service.informationrequest.template.InformationRequestTemplateVersionUnavailableException
 import io.quarkus.security.ForbiddenException
@@ -32,8 +26,6 @@ import jakarta.transaction.Transactional
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
-import kotlinx.serialization.json.JsonElement
-import kotlinx.serialization.json.JsonNull
 import org.slf4j.LoggerFactory
 import java.sql.Timestamp
 import java.time.Instant
@@ -42,11 +34,7 @@ import java.util.*
 @ApplicationScoped
 class BlueprintDefinitionService @Inject constructor(
     private val repository: BlueprintDefinitionRepository,
-    private val documentDefaultRepository: BlueprintDocumentDefaultRepository,
-    private val participantDefaultRepository: BlueprintParticipantDefaultRepository,
-    private val fieldDefaultRepository: BlueprintFieldDefaultRepository,
-    private val documentLibraryEntryService: DocumentLibraryEntryService,
-    private val schemaDefinitionService: SchemaDefinitionService,
+    private val defaultsService: BlueprintDefaultsService,
     private val adminActionGuardService: AdminActionGuardService,
     private val authorizationService: AuthorizationService,
     private val authorizationContextFactory: AuthorizationContextFactory,
@@ -112,14 +100,9 @@ class BlueprintDefinitionService @Inject constructor(
         return BlueprintInformationRequestInstantiationSnapshot(
             blueprintDefinitionId = bp.id,
             templateVersionId = reference.templateVersionId,
-            participantDefaults = participantDefaultRepository.findAllByBlueprintDefinitionId(bp.id),
-            documentDefaults = documentDefaultRepository.findAllByBlueprintDefinitionId(bp.id).map { default ->
-                BlueprintDocumentInstantiationDefault(
-                    default,
-                    default.libraryDocumentId?.let(documentLibraryEntryService::findById)
-                )
-            },
-            fieldDefaults = fieldDefaultRepository.findAllByBlueprintDefinitionId(bp.id),
+            participantDefaults = defaultsService.participantDefaults(bp.id),
+            documentDefaults = defaultsService.documentInstantiationDefaults(bp.id),
+            fieldDefaults = defaultsService.fieldDefaults(bp.id),
         )
     }
 
@@ -156,9 +139,9 @@ class BlueprintDefinitionService @Inject constructor(
             createdByAppUserId = principal.id
         }
         repository.save(bp)
-        persistDocuments(bp.id, request.exchangeDocuments)
-        persistParticipants(bp.id, request.participants)
-        persistFieldDefaults(bp.id, request.schemaDefinitionId, request.fieldDefaults)
+        defaultsService.replaceDocuments(bp.id, request.exchangeDocuments)
+        defaultsService.replaceParticipants(bp.id, request.participants)
+        defaultsService.replaceFieldDefaults(bp.id, request.schemaDefinitionId, request.fieldDefaults)
         return bp.describe()
     }
 
@@ -185,11 +168,11 @@ class BlueprintDefinitionService @Inject constructor(
         request.summary?.let { bp.summary = it.trim().ifBlank { null } }
         request.description?.let { bp.description = it.trim().ifBlank { null } }
         request.configJson?.let { bp.configJson = encodeConfig(parseConfig(it)) }
-        request.exchangeDocuments?.let { persistDocuments(bp.id, it) }
-        request.participants?.let { persistParticipants(bp.id, it) }
+        request.exchangeDocuments?.let { defaultsService.replaceDocuments(bp.id, it) }
+        request.participants?.let { defaultsService.replaceParticipants(bp.id, it) }
         request.fieldDefaults?.let {
             bp.schemaDefinitionId = request.schemaDefinitionId
-            persistFieldDefaults(bp.id, request.schemaDefinitionId, it)
+            defaultsService.replaceFieldDefaults(bp.id, request.schemaDefinitionId, it)
         }
         applyTemplateVersionChange(bp, request, principal.id)
         request.generalTags?.let { bp.generalTags = encodeTags(it) }
@@ -306,7 +289,7 @@ class BlueprintDefinitionService @Inject constructor(
             createdByAppUserId = principal.id
         }
         repository.save(clone)
-        copyChildren(source.id, clone.id, targetScope, principal.id, activeOrgId)
+        defaultsService.copyDefaults(source.id, clone.id, targetScope, principal.id, activeOrgId)
         return clone.describe()
     }
 
@@ -539,172 +522,6 @@ class BlueprintDefinitionService @Inject constructor(
     private fun encodeConfig(config: BlueprintConfigJson): String =
         json.encodeToString(BlueprintConfigJson.serializer(), config)
 
-    private fun persistDocuments(blueprintId: UUID, docs: List<BlueprintDocumentConfig>)
-    {
-        documentDefaultRepository.deleteAllByBlueprintDefinitionId(blueprintId)
-        docs.forEachIndexed { idx, doc ->
-            documentDefaultRepository.save(
-                BlueprintDocumentDefault().apply {
-                    this.blueprintDefinitionId = blueprintId
-                    this.title = doc.title
-                    this.restrictedType = doc.restrictedType
-                    this.restrictType = doc.restrictType
-                    this.required = doc.required
-                    this.libraryDocumentId = doc.libraryDocumentId
-                    this.displayOrder = idx
-                }
-            )
-        }
-    }
-
-    private fun persistParticipants(blueprintId: UUID, participants: List<BlueprintParticipantConfig>)
-    {
-        participantDefaultRepository.deleteAllByBlueprintDefinitionId(blueprintId)
-        participants.forEachIndexed { idx, p ->
-            participantDefaultRepository.save(
-                BlueprintParticipantDefault().apply {
-                    this.blueprintDefinitionId = blueprintId
-                    this.principalKind = p.principalKind
-                    this.principalId = p.principalId
-                    this.roleName = p.roleName
-                    this.displayOrder = idx
-                }
-            )
-        }
-    }
-
-    private fun copyChildren(
-        sourceId: UUID,
-        targetId: UUID,
-        targetScope: BlueprintScope,
-        callerUserId: UUID,
-        callerOrgId: UUID?,
-    )
-    {
-        documentDefaultRepository.findAllByBlueprintDefinitionId(sourceId).forEach { src ->
-            val resolvedLibraryDocumentId = src.libraryDocumentId?.let { libId ->
-                val libEntry = documentLibraryEntryService.findById(libId)
-                if (libEntry != null && libEntry.scope == BlueprintScope.APP)
-                {
-                    documentLibraryEntryService.create(
-                        DocumentLibraryEntry().apply {
-                            title = libEntry.title
-                            description = libEntry.description
-                            generalTags = libEntry.generalTags
-                            documentType = libEntry.documentType
-                            fileName = libEntry.fileName
-                            fileSizeBytes = libEntry.fileSizeBytes
-                            storagePath = libEntry.storagePath
-                            contentHash = libEntry.contentHash
-                            isActive = libEntry.isActive
-                            isPublished = false
-                            scope = targetScope
-                            organizationId = if (targetScope == BlueprintScope.ORG) callerOrgId else null
-                            sourceDocumentId = libEntry.id
-                            createdByAppUserId = callerUserId
-                        }
-                    ).id
-                }
-                else libId
-            }
-            documentDefaultRepository.save(
-                BlueprintDocumentDefault().apply {
-                    this.blueprintDefinitionId = targetId
-                    this.title = src.title
-                    this.restrictedType = src.restrictedType
-                    this.restrictType = src.restrictType
-                    this.required = src.required
-                    this.libraryDocumentId = resolvedLibraryDocumentId
-                    this.displayOrder = src.displayOrder
-                }
-            )
-        }
-        participantDefaultRepository.findAllByBlueprintDefinitionId(sourceId).forEach { src ->
-            participantDefaultRepository.save(
-                BlueprintParticipantDefault().apply {
-                    this.blueprintDefinitionId = targetId
-                    this.principalKind = src.principalKind
-                    this.principalId = src.principalId
-                    this.roleName = src.roleName
-                    this.displayOrder = src.displayOrder
-                }
-            )
-        }
-        fieldDefaultRepository.findAllByBlueprintDefinitionId(sourceId).forEach { src ->
-            fieldDefaultRepository.save(
-                BlueprintFieldDefault().apply {
-                    this.blueprintDefinitionId = targetId
-                    this.fieldDefinitionId = src.fieldDefinitionId
-                    this.valueType = src.valueType
-                    this.valueJson = src.valueJson
-                    this.displayOrder = src.displayOrder
-                }
-            )
-        }
-    }
-
-    private fun loadDocuments(blueprintId: UUID): List<BlueprintDocumentConfig> =
-        documentDefaultRepository.findAllByBlueprintDefinitionId(blueprintId).map {
-            BlueprintDocumentConfig(
-                title = it.title,
-                restrictedType = it.restrictedType,
-                restrictType = it.restrictType,
-                required = it.required,
-                libraryDocumentId = it.libraryDocumentId,
-            )
-        }
-
-    private fun loadParticipants(blueprintId: UUID): List<BlueprintParticipantConfig> =
-        participantDefaultRepository.findAllByBlueprintDefinitionId(blueprintId).map {
-            BlueprintParticipantConfig(
-                principalId = it.principalId,
-                principalKind = it.principalKind,
-                roleName = it.roleName,
-            )
-        }
-
-    private fun persistFieldDefaults(
-        blueprintId: UUID,
-        schemaDefinitionId: UUID?,
-        defaults: List<BlueprintFieldDefaultConfig>,
-    )
-    {
-        fieldDefaultRepository.deleteAllByBlueprintDefinitionId(blueprintId)
-        val nonEmpty = defaults.filter { it.value != null && it.value !is JsonNull }
-        if (nonEmpty.isEmpty()) return
-        if (schemaDefinitionId == null)
-            throw IllegalArgumentException("Field defaults were supplied without a schema; select a schema first")
-
-        val validated = schemaDefinitionService.validateDefaultsForSchema(
-            schemaDefinitionId,
-            nonEmpty.map { it.fieldDefinitionId to it.value!! },
-            ResourceType.EXCHANGE.name,
-        ).associateBy { it.fieldDefinitionId }
-
-        nonEmpty.forEachIndexed { idx, default ->
-            val resolved = validated[default.fieldDefinitionId] ?: return@forEachIndexed
-            fieldDefaultRepository.save(
-                BlueprintFieldDefault().apply {
-                    this.blueprintDefinitionId = blueprintId
-                    this.fieldDefinitionId = default.fieldDefinitionId
-                    this.valueType = resolved.valueType
-                    this.valueJson = json.encodeToString(JsonElement.serializer(), default.value!!)
-                    this.displayOrder = idx
-                }
-            )
-        }
-    }
-
-    private fun loadFieldDefaults(blueprintId: UUID): List<BlueprintFieldDefaultConfig> =
-        fieldDefaultRepository.findAllByBlueprintDefinitionId(blueprintId).map {
-            BlueprintFieldDefaultConfig(
-                fieldDefinitionId = it.fieldDefinitionId,
-                valueType = it.valueType,
-                value = it.valueJson?.let { raw -> json.parseToJsonElement(raw) },
-                displayOrder = it.displayOrder,
-            )
-        }
-
     private fun decodeTags(tagsJson: String): List<String> =
         runCatching {
             json.decodeFromString(ListSerializer(String.serializer()), tagsJson)
@@ -716,9 +533,9 @@ class BlueprintDefinitionService @Inject constructor(
     private fun BlueprintDefinition.describe(): BlueprintDefinitionDto = BlueprintDefinitionDtoMapper.toDto(
         blueprint = this,
         generalTags = decodeTags(generalTags),
-        exchangeDocuments = loadDocuments(id),
-        participants = loadParticipants(id),
-        fieldDefaults = loadFieldDefaults(id),
+        exchangeDocuments = defaultsService.documentConfigs(id),
+        participants = defaultsService.participantConfigs(id),
+        fieldDefaults = defaultsService.fieldDefaultConfigs(id),
         templateVersion = informationRequestTemplateVersionId?.let(templateReferenceService::describeVersion),
     )
 }

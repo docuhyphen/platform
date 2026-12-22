@@ -8,7 +8,7 @@ import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.exchange.ResolvedExchangeRecipientSelection
 import com.docuhyphen.app.api.model.variable.InterpolationResult
 import com.docuhyphen.app.api.repository.exchange.ExchangeRepository
-import com.docuhyphen.app.api.resource.model.*
+import com.docuhyphen.app.api.model.api.*
 import com.docuhyphen.app.api.service.auth.AuthAuditService
 import com.docuhyphen.app.api.service.auth.AuthRateLimitService
 import com.docuhyphen.app.api.service.auth.AuthenticationService

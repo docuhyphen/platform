@@ -9,9 +9,9 @@ import com.docuhyphen.app.api.model.entity.RequestExecutionUsageKind
 import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.model.informationrequest.party.*
 import com.docuhyphen.app.api.resource.informationrequest.party.operations.InformationRequestPartyResourceOperations
-import com.docuhyphen.app.api.resource.model.AssignInformationRequestPartyRequest
-import com.docuhyphen.app.api.resource.model.ReassignInformationRequestPartyRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.AssignInformationRequestPartyRequest
+import com.docuhyphen.app.api.model.api.ReassignInformationRequestPartyRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog

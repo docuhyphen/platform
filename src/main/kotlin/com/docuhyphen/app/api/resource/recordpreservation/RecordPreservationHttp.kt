@@ -6,7 +6,7 @@ import com.docuhyphen.app.api.model.recordpreservation.RecordPreservationHoldVie
 import com.docuhyphen.app.api.model.recordpreservation.RecordRetentionScheduleView
 import com.docuhyphen.app.api.resource.command.CommandIdempotencyKeyHeader
 import com.docuhyphen.app.api.resource.command.CommandPreconditionResponse
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.command.CommandPreconditionException
 import com.docuhyphen.app.api.service.command.CommandReceiptConflictException
 import com.docuhyphen.app.api.service.recordpreservation.RecordPreservationETag

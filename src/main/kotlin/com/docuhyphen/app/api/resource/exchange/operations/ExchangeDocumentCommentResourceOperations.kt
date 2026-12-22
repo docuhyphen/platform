@@ -1,6 +1,6 @@
 package com.docuhyphen.app.api.resource.exchange.operations
 
-import com.docuhyphen.app.api.resource.model.CommentRequest
+import com.docuhyphen.app.api.model.api.CommentRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response

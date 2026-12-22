@@ -1,6 +1,6 @@
 package com.docuhyphen.app.api.resource.workflow.operations
 
-import com.docuhyphen.app.api.resource.model.RegisterWebhookRequestBody
+import com.docuhyphen.app.api.model.api.RegisterWebhookRequestBody
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response

@@ -2,8 +2,8 @@ package com.docuhyphen.app.api.model
 
 import com.docuhyphen.app.api.model.entity.SubscriptionFeatureEntitlement
 import com.docuhyphen.app.api.model.subscription.UserFeatureEntitlementResult
-import com.docuhyphen.app.api.resource.model.PlatformUserFeatureEntitlementDto
-import com.docuhyphen.app.api.resource.model.PlatformUserFeatureEntitlementsResponse
+import com.docuhyphen.app.api.model.api.PlatformUserFeatureEntitlementDto
+import com.docuhyphen.app.api.model.api.PlatformUserFeatureEntitlementsResponse
 import jakarta.enterprise.context.ApplicationScoped
 
 @ApplicationScoped

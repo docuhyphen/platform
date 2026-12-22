@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.informationrequest.party.operations
 
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
-import com.docuhyphen.app.api.resource.model.AssignInformationRequestPartyRequest
-import com.docuhyphen.app.api.resource.model.ReassignInformationRequestPartyRequest
+import com.docuhyphen.app.api.model.api.AssignInformationRequestPartyRequest
+import com.docuhyphen.app.api.model.api.ReassignInformationRequestPartyRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.HttpHeaders.IF_MATCH
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON

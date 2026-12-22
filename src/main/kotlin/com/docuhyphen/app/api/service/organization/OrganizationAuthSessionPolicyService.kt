@@ -2,8 +2,8 @@ package com.docuhyphen.app.api.service.organization
 
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.organization.OrganizationAuthSessionPolicyDtoMapper
-import com.docuhyphen.app.api.resource.model.OrganizationAuthSessionPolicyResponse
-import com.docuhyphen.app.api.resource.model.OrganizationAuthSessionPolicySettingsResponse
+import com.docuhyphen.app.api.model.api.OrganizationAuthSessionPolicyResponse
+import com.docuhyphen.app.api.model.api.OrganizationAuthSessionPolicySettingsResponse
 import com.docuhyphen.app.api.service.auth.AuthAuditService
 import com.docuhyphen.app.api.service.auth.AuthSessionPolicyService
 import com.docuhyphen.app.api.service.auth.RevocationReasonCode

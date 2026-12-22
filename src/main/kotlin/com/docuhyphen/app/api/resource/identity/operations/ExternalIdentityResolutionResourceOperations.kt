@@ -1,6 +1,6 @@
 package com.docuhyphen.app.api.resource.identity.operations
 
-import com.docuhyphen.app.api.resource.model.ExternalIdentityResolutionRequest
+import com.docuhyphen.app.api.model.api.ExternalIdentityResolutionRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response

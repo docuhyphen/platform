@@ -4,9 +4,9 @@ import com.docuhyphen.app.api.exception.RecordPreservationRequestException
 import com.docuhyphen.app.api.model.RecordPreservationDtoMapper
 import com.docuhyphen.app.api.model.entity.RecordPreservationHoldStatus
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
-import com.docuhyphen.app.api.resource.model.ChangeRecordPreservationHoldScopeRequest
-import com.docuhyphen.app.api.resource.model.PlaceRecordPreservationHoldRequest
-import com.docuhyphen.app.api.resource.model.ReleaseRecordPreservationHoldRequest
+import com.docuhyphen.app.api.model.api.ChangeRecordPreservationHoldScopeRequest
+import com.docuhyphen.app.api.model.api.PlaceRecordPreservationHoldRequest
+import com.docuhyphen.app.api.model.api.ReleaseRecordPreservationHoldRequest
 import com.docuhyphen.app.api.resource.recordpreservation.operations.RecordPreservationHoldResourceOperations
 import com.docuhyphen.app.api.service.recordpreservation.RecordPreservationAdministration
 import jakarta.inject.Inject

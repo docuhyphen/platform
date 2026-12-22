@@ -1,6 +1,6 @@
 package com.docuhyphen.app.api.resource.communication.operations
 
-import com.docuhyphen.app.api.resource.model.SalesEnquiryRequest
+import com.docuhyphen.app.api.model.api.SalesEnquiryRequest
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
 import jakarta.ws.rs.Path

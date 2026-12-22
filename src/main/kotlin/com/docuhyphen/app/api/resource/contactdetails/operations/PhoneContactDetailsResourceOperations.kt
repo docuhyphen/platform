@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.contactdetails.operations
 
-import com.docuhyphen.app.api.resource.model.CompleteAddOrUpdatePhoneNumberRequest
-import com.docuhyphen.app.api.resource.model.InitiateAddOrUpdatePhoneNumberRequest
+import com.docuhyphen.app.api.model.api.CompleteAddOrUpdatePhoneNumberRequest
+import com.docuhyphen.app.api.model.api.InitiateAddOrUpdatePhoneNumberRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response

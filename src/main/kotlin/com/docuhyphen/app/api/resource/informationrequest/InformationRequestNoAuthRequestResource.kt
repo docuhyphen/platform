@@ -7,10 +7,10 @@ import com.docuhyphen.app.api.resource.command.CommandPreconditionResponse
 import com.docuhyphen.app.api.resource.informationrequest.occurrence.handler.InformationRequestGroupOccurrenceRequestHandler
 import com.docuhyphen.app.api.resource.informationrequest.operations.InformationRequestNoAuthRequestResourceOperations
 import com.docuhyphen.app.api.resource.informationrequest.response.handler.InformationRequestResponseRequestHandler
-import com.docuhyphen.app.api.resource.model.CreateInformationRequestGroupOccurrenceRequest
-import com.docuhyphen.app.api.resource.model.PatchInformationRequestResponsesRequest
-import com.docuhyphen.app.api.resource.model.ReorderInformationRequestGroupOccurrencesRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.CreateInformationRequestGroupOccurrenceRequest
+import com.docuhyphen.app.api.model.api.PatchInformationRequestResponsesRequest
+import com.docuhyphen.app.api.model.api.ReorderInformationRequestGroupOccurrencesRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.command.CommandPreconditionException
 import com.docuhyphen.app.api.service.command.CommandReceiptConflictException
 import com.docuhyphen.app.api.service.fields.FieldValidationException

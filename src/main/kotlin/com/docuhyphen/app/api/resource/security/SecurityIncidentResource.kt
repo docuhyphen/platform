@@ -1,6 +1,6 @@
 package com.docuhyphen.app.api.resource.security
 
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.security.operations.SecurityIncidentResourceOperations
 import com.docuhyphen.app.api.service.security.SecurityIncidentQueryService
 import io.quarkus.security.ForbiddenException

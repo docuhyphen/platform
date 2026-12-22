@@ -3,8 +3,8 @@ package com.docuhyphen.app.api.resource.informationrequest.clock
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.clock.handler.InformationRequestClockRequestHandler
 import com.docuhyphen.app.api.resource.informationrequest.clock.operations.InformationRequestClockPolicyResourceOperations
-import com.docuhyphen.app.api.resource.model.DefineInformationRequestClockPolicyRequest
-import com.docuhyphen.app.api.resource.model.InformationRequestClockPolicyDefinitionRequest
+import com.docuhyphen.app.api.model.api.DefineInformationRequestClockPolicyRequest
+import com.docuhyphen.app.api.model.api.InformationRequestClockPolicyDefinitionRequest
 import com.docuhyphen.app.api.service.informationrequest.clock.InformationRequestClockPolicyService
 import com.docuhyphen.app.api.service.informationrequest.clock.InformationRequestClockService
 import jakarta.inject.Inject

@@ -40,6 +40,6 @@ class RepositoryOwnershipContractTest {
     private companion object {
         val API_ROOT: Path = Paths.get("src", "main", "kotlin", "com", "docuhyphen", "app", "api")
         val REPOSITORY_REFERENCE = Regex("""com\.docuhyphen\.app\.api\.repository\.(\w+)\.[\w*]+""")
-        val ADAPTER_LAYERS = listOf("resource", "interceptor", "messaging", "realtime")
+        val ADAPTER_LAYERS = listOf("resource", "interceptor", "realtime")
     }
 }

@@ -2,9 +2,9 @@ package com.docuhyphen.app.api.service.application
 
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.AdminApprovalDtoMapper
-import com.docuhyphen.app.api.resource.model.AdminApprovalApproveResponse
-import com.docuhyphen.app.api.resource.model.AdminApprovalInitiateRequest
-import com.docuhyphen.app.api.resource.model.AdminApprovalInitiateResponse
+import com.docuhyphen.app.api.model.api.AdminApprovalApproveResponse
+import com.docuhyphen.app.api.model.api.AdminApprovalInitiateRequest
+import com.docuhyphen.app.api.model.api.AdminApprovalInitiateResponse
 import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.service.workflow.AdminApprovalWorkflowService
 import io.quarkus.security.ForbiddenException

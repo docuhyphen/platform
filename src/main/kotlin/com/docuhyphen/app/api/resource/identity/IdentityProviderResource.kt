@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.identity
 
 import com.docuhyphen.app.api.resource.identity.operations.IdentityProviderResourceOperations
-import com.docuhyphen.app.api.resource.model.*
+import com.docuhyphen.app.api.model.api.*
 import com.docuhyphen.app.api.service.auth.ExternalProviderAlreadyLinkedException
 import com.docuhyphen.app.api.service.identity.CurrentPasswordRejectedException
 import com.docuhyphen.app.api.service.identity.IdentityProviderRequestException

@@ -9,9 +9,9 @@ import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.model.informationrequest.occurrence.InformationRequestGroupOccurrenceResult
 import com.docuhyphen.app.api.resource.informationrequest.occurrence.handler.InformationRequestGroupOccurrenceRequestHandler
 import com.docuhyphen.app.api.resource.informationrequest.occurrence.operations.InformationRequestGroupOccurrenceResourceOperations
-import com.docuhyphen.app.api.resource.model.CreateInformationRequestGroupOccurrenceRequest
-import com.docuhyphen.app.api.resource.model.ReorderInformationRequestGroupOccurrencesRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.CreateInformationRequestGroupOccurrenceRequest
+import com.docuhyphen.app.api.model.api.ReorderInformationRequestGroupOccurrencesRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.command.CommandPreconditionException

@@ -8,7 +8,7 @@ import com.docuhyphen.app.api.model.entity.OrganizationTrustPartyPolicy
 import com.docuhyphen.app.api.model.entity.OrganizationTrustRelationship
 import com.docuhyphen.app.api.model.entity.PrincipalGroup
 import com.docuhyphen.app.api.model.identity.PreparedPersonResolution
-import com.docuhyphen.app.api.resource.model.ExchangeRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.ExchangeRecipientSelectionRequest
 import com.docuhyphen.app.api.service.user.AppUserService
 import com.docuhyphen.app.api.service.exchange.ExchangeRecipientSelectionResolver
 import com.docuhyphen.app.api.model.exchange.ResolvedExchangeRecipientSelection

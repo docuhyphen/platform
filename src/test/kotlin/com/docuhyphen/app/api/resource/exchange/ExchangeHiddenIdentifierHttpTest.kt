@@ -62,7 +62,7 @@ class ExchangeHiddenIdentifierHttpTest {
                 .header("x-no-auth-access-token", "not-the-access-token")
                 .contentType(ContentType.JSON)
                 .body("""{"status":"REJECTED","otp":"000000"}""")
-                .put("/no-auth/exchanges/$exchangeId")
+                .patch("/no-auth/exchanges/$exchangeId")
         }
 
         assertNotNull(refusal, "The refusal waited for a lock held on the Exchange")

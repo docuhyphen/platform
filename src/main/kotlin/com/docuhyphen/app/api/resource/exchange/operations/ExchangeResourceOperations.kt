@@ -1,6 +1,6 @@
 package com.docuhyphen.app.api.resource.exchange.operations
 
-import com.docuhyphen.app.api.resource.model.*
+import com.docuhyphen.app.api.model.api.*
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
@@ -68,7 +68,7 @@ interface ExchangeResourceOperations {
         request: ReplacePrimaryRecipientRequest,
     ): Response
 
-    @PUT
+    @PATCH
     @Path("/{exchangeId}")
     fun updateExchange(
         @PathParam("exchangeId") exchangeId: String,
@@ -80,7 +80,7 @@ interface ExchangeResourceOperations {
     fun rescindExchange(@PathParam("exchangeId") exchangeId: String): Response
 
     @POST
-    @Path("/{exchangeId}/recipient-otp")
+    @Path("/{exchangeId}/recipient-otp-challenges")
     fun issueSessionRecipientOtp(@PathParam("exchangeId") exchangeId: String): Response
 
     @DELETE

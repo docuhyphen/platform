@@ -7,7 +7,7 @@ import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.dto.CreateSequenceRequest
 import com.docuhyphen.app.api.model.dto.UpdateSequenceRequest
 import com.docuhyphen.app.api.resource.RequestGuards
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.variable.operations.SequenceDefinitionResourceOperations
 import com.docuhyphen.app.api.service.variable.SequenceDefinitionService
 import io.quarkus.security.ForbiddenException

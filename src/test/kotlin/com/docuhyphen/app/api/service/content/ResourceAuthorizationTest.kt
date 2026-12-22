@@ -21,6 +21,7 @@ import com.docuhyphen.app.api.service.auth.authz.Action
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationService
 import com.docuhyphen.app.api.service.blueprint.BlueprintDefinitionService
+import com.docuhyphen.app.api.service.blueprint.BlueprintDefaultsService
 import com.docuhyphen.app.api.service.communication.CommunicationService
 import com.docuhyphen.app.api.service.documentlibrary.DocumentLibraryEntryService
 import com.docuhyphen.app.api.service.organization.OrganizationLookupService
@@ -403,11 +404,13 @@ class ResourceAuthorizationTest
         participantDefaultRepo: BlueprintParticipantDefaultRepository = mock(),
     ): BlueprintDefinitionService = BlueprintDefinitionService(
         repository = repo,
-        documentDefaultRepository = docDefaultRepo,
-        participantDefaultRepository = participantDefaultRepo,
-        fieldDefaultRepository = mock(),
-        documentLibraryEntryService = DocumentLibraryEntryService(mock<DocumentLibraryRepository>()),
-        schemaDefinitionService = mock(),
+        defaultsService = BlueprintDefaultsService(
+            documentDefaultRepository = docDefaultRepo,
+            participantDefaultRepository = participantDefaultRepo,
+            fieldDefaultRepository = mock(),
+            documentLibraryEntryService = DocumentLibraryEntryService(mock<DocumentLibraryRepository>()),
+            schemaDefinitionService = mock(),
+        ),
         adminActionGuardService = mock(),
         authorizationService = authSvc,
         authorizationContextFactory = factory,

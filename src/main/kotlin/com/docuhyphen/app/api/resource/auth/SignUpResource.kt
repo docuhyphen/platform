@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.resource.auth
 import com.docuhyphen.app.api.exception.*
 import com.docuhyphen.app.api.resource.ResourceEndpointDelayHelper
 import com.docuhyphen.app.api.resource.auth.operations.SignUpResourceOperations
-import com.docuhyphen.app.api.resource.model.*
+import com.docuhyphen.app.api.model.api.*
 import com.docuhyphen.app.api.service.auth.ClientIpResolver
 import com.docuhyphen.app.api.service.auth.SignUpService
 import io.vertx.core.http.HttpServerRequest

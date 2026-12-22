@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.resource.exchange
 import com.docuhyphen.app.api.exception.ExchangeNotFoundException
 import com.docuhyphen.app.api.exception.OrganizationTrustException
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import io.quarkus.security.ForbiddenException
 import jakarta.ws.rs.core.Response
 import jakarta.ws.rs.core.Response.Status.*

@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.service.auth
 
 import com.docuhyphen.app.api.model.auth.SessionCookies
 import com.docuhyphen.app.api.model.auth.SignOutCommand
-import com.docuhyphen.app.api.resource.model.LogoutPropagationInfoResponse
+import com.docuhyphen.app.api.model.api.LogoutPropagationInfoResponse
 import com.docuhyphen.app.api.service.config.ConfigurationService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject

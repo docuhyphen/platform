@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.resource.contactdetails
 
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.resource.contactdetails.operations.UserContactResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.auth.DirectoryLookupGuardService
 import com.docuhyphen.app.api.service.contactdetails.UserContactLookupService
 import io.quarkus.security.UnauthorizedException

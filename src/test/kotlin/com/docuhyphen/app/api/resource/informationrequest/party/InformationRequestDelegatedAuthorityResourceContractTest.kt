@@ -10,9 +10,9 @@ import com.docuhyphen.app.api.model.informationrequest.party.GrantInformationReq
 import com.docuhyphen.app.api.model.informationrequest.party.InformationRequestDelegatedAuthorityList
 import com.docuhyphen.app.api.model.informationrequest.party.InformationRequestDelegatedAuthorityResult
 import com.docuhyphen.app.api.model.informationrequest.party.RevokeInformationRequestDelegatedAuthorityCommand
-import com.docuhyphen.app.api.resource.model.GrantInformationRequestDelegatedAuthorityRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.RevokeInformationRequestDelegatedAuthorityRequest
+import com.docuhyphen.app.api.model.api.GrantInformationRequestDelegatedAuthorityRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.RevokeInformationRequestDelegatedAuthorityRequest
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.command.CommandPreconditionException

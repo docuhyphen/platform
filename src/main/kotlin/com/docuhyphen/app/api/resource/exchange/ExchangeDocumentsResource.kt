@@ -6,10 +6,10 @@ import com.docuhyphen.app.api.model.BasicEntityToDtoTransformer
 import com.docuhyphen.app.api.model.entity.DocumentEncryptionMode
 import com.docuhyphen.app.api.resource.exchange.handler.ExchangeDocumentRequestHandler
 import com.docuhyphen.app.api.resource.exchange.operations.ExchangeDocumentsResourceOperations
-import com.docuhyphen.app.api.resource.model.AddExchangeDocumentRequest
-import com.docuhyphen.app.api.resource.model.DownloadDocumentsZipRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.UpdateShareSessionDocumentRequest
+import com.docuhyphen.app.api.model.api.AddExchangeDocumentRequest
+import com.docuhyphen.app.api.model.api.DownloadDocumentsZipRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.UpdateShareSessionDocumentRequest
 import com.docuhyphen.app.api.service.exchange.DocumentPreviewConversionException
 import com.docuhyphen.app.api.service.exchange.DocumentThumbnailUnavailableException
 import com.docuhyphen.app.api.service.exchange.ExchangeDocumentDetailsViewService

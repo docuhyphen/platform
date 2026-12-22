@@ -1,9 +1,9 @@
 package com.docuhyphen.app.api.resource.contactdetails
 
 import com.docuhyphen.app.api.resource.contactdetails.operations.PhoneContactDetailsResourceOperations
-import com.docuhyphen.app.api.resource.model.CompleteAddOrUpdatePhoneNumberRequest
-import com.docuhyphen.app.api.resource.model.InitiateAddOrUpdatePhoneNumberRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.CompleteAddOrUpdatePhoneNumberRequest
+import com.docuhyphen.app.api.model.api.InitiateAddOrUpdatePhoneNumberRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.contactdetails.PhoneContactDetailsService
 import io.quarkus.security.UnauthorizedException
 import jakarta.inject.Inject

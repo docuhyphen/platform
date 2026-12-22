@@ -39,7 +39,7 @@ export const updateCommunication = (
     id: string,
     request: UpdateCommunicationRequest,
 ): Promise<CommunicationDto> =>
-    executeRequest(() => apiClient.put(`/communications/${id}`, request));
+    executeRequest(() => apiClient.patch(`/communications/${id}`, request));
 
 export const patchCommunicationStatus = (
     id: string,

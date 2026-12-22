@@ -8,7 +8,7 @@ import com.docuhyphen.app.api.model.dto.ApplicationCreatedDto
 import com.docuhyphen.app.api.model.dto.ApplicationDto
 import com.docuhyphen.app.api.model.dto.RotateCredentialsResponse
 import com.docuhyphen.app.api.model.entity.ApplicationType
-import com.docuhyphen.app.api.resource.model.CreateApplicationRequestBody
+import com.docuhyphen.app.api.model.api.CreateApplicationRequestBody
 import com.docuhyphen.app.api.service.auth.authz.AuthorizationContextFactory
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject

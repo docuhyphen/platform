@@ -11,7 +11,7 @@ import com.docuhyphen.app.api.model.informationrequest.evidence.UploadInformatio
 import com.docuhyphen.app.api.model.informationrequest.lifecycle.InformationRequestParentSnapshot
 import com.docuhyphen.app.api.repository.informationrequest.noauth.RequestAccessSessionRepository
 import com.docuhyphen.app.api.resource.informationrequest.evidence.InformationRequestNoAuthEvidenceResource
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.audit.AuditRecorder
 import com.docuhyphen.app.api.service.auth.authz.Action
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext

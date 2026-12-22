@@ -25,7 +25,7 @@ import com.docuhyphen.app.api.resource.informationrequest.submission.Information
 import com.docuhyphen.app.api.resource.informationrequest.submission.InformationRequestNoAuthSubmissionResource
 import com.docuhyphen.app.api.resource.informationrequest.submission.operations.InformationRequestNoAuthSubmissionPreviewResourceOperations
 import com.docuhyphen.app.api.resource.informationrequest.submission.operations.InformationRequestNoAuthSubmissionResourceOperations
-import com.docuhyphen.app.api.resource.model.*
+import com.docuhyphen.app.api.model.api.*
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog
 import com.docuhyphen.app.api.service.informationrequest.acceptedfact.InformationRequestAcceptedFactQueryService
 import com.docuhyphen.app.api.service.informationrequest.acceptedfact.InformationRequestAcceptedFactService

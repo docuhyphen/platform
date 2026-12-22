@@ -2,8 +2,8 @@ package com.docuhyphen.app.api.resource.identity
 
 import com.docuhyphen.app.api.exception.OrganizationTrustException
 import com.docuhyphen.app.api.resource.identity.operations.ExternalIdentityResolutionResourceOperations
-import com.docuhyphen.app.api.resource.model.ExternalIdentityResolutionRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ExternalIdentityResolutionRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.identity.ExternalIdentityResolutionService
 import jakarta.inject.Inject
 import jakarta.ws.rs.core.Response

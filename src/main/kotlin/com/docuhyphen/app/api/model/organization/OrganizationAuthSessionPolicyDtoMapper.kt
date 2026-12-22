@@ -2,11 +2,11 @@ package com.docuhyphen.app.api.model.organization
 
 import com.docuhyphen.app.api.model.auth.AuthSessionPolicy
 import com.docuhyphen.app.api.model.entity.OrganizationIdentityProviderConfig
-import com.docuhyphen.app.api.resource.model.OrganizationAuthSessionPolicyEffectiveDto
-import com.docuhyphen.app.api.resource.model.OrganizationAuthSessionPolicyGuardrailsDto
-import com.docuhyphen.app.api.resource.model.OrganizationAuthSessionPolicyIdpDto
-import com.docuhyphen.app.api.resource.model.OrganizationAuthSessionPolicyResponse
-import com.docuhyphen.app.api.resource.model.OrganizationAuthSessionPolicySettingsResponse
+import com.docuhyphen.app.api.model.api.OrganizationAuthSessionPolicyEffectiveDto
+import com.docuhyphen.app.api.model.api.OrganizationAuthSessionPolicyGuardrailsDto
+import com.docuhyphen.app.api.model.api.OrganizationAuthSessionPolicyIdpDto
+import com.docuhyphen.app.api.model.api.OrganizationAuthSessionPolicyResponse
+import com.docuhyphen.app.api.model.api.OrganizationAuthSessionPolicySettingsResponse
 import com.docuhyphen.app.api.service.config.ConfigurationService
 import java.util.*
 

@@ -3,9 +3,9 @@ package com.docuhyphen.app.api.service.exchange
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.auth.authz.ResourceRef
 import com.docuhyphen.app.api.model.entity.AppUser
-import com.docuhyphen.app.api.resource.model.ExchangeInitiationDto
-import com.docuhyphen.app.api.resource.model.ExchangeRecipientSelectionRequest
-import com.docuhyphen.app.api.resource.model.ExternalEmailRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.ExchangeInitiationDto
+import com.docuhyphen.app.api.model.api.ExchangeRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.ExternalEmailRecipientSelectionRequest
 import com.docuhyphen.app.api.service.auth.AuthAuditService
 import com.docuhyphen.app.api.service.auth.AuthRateLimitService
 import com.docuhyphen.app.api.service.auth.RevocationReasonCode

@@ -1,4 +1,4 @@
-package com.docuhyphen.app.api.configuration
+package com.docuhyphen.app.api.config
 
 import freemarker.template.Configuration
 import freemarker.template.TemplateExceptionHandler

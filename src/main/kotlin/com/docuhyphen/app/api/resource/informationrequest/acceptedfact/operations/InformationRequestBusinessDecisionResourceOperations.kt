@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.informationrequest.acceptedfact.operations
 
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp.IDEMPOTENCY_KEY_HEADER
-import com.docuhyphen.app.api.resource.model.RecordInformationRequestBusinessDecisionRequest
+import com.docuhyphen.app.api.model.api.RecordInformationRequestBusinessDecisionRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response

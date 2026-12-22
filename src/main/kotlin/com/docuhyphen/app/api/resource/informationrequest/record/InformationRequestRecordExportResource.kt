@@ -4,7 +4,7 @@ import com.docuhyphen.app.api.model.InformationRequestAuditDtoMapper
 import com.docuhyphen.app.api.model.informationrequest.audit.CreateInformationRequestRecordExportCommand
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.record.operations.InformationRequestRecordExportResourceOperations
-import com.docuhyphen.app.api.resource.model.CreateInformationRequestRecordExportRequest
+import com.docuhyphen.app.api.model.api.CreateInformationRequestRecordExportRequest
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.record.InformationRequestRecordExportService
 import jakarta.inject.Inject

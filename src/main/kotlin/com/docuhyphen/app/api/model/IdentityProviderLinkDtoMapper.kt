@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.model
 
 import com.docuhyphen.app.api.model.entity.IdentityProviderLink
-import com.docuhyphen.app.api.resource.model.IdentityProviderLinkDto
+import com.docuhyphen.app.api.model.api.IdentityProviderLinkDto
 
 object IdentityProviderLinkDtoMapper
 {

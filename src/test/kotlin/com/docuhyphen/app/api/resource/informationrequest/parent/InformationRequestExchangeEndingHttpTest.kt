@@ -141,7 +141,7 @@ class InformationRequestExchangeEndingHttpTest {
         caller.authorized()
             .contentType(ContentType.JSON)
             .body("""{"status":"ENDED","cancelRemainingInformationRequests":$cancelRemaining}""")
-            .put("/exchanges/${request.exchangeId}")
+            .patch("/exchanges/${request.exchangeId}")
 
     private fun exchangeEditor(request: PublishedRequest): UUID {
         val userId = support.outsider()

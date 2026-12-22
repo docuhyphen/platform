@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.contactdetails.operations
 
-import com.docuhyphen.app.api.resource.model.CompleteAddOrUpdateEmailRequest
-import com.docuhyphen.app.api.resource.model.InitiateAddOrUpdateEmailRequest
+import com.docuhyphen.app.api.model.api.CompleteAddOrUpdateEmailRequest
+import com.docuhyphen.app.api.model.api.InitiateAddOrUpdateEmailRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response

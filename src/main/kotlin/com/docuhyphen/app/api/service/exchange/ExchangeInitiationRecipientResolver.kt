@@ -5,8 +5,8 @@ import com.docuhyphen.app.api.model.entity.ExchangeRecipientSelectionType
 import com.docuhyphen.app.api.model.entity.ExchangeShareRoleName
 import com.docuhyphen.app.api.model.exchange.ExchangeInitiationRecipients
 import com.docuhyphen.app.api.model.exchange.ExchangeResolvedParticipant
-import com.docuhyphen.app.api.resource.model.ExchangeInitiationDto
-import com.docuhyphen.app.api.resource.model.ExchangeRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.ExchangeInitiationDto
+import com.docuhyphen.app.api.model.api.ExchangeRecipientSelectionRequest
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import java.util.*

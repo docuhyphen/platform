@@ -6,9 +6,9 @@ import com.docuhyphen.app.api.resource.command.CommandIdempotencyKeyHeader
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.noauth.operations.InformationRequestAccessLinkResourceOperations
-import com.docuhyphen.app.api.resource.model.IssueInformationRequestAccessLinkRequest
-import com.docuhyphen.app.api.resource.model.ReplaceInformationRequestAccessLinkRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.IssueInformationRequestAccessLinkRequest
+import com.docuhyphen.app.api.model.api.ReplaceInformationRequestAccessLinkRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.noauth.InformationRequestBootstrapShareLinkService
 import jakarta.inject.Inject

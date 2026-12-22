@@ -10,8 +10,8 @@ import com.docuhyphen.app.api.resource.RequestGuards
 import com.docuhyphen.app.api.resource.ResourceEndpointDelayHelper
 import com.docuhyphen.app.api.resource.exchange.handler.ExchangeDocumentRequestHandler
 import com.docuhyphen.app.api.resource.exchange.operations.NoAuthExchangeResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.UpdateNoAuthExchange
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.UpdateNoAuthExchange
 import com.docuhyphen.app.api.service.exchange.*
 import io.quarkus.security.ForbiddenException
 import jakarta.inject.Inject

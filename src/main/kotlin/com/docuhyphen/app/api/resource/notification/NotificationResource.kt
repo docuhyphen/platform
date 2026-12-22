@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.notification
 
 import com.docuhyphen.app.api.model.dto.NotificationReadReceiptRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.notification.operations.NotificationResourceOperations
 import com.docuhyphen.app.api.service.notification.CurrentUserNotificationService
 import jakarta.inject.Inject

@@ -1,9 +1,9 @@
 package com.docuhyphen.app.api.resource.user
 
 import com.docuhyphen.app.api.model.PlatformUserSubscriptionDtoMapper
-import com.docuhyphen.app.api.resource.model.PlatformUserSubscriptionPolicyListResponse
-import com.docuhyphen.app.api.resource.model.PlatformUserSubscriptionPolicyRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.PlatformUserSubscriptionPolicyListResponse
+import com.docuhyphen.app.api.model.api.PlatformUserSubscriptionPolicyRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.resource.user.operations.PlatformUserSubscriptionPolicyResourceOperations
 import com.docuhyphen.app.api.service.subscription.PlatformUserSubscriptionPolicyService

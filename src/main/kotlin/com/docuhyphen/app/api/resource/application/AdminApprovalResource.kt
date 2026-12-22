@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.application
 
 import com.docuhyphen.app.api.resource.application.operations.AdminApprovalResourceOperations
-import com.docuhyphen.app.api.resource.model.AdminApprovalInitiateRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.AdminApprovalInitiateRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.application.AdminApprovalService
 import io.quarkus.security.ForbiddenException
 import io.quarkus.security.UnauthorizedException

@@ -16,10 +16,10 @@ import com.docuhyphen.app.api.model.informationrequest.response.InformationReque
 import com.docuhyphen.app.api.model.informationrequest.response.InformationRequestStructuredResponseValidationKind
 import com.docuhyphen.app.api.model.informationrequest.response.PatchInformationRequestResponsesCommand
 import com.docuhyphen.app.api.resource.informationrequest.operations.InformationRequestNoAuthRequestResourceOperations
-import com.docuhyphen.app.api.resource.model.CreateInformationRequestGroupOccurrenceRequest
-import com.docuhyphen.app.api.resource.model.InformationRequestResponsePatchRequest
-import com.docuhyphen.app.api.resource.model.PatchInformationRequestResponsesRequest
-import com.docuhyphen.app.api.resource.model.ReorderInformationRequestGroupOccurrencesRequest
+import com.docuhyphen.app.api.model.api.CreateInformationRequestGroupOccurrenceRequest
+import com.docuhyphen.app.api.model.api.InformationRequestResponsePatchRequest
+import com.docuhyphen.app.api.model.api.PatchInformationRequestResponsesRequest
+import com.docuhyphen.app.api.model.api.ReorderInformationRequestGroupOccurrencesRequest
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog
@@ -154,7 +154,7 @@ class InformationRequestNoAuthRequestResourceContractTest
             assertEquals(Response.Status.CONFLICT.statusCode, response.status)
             assertEquals(
                 InformationRequestErrorCatalog.ACCESS_SESSION_REQUIRED,
-                (response.entity as com.docuhyphen.app.api.resource.model.ResponseError).reasonCode
+                (response.entity as com.docuhyphen.app.api.model.api.ResponseError).reasonCode
             )
         }
         verifyNoInteractions(
@@ -583,7 +583,7 @@ class InformationRequestNoAuthRequestResourceContractTest
         assertEquals(Response.Status.CONFLICT.statusCode, response.status)
         assertEquals(
             InformationRequestErrorCatalog.CONSTRAINT_CONFLICT,
-            (response.entity as com.docuhyphen.app.api.resource.model.ResponseError).reasonCode,
+            (response.entity as com.docuhyphen.app.api.model.api.ResponseError).reasonCode,
         )
     }
 
@@ -716,7 +716,7 @@ class InformationRequestNoAuthRequestResourceContractTest
         assertEquals(Response.Status.NOT_FOUND.statusCode, response.status)
         assertEquals(
             InformationRequestErrorCatalog.NOT_FOUND,
-            (response.entity as com.docuhyphen.app.api.resource.model.ResponseError).reasonCode,
+            (response.entity as com.docuhyphen.app.api.model.api.ResponseError).reasonCode,
         )
     }
 

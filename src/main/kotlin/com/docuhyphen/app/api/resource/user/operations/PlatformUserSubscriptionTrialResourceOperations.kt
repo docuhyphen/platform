@@ -1,10 +1,10 @@
 package com.docuhyphen.app.api.resource.user.operations
 
 import com.docuhyphen.app.api.resource.RequestHeaders
-import com.docuhyphen.app.api.resource.model.PlatformSubscriptionTrialConversionRequest
-import com.docuhyphen.app.api.resource.model.PlatformSubscriptionTrialEndRequest
-import com.docuhyphen.app.api.resource.model.PlatformSubscriptionTrialExtensionRequest
-import com.docuhyphen.app.api.resource.model.PlatformSubscriptionTrialStartRequest
+import com.docuhyphen.app.api.model.api.PlatformSubscriptionTrialConversionRequest
+import com.docuhyphen.app.api.model.api.PlatformSubscriptionTrialEndRequest
+import com.docuhyphen.app.api.model.api.PlatformSubscriptionTrialExtensionRequest
+import com.docuhyphen.app.api.model.api.PlatformSubscriptionTrialStartRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response

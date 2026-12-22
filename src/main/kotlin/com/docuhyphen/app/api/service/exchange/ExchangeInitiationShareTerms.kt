@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.service.exchange
 
 import com.docuhyphen.app.api.model.entity.ExchangeShareRoleName
-import com.docuhyphen.app.api.resource.model.ExchangeInitiationDto
+import com.docuhyphen.app.api.model.api.ExchangeInitiationDto
 import org.slf4j.LoggerFactory
 
 object ExchangeInitiationShareTerms

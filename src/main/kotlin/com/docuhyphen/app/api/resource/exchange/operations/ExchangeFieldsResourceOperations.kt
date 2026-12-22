@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.exchange.operations
 
-import com.docuhyphen.app.api.resource.model.AssignSchemaRequest
-import com.docuhyphen.app.api.resource.model.SetFieldValuesRequest
+import com.docuhyphen.app.api.model.api.AssignSchemaRequest
+import com.docuhyphen.app.api.model.api.SetFieldValuesRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.HttpHeaders
 import jakarta.ws.rs.core.MediaType

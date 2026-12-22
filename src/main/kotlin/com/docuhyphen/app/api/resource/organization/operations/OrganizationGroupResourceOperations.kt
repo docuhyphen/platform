@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.organization.operations
 
 import com.docuhyphen.app.api.resource.RequestHeaders
-import com.docuhyphen.app.api.resource.model.AddOrganizationGroupRequest
-import com.docuhyphen.app.api.resource.model.UpdateOrganizationGroupRequest
+import com.docuhyphen.app.api.model.api.AddOrganizationGroupRequest
+import com.docuhyphen.app.api.model.api.UpdateOrganizationGroupRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON

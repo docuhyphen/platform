@@ -4,9 +4,9 @@ import com.docuhyphen.app.api.exception.OrganizationGroupNotFoundException
 import com.docuhyphen.app.api.exception.OrganizationNotFoundException
 import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.model.resourceservice.OrganizationGroupMemberModel
-import com.docuhyphen.app.api.resource.model.AddOrganizationGroupRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.UpdateOrganizationGroupRequest
+import com.docuhyphen.app.api.model.api.AddOrganizationGroupRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.UpdateOrganizationGroupRequest
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.resource.organization.operations.OrganizationGroupResourceOperations
 import com.docuhyphen.app.api.service.auth.DirectoryLookupGuardService

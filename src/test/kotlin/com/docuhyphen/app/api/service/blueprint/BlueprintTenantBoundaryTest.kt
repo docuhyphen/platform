@@ -83,11 +83,13 @@ class BlueprintTenantBoundaryTest
         return BlueprintTenantFixture(
             service = BlueprintDefinitionService(
                 repository = repository,
-                documentDefaultRepository = documentDefaults,
-                participantDefaultRepository = participantDefaults,
-                fieldDefaultRepository = fieldDefaults,
-                documentLibraryEntryService = DocumentLibraryEntryService(mock<DocumentLibraryRepository>()),
-                schemaDefinitionService = mock<SchemaDefinitionService>(),
+                defaultsService = BlueprintDefaultsService(
+                    documentDefaultRepository = documentDefaults,
+                    participantDefaultRepository = participantDefaults,
+                    fieldDefaultRepository = fieldDefaults,
+                    documentLibraryEntryService = DocumentLibraryEntryService(mock<DocumentLibraryRepository>()),
+                    schemaDefinitionService = mock<SchemaDefinitionService>(),
+                ),
                 adminActionGuardService = mock<AdminActionGuardService>(),
                 authorizationService = authorizationService(*allowedActions),
                 authorizationContextFactory = contextFactory(context),

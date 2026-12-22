@@ -14,10 +14,10 @@ import com.docuhyphen.app.api.resource.informationrequest.submission.operations.
 import com.docuhyphen.app.api.resource.informationrequest.submission.operations.InformationRequestNoAuthSubmissionResourceOperations
 import com.docuhyphen.app.api.resource.informationrequest.submission.operations.InformationRequestSubmissionPreviewResourceOperations
 import com.docuhyphen.app.api.resource.informationrequest.submission.operations.InformationRequestSubmissionResourceOperations
-import com.docuhyphen.app.api.resource.model.RecordInformationRequestAttestationRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.SubmitInformationRequestPackageRequest
-import com.docuhyphen.app.api.resource.model.WithdrawInformationRequestPackageRequest
+import com.docuhyphen.app.api.model.api.RecordInformationRequestAttestationRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.SubmitInformationRequestPackageRequest
+import com.docuhyphen.app.api.model.api.WithdrawInformationRequestPackageRequest
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.command.CommandPreconditionException

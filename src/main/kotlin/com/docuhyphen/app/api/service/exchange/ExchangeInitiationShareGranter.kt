@@ -7,7 +7,7 @@ import com.docuhyphen.app.api.model.entity.ExchangeRecipientType.GROUP
 import com.docuhyphen.app.api.model.exchange.ExchangeResolvedParticipant
 import com.docuhyphen.app.api.model.exchange.ResolvedExchangeRecipientSelection
 import com.docuhyphen.app.api.model.identity.PreparedPersonResolution
-import com.docuhyphen.app.api.resource.model.ExchangeInitiationDto
+import com.docuhyphen.app.api.model.api.ExchangeInitiationDto
 import com.docuhyphen.app.api.service.identity.ExternalIdentityResolutionService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject

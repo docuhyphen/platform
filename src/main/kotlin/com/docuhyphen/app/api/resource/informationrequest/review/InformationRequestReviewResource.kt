@@ -5,7 +5,7 @@ import com.docuhyphen.app.api.model.informationrequest.review.InformationRequest
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.review.handler.InformationRequestReviewRequestHandler
 import com.docuhyphen.app.api.resource.informationrequest.review.operations.InformationRequestReviewResourceOperations
-import com.docuhyphen.app.api.resource.model.*
+import com.docuhyphen.app.api.model.api.*
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.review.*
 import jakarta.inject.Inject

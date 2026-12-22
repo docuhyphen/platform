@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.organization.operations
 
 import com.docuhyphen.app.api.resource.RequestHeaders
-import com.docuhyphen.app.api.resource.model.AddOrganizationAppUserRequest
-import com.docuhyphen.app.api.resource.model.UpdateOrganizationAppUserRequest
+import com.docuhyphen.app.api.model.api.AddOrganizationAppUserRequest
+import com.docuhyphen.app.api.model.api.UpdateOrganizationAppUserRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response
@@ -23,7 +23,7 @@ interface OrganizationAppUserResourceOperations {
     @Path("/{organizationId}/app-users")
     fun getAppUsers(@PathParam("organizationId") organizationId: String?): Response
 
-    @PUT
+    @PATCH
     @Path("/{organizationId}/app-users/{appUserId}")
     fun updateAppUser(
         @PathParam("organizationId") organizationId: String?,

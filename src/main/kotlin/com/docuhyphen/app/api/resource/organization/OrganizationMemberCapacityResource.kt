@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.resource.organization
 
 import com.docuhyphen.app.api.exception.OrganizationNotFoundException
 import com.docuhyphen.app.api.model.organization.OrganizationMemberCapacityDtoMapper
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.organization.operations.OrganizationMemberCapacityResourceOperations
 import com.docuhyphen.app.api.service.organization.OrganizationMemberCapacityService
 import io.quarkus.security.UnauthorizedException

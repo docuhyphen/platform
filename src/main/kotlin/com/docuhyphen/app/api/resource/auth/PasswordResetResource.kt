@@ -3,9 +3,9 @@ package com.docuhyphen.app.api.resource.auth
 import com.docuhyphen.app.api.exception.*
 import com.docuhyphen.app.api.resource.ResourceEndpointDelayHelper
 import com.docuhyphen.app.api.resource.auth.operations.PasswordResetResourceOperations
-import com.docuhyphen.app.api.resource.model.PasswordResetCompletionRequest
-import com.docuhyphen.app.api.resource.model.PasswordResetInitiationRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.PasswordResetCompletionRequest
+import com.docuhyphen.app.api.model.api.PasswordResetInitiationRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.auth.PasswordResetService
 import jakarta.inject.Inject
 import jakarta.ws.rs.core.Response

@@ -4,7 +4,7 @@ import com.docuhyphen.app.api.exception.OrganizationContextRequiredException
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.dto.ExchangeClearanceStatusDto
 import com.docuhyphen.app.api.model.dto.WorkflowInstanceListItemDto
-import com.docuhyphen.app.api.service.workflow.WorkflowDefinitionService
+import com.docuhyphen.app.api.service.workflow.WorkflowInstanceQueryService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import java.util.*
@@ -12,7 +12,7 @@ import java.util.*
 @ApplicationScoped
 class ExchangeWorkflowStatusService @Inject constructor(
     private val exchangeRetrievalService: ExchangeRetrievalService,
-    private val workflowDefinitionService: WorkflowDefinitionService,
+    private val workflowInstanceQueryService: WorkflowInstanceQueryService,
     private val authTokenContext: AuthTokenContext,
 )
 {
@@ -23,7 +23,7 @@ class ExchangeWorkflowStatusService @Inject constructor(
         val callerId = authTokenContext.authToken.appUser?.id
         val callerOrgId = authTokenContext.activeOrganizationId
         return if (callerOrgId != null && callerId != null)
-            workflowDefinitionService.listInstancesForSubject("EXCHANGE", id, callerOrgId, callerId)
+            workflowInstanceQueryService.listInstancesForSubject("EXCHANGE", id, callerOrgId, callerId)
         else
             emptyList()
     }
@@ -34,6 +34,6 @@ class ExchangeWorkflowStatusService @Inject constructor(
         exchangeRetrievalService.getExchange(exchangeId)
         val callerOrgId = authTokenContext.activeOrganizationId
             ?: throw OrganizationContextRequiredException("Organisation context required")
-        return workflowDefinitionService.getExchangeClearanceStatus(id, callerOrgId)
+        return workflowInstanceQueryService.getExchangeClearanceStatus(id, callerOrgId)
     }
 }

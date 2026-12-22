@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.informationrequest.party.operations
 
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp.IDEMPOTENCY_KEY_HEADER
-import com.docuhyphen.app.api.resource.model.GrantInformationRequestDelegatedAuthorityRequest
-import com.docuhyphen.app.api.resource.model.RevokeInformationRequestDelegatedAuthorityRequest
+import com.docuhyphen.app.api.model.api.GrantInformationRequestDelegatedAuthorityRequest
+import com.docuhyphen.app.api.model.api.RevokeInformationRequestDelegatedAuthorityRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.HttpHeaders.IF_MATCH
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON

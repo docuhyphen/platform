@@ -7,7 +7,7 @@ import com.docuhyphen.app.api.model.informationrequest.lifecycle.RefreshInformat
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.lifecycle.operations.InformationRequestRefreshRuleResourceOperations
-import com.docuhyphen.app.api.resource.model.DefineInformationRequestRefreshRuleRequest
+import com.docuhyphen.app.api.model.api.DefineInformationRequestRefreshRuleRequest
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestHeaderProjectionService
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.lifecycle.InformationRequestFollowUpService

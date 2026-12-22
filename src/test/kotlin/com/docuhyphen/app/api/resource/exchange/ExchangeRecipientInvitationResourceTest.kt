@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.resource.exchange
 import com.docuhyphen.app.api.exception.OrganizationTrustNotFoundException
 import com.docuhyphen.app.api.model.dto.ExchangeRecipientInvitationDto
 import com.docuhyphen.app.api.model.entity.ExchangeAcceptanceDecision
-import com.docuhyphen.app.api.resource.model.ExchangeRecipientInvitationDecisionRequest
+import com.docuhyphen.app.api.model.api.ExchangeRecipientInvitationDecisionRequest
 import com.docuhyphen.app.api.service.exchange.ExchangeRecipientInvitationService
 import jakarta.ws.rs.core.GenericEntity
 import jakarta.ws.rs.core.Response

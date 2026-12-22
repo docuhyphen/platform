@@ -1,4 +1,4 @@
-package com.docuhyphen.app.api.resource.model
+package com.docuhyphen.app.api.model.api
 
 import com.docuhyphen.app.api.serializer.TimestampSerializer
 import com.docuhyphen.app.api.serializer.UUIDSerializer

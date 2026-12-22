@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.application.operations
 
-import com.docuhyphen.app.api.resource.model.CreateApplicationRequestBody
-import com.docuhyphen.app.api.resource.model.UpdateCapabilitiesRequestBody
+import com.docuhyphen.app.api.model.api.CreateApplicationRequestBody
+import com.docuhyphen.app.api.model.api.UpdateCapabilitiesRequestBody
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response

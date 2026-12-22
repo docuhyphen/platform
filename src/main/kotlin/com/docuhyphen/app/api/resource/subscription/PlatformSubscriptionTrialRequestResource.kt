@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.resource.subscription
 
 import com.docuhyphen.app.api.model.SubscriptionTrialRequestDtoMapper
 import com.docuhyphen.app.api.model.dto.SubscriptionTrialRequestDecisionRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.resource.subscription.operations.PlatformSubscriptionTrialRequestResourceOperations
 import com.docuhyphen.app.api.service.subscription.PlatformSubscriptionTrialRequestService

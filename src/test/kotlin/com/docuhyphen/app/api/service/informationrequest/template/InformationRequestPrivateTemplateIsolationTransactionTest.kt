@@ -16,9 +16,9 @@ import com.docuhyphen.app.api.repository.informationrequest.template.Information
 import com.docuhyphen.app.api.repository.informationrequest.template.InformationRequestTemplateVersionCapabilityRepository
 import com.docuhyphen.app.api.repository.informationrequest.template.InformationRequestTemplateVersionRepository
 import com.docuhyphen.app.api.resource.informationrequest.template.InformationRequestTemplateResource
-import com.docuhyphen.app.api.resource.model.CloneInformationRequestTemplateRequest
-import com.docuhyphen.app.api.resource.model.InformationRequestTemplateNewVersionRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.CloneInformationRequestTemplateRequest
+import com.docuhyphen.app.api.model.api.InformationRequestTemplateNewVersionRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.auth.AdminActionGuardService
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext

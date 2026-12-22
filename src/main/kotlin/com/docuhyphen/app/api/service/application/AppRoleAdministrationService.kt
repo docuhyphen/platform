@@ -3,8 +3,8 @@ package com.docuhyphen.app.api.service.application
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.AppRoleDtoMapper
 import com.docuhyphen.app.api.model.entity.AppRoleName
-import com.docuhyphen.app.api.resource.model.AppAdminDto
-import com.docuhyphen.app.api.resource.model.AppUserSearchResultDto
+import com.docuhyphen.app.api.model.api.AppAdminDto
+import com.docuhyphen.app.api.model.api.AppUserSearchResultDto
 import com.docuhyphen.app.api.service.user.AppUserService
 import io.quarkus.security.UnauthorizedException
 import jakarta.enterprise.context.ApplicationScoped

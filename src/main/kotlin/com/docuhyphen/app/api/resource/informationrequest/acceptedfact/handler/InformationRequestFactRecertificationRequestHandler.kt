@@ -6,7 +6,7 @@ import com.docuhyphen.app.api.model.informationrequest.RequestAccessContext
 import com.docuhyphen.app.api.model.informationrequest.acceptedfact.RecertifyInformationRequestAcceptedFactCommand
 import com.docuhyphen.app.api.resource.command.CommandPreconditionHeader
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
-import com.docuhyphen.app.api.resource.model.RecertifyInformationRequestAcceptedFactRequest
+import com.docuhyphen.app.api.model.api.RecertifyInformationRequestAcceptedFactRequest
 import com.docuhyphen.app.api.service.informationrequest.acceptedfact.InformationRequestFactRecertificationService
 import jakarta.ws.rs.core.Response
 import java.util.*

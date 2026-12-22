@@ -1,6 +1,6 @@
 package com.docuhyphen.app.api.service.application
 
-import com.docuhyphen.app.api.resource.model.ApplicationScopeProbeResponse
+import com.docuhyphen.app.api.model.api.ApplicationScopeProbeResponse
 import jakarta.enterprise.context.ApplicationScoped
 import java.time.Instant
 

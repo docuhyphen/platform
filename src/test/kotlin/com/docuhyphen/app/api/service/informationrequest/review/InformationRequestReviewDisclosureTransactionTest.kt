@@ -18,8 +18,8 @@ import com.docuhyphen.app.api.model.informationrequest.submission.SubmitInformat
 import com.docuhyphen.app.api.repository.informationrequest.InformationRequestRepository
 import com.docuhyphen.app.api.repository.informationrequest.review.InformationRequestReviewRepository
 import com.docuhyphen.app.api.resource.informationrequest.review.InformationRequestReviewResource
-import com.docuhyphen.app.api.resource.model.InformationRequestReviewWorksheetEntryRequest
-import com.docuhyphen.app.api.resource.model.SaveInformationRequestReviewWorksheetRequest
+import com.docuhyphen.app.api.model.api.InformationRequestReviewWorksheetEntryRequest
+import com.docuhyphen.app.api.model.api.SaveInformationRequestReviewWorksheetRequest
 import com.docuhyphen.app.api.service.auth.authz.*
 import com.docuhyphen.app.api.service.exchange.DocumentVersionStoragePostgreSQLResource
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog

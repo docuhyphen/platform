@@ -10,9 +10,11 @@ import com.docuhyphen.app.api.model.workflow.PatchWorkflowPublishedRequest
 import com.docuhyphen.app.api.model.workflow.PatchWorkflowStatusRequest
 import com.docuhyphen.app.api.model.workflow.UpdateWorkflowDefinitionRequest
 import com.docuhyphen.app.api.resource.RequestGuards
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.resource.workflow.operations.WorkflowDefinitionResourceOperations
 import com.docuhyphen.app.api.service.workflow.WorkflowDefinitionService
+import com.docuhyphen.app.api.service.workflow.WorkflowEntityLookupService
+import com.docuhyphen.app.api.service.workflow.WorkflowInstanceQueryService
 import io.quarkus.security.ForbiddenException
 import io.quarkus.security.UnauthorizedException
 import jakarta.inject.Inject
@@ -24,6 +26,8 @@ import org.slf4j.LoggerFactory
 class WorkflowDefinitionResource @Inject constructor(
     private val authTokenContext: AuthTokenContext,
     private val workflowDefinitionService: WorkflowDefinitionService,
+    private val workflowInstanceQueryService: WorkflowInstanceQueryService,
+    private val workflowEntityLookupService: WorkflowEntityLookupService,
 ) : WorkflowDefinitionResourceOperations
 {
     companion object
@@ -407,7 +411,7 @@ class WorkflowDefinitionResource @Inject constructor(
         {
             val actor = RequestGuards.requireUser(authTokenContext)
             val statedLookupType = RequestGuards.requireNotBlank(lookupType, "lookupType is required")
-            val results = workflowDefinitionService.entityLookup(actor, statedLookupType, q)
+            val results = workflowEntityLookupService.entityLookup(actor, statedLookupType, q)
             Response.ok(results.toTypedArray()).build()
         }
         catch (exception: Exception)
@@ -440,7 +444,7 @@ class WorkflowDefinitionResource @Inject constructor(
         return try
         {
             RequestGuards.requireUser(authTokenContext)
-            val items = workflowDefinitionService.listInstances(
+            val items = workflowInstanceQueryService.listInstances(
                 status,
                 subjectResourceType,
                 page.coerceAtLeast(0),
@@ -477,7 +481,7 @@ class WorkflowDefinitionResource @Inject constructor(
         {
             RequestGuards.requireUser(authTokenContext)
             val instanceId = RequestGuards.uuid(id, INVALID_INSTANCE_ID)
-            val dto = workflowDefinitionService.getInstanceDetail(instanceId)
+            val dto = workflowInstanceQueryService.getInstanceDetail(instanceId)
             Response.ok(dto).build()
         }
         catch (exception: Exception)

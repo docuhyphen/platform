@@ -3,8 +3,8 @@ package com.docuhyphen.app.api.resource.communication
 import com.docuhyphen.app.api.exception.SalesEnquiryRateLimitedException
 import com.docuhyphen.app.api.exception.SalesEnquiryRecipientUnavailableException
 import com.docuhyphen.app.api.resource.communication.operations.SalesEnquiryResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.SalesEnquiryRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.SalesEnquiryRequest
 import com.docuhyphen.app.api.service.communication.SalesEnquiryService
 import jakarta.inject.Inject
 import jakarta.ws.rs.core.Response

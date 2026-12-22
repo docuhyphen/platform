@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.exception
 
-import com.docuhyphen.app.api.resource.model.ResponseError
-import com.docuhyphen.app.api.resource.model.VerifyInformationRequestContactProofRequest
+import com.docuhyphen.app.api.model.api.ResponseError
+import com.docuhyphen.app.api.model.api.VerifyInformationRequestContactProofRequest
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.Json
 import org.junit.jupiter.api.Assertions.assertEquals

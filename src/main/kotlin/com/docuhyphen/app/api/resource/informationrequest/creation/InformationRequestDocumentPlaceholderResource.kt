@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.resource.informationrequest.creation
 import com.docuhyphen.app.api.exception.InformationRequestCommandRequestException
 import com.docuhyphen.app.api.model.InformationRequestDocumentPlaceholderDtoMapper
 import com.docuhyphen.app.api.resource.informationrequest.creation.operations.InformationRequestDocumentPlaceholderResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.creation.InformationRequestDocumentPlaceholderQueryService

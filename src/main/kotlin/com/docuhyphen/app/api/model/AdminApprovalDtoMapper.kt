@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.model
 
 import com.docuhyphen.app.api.model.entity.WorkflowInstance
-import com.docuhyphen.app.api.resource.model.AdminApprovalApproveResponse
-import com.docuhyphen.app.api.resource.model.AdminApprovalInitiateResponse
+import com.docuhyphen.app.api.model.api.AdminApprovalApproveResponse
+import com.docuhyphen.app.api.model.api.AdminApprovalInitiateResponse
 
 object AdminApprovalDtoMapper
 {

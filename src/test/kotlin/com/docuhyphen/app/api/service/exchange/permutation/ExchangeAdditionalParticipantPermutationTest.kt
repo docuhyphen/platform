@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.service.exchange.permutation
 
 import com.docuhyphen.app.api.model.entity.*
-import com.docuhyphen.app.api.resource.model.RegisteredUserRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.RegisteredUserRecipientSelectionRequest
 import com.docuhyphen.app.api.service.auth.authz.Action
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertThrows

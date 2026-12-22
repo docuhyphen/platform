@@ -2,7 +2,7 @@ package com.docuhyphen.app.api.service.security
 
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.SecurityIncidentDtoMapper
-import com.docuhyphen.app.api.resource.model.SecurityIncidentResponse
+import com.docuhyphen.app.api.model.api.SecurityIncidentResponse
 import com.docuhyphen.app.api.service.auth.UserRoleService
 import io.quarkus.security.ForbiddenException
 import io.quarkus.security.UnauthorizedException

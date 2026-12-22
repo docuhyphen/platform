@@ -1,10 +1,10 @@
 package com.docuhyphen.app.api.resource.auth.operations
 
 import com.docuhyphen.app.api.resource.RequestHeaders.REQUEST_ID
-import com.docuhyphen.app.api.resource.model.SignUpCompletionRequest
-import com.docuhyphen.app.api.resource.model.SignUpEmailConfirmRequest
-import com.docuhyphen.app.api.resource.model.SignUpInitiateRequest
-import com.docuhyphen.app.api.resource.model.SignUpRegenerationRequest
+import com.docuhyphen.app.api.model.api.SignUpCompletionRequest
+import com.docuhyphen.app.api.model.api.SignUpEmailConfirmRequest
+import com.docuhyphen.app.api.model.api.SignUpInitiateRequest
+import com.docuhyphen.app.api.model.api.SignUpRegenerationRequest
 import io.vertx.core.http.HttpServerRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.Context

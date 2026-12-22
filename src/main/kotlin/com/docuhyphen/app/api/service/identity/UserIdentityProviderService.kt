@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.service.identity
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.IdentityProviderLinkDtoMapper
 import com.docuhyphen.app.api.model.entity.IdentityProviderType
-import com.docuhyphen.app.api.resource.model.IdentityProviderLinkDto
+import com.docuhyphen.app.api.model.api.IdentityProviderLinkDto
 import com.docuhyphen.app.api.service.auth.*
 import com.docuhyphen.app.api.service.auth.idp.IdentityProviderRegistry
 import com.docuhyphen.app.api.service.config.ConfigurationService

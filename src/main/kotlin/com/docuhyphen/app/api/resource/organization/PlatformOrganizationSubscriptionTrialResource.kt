@@ -1,11 +1,11 @@
 package com.docuhyphen.app.api.resource.organization
 
 import com.docuhyphen.app.api.model.PlatformSubscriptionTrialDtoMapper
-import com.docuhyphen.app.api.resource.model.PlatformSubscriptionTrialConversionRequest
-import com.docuhyphen.app.api.resource.model.PlatformSubscriptionTrialEndRequest
-import com.docuhyphen.app.api.resource.model.PlatformSubscriptionTrialExtensionRequest
-import com.docuhyphen.app.api.resource.model.PlatformSubscriptionTrialStartRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.PlatformSubscriptionTrialConversionRequest
+import com.docuhyphen.app.api.model.api.PlatformSubscriptionTrialEndRequest
+import com.docuhyphen.app.api.model.api.PlatformSubscriptionTrialExtensionRequest
+import com.docuhyphen.app.api.model.api.PlatformSubscriptionTrialStartRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.resource.organization.operations.PlatformOrganizationSubscriptionTrialResourceOperations
 import com.docuhyphen.app.api.service.subscription.PlatformSubscriptionTrialService

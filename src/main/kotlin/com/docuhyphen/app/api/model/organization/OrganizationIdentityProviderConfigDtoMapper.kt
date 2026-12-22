@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.model.organization
 
 import com.docuhyphen.app.api.model.entity.OrganizationIdentityProviderConfig
-import com.docuhyphen.app.api.resource.model.OrganizationIdpConfigResponse
+import com.docuhyphen.app.api.model.api.OrganizationIdpConfigResponse
 
 object OrganizationIdentityProviderConfigDtoMapper
 {

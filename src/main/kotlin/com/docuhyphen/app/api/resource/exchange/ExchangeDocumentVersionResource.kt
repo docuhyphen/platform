@@ -6,7 +6,7 @@ import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.model.DetailedEntityToDtoTransformer
 import com.docuhyphen.app.api.model.entity.DocumentEncryptionMode
 import com.docuhyphen.app.api.resource.exchange.operations.ExchangeDocumentVersionResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.exchange.ExchangeDocumentVersionService
 import io.quarkus.security.ForbiddenException
 import jakarta.inject.Inject

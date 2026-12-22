@@ -1,6 +1,6 @@
 package com.docuhyphen.app.api.resource.organization.operations
 
-import com.docuhyphen.app.api.resource.model.OrganizationIdentityDomainCreateRequest
+import com.docuhyphen.app.api.model.api.OrganizationIdentityDomainCreateRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON
 import jakarta.ws.rs.core.Response

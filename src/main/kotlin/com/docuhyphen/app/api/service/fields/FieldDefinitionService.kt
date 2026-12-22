@@ -17,8 +17,8 @@ import com.docuhyphen.app.api.model.entity.FieldScopeKind
 import com.docuhyphen.app.api.model.fields.FieldOption
 import com.docuhyphen.app.api.repository.fields.FieldContractRepository
 import com.docuhyphen.app.api.repository.fields.FieldDefinitionRepository
-import com.docuhyphen.app.api.resource.model.CreateFieldDefinitionRequest
-import com.docuhyphen.app.api.resource.model.FieldContractRequest
+import com.docuhyphen.app.api.model.api.CreateFieldDefinitionRequest
+import com.docuhyphen.app.api.model.api.FieldContractRequest
 import com.docuhyphen.app.api.service.audit.*
 import com.docuhyphen.app.api.service.audit.catalog.AuditActorKind
 import com.docuhyphen.app.api.service.audit.catalog.AuditEventType

@@ -11,7 +11,7 @@ import com.docuhyphen.app.api.model.entity.RecordPreservationHoldStatus
 import com.docuhyphen.app.api.model.entity.RecordPreservationScope
 import com.docuhyphen.app.api.model.recordpreservation.RecordPreservationHoldView
 import com.docuhyphen.app.api.model.recordpreservation.RecordRetentionScheduleView
-import com.docuhyphen.app.api.resource.model.*
+import com.docuhyphen.app.api.model.api.*
 import com.docuhyphen.app.api.resource.recordpreservation.operations.RecordDisposalResourceOperations
 import com.docuhyphen.app.api.resource.recordpreservation.operations.RecordPreservationHoldResourceOperations
 import com.docuhyphen.app.api.resource.recordpreservation.operations.RecordRetentionScheduleResourceOperations

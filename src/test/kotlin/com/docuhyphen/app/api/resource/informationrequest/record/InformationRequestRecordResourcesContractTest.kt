@@ -22,9 +22,9 @@ import com.docuhyphen.app.api.resource.informationrequest.privacy.InformationReq
 import com.docuhyphen.app.api.resource.informationrequest.privacy.operations.InformationRequestPrivacyRequestResourceOperations
 import com.docuhyphen.app.api.resource.informationrequest.privacy.operations.InformationRequestSubjectRestrictionResourceOperations
 import com.docuhyphen.app.api.resource.informationrequest.record.operations.InformationRequestRecordExportResourceOperations
-import com.docuhyphen.app.api.resource.model.LiftInformationRequestSubjectRestrictionRequest
-import com.docuhyphen.app.api.resource.model.RecordInformationRequestPrivacyRequestRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.LiftInformationRequestSubjectRestrictionRequest
+import com.docuhyphen.app.api.model.api.RecordInformationRequestPrivacyRequestRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.informationrequest.InformationRequestErrorCatalog

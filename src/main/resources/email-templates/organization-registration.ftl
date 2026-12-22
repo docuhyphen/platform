@@ -4,7 +4,6 @@
 <p style="margin:0 0 14px 0;">Hi <strong>${firstName} ${lastName}</strong>,</p>
 <p style="margin:0 0 14px 0;">Thank you for registering your organization with ${appName!'DocuHyphen'}. Your request has been received and is pending administrator review.</p>
 
-<!-- Status badge -->
 <table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin:0 0 18px 0;">
     <tr>
         <td align="center" style="padding:0;">
@@ -17,7 +16,6 @@
     </tr>
 </table>
 
-<!-- Registration summary -->
 <p style="margin:0 0 10px 0;"><strong>Registration Summary</strong></p>
 <table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin:0 0 18px 0; border:1px solid #dddddd; background-color:#f0f2f5;">
     <tr>
@@ -48,7 +46,6 @@
     </tr>
 </table>
 
-<!-- What happens next -->
 <p style="margin:0 0 10px 0;"><strong>What happens next?</strong></p>
 <table width="100%" border="0" cellpadding="0" cellspacing="0" style="margin:0 0 18px 0;">
     <tr><td style="padding:0 0 6px 0; color:#333333;">1. We will review your registration details.</td></tr>

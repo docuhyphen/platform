@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.auth
 
 import com.docuhyphen.app.api.model.auth.OAuthTokenHandoff
-import com.docuhyphen.app.api.resource.model.OAuthTokenExchangeRequest
-import com.docuhyphen.app.api.resource.model.OAuthTokenExchangeResponse
+import com.docuhyphen.app.api.model.api.OAuthTokenExchangeRequest
+import com.docuhyphen.app.api.model.api.OAuthTokenExchangeResponse
 import com.docuhyphen.app.api.service.auth.OAuthTokenHandoffService
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test

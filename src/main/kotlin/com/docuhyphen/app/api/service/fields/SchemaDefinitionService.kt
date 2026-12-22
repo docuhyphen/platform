@@ -16,8 +16,8 @@ import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.fields.FieldConstraints
 import com.docuhyphen.app.api.model.fields.ValidatedSchemaDefault
 import com.docuhyphen.app.api.repository.fields.*
-import com.docuhyphen.app.api.resource.model.BindingRequest
-import com.docuhyphen.app.api.resource.model.CreateSchemaRequest
+import com.docuhyphen.app.api.model.api.BindingRequest
+import com.docuhyphen.app.api.model.api.CreateSchemaRequest
 import com.docuhyphen.app.api.service.audit.*
 import com.docuhyphen.app.api.service.audit.catalog.AuditActorKind
 import com.docuhyphen.app.api.service.audit.catalog.AuditEventType

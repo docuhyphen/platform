@@ -5,7 +5,7 @@ import com.docuhyphen.app.api.model.InformationRequestPrivacyDtoMapper
 import com.docuhyphen.app.api.model.informationrequest.privacy.LiftInformationRequestSubjectRestrictionCommand
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.privacy.operations.InformationRequestSubjectRestrictionResourceOperations
-import com.docuhyphen.app.api.resource.model.LiftInformationRequestSubjectRestrictionRequest
+import com.docuhyphen.app.api.model.api.LiftInformationRequestSubjectRestrictionRequest
 import com.docuhyphen.app.api.service.informationrequest.privacy.InformationRequestSubjectRestrictionService
 import jakarta.inject.Inject
 import jakarta.ws.rs.core.Response

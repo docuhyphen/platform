@@ -8,7 +8,7 @@ import com.docuhyphen.app.api.model.entity.OrganizationSubscriptionPolicy
 import com.docuhyphen.app.api.model.subscription.PolicyListResult
 import com.docuhyphen.app.api.model.subscription.PolicyResult
 import com.docuhyphen.app.api.model.subscription.SubscriptionLifecycleUpdate
-import com.docuhyphen.app.api.resource.model.PlatformOrganizationSubscriptionPolicyRequest
+import com.docuhyphen.app.api.model.api.PlatformOrganizationSubscriptionPolicyRequest
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.auth.AuthAuditService
 import com.docuhyphen.app.api.service.auth.UserRoleService

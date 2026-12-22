@@ -4,10 +4,10 @@ import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.entity.FieldLifecycleStatus
 import com.docuhyphen.app.api.resource.fields.operations.SchemaResourceOperations
-import com.docuhyphen.app.api.resource.model.CreateSchemaRequest
-import com.docuhyphen.app.api.resource.model.FieldStatusRequest
-import com.docuhyphen.app.api.resource.model.PublishSchemaRequest
-import com.docuhyphen.app.api.resource.model.UpdateBindingsRequest
+import com.docuhyphen.app.api.model.api.CreateSchemaRequest
+import com.docuhyphen.app.api.model.api.FieldStatusRequest
+import com.docuhyphen.app.api.model.api.PublishSchemaRequest
+import com.docuhyphen.app.api.model.api.UpdateBindingsRequest
 import com.docuhyphen.app.api.service.fields.FieldValidationException
 import com.docuhyphen.app.api.service.fields.SchemaDefinitionService
 import jakarta.inject.Inject

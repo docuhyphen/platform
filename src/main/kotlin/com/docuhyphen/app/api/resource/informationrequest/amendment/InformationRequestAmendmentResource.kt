@@ -3,7 +3,7 @@ package com.docuhyphen.app.api.resource.informationrequest.amendment
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
 import com.docuhyphen.app.api.resource.informationrequest.amendment.handler.InformationRequestAmendmentRequestHandler
 import com.docuhyphen.app.api.resource.informationrequest.amendment.operations.InformationRequestAmendmentResourceOperations
-import com.docuhyphen.app.api.resource.model.AmendInformationRequestRequest
+import com.docuhyphen.app.api.model.api.AmendInformationRequestRequest
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory
 import com.docuhyphen.app.api.service.informationrequest.amendment.InformationRequestAmendmentQueryService
 import com.docuhyphen.app.api.service.informationrequest.amendment.InformationRequestAmendmentService

@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.informationrequest.noauth.operations
 
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp.IDEMPOTENCY_KEY_HEADER
-import com.docuhyphen.app.api.resource.model.IssueInformationRequestAccessLinkRequest
-import com.docuhyphen.app.api.resource.model.ReplaceInformationRequestAccessLinkRequest
+import com.docuhyphen.app.api.model.api.IssueInformationRequestAccessLinkRequest
+import com.docuhyphen.app.api.model.api.ReplaceInformationRequestAccessLinkRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.HttpHeaders.IF_MATCH
 import jakarta.ws.rs.core.MediaType.APPLICATION_JSON

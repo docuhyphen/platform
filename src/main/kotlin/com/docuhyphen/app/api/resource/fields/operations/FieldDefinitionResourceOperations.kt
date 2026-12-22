@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.fields.operations
 
-import com.docuhyphen.app.api.resource.model.CreateFieldDefinitionRequest
-import com.docuhyphen.app.api.resource.model.FieldContractRequest
-import com.docuhyphen.app.api.resource.model.FieldStatusRequest
+import com.docuhyphen.app.api.model.api.CreateFieldDefinitionRequest
+import com.docuhyphen.app.api.model.api.FieldContractRequest
+import com.docuhyphen.app.api.model.api.FieldStatusRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response

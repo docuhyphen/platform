@@ -7,7 +7,7 @@ import com.docuhyphen.app.api.model.entity.PrincipalGroupRoleName
 import com.docuhyphen.app.api.model.entity.PrincipalGroupScope
 import com.docuhyphen.app.api.model.entity.PrincipalKind
 import com.docuhyphen.app.api.model.entity.ShareStatus
-import com.docuhyphen.app.api.resource.model.InternalGroupRecipientSelectionRequest
+import com.docuhyphen.app.api.model.api.InternalGroupRecipientSelectionRequest
 import com.docuhyphen.app.api.service.auth.authz.Action
 import org.junit.jupiter.api.Assertions.assertThrows
 import org.junit.jupiter.api.Test

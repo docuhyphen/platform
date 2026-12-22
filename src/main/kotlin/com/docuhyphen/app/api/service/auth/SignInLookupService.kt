@@ -5,8 +5,8 @@ import com.docuhyphen.app.api.model.entity.IdentityProviderType
 import com.docuhyphen.app.api.model.entity.Organization
 import com.docuhyphen.app.api.model.entity.SecurityIncidentSeverity
 import com.docuhyphen.app.api.model.entity.SecurityIncidentType
-import com.docuhyphen.app.api.resource.model.SignInLookupRequest
-import com.docuhyphen.app.api.resource.model.SignInLookupResponse
+import com.docuhyphen.app.api.model.api.SignInLookupRequest
+import com.docuhyphen.app.api.model.api.SignInLookupResponse
 import com.docuhyphen.app.api.service.auth.idp.IdentityProviderRegistry
 import com.docuhyphen.app.api.service.config.ConfigurationService
 import com.docuhyphen.app.api.service.identity.OrganizationIdentityPolicyService

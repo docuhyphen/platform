@@ -5,7 +5,7 @@ import com.docuhyphen.app.api.service.security.SecurityIncidentService
 import com.docuhyphen.app.api.model.entity.IdentityProviderType
 import com.docuhyphen.app.api.model.entity.Organization
 import com.docuhyphen.app.api.model.entity.OrganizationIdentityProviderConfig
-import com.docuhyphen.app.api.resource.model.SignInLookupRequest
+import com.docuhyphen.app.api.model.api.SignInLookupRequest
 import com.docuhyphen.app.api.service.auth.idp.IdentityProviderRegistry
 import com.docuhyphen.app.api.service.config.ConfigurationService
 import org.junit.jupiter.api.Assertions.assertEquals

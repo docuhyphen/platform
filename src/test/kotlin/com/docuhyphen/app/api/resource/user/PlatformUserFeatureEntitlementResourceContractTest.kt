@@ -5,9 +5,9 @@ import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.SubscriptionFeatureEntitlement
 import com.docuhyphen.app.api.model.subscription.UserFeatureEntitlementResult
 import com.docuhyphen.app.api.resource.RequestHeaders
-import com.docuhyphen.app.api.resource.model.PlatformUserFeatureEntitlementDto
-import com.docuhyphen.app.api.resource.model.PlatformUserFeatureEntitlementsResponse
-import com.docuhyphen.app.api.resource.model.PlatformUserFeatureEntitlementsUpdateRequest
+import com.docuhyphen.app.api.model.api.PlatformUserFeatureEntitlementDto
+import com.docuhyphen.app.api.model.api.PlatformUserFeatureEntitlementsResponse
+import com.docuhyphen.app.api.model.api.PlatformUserFeatureEntitlementsUpdateRequest
 import com.docuhyphen.app.api.service.subscription.PlatformUserFeatureEntitlementService
 import com.docuhyphen.app.api.service.subscription.SubscriptionOwnerType
 import io.quarkus.security.ForbiddenException

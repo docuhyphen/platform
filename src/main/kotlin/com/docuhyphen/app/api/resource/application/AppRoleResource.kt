@@ -3,10 +3,10 @@ package com.docuhyphen.app.api.resource.application
 import com.docuhyphen.app.api.exception.AppUserNotFoundException
 import com.docuhyphen.app.api.exception.LastAppAdminException
 import com.docuhyphen.app.api.resource.application.operations.AppRoleResourceOperations
-import com.docuhyphen.app.api.resource.model.AppAdminDto
-import com.docuhyphen.app.api.resource.model.AppUserSearchResultDto
-import com.docuhyphen.app.api.resource.model.GrantAppAdminRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.AppAdminDto
+import com.docuhyphen.app.api.model.api.AppUserSearchResultDto
+import com.docuhyphen.app.api.model.api.GrantAppAdminRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.application.AppRoleAdministrationService
 import io.quarkus.security.UnauthorizedException
 import jakarta.inject.Inject

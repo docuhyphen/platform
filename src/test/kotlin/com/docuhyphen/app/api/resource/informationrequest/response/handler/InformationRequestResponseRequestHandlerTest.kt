@@ -1,10 +1,10 @@
 package com.docuhyphen.app.api.resource.informationrequest.response.handler
 
 import com.docuhyphen.app.api.model.fields.FieldValueEntry
-import com.docuhyphen.app.api.resource.model.InformationRequestResponseFieldValuesPatchRequest
-import com.docuhyphen.app.api.resource.model.InformationRequestResponsePatchRequest
-import com.docuhyphen.app.api.resource.model.PatchInformationRequestResponsesRequest
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.InformationRequestResponseFieldValuesPatchRequest
+import com.docuhyphen.app.api.model.api.InformationRequestResponsePatchRequest
+import com.docuhyphen.app.api.model.api.PatchInformationRequestResponsesRequest
+import com.docuhyphen.app.api.model.api.ResponseError
 import jakarta.ws.rs.core.Response
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.jupiter.api.Assertions.assertEquals

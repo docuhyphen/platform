@@ -7,9 +7,9 @@ import com.docuhyphen.app.api.model.informationrequest.acceptedfact.PromoteInfor
 import com.docuhyphen.app.api.model.informationrequest.acceptedfact.RecordInformationRequestBusinessDecisionCommand
 import com.docuhyphen.app.api.model.informationrequest.acceptedfact.RevokeInformationRequestAcceptedFactCommand
 import com.docuhyphen.app.api.resource.informationrequest.InformationRequestCommandHttp
-import com.docuhyphen.app.api.resource.model.PromoteInformationRequestAcceptedFactRequest
-import com.docuhyphen.app.api.resource.model.RecordInformationRequestBusinessDecisionRequest
-import com.docuhyphen.app.api.resource.model.RevokeInformationRequestAcceptedFactRequest
+import com.docuhyphen.app.api.model.api.PromoteInformationRequestAcceptedFactRequest
+import com.docuhyphen.app.api.model.api.RecordInformationRequestBusinessDecisionRequest
+import com.docuhyphen.app.api.model.api.RevokeInformationRequestAcceptedFactRequest
 import com.docuhyphen.app.api.service.informationrequest.acceptedfact.InformationRequestAcceptedFactQueryService
 import com.docuhyphen.app.api.service.informationrequest.acceptedfact.InformationRequestAcceptedFactService
 import com.docuhyphen.app.api.service.informationrequest.acceptedfact.InformationRequestBusinessDecisionService

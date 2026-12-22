@@ -1,7 +1,7 @@
 package com.docuhyphen.app.api.resource.identity.operations
 
-import com.docuhyphen.app.api.resource.model.LinkProviderInitiateRequest
-import com.docuhyphen.app.api.resource.model.SetupPasswordRequest
+import com.docuhyphen.app.api.model.api.LinkProviderInitiateRequest
+import com.docuhyphen.app.api.model.api.SetupPasswordRequest
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response

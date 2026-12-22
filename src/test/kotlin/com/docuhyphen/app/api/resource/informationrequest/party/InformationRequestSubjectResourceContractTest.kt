@@ -12,8 +12,8 @@ import com.docuhyphen.app.api.model.informationrequest.party.InformationRequestP
 import com.docuhyphen.app.api.model.informationrequest.party.InformationRequestSubjectReference
 import com.docuhyphen.app.api.resource.informationrequest.party.operations.InformationRequestSubjectPartyResourceOperations
 import com.docuhyphen.app.api.resource.informationrequest.party.operations.InformationRequestSubjectResourceOperations
-import com.docuhyphen.app.api.resource.model.AssignInformationRequestSubjectRequest
-import com.docuhyphen.app.api.resource.model.InformationRequestSubjectReferenceRequest
+import com.docuhyphen.app.api.model.api.AssignInformationRequestSubjectRequest
+import com.docuhyphen.app.api.model.api.InformationRequestSubjectReferenceRequest
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.service.informationrequest.access.InformationRequestAccessContextFactory

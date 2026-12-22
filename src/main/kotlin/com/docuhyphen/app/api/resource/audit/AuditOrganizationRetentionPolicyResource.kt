@@ -4,7 +4,7 @@ import com.docuhyphen.app.api.exception.SubscriptionDenialException
 import com.docuhyphen.app.api.model.dto.AuditGovernanceDtoMapper
 import com.docuhyphen.app.api.model.dto.AuditRetentionPolicyUpdateRequestDto
 import com.docuhyphen.app.api.resource.audit.operations.AuditOrganizationRetentionPolicyResourceOperations
-import com.docuhyphen.app.api.resource.model.ResponseError
+import com.docuhyphen.app.api.model.api.ResponseError
 import com.docuhyphen.app.api.service.audit.AuditAccessAuthorizer
 import com.docuhyphen.app.api.service.audit.AuditRetentionPolicyService
 import com.docuhyphen.app.api.service.auth.authz.Action

@@ -1,8 +1,8 @@
 package com.docuhyphen.app.api.resource.user.operations
 
-import com.docuhyphen.app.api.resource.model.CompleteAddOrUpdateEmailRequest
-import com.docuhyphen.app.api.resource.model.ConfirmOldEmailForUpdateRequest
-import com.docuhyphen.app.api.resource.model.InitiateAddOrUpdateEmailRequest
+import com.docuhyphen.app.api.model.api.CompleteAddOrUpdateEmailRequest
+import com.docuhyphen.app.api.model.api.ConfirmOldEmailForUpdateRequest
+import com.docuhyphen.app.api.model.api.InitiateAddOrUpdateEmailRequest
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
 import jakarta.ws.rs.Path
