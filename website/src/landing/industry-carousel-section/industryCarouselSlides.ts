@@ -1,9 +1,9 @@
 export type IndustryVisualClass =
-    | "industryVisualLaw"
-    | "industryVisualRealEstate"
-    | "industryVisualAccounting"
-    | "industryVisualHealthcare"
-    | "industryVisualBanking";
+    | "visualNavy"
+    | "visualSlate"
+    | "visualIndigo"
+    | "visualTeal"
+    | "visualAzure";
 
 export type IndustrySlide = {
     title: string;
@@ -14,27 +14,27 @@ export type IndustrySlide = {
 export const industrySlides: IndustrySlide[] = [
     {
         title: "Accounting & Audit Firms",
-        visualClass: "industryVisualAccounting",
+        visualClass: "visualIndigo",
         screenshotSrc: "/demo-screenshots/app-screenshot-accounting.JPG",
     },
     {
         title: "Banks & Lending Institutions",
-        visualClass: "industryVisualBanking",
+        visualClass: "visualAzure",
         screenshotSrc: "/demo-screenshots/app-screenshot-banking-lending.JPG",
     },
     {
         title: "Law Firms & Legal Practices",
-        visualClass: "industryVisualLaw",
+        visualClass: "visualNavy",
         screenshotSrc: "/demo-screenshots/app-screenshot-legal.JPG",
     },
     {
         title: "Real Estate & Property Management",
-        visualClass: "industryVisualRealEstate",
+        visualClass: "visualSlate",
         screenshotSrc: "/demo-screenshots/app-screenshot-real-estate.JPG",
     },
     {
         title: "Healthcare & Medical Practices",
-        visualClass: "industryVisualHealthcare",
+        visualClass: "visualTeal",
         screenshotSrc: "/demo-screenshots/app-screenshot-healthcare.JPG",
     },
 ];

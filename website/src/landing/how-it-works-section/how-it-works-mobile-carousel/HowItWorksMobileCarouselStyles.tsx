@@ -1,5 +1,5 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
-import {BREAKPOINT_MOBILE, SPACE_MD, SPACE_SM} from "../../shared.ts";
+import {BREAKPOINT_MOBILE} from "../../shared.ts";
 
 export const useHowItWorksMobileCarouselStyles = makeStyles({
     mobileCarouselWrapper: {
@@ -8,7 +8,7 @@ export const useHowItWorksMobileCarouselStyles = makeStyles({
         [BREAKPOINT_MOBILE]: {
             display: "flex",
             flexDirection: "column",
-            gap: SPACE_MD,
+            gap: tokens.spacingVerticalL,
         },
     },
 
@@ -18,13 +18,13 @@ export const useHowItWorksMobileCarouselStyles = makeStyles({
 
     mobileCarouselSlider: {
         width: "100%",
-        gap: SPACE_SM,
+        gap: tokens.spacingHorizontalM,
     },
 
     mobileCarouselCard: {
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
         width: "78%",
         minWidth: "78%",
         maxWidth: "78%",
@@ -34,7 +34,7 @@ export const useHowItWorksMobileCarouselStyles = makeStyles({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        gap: SPACE_SM,
+        gap: tokens.spacingHorizontalM,
         width: "78%",
         maxWidth: "78%",
         margin: "0 auto",

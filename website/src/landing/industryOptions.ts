@@ -1,13 +1,13 @@
-export const INDUSTRY_OPTIONS = [
+import type {IndustryOption, IndustrySlug} from "../model/industryModels.ts";
+
+export const INDUSTRY_OPTIONS: readonly IndustryOption[] = [
     {label: "Law Firms & Legal Practices", slug: "legal"},
     {label: "Real Estate & Property Management", slug: "real-estate"},
     {label: "Healthcare & Medical Practices", slug: "healthcare"},
     {label: "Accounting & Audit Firms", slug: "accounting"},
     {label: "Banks & Lending Institutions", slug: "banking"},
     {label: "Other", slug: "other"},
-] as const;
-
-export type IndustrySlug = (typeof INDUSTRY_OPTIONS)[number]["slug"];
+];
 
 const STORAGE_KEY = "dh_selected_industry";
 

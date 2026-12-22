@@ -1,4 +1,4 @@
-import {Button, Text, mergeClasses} from "@fluentui/react-components";
+import {Text, mergeClasses} from "@fluentui/react-components";
 import {CheckmarkCircle24Regular, ErrorCircle24Regular} from "@fluentui/react-icons";
 import {useSpeakToSalesFeedbackStyles} from "./SpeakToSalesFeedbackStyles.tsx";
 
@@ -6,10 +6,9 @@ interface SpeakToSalesFeedbackProps
 {
     status: "success" | "error";
     errorMessage?: string;
-    onRetry?: () => void;
 }
 
-export function SpeakToSalesFeedback({status, errorMessage, onRetry}: SpeakToSalesFeedbackProps)
+export function SpeakToSalesFeedback({status, errorMessage}: SpeakToSalesFeedbackProps)
 {
     const styles = useSpeakToSalesFeedbackStyles();
 
@@ -40,12 +39,6 @@ export function SpeakToSalesFeedback({status, errorMessage, onRetry}: SpeakToSal
                   size={500}
                   weight="semibold">Something went wrong</Text>
             <Text id={"speak-to-sales-feedback-error-message"}>{errorMessage}</Text>
-            <Button id={"speak-to-sales-retry-btn"}
-                    appearance="secondary"
-                    shape="circular"
-                    onClick={onRetry}>
-                Try again
-            </Button>
         </div>
     );
 }

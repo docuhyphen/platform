@@ -15,7 +15,7 @@ export const useHeroSectionStyles = makeStyles({
         boxSizing: "border-box",
         position: "relative",
         overflow: "hidden",
-        backgroundImage: `radial-gradient(circle at 82% 42%, ${tokens.colorBrandBackground2} 0%, transparent 35%), linear-gradient(135deg, ${tokens.colorNeutralBackground2} 0%, ${tokens.colorNeutralBackground1} 100%)`,
+        backgroundImage: `radial-gradient(circle at 82% 42%, ${tokens.colorBrandBackground2} 0%, ${tokens.colorTransparentBackground} 35%), linear-gradient(135deg, ${tokens.colorNeutralBackground2} 0%, ${tokens.colorNeutralBackground1} 100%)`,
 
         [BREAKPOINT_MOBILE]: {
             padding: SECTION_PADDING_MOBILE,
@@ -63,8 +63,8 @@ export const useHeroSectionStyles = makeStyles({
         backgroundImage: `linear-gradient(90deg, ${tokens.colorBrandForeground1} 0%, ${tokens.colorBrandForeground2} 100%)`,
         backgroundClip: "text",
         WebkitBackgroundClip: "text",
-        WebkitTextFillColor: "transparent",
-        color: "transparent",
+        WebkitTextFillColor: tokens.colorTransparentBackground,
+        color: tokens.colorTransparentBackground,
         fontSize: HERO_TITLE_FONT_SIZE,
         lineHeight: HERO_TITLE_LINE_HEIGHT,
         fontWeight: tokens.fontWeightSemibold,

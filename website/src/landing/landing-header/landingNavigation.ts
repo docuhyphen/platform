@@ -10,5 +10,3 @@ export const LANDING_INDUSTRIES: LandingNavLink[] = [
     {label: "Accounting", to: "/industries/accounting"},
     {label: "Banking", to: "/industries/banking"},
 ];
-
-export const toNavigationId = (label: string) => label.toLowerCase().replaceAll(" ", "-");

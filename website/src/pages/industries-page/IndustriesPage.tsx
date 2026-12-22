@@ -1,9 +1,9 @@
 import {Navigate, useParams} from "react-router-dom";
 import {industryExperiences} from "../../landing/features-section/featureContent.ts";
 import {PageShell} from "../../shared/page-shell/PageShell.tsx";
-import {IndustriesPageDetails} from "./IndustriesPageDetails.tsx";
-import {IndustriesPageFinalCta} from "./IndustriesPageFinalCta.tsx";
-import {IndustriesPageHero} from "./IndustriesPageHero.tsx";
+import {IndustriesPageDetails} from "./industries-page-details/IndustriesPageDetails.tsx";
+import {IndustriesPageFinalCta} from "./industries-page-final-cta/IndustriesPageFinalCta.tsx";
+import {IndustriesPageHero} from "./industries-page-hero/IndustriesPageHero.tsx";
 import {industries} from "./IndustriesPageContent.ts";
 
 export function IndustriesPage()

@@ -1,13 +1,4 @@
-export type PricingTier = {
-    name: string;
-    price: string;
-    cadence: string;
-    bestFor: string;
-    blurb: string;
-    bullets: string[];
-    cta: string;
-    featured?: boolean;
-};
+import type {PricingTier} from "../../model/pricingModels.ts";
 
 export const pricingTiers: PricingTier[] = [
     {
@@ -15,7 +6,7 @@ export const pricingTiers: PricingTier[] = [
         price: "R0",
         cadence: "per user / month, cancel anytime",
         bestFor: "Best for: solo professionals and very small teams",
-        blurb: "For small teams starting secure document exchange with essential controls.",
+        blurb: "For small teams starting secure document Exchange with essential controls.",
         bullets: [
             "Up to 3 users",
             "Collaborative Exchanges",

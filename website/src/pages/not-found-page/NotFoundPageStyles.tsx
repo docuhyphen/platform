@@ -1,5 +1,4 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
-import {SPACE_MD, SPACE_SM} from "../../landing/shared.ts";
 
 export const useNotFoundPageStyles = makeStyles({
     wrapper: {
@@ -7,7 +6,7 @@ export const useNotFoundPageStyles = makeStyles({
         flexDirection: "column",
         alignItems: "center",
         textAlign: "center",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
         padding: `calc(${tokens.spacingVerticalXXXL} * 2) ${tokens.spacingHorizontalL}`,
     },
 
@@ -29,9 +28,9 @@ export const useNotFoundPageStyles = makeStyles({
 
     actions: {
         display: "flex",
-        gap: SPACE_MD,
+        gap: tokens.spacingHorizontalL,
         flexWrap: "wrap",
         justifyContent: "center",
-        marginTop: SPACE_MD,
+        marginTop: tokens.spacingVerticalL,
     },
 });

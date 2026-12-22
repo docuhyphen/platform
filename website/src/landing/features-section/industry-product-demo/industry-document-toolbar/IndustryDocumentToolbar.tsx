@@ -1,4 +1,4 @@
-import {IndustryDocumentPreviewActions} from "./IndustryDocumentPreviewActions.tsx";
+import {IndustryDocumentPreviewActions} from "./industry-document-preview-actions/IndustryDocumentPreviewActions.tsx";
 import {useIndustryDocumentToolbarStyles} from "./IndustryDocumentToolbarStyles.tsx";
 
 export function IndustryDocumentToolbar()

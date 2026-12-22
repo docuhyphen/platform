@@ -1,7 +1,7 @@
 import {Button, Carousel, CarouselCard, CarouselSlider, Text} from "@fluentui/react-components";
 import {ChevronLeft20Regular} from "@fluentui/react-icons";
 import {HowItWorksStepCard} from "../how-it-works-step-card/HowItWorksStepCard.tsx";
-import {HowItWorksMobileStepHeader} from "../how-it-works-step-timeline/HowItWorksMobileStepHeader.tsx";
+import {HowItWorksMobileStepHeader} from "../how-it-works-step-timeline/how-it-works-mobile-step-header/HowItWorksMobileStepHeader.tsx";
 import {getStepProgress, howItWorksSteps} from "../howItWorksSteps.ts";
 import {useHowItWorksMobileCarouselStyles} from "./HowItWorksMobileCarouselStyles.tsx";
 

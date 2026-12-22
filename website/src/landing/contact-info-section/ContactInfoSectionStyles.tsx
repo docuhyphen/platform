@@ -4,10 +4,6 @@ import {
     CARD_RADIUS,
     SECTION_PADDING_DESKTOP,
     SECTION_PADDING_MOBILE,
-    SPACE_LG,
-    SPACE_MD,
-    SPACE_SM,
-    SPACE_XL,
     SUBHEADING_FONT_WEIGHT,
     WIDTH_CONTENT,
     WIDTH_SUBTITLE,
@@ -26,10 +22,10 @@ export const useContactInfoSectionStyles = makeStyles({
     introWrapper: {
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_LG,
+        gap: tokens.spacingVerticalXXL,
         maxWidth: WIDTH_CONTENT,
         margin: "0 auto",
-        marginBottom: SPACE_XL,
+        marginBottom: tokens.spacingVerticalXXXL,
         alignItems: "flex-start",
     },
 
@@ -37,10 +33,10 @@ export const useContactInfoSectionStyles = makeStyles({
         display: "flex",
         flexDirection: "column",
         alignItems: "flex-start",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
 
         [BREAKPOINT_MOBILE]: {
-            gap: SPACE_SM,
+            gap: tokens.spacingHorizontalM,
         },
     },
 
@@ -59,7 +55,7 @@ export const useContactInfoSectionStyles = makeStyles({
     grid: {
         display: "grid",
         gridTemplateColumns: "1fr 1fr",
-        gap: SPACE_LG,
+        gap: tokens.spacingHorizontalXXL,
         alignItems: "stretch",
         maxWidth: WIDTH_CONTENT,
         marginLeft: "auto",
@@ -73,18 +69,18 @@ export const useContactInfoSectionStyles = makeStyles({
     cardsColumn: {
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
     },
 
     card: {
         backgroundColor: tokens.colorNeutralBackground1,
         border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
         borderRadius: CARD_RADIUS,
-        padding: SPACE_MD,
+        padding: tokens.spacingHorizontalL,
         display: "flex",
         flexDirection: "column",
         alignItems: "flex-start",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
     },
 
     cardHeader: {

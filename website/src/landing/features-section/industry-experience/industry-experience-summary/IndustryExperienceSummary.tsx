@@ -1,6 +1,6 @@
 import {Button, Text} from "@fluentui/react-components";
 import {Open20Regular} from "@fluentui/react-icons";
-import type {IndustryExperience} from "../../featureContent.ts";
+import type {IndustryExperience} from "../../../../model/industryModels.ts";
 import {useIndustryExperienceSummaryStyles} from "./IndustryExperienceSummaryStyles.tsx";
 
 interface IndustryExperienceSummaryProps

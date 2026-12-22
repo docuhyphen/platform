@@ -8,9 +8,9 @@ import {
     PeopleTeam24Regular,
     PlugConnected24Regular,
 } from "@fluentui/react-icons";
-import {ExchangeWorkspaceCard} from "./ExchangeWorkspaceCard.tsx";
+import {ExchangeWorkspaceCard} from "./exchange-workspace-card/ExchangeWorkspaceCard.tsx";
 import {OrchestrationNode} from "./OrchestrationNode.tsx";
-import {OrchestrationWires} from "./OrchestrationWires.tsx";
+import {OrchestrationWires} from "./orchestration-wires/OrchestrationWires.tsx";
 import {useExchangeOrchestrationCanvasStyles} from "./ExchangeOrchestrationCanvasStyles.tsx";
 
 export function ExchangeOrchestrationCanvas()
@@ -29,42 +29,42 @@ export function ExchangeOrchestrationCanvas()
                 id="orchestration-node-participants"
                 label="Participants"
                 className={mergeClasses(styles.node, styles.nodeParticipants)}
-                icon={<PeopleTeam24Regular id={"exchange-orchestration-canvas-people-team24-regular-1"}
+                icon={<PeopleTeam24Regular id={"orchestration-node-participants-icon"}
                                            aria-hidden="true"/>}
             />
             <OrchestrationNode
                 id="orchestration-node-documents"
                 label="Documents"
                 className={mergeClasses(styles.node, styles.nodeDocuments)}
-                icon={<DocumentText24Regular id={"exchange-orchestration-canvas-document-text24-regular-1"}
+                icon={<DocumentText24Regular id={"orchestration-node-documents-icon"}
                                              aria-hidden="true"/>}
             />
             <OrchestrationNode
                 id="orchestration-node-workflows"
                 label="Workflows"
                 className={mergeClasses(styles.node, styles.nodeWorkflows)}
-                icon={<BranchFork24Regular id={"exchange-orchestration-canvas-branch-fork24-regular-1"}
+                icon={<BranchFork24Regular id={"orchestration-node-workflows-icon"}
                                            aria-hidden="true"/>}
             />
             <OrchestrationNode
                 id="orchestration-node-notifications"
                 label="Notifications"
                 className={mergeClasses(styles.node, styles.nodeNotifications)}
-                icon={<MailAlert24Regular id={"exchange-orchestration-canvas-mail-alert24-regular-1"}
+                icon={<MailAlert24Regular id={"orchestration-node-notifications-icon"}
                                           aria-hidden="true"/>}
             />
             <OrchestrationNode
                 id="orchestration-node-audit"
                 label="Audit trail"
                 className={mergeClasses(styles.node, styles.nodeAudit)}
-                icon={<History24Regular id={"exchange-orchestration-canvas-history24-regular-1"}
+                icon={<History24Regular id={"orchestration-node-audit-icon"}
                                         aria-hidden="true"/>}
             />
             <OrchestrationNode
                 id="orchestration-node-integrations"
                 label="Integrations"
                 className={mergeClasses(styles.node, styles.nodeIntegrations)}
-                icon={<PlugConnected24Regular id={"exchange-orchestration-canvas-plug-connected24-regular-1"}
+                icon={<PlugConnected24Regular id={"orchestration-node-integrations-icon"}
                                               aria-hidden="true"/>}
             />
 
@@ -75,7 +75,7 @@ export function ExchangeOrchestrationCanvas()
                 className={mergeClasses(styles.eventChip, styles.eventApproved)}
                 aria-hidden="true"
             >
-                <CheckmarkCircle24Filled id={"exchange-orchestration-canvas-checkmark-circle24-filled-1"}/>
+                <CheckmarkCircle24Filled id={"orchestration-event-approved-icon"}/>
                 Approved
             </div>
             <div
@@ -83,7 +83,7 @@ export function ExchangeOrchestrationCanvas()
                 className={mergeClasses(styles.eventChip, styles.eventAudit)}
                 aria-hidden="true"
             >
-                <History24Regular id={"exchange-orchestration-canvas-history24-regular-2"}/>
+                <History24Regular id={"orchestration-event-audit-icon"}/>
                 Audit recorded
             </div>
         </div>

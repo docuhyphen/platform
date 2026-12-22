@@ -1,35 +1,4 @@
-export interface IndustryPersona
-{
-    name: string;
-    email: string;
-    organization: string;
-    organizationShortName: string;
-    initials: string;
-}
-
-export interface IndustryExchangeExample
-{
-    title: string;
-    summary: string;
-    updated: string;
-}
-
-export interface IndustryDocumentExample
-{
-    title: string;
-    previewSrc: string;
-}
-
-export interface IndustryExperience
-{
-    slug: string;
-    title: string;
-    outcome: string;
-    persona: IndustryPersona;
-    exchanges: readonly IndustryExchangeExample[];
-    documentLabels: readonly string[];
-    document: IndustryDocumentExample;
-}
+import type {IndustryExperience} from "../../model/industryModels.ts";
 
 export const industryExperiences: readonly IndustryExperience[] = [
     {

@@ -6,22 +6,19 @@ import {
 import {
     AlertFilled,
     AlertRegular,
-    bundleIcon,
     ChannelShareFilled,
     ChannelShareRegular,
     ShareAndroidRegular,
 } from "@fluentui/react-icons";
+import {BundledIcon} from "../../../../shared/bundled-icon/BundledIcon.tsx";
 import logo from "../../../../../assets/logo.svg";
-import type {IndustryPersona} from "../../featureContent.ts";
+import type {IndustryPersona} from "../../../../model/industryModels.ts";
 import {useIndustryDemoHeaderStyles} from "./IndustryDemoHeaderStyles.tsx";
 
 interface IndustryDemoHeaderProps
 {
     persona: IndustryPersona;
 }
-
-const ExchangeIcon = bundleIcon(ChannelShareFilled, ChannelShareRegular);
-const NotificationsIcon = bundleIcon(AlertFilled, AlertRegular);
 
 export function IndustryDemoHeader({persona}: IndustryDemoHeaderProps)
 {
@@ -61,7 +58,11 @@ export function IndustryDemoHeader({persona}: IndustryDemoHeaderProps)
                     appearance="primary"
                     className={styles.startButton}
                     shape="circular"
-                    menuButton={{"aria-label": "Choose sharing type"}}
+                    primaryActionButton={{id: "industry-demo-start-exchange-primary-action"}}
+                    menuButton={{
+                        id: "industry-demo-start-exchange-menu-button",
+                        "aria-label": "Choose sharing type",
+                    }}
                     icon={
                         <ShareAndroidRegular
                             id="industry-demo-start-exchange-icon"
@@ -82,8 +83,10 @@ export function IndustryDemoHeader({persona}: IndustryDemoHeaderProps)
                     shape="circular"
                     aria-label="Open Exchanges"
                     icon={
-                        <ExchangeIcon
+                        <BundledIcon
                             id="industry-demo-exchanges-icon"
+                            filledIcon={ChannelShareFilled}
+                            regularIcon={ChannelShareRegular}
                             aria-hidden="true"
                         />
                     }
@@ -99,8 +102,10 @@ export function IndustryDemoHeader({persona}: IndustryDemoHeaderProps)
                         shape="circular"
                         aria-label="Open notifications"
                         icon={
-                            <NotificationsIcon
+                            <BundledIcon
                                 id="industry-demo-notifications-icon"
+                                filledIcon={AlertFilled}
+                                regularIcon={AlertRegular}
                                 aria-hidden="true"
                             />
                         }
@@ -122,6 +127,10 @@ export function IndustryDemoHeader({persona}: IndustryDemoHeaderProps)
                         id="industry-demo-persona-details"
                         name={persona.name}
                         secondaryText={persona.email}
+                        avatar={{
+                            id: "industry-demo-persona-avatar",
+                            initials: {id: "industry-demo-persona-avatar-initials"},
+                        }}
                     />
                 </Button>
             </div>

@@ -3,9 +3,6 @@ import {
     BREAKPOINT_MOBILE,
     SECTION_PADDING_DESKTOP,
     SECTION_PADDING_MOBILE,
-    SPACE_LG,
-    SPACE_MD,
-    SPACE_SM,
     SUBHEADING_FONT_WEIGHT,
     WIDTH_CONTENT,
     WIDTH_SUBTITLE,
@@ -28,13 +25,13 @@ export const usePricingTeaserSectionStyles = makeStyles({
         margin: "0 auto",
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_LG,
+        gap: tokens.spacingVerticalXXL,
     },
 
     intro: {
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
     },
 
     sectionTitle: {
@@ -52,11 +49,11 @@ export const usePricingTeaserSectionStyles = makeStyles({
     grid: {
         display: "grid",
         gridTemplateColumns: "repeat(3, 1fr)",
-        gap: SPACE_LG,
+        gap: tokens.spacingHorizontalXXL,
 
         [BREAKPOINT_MOBILE]: {
             gridTemplateColumns: "1fr",
-            gap: SPACE_MD,
+            gap: tokens.spacingHorizontalL,
         },
     },
 });

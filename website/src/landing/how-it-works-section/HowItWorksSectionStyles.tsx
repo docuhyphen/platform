@@ -3,8 +3,6 @@ import {
     BREAKPOINT_MOBILE,
     SECTION_PADDING_DESKTOP,
     SECTION_PADDING_MOBILE,
-    SPACE_SM,
-    SPACE_XL,
     WIDTH_CONTENT,
     WIDTH_SUBTITLE,
 } from "../shared.ts";
@@ -32,14 +30,14 @@ export const useHowItWorksSectionStyles = makeStyles({
         margin: "0 auto",
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_XL,
+        gap: tokens.spacingVerticalXXXL,
     },
 
     intro: {
         display: "flex",
         flexDirection: "column",
         alignItems: "flex-start",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
     },
 
     title: {

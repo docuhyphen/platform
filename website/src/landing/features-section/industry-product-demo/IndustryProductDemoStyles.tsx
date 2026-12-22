@@ -35,7 +35,7 @@ export const useIndustryProductDemoStyles = makeStyles({
             width: "6rem",
             zIndex: 2,
             pointerEvents: "none",
-            backgroundImage: `linear-gradient(to right, transparent 0%, ${tokens.colorNeutralBackground1} 100%)`,
+            backgroundImage: `linear-gradient(to right, ${tokens.colorTransparentBackground} 0%, ${tokens.colorNeutralBackground1} 100%)`,
             content: '""',
         },
 
@@ -47,7 +47,7 @@ export const useIndustryProductDemoStyles = makeStyles({
             height: "6rem",
             zIndex: 3,
             pointerEvents: "none",
-            backgroundImage: `linear-gradient(to bottom, transparent 0%, ${tokens.colorNeutralBackground1} 100%)`,
+            backgroundImage: `linear-gradient(to bottom, ${tokens.colorTransparentBackground} 0%, ${tokens.colorNeutralBackground1} 100%)`,
             content: '""',
         },
     },

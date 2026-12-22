@@ -1,25 +1,11 @@
-export type IndustryHeroClassName =
-    | "heroRealEstate"
-    | "heroLegal"
-    | "heroHealthcare"
-    | "heroAccounting"
-    | "heroBanking";
-
-export type IndustriesContent = {
-    name: string;
-    headline: string;
-    blurb: string;
-    heroClassName: IndustryHeroClassName;
-    useCases: {title: string; body: string}[];
-    benefits: string[];
-};
+import type {IndustriesContent} from "../../model/industryModels.ts";
 
 export const industries: Record<string, IndustriesContent> = {
     "real-estate": {
         name: "Real Estate & Property",
         headline: "Move deals forward without losing control of the paperwork.",
         blurb: "Real estate teams often chase offer documents, FICA records, and lease signatures across email. DocuHyphen collects them from buyers, sellers, and tenants in one controlled workspace so property processes can move forward with a clear record.",
-        heroClassName: "heroRealEstate",
+        heroClassName: "heroSlate",
         useCases: [
             {title: "FICA collection", body: "Request ID, proof of address, and source-of-funds documents from buyers without email back-and-forth."},
             {title: "Lease onboarding", body: "Tenants upload signed leases, deposit proofs, and references to a tracked share session."},
@@ -35,7 +21,7 @@ export const industries: Record<string, IndustriesContent> = {
         name: "Law Firms & Legal Practices",
         headline: "Protect confidential legal information at every stage.",
         blurb: "Law firms need to exchange confidential matter documents without losing control in email chains. DocuHyphen provides structured, traceable client Exchanges so legal teams can collaborate with a clear activity record.",
-        heroClassName: "heroLegal",
+        heroClassName: "heroNavy",
         useCases: [
             {title: "Client matter intake", body: "Collect contracts, affidavits, and discovery materials with role-restricted access."},
             {title: "Counsel collaboration", body: "Share matter documents with external counsel with revocable sessions."},
@@ -51,7 +37,7 @@ export const industries: Record<string, IndustriesContent> = {
         name: "Healthcare & Medical Practices",
         headline: "Patient documents handled with the care patients expect.",
         blurb: "Healthcare teams need to collect consent forms, identity records, and medical documents without fragmented handovers. DocuHyphen keeps requests and sharing in controlled Exchanges so staff can trace progress and access.",
-        heroClassName: "heroHealthcare",
+        heroClassName: "heroTeal",
         useCases: [
             {title: "Patient intake", body: "Collect consent forms and IDs before the first visit, no clipboards."},
             {title: "Referral documents", body: "Share imaging and reports between practitioners with auditable handovers."},
@@ -67,7 +53,7 @@ export const industries: Record<string, IndustriesContent> = {
         name: "Accounting & Audit Firms",
         headline: "Audit-ready collection of client financial records.",
         blurb: "Accounting firms often collect tax records, trial balances, and evidence through scattered requests. DocuHyphen centralizes collection and review in one controlled workspace per engagement so teams can maintain an organized record.",
-        heroClassName: "heroAccounting",
+        heroClassName: "heroIndigo",
         useCases: [
             {title: "Tax season intake", body: "One link per client to collect every record you need, with deadline tracking."},
             {title: "Audit fieldwork", body: "Workpaper requests with full activity history for the file."},
@@ -83,7 +69,7 @@ export const industries: Record<string, IndustriesContent> = {
         name: "Banks & Lending Institutions",
         headline: "Faster KYC. Tighter control. Cleaner audits.",
         blurb: "Banks and lenders need to collect KYC, income, and lending documents from borrowers without opaque email chains. DocuHyphen structures requests, review, and access so each lending workflow has a traceable outcome.",
-        heroClassName: "heroBanking",
+        heroClassName: "heroAzure",
         useCases: [
             {title: "Loan applications", body: "Borrowers upload paystubs, IDs, and bank statements to a single tracked session."},
             {title: "KYC refreshes", body: "Request updated documentation from clients on a schedule with auto-reminders."},

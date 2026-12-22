@@ -32,7 +32,7 @@ export const useIndustryDocumentCardsStyles = makeStyles({
         paddingLeft: tokens.spacingHorizontalM,
         borderLeftWidth: "5px",
         borderLeftStyle: "solid",
-        borderLeftColor: "transparent",
+        borderLeftColor: tokens.colorTransparentStroke,
     },
 
     selectedDocumentCard: {

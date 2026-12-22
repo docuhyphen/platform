@@ -2,6 +2,7 @@ import {Text, Title1, Title3} from "@fluentui/react-components";
 import {Breadcrumbs} from "../../shared/breadcrumbs/Breadcrumbs.tsx";
 import {LinkButton} from "../../shared/LinkButton.tsx";
 import {PageShell} from "../../shared/page-shell/PageShell.tsx";
+import {toElementId} from "../../shared/toElementId.ts";
 import {useSecurityPageStyles} from "./SecurityPageStyles.tsx";
 import {securityPillars} from "./securityPillars.tsx";
 
@@ -38,56 +39,59 @@ export function SecurityPage()
                 id="security-controls-grid"
                 className={styles.grid}
             >
-                {securityPillars.map((pillar, index) => (
-                    <section
-                        id={`security-control-${index}`}
-                        key={pillar.title}
-                        className={styles.pillar}
-                    >
-                        <div
-                            id={`security-control-icon-${index}`}
-                            className={styles.pillarIcon}
+                {securityPillars.map((pillar) => {
+                    const controlKey = toElementId(pillar.title);
+                    return (
+                        <section
+                            id={`security-control-${controlKey}`}
+                            key={pillar.title}
+                            className={styles.pillar}
                         >
-                            {pillar.icon}
-                        </div>
-                        <Title3 id={`security-control-title-${index}`}
-                                as="h2">{pillar.title}</Title3>
-                        <Text id={`security-control-body-${index}`}>{pillar.body}</Text>
-                    </section>
-                ))}
+                            <div
+                                id={`security-control-${controlKey}-icon-wrapper`}
+                                className={styles.pillarIcon}
+                            >
+                                {pillar.icon}
+                            </div>
+                            <Title3 id={`security-control-${controlKey}-title`}
+                                    as="h2">{pillar.title}</Title3>
+                            <Text id={`security-control-${controlKey}-body`}>{pillar.body}</Text>
+                        </section>
+                    );
+                })}
             </div>
 
             <section
                 id="security-expectations"
                 className={styles.band}
             >
-                <Title3 id={"security-page-title3-2"}
+                <Title3 id={"security-expectations-title"}
                         as="h2">Controls teams can use</Title3>
-                <ul id={"security-page-ul-1"}
+                <ul id={"security-expectations-list"}
                     className={styles.list}>
-                    <li id={"security-page-li-1"}
+                    <li id={"security-expectation-role-based-access"}
                         className={styles.listItem}>
-                        <Text id={"security-page-text-2"}
+                        <Text id={"security-expectation-role-based-access-title"}
                               weight="semibold">Role-based access</Text>
-                        <Text id={"security-page-text-3"}>Give participants only the access needed for their part of an Exchange.</Text>
+                        <Text id={"security-expectation-role-based-access-description"}>Give participants only the access needed for their part of an Exchange.</Text>
                     </li>
-                    <li id={"security-page-li-2"}
+                    <li id={"security-expectation-revocable-sharing"}
                         className={styles.listItem}>
-                        <Text id={"security-page-text-4"}
+                        <Text id={"security-expectation-revocable-sharing-title"}
                               weight="semibold">Revocable sharing</Text>
-                        <Text id={"security-page-text-5"}>Manage access as participants, responsibilities, and document needs change.</Text>
+                        <Text id={"security-expectation-revocable-sharing-description"}>Manage access as participants, responsibilities, and document needs change.</Text>
                     </li>
-                    <li id={"security-page-li-3"}
+                    <li id={"security-expectation-document-history"}
                         className={styles.listItem}>
-                        <Text id={"security-page-text-6"}
+                        <Text id={"security-expectation-document-history-title"}
                               weight="semibold">Document history</Text>
-                        <Text id={"security-page-text-7"}>Review activity associated with documents and Exchange progress.</Text>
+                        <Text id={"security-expectation-document-history-description"}>Review activity associated with documents and Exchange progress.</Text>
                     </li>
-                    <li id={"security-page-li-4"}
+                    <li id={"security-expectation-structured-approvals"}
                         className={styles.listItem}>
-                        <Text id={"security-page-text-8"}
+                        <Text id={"security-expectation-structured-approvals-title"}
                               weight="semibold">Structured approvals</Text>
-                        <Text id={"security-page-text-9"}>Use workflows to guide review, decisions, and completion.</Text>
+                        <Text id={"security-expectation-structured-approvals-description"}>Use workflows to guide review, decisions, and completion.</Text>
                     </li>
                 </ul>
             </section>

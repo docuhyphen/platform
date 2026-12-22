@@ -8,6 +8,7 @@ import {
 } from "@fluentui/react-components";
 import {Add20Filled, Subtract20Filled} from "@fluentui/react-icons";
 import {useState} from "react";
+import {toElementId} from "../../shared/toElementId.ts";
 import {audienceGroups} from "./audienceContent.ts";
 import {useAudienceSectionStyles} from "./AudienceSectionStyles.tsx";
 
@@ -43,28 +44,29 @@ export function AudienceSection()
                            }}>
                     {audienceGroups.map((group, index) => {
                         const itemValue = index + 1;
+                        const groupKey = toElementId(group.title);
                         return (
-                            <AccordionItem id={`audience-section-accordion-item-${itemValue}`}
+                            <AccordionItem id={`audience-section-accordion-item-${groupKey}`}
                                            key={group.title}
                                            value={itemValue}>
-                                <AccordionHeader id={`audience-section-accordion-header-${itemValue}`}
+                                <AccordionHeader id={`audience-section-accordion-header-${groupKey}`}
                                                  size="extra-large"
                                                  className={styles.accordionHeader}
                                                  expandIcon={openItem === itemValue
-                                                     ? <Subtract20Filled id={`audience-section-collapse-icon-${itemValue}`}/>
-                                                     : <Add20Filled id={`audience-section-expand-icon-${itemValue}`}/>}>
+                                                     ? <Subtract20Filled id={`audience-section-collapse-icon-${groupKey}`}/>
+                                                     : <Add20Filled id={`audience-section-expand-icon-${groupKey}`}/>}>
                                     {group.title}
                                 </AccordionHeader>
-                                <AccordionPanel id={`audience-section-accordion-panel-${itemValue}`}
+                                <AccordionPanel id={`audience-section-accordion-panel-${groupKey}`}
                                                 className={styles.accordionPanel}>
-                                    <ul id={`audience-section-list-${itemValue}`}
+                                    <ul id={`audience-section-list-${groupKey}`}
                                         className={styles.list}>
-                                        {group.items.map((item, itemIndex) => (
-                                            <li id={`audience-section-item-${itemValue}-${itemIndex + 1}`}
+                                        {group.items.map((item) => (
+                                            <li id={`audience-section-item-${groupKey}-${toElementId(item.title)}`}
                                                 key={item.title}>
-                                                <Text id={`audience-section-item-title-${itemValue}-${itemIndex + 1}`}
+                                                <Text id={`audience-section-item-title-${groupKey}-${toElementId(item.title)}`}
                                                       weight="semibold">{item.title}</Text>
-                                                <Text id={`audience-section-item-body-${itemValue}-${itemIndex + 1}`}
+                                                <Text id={`audience-section-item-body-${groupKey}-${toElementId(item.title)}`}
                                                       size={300}>{item.body}</Text>
                                             </li>
                                         ))}

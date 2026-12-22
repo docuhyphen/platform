@@ -1,6 +1,7 @@
 import {Button, Card, Text, mergeClasses} from "@fluentui/react-components";
 import {ChevronLeft20Regular, ChevronRight20Regular} from "@fluentui/react-icons";
 import {useState} from "react";
+import {toElementId} from "../../shared/toElementId.ts";
 import {industrySlides} from "./industryCarouselSlides.ts";
 import {useIndustryCarouselSectionStyles} from "./IndustryCarouselSectionStyles.tsx";
 
@@ -26,37 +27,40 @@ export function IndustryCarouselSection()
     };
 
     return (
-        <section id={"appImageSection"}
+        <section id={"industry-carousel-section"}
                  className={styles.section}>
             <div id={"industry-carousel-viewport"}
                  className={styles.viewport}>
                 <div id={"industry-carousel-track"}
                      className={styles.track}
                      style={{transform: `translateX(-${activeIndustrySlide * 100}%)`}}>
-                    {industrySlides.map((slide, index) => (
-                        <article id={`industry-carousel-slide-${index + 1}`}
-                                 key={slide.title}
-                                 className={styles.slide}>
-                            <div id={`industry-carousel-slide-visual-${index + 1}`}
-                                 className={mergeClasses(styles.imagePlaceholder, styles[slide.visualClass])}
-                                 aria-label={`${slide.title} screenshot placeholder`}>
-                                <div id={`industry-carousel-slide-frame-${index + 1}`}
-                                     className={styles.imageFrame}>
-                                    <img id={`industry-carousel-slide-image-${index + 1}`}
-                                         className={styles.image}
-                                         src={slide.screenshotSrc}
-                                         alt={`${slide.title} app screenshot`}
-                                         loading="lazy"/>
-                                    <Card id={`industry-carousel-slide-card-${index + 1}`}
-                                          className={mergeClasses(styles.titleCard, styles.imageOverlay, styles[slide.visualClass])}>
-                                        <Text id={`industry-carousel-slide-title-${index + 1}`}
-                                              weight="semibold"
-                                              className={styles.titleText}>{slide.title}</Text>
-                                    </Card>
+                    {industrySlides.map((slide) => {
+                        const slideKey = toElementId(slide.title);
+                        return (
+                            <article id={`industry-carousel-slide-${slideKey}`}
+                                     key={slide.title}
+                                     className={styles.slide}>
+                                <div id={`industry-carousel-slide-visual-${slideKey}`}
+                                     className={mergeClasses(styles.imagePlaceholder, styles[slide.visualClass])}
+                                     aria-label={`${slide.title} screenshot placeholder`}>
+                                    <div id={`industry-carousel-slide-frame-${slideKey}`}
+                                         className={styles.imageFrame}>
+                                        <img id={`industry-carousel-slide-image-${slideKey}`}
+                                             className={styles.image}
+                                             src={slide.screenshotSrc}
+                                             alt={`${slide.title} app screenshot`}
+                                             loading="lazy"/>
+                                        <Card id={`industry-carousel-slide-card-${slideKey}`}
+                                              className={mergeClasses(styles.titleCard, styles.imageOverlay, styles[slide.visualClass])}>
+                                            <Text id={`industry-carousel-slide-title-${slideKey}`}
+                                                  weight="semibold"
+                                                  className={styles.titleText}>{slide.title}</Text>
+                                        </Card>
+                                    </div>
                                 </div>
-                            </div>
-                        </article>
-                    ))}
+                            </article>
+                        );
+                    })}
                 </div>
             </div>
 
@@ -82,7 +86,7 @@ export function IndustryCarouselSection()
             <div id={"industry-carousel-indicators"}
                  className={styles.indicators}>
                 {industrySlides.map((slide, index) => (
-                    <Button id={`industry-carousel-indicator-${index + 1}`}
+                    <Button id={`industry-carousel-indicator-${toElementId(slide.title)}`}
                             key={slide.title}
                             appearance="transparent"
                             shape="circular"

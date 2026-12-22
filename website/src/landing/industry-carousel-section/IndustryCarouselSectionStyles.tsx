@@ -1,10 +1,12 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
 import {
+    AZURE_GRADIENT,
     BREAKPOINT_MOBILE,
     CARD_RADIUS,
-    SPACE_MD,
-    SPACE_SM,
-    SPACE_XS,
+    INDIGO_GRADIENT,
+    NAVY_GRADIENT,
+    SLATE_GRADIENT,
+    TEAL_GRADIENT,
     WIDTH_CONTENT,
 } from "../shared.ts";
 
@@ -14,7 +16,7 @@ export const useIndustryCarouselSectionStyles = makeStyles({
         margin: "0 auto",
         width: "100%",
         display: "grid",
-        gap: SPACE_MD,
+        gap: tokens.spacingHorizontalL,
     },
 
     viewport: {
@@ -71,14 +73,14 @@ export const useIndustryCarouselSectionStyles = makeStyles({
 
     imageOverlay: {
         position: "absolute",
-        left: SPACE_MD,
-        bottom: SPACE_MD,
+        left: tokens.spacingHorizontalL,
+        bottom: tokens.spacingVerticalL,
         zIndex: 1,
     },
 
     titleCard: {
         maxWidth: "32rem",
-        padding: `${SPACE_SM} ${SPACE_MD}`,
+        padding: `${tokens.spacingVerticalM} ${tokens.spacingHorizontalL}`,
         borderRadius: CARD_RADIUS,
         backgroundColor: tokens.colorNeutralBackground1,
         boxShadow: tokens.shadow8,
@@ -99,7 +101,7 @@ export const useIndustryCarouselSectionStyles = makeStyles({
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        gap: SPACE_MD,
+        gap: tokens.spacingHorizontalL,
     },
 
     indicators: {
@@ -107,7 +109,7 @@ export const useIndustryCarouselSectionStyles = makeStyles({
         flexWrap: "wrap",
         justifyContent: "center",
         alignItems: "center",
-        gap: SPACE_XS,
+        gap: tokens.spacingHorizontalS,
     },
 
     indicator: {
@@ -144,23 +146,23 @@ export const useIndustryCarouselSectionStyles = makeStyles({
         },
     },
 
-    industryVisualLaw: {
-        background: "linear-gradient(135deg, #20344d 0%, #385980 55%, #7ea6d6 100%)",
+    visualNavy: {
+        background: NAVY_GRADIENT,
     },
 
-    industryVisualRealEstate: {
-        background: "linear-gradient(135deg, #2d3953 0%, #4b678c 52%, #99b1cf 100%)",
+    visualSlate: {
+        background: SLATE_GRADIENT,
     },
 
-    industryVisualAccounting: {
-        background: "linear-gradient(135deg, #2e3558 0%, #5c6da9 50%, #a2b5e8 100%)",
+    visualIndigo: {
+        background: INDIGO_GRADIENT,
     },
 
-    industryVisualHealthcare: {
-        background: "linear-gradient(135deg, #24505a 0%, #3f8391 52%, #8fd0dc 100%)",
+    visualTeal: {
+        background: TEAL_GRADIENT,
     },
 
-    industryVisualBanking: {
-        background: "linear-gradient(135deg, #243f63 0%, #3f6ba1 54%, #84b5ea 100%)",
+    visualAzure: {
+        background: AZURE_GRADIENT,
     },
 });

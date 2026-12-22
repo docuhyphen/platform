@@ -70,7 +70,7 @@ export const useSiteFooterStyles = makeStyles({
             outlineStyle: "solid",
             outlineWidth: tokens.strokeWidthThick,
             outlineColor: tokens.colorStrokeFocus2,
-            outlineOffset: "2px",
+            outlineOffset: tokens.strokeWidthThick,
             borderRadius: tokens.borderRadiusMedium,
         },
     },

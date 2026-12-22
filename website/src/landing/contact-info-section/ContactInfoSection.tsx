@@ -15,9 +15,9 @@ export function ContactInfoSection()
                 className={styles.wrapper}
                 aria-labelledby="home-contact-info-title"
             >
-                <div id={"contact-info-section-div-1"}
+                <div id={"home-contact-info-intro-wrapper"}
                      className={styles.introWrapper}>
-                    <div id={"contact-info-section-div-2"}
+                    <div id={"home-contact-info-intro"}
                          className={styles.intro}>
                         <Title2
                             id="home-contact-info-title"
@@ -26,7 +26,7 @@ export function ContactInfoSection()
                         >
                             Get in touch
                         </Title2>
-                        <Text id={"contact-info-section-text-1"}
+                        <Text id={"home-contact-info-subheading"}
                               size={500}
                               className={styles.subheading}>
                             Whether you&apos;re evaluating, mid-rollout, or already a customer, we&apos;re here to help.
@@ -46,19 +46,19 @@ export function ContactInfoSection()
                             id="home-contact-info-sales"
                             className={styles.card}
                         >
-                            <div id={"contact-info-section-div-3"}
+                            <div id={"home-contact-info-sales-header"}
                                  className={styles.cardHeader}>
-                                <div id={"contact-info-section-div-4"}
-                                     className={styles.icon}><Mail24Regular id={"contact-info-section-mail24-regular-1"}/></div>
-                                <Text id={"contact-info-section-text-2"}
+                                <div id={"home-contact-info-sales-icon-wrapper"}
+                                     className={styles.icon}><Mail24Regular id={"home-contact-info-sales-icon"}/></div>
+                                <Text id={"home-contact-info-sales-title"}
                                       as="h3"
                                       className={styles.cardTitle}>Sales</Text>
                             </div>
-                            <div id={"contact-info-section-div-5"}
+                            <div id={"home-contact-info-sales-content"}
                                  className={styles.cardContent}>
-                                <Text id={"contact-info-section-text-3"}>For pricing, procurement, and security reviews.</Text>
+                                <Text id={"home-contact-info-sales-description"}>For pricing, procurement, and security reviews.</Text>
                                 <a
-                                    id={"contact-info-section-a-1"}
+                                    id={"home-contact-info-sales-email"}
                                     className={styles.link}
                                     href={SALES_EMAIL_URL}
                                 >
@@ -71,19 +71,19 @@ export function ContactInfoSection()
                             id="home-contact-info-support"
                             className={styles.card}
                         >
-                            <div id={"contact-info-section-div-6"}
+                            <div id={"home-contact-info-support-header"}
                                  className={styles.cardHeader}>
-                                <div id={"contact-info-section-div-7"}
-                                     className={styles.icon}><ChatHelp24Regular id={"contact-info-section-chat-help24-regular-1"}/></div>
-                                <Text id={"contact-info-section-text-4"}
+                                <div id={"home-contact-info-support-icon-wrapper"}
+                                     className={styles.icon}><ChatHelp24Regular id={"home-contact-info-support-icon"}/></div>
+                                <Text id={"home-contact-info-support-title"}
                                       as="h3"
                                       className={styles.cardTitle}>Support</Text>
                             </div>
-                            <div id={"contact-info-section-div-8"}
+                            <div id={"home-contact-info-support-content"}
                                  className={styles.cardContent}>
-                                <Text id={"contact-info-section-text-5"}>For help with your account or technical issues.</Text>
+                                <Text id={"home-contact-info-support-description"}>For help with your account or technical issues.</Text>
                                 <a
-                                    id={"contact-info-section-a-2"}
+                                    id={"home-contact-info-support-email"}
                                     className={styles.link}
                                     href="mailto:support@docuhyphen.com"
                                 >
@@ -96,18 +96,18 @@ export function ContactInfoSection()
                             id="home-contact-info-office"
                             className={styles.card}
                         >
-                            <div id={"contact-info-section-div-9"}
+                            <div id={"home-contact-info-office-header"}
                                  className={styles.cardHeader}>
-                                <div id={"contact-info-section-div-10"}
-                                     className={styles.icon}><Location24Regular id={"contact-info-section-location24-regular-1"}/></div>
-                                <Text id={"contact-info-section-text-6"}
+                                <div id={"home-contact-info-office-icon-wrapper"}
+                                     className={styles.icon}><Location24Regular id={"home-contact-info-office-icon"}/></div>
+                                <Text id={"home-contact-info-office-title"}
                                       as="h3"
                                       className={styles.cardTitle}>Office</Text>
                             </div>
-                            <div id={"contact-info-section-div-11"}
+                            <div id={"home-contact-info-office-content"}
                                  className={styles.cardContent}>
-                                <Text id={"contact-info-section-text-7"}>
-                                    We are based in South Africa.<br id={"contact-info-section-br-1"}/>
+                                <Text id={"home-contact-info-office-description"}>
+                                    We are based in South Africa.<br id={"home-contact-info-office-line-break"}/>
                                     Available for meetings across SAST hours.
                                 </Text>
                             </div>
@@ -117,7 +117,7 @@ export function ContactInfoSection()
                     <GuidedDemoPanel idPrefix="home-contact-info"/>
                 </div>
             </section>
-            <Divider id={"contact-info-section-divider-1"}/>
+            <Divider id={"home-contact-info-divider"}/>
         </>
     );
 }

@@ -10,7 +10,7 @@ import {
 } from "@fluentui/react-components";
 import {useEffect, useState} from "react";
 import {INDUSTRY_OPTIONS, setStoredIndustry} from "../industryOptions.ts";
-import type {IndustrySlug} from "../industryOptions.ts";
+import type {IndustrySlug} from "../../model/industryModels.ts";
 import {useIndustryPickerDialogStyles} from "./IndustryPickerDialogStyles.tsx";
 
 type IndustryPickerDialogProps = {

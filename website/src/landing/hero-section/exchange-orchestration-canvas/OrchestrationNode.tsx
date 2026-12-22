@@ -17,7 +17,7 @@ export function OrchestrationNode({id, label, className, icon}: OrchestrationNod
             className={className}
         >
             {icon}
-            <Text id={"orchestration-node-text-1"}
+            <Text id={`${id}-label`}
                   weight="semibold">{label}</Text>
         </div>
     );

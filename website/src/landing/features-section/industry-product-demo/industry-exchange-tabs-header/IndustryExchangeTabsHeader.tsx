@@ -4,7 +4,6 @@ import {
 } from "@fluentui/react-components";
 import {
     BranchRegular,
-    bundleIcon,
     DocumentBulletListClockFilled,
     DocumentBulletListClockRegular,
     DocumentBulletListMultipleFilled,
@@ -12,12 +11,8 @@ import {
     DocumentOnePageFilled,
     DocumentOnePageRegular,
 } from "@fluentui/react-icons";
+import {BundledIcon} from "../../../../shared/bundled-icon/BundledIcon.tsx";
 import {useIndustryExchangeTabsHeaderStyles} from "./IndustryExchangeTabsHeaderStyles.tsx";
-
-const DocumentsIcon = bundleIcon(DocumentBulletListMultipleFilled, DocumentBulletListMultipleRegular);
-const DetailsIcon = bundleIcon(DocumentOnePageFilled, DocumentOnePageRegular);
-const ExchangeWorkflowsTabIcon = bundleIcon(BranchRegular, BranchRegular);
-const AuditIcon = bundleIcon(DocumentBulletListClockFilled, DocumentBulletListClockRegular);
 
 export function IndustryExchangeTabsHeader()
 {
@@ -40,28 +35,36 @@ export function IndustryExchangeTabsHeader()
                     <Tab
                         id="industry-demo-documents-tab"
                         value="documents"
-                        icon={<DocumentsIcon id="industry-demo-documents-tab-icon"/>}
+                        icon={<BundledIcon id="industry-demo-documents-tab-icon"
+                                           filledIcon={DocumentBulletListMultipleFilled}
+                                           regularIcon={DocumentBulletListMultipleRegular}/>}
                     >
                         Documents
                     </Tab>
                     <Tab
                         id="industry-demo-details-tab"
                         value="details"
-                        icon={<DetailsIcon id="industry-demo-details-tab-icon"/>}
+                        icon={<BundledIcon id="industry-demo-details-tab-icon"
+                                           filledIcon={DocumentOnePageFilled}
+                                           regularIcon={DocumentOnePageRegular}/>}
                     >
                         Details
                     </Tab>
                     <Tab
                         id="industry-demo-workflow-tab"
                         value="workflow"
-                        icon={<ExchangeWorkflowsTabIcon id="industry-demo-workflow-tab-icon"/>}
+                        icon={<BundledIcon id="industry-demo-workflow-tab-icon"
+                                           filledIcon={BranchRegular}
+                                           regularIcon={BranchRegular}/>}
                     >
                         Workflow
                     </Tab>
                     <Tab
                         id="industry-demo-audit-tab"
                         value="audit"
-                        icon={<AuditIcon id="industry-demo-audit-tab-icon"/>}
+                        icon={<BundledIcon id="industry-demo-audit-tab-icon"
+                                           filledIcon={DocumentBulletListClockFilled}
+                                           regularIcon={DocumentBulletListClockRegular}/>}
                     >
                         Audit
                     </Tab>

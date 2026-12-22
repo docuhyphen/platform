@@ -1,5 +1,5 @@
-import {makeStyles} from "@fluentui/react-components";
-import {BREAKPOINT_MOBILE, SPACE_MD} from "../../shared.ts";
+import {makeStyles, tokens} from "@fluentui/react-components";
+import {BREAKPOINT_MOBILE} from "../../shared.ts";
 
 const stepReveal = {
     from: {opacity: 0, transform: "translateY(2rem) scale(0.94)"},
@@ -10,7 +10,7 @@ export const useHowItWorksDesktopStepsStyles = makeStyles({
     desktopSteps: {
         display: "grid",
         gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
-        gap: SPACE_MD,
+        gap: tokens.spacingHorizontalL,
 
         [BREAKPOINT_MOBILE]: {
             display: "none",

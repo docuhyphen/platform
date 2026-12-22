@@ -1,14 +1,4 @@
-export type BillingFrequency = "annual" | "monthly";
-
-export type PricingPlan = {
-    name: string;
-    description: string;
-    annualPrice: string;
-    monthlyPrice: string;
-    annualDetail: string;
-    monthlyDetail: string;
-    cadence: string;
-};
+import type {PricingPlan} from "../../model/pricingModels.ts";
 
 export const pricingPlans: PricingPlan[] = [
     {

@@ -2,17 +2,13 @@ import {makeStyles, tokens} from "@fluentui/react-components";
 import {
     BREAKPOINT_MOBILE,
     CARD_RADIUS,
-    SPACE_LG,
-    SPACE_MD,
-    SPACE_SM,
-    SPACE_XS,
 } from "../../landing/shared.ts";
 
 export const useSecurityPageStyles = makeStyles({
     hero: {
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
         textAlign: "center",
         alignItems: "center",
     },
@@ -26,20 +22,20 @@ export const useSecurityPageStyles = makeStyles({
     grid: {
         display: "grid",
         gridTemplateColumns: "repeat(3, 1fr)",
-        gap: SPACE_LG,
+        gap: tokens.spacingHorizontalXXL,
         [BREAKPOINT_MOBILE]: {
             gridTemplateColumns: "1fr",
-            gap: SPACE_MD,
+            gap: tokens.spacingHorizontalL,
         },
     },
     pillar: {
         backgroundColor: tokens.colorNeutralBackground1,
         border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
         borderRadius: CARD_RADIUS,
-        padding: SPACE_LG,
+        padding: tokens.spacingHorizontalXXL,
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
     },
     pillarIcon: {
         width: "3rem",
@@ -52,14 +48,14 @@ export const useSecurityPageStyles = makeStyles({
         justifyContent: "center",
     },
     band: {
-        marginTop: SPACE_LG,
+        marginTop: tokens.spacingVerticalXXL,
         backgroundColor: tokens.colorNeutralBackground1,
         border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
         borderRadius: CARD_RADIUS,
-        padding: SPACE_LG,
+        padding: tokens.spacingHorizontalXXL,
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_MD,
+        gap: tokens.spacingVerticalL,
     },
     list: {
         listStyle: "none",
@@ -67,7 +63,7 @@ export const useSecurityPageStyles = makeStyles({
         padding: 0,
         display: "grid",
         gridTemplateColumns: "1fr 1fr",
-        gap: SPACE_SM,
+        gap: tokens.spacingHorizontalM,
         [BREAKPOINT_MOBILE]: {
             gridTemplateColumns: "1fr",
         },
@@ -75,16 +71,16 @@ export const useSecurityPageStyles = makeStyles({
     listItem: {
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_XS,
-        padding: SPACE_SM,
+        gap: tokens.spacingVerticalS,
+        padding: tokens.spacingHorizontalM,
         borderLeft: `${tokens.strokeWidthThicker} solid ${tokens.colorBrandStroke1}`,
         backgroundColor: tokens.colorNeutralBackground2,
         borderRadius: tokens.borderRadiusLarge,
     },
     cta: {
-        marginTop: SPACE_LG,
+        marginTop: tokens.spacingVerticalXXL,
         display: "flex",
-        gap: SPACE_MD,
+        gap: tokens.spacingHorizontalL,
         flexWrap: "wrap",
     },
 });

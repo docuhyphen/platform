@@ -1,5 +1,4 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
-import {SPACE_MD} from "../../shared.ts";
 
 export const useSpeakToSalesFeedbackStyles = makeStyles({
     feedback: {
@@ -7,7 +6,7 @@ export const useSpeakToSalesFeedbackStyles = makeStyles({
         flexDirection: "column",
         alignItems: "center",
         justifyContent: "center",
-        gap: SPACE_MD,
+        gap: tokens.spacingVerticalL,
         padding: `${tokens.spacingVerticalXXXL} 0`,
         textAlign: "center",
     },

@@ -17,9 +17,9 @@ export function GuidedDemoPanel({idPrefix}: GuidedDemoPanelProps)
             id={`${idPrefix}-guided-demo-panel`}
             className={styles.panel}
         >
-            <Title3 id={"guided-demo-panel-title3-1"}
+            <Title3 id={`${idPrefix}-guided-demo-title`}
                     as="h2">Want a guided demo?</Title3>
-            <Text id={"guided-demo-panel-text-1"}>
+            <Text id={`${idPrefix}-guided-demo-description`}>
                 Fill out a short form and our sales team will reach out within one
                 business day to schedule a personalized walkthrough.
             </Text>

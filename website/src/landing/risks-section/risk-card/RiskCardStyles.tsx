@@ -1,10 +1,10 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
-import {CARD_RADIUS, SPACE_LG, SPACE_SM, SPACE_XS} from "../../shared.ts";
+import {CARD_RADIUS} from "../../shared.ts";
 
 const ACCENT_BORDER_WIDTH = "0.4rem";
 
 const accentGradient = (start: string, end: string) =>
-    `linear-gradient(135deg, color-mix(in srgb, ${start} 35%, transparent) 0%, color-mix(in srgb, ${end} 15%, transparent) 100%)`;
+    `linear-gradient(135deg, color-mix(in srgb, ${start} 35%, ${tokens.colorTransparentBackground}) 0%, color-mix(in srgb, ${end} 15%, ${tokens.colorTransparentBackground}) 100%)`;
 
 export const useRiskCardStyles = makeStyles({
     card: {
@@ -45,16 +45,16 @@ export const useRiskCardStyles = makeStyles({
     },
 
     cardContent: {
-        padding: SPACE_LG,
+        padding: tokens.spacingHorizontalXXL,
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
     },
 
     cardSubtitle: {
         display: "flex",
         alignItems: "center",
-        gap: SPACE_XS,
+        gap: tokens.spacingHorizontalS,
         color: tokens.colorNeutralForeground2,
         fontSize: tokens.fontSizeBase400,
         lineHeight: tokens.lineHeightBase400,
@@ -76,6 +76,6 @@ export const useRiskCardStyles = makeStyles({
     },
 
     cardParagraph: {
-        marginTop: SPACE_XS,
+        marginTop: tokens.spacingVerticalS,
     },
 });

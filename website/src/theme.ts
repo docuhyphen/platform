@@ -1,7 +1,7 @@
 import {createDarkTheme, createLightTheme} from "@fluentui/react-components";
 import type {BrandVariants, Theme} from "@fluentui/react-components";
 
-const mainTheme: BrandVariants = {
+export const brandVariants: BrandVariants = {
     10: "#030204",
     20: "#17161E",
     30: "#232433",
@@ -23,14 +23,14 @@ const mainTheme: BrandVariants = {
 const fontFamily = "'Manrope Variable', 'Segoe UI', Arial, sans-serif";
 
 export const lightTheme: Theme = {
-    ...createLightTheme(mainTheme),
+    ...createLightTheme(brandVariants),
     fontFamilyBase: fontFamily,
 };
 
 export const darkTheme: Theme = {
-    ...createDarkTheme(mainTheme),
+    ...createDarkTheme(brandVariants),
     fontFamilyBase: fontFamily,
-    colorBrandForeground1: mainTheme[110],
-    colorBrandForeground2: mainTheme[120],
+    colorBrandForeground1: brandVariants[110],
+    colorBrandForeground2: brandVariants[120],
 };
 

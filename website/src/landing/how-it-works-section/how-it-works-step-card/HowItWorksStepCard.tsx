@@ -1,5 +1,5 @@
 import {Text, Title3, mergeClasses} from "@fluentui/react-components";
-import type {HowItWorksStep} from "../howItWorksSteps.ts";
+import type {HowItWorksStep} from "../../../model/howItWorksModels.ts";
 import {useHowItWorksStepCardStyles} from "./HowItWorksStepCardStyles.tsx";
 
 interface HowItWorksStepCardProps

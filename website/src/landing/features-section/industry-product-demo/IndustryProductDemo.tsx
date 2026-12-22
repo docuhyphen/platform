@@ -1,4 +1,4 @@
-import type {IndustryExperience} from "../featureContent.ts";
+import type {IndustryExperience} from "../../../model/industryModels.ts";
 import {IndustryDemoHeader} from "./industry-demo-header/IndustryDemoHeader.tsx";
 import {IndustryDocumentView} from "./industry-document-view/IndustryDocumentView.tsx";
 import {IndustryExchangeList} from "./industry-exchange-list/IndustryExchangeList.tsx";

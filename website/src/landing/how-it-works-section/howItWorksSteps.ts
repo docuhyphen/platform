@@ -1,23 +1,4 @@
-export type HowItWorksIllustrationClass =
-    | "illustrationOne"
-    | "illustrationTwo"
-    | "illustrationThree"
-    | "illustrationFour";
-
-export type HowItWorksAnimationClass =
-    | "stepFirst"
-    | "stepSecond"
-    | "stepThird"
-    | "stepFourth";
-
-export type HowItWorksStep = {
-    number: string;
-    title: string;
-    description: string;
-    illustrationLabel: string;
-    illustrationClass: HowItWorksIllustrationClass;
-    animationClass: HowItWorksAnimationClass;
-};
+import type {HowItWorksStep} from "../../model/howItWorksModels.ts";
 
 export const STEP_ROTATION_INTERVAL_MS = 8000;
 

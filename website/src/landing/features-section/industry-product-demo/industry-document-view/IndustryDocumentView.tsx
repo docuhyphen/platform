@@ -1,19 +1,17 @@
 import {Button, ProgressBar, Text} from "@fluentui/react-components";
 import {
-    bundleIcon,
     FolderZipFilled,
     FolderZipRegular,
     Search16Regular,
 } from "@fluentui/react-icons";
-import type {IndustryExperience} from "../../featureContent.ts";
+import {BundledIcon} from "../../../../shared/bundled-icon/BundledIcon.tsx";
+import type {IndustryExperience} from "../../../../model/industryModels.ts";
 import {IndustryDocumentCards} from "../industry-document-cards/IndustryDocumentCards.tsx";
 import {IndustryDocumentPreview} from "../industry-document-preview/IndustryDocumentPreview.tsx";
 import {IndustryDocumentToolbar} from "../industry-document-toolbar/IndustryDocumentToolbar.tsx";
 import {IndustryExchangeDetailHeader} from "../industry-exchange-detail-header/IndustryExchangeDetailHeader.tsx";
 import {IndustryExchangeTabsHeader} from "../industry-exchange-tabs-header/IndustryExchangeTabsHeader.tsx";
 import {useIndustryDocumentViewStyles} from "./IndustryDocumentViewStyles.tsx";
-
-const ZipDocumentsIcon = bundleIcon(FolderZipFilled, FolderZipRegular);
 
 interface IndustryDocumentViewProps
 {
@@ -50,7 +48,9 @@ export function IndustryDocumentView({industry}: IndustryDocumentViewProps)
                             shape="circular"
                             size="small"
                             aria-label="Download all uploaded documents"
-                            icon={<ZipDocumentsIcon id={"industry-demo-download-documents-zip-icon"}/>}/>
+                            icon={<BundledIcon id={"industry-demo-download-documents-zip-icon"}
+                                               filledIcon={FolderZipFilled}
+                                               regularIcon={FolderZipRegular}/>}/>
                     <div id={"industry-demo-document-progress"}
                          className={styles.progressSummary}
                          aria-label={`1 of ${documentCount} documents uploaded`}>

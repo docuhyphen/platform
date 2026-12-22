@@ -1,34 +1,6 @@
 import {useRef, useState} from "react";
-import type {ChangeEvent} from "react";
 import {getApiBaseUrl} from "../../shared/apiBaseUrl.ts";
-
-export type SalesFormState = {
-    firstName: string;
-    lastName: string;
-    workEmail: string;
-    phone: string;
-    organizationName: string;
-    organizationType: string;
-    companySize: string;
-    country: string;
-    message: string;
-    website: string;
-};
-
-export type SalesFormErrors = Partial<Record<keyof SalesFormState, string>>;
-
-export type SubmitStatus = "idle" | "submitting" | "success" | "error";
-
-export type SalesFieldChangeEvent = ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>;
-
-export type SalesFormUpdate = (field: keyof SalesFormState) => (event: SalesFieldChangeEvent) => void;
-
-export type SalesFormFieldsProps = {
-    form: SalesFormState;
-    errors: SalesFormErrors;
-    update: SalesFormUpdate;
-    isSubmitting: boolean;
-};
+import type {SalesFormErrors, SalesFormState, SalesFormUpdate, SubmitStatus} from "../../model/salesEnquiryModels.ts";
 
 const emptyForm: SalesFormState = {
     firstName: "",
@@ -74,10 +46,13 @@ const validate = (form: SalesFormState): SalesFormErrors =>
     return errors;
 };
 
+const hasErrorMessage = (data: unknown): data is {errorMessage: string} =>
+    typeof data === "object" && data !== null && "errorMessage" in data && typeof data.errorMessage === "string";
+
 const readErrorMessage = async (response: Response): Promise<string> =>
 {
-    const data = await response.clone().json().catch(() => null) as {errorMessage?: string} | null;
-    if (data?.errorMessage) return data.errorMessage;
+    const data: unknown = await response.clone().json().catch(() => null);
+    if (hasErrorMessage(data) && data.errorMessage) return data.errorMessage;
 
     const text = await response.text().catch(() => "");
     return text || `Server error (${response.status}). Please try again.`;

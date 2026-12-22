@@ -1,5 +1,5 @@
 import {absoluteUrl, SITE_URL} from "./seoConfig.ts";
-import type {RouteSeo} from "./seoConfig.ts";
+import type {RouteSeo} from "../model/seoModels.ts";
 
 type JsonLdValue = Record<string, unknown>;
 

@@ -1,9 +1,9 @@
 import {Text, Title1} from "@fluentui/react-components";
 import {PageShell} from "../../shared/page-shell/PageShell.tsx";
 import {LinkButton} from "../../shared/LinkButton.tsx";
-import {AboutCommitments} from "./AboutCommitments.tsx";
-import {AboutExchangeVisual} from "./AboutExchangeVisual.tsx";
-import {AboutPrinciples} from "./AboutPrinciples.tsx";
+import {AboutCommitments} from "./about-commitments/AboutCommitments.tsx";
+import {AboutExchangeVisual} from "./about-exchange-visual/AboutExchangeVisual.tsx";
+import {AboutPrinciples} from "./about-principles/AboutPrinciples.tsx";
 import {useAboutPageStyles} from "./AboutPageStyles.tsx";
 
 export function AboutPage()

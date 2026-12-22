@@ -10,13 +10,14 @@ import {
 } from "@fluentui/react-components";
 import {useState} from "react";
 import {PageShell} from "../../shared/page-shell/PageShell.tsx";
+import {toElementId} from "../../shared/toElementId.ts";
 import {SIGN_UP_URL} from "../../landing/shared.ts";
 import {featureRows, pricingPlans} from "./PricingPageData.ts";
-import type {BillingFrequency} from "./PricingPageData.ts";
-import {PricingFeatureValue} from "./PricingFeatureValue.tsx";
-import {PricingIntroduction} from "./PricingIntroduction.tsx";
-import {PricingNotes} from "./PricingNotes.tsx";
-import {PricingPlanHeaderCell} from "./PricingPlanHeaderCell.tsx";
+import type {BillingFrequency} from "../../model/pricingModels.ts";
+import {PricingFeatureValue} from "./pricing-feature-value/PricingFeatureValue.tsx";
+import {PricingIntroduction} from "./pricing-introduction/PricingIntroduction.tsx";
+import {PricingNotes} from "./pricing-notes/PricingNotes.tsx";
+import {PricingPlanHeaderCell} from "./pricing-plan-header-cell/PricingPlanHeaderCell.tsx";
 import {usePricingPageStyles} from "./PricingPageStyles.tsx";
 
 export function PricingPage()
@@ -67,20 +68,23 @@ export function PricingPage()
                                 </TableRow>
                             </TableHeader>
                             <TableBody id={"pricing-table-body"}>
-                                {featureRows.map(([feature, free, personal, business]) => (
-                                    <TableRow id={`pricing-feature-row-${feature}`}
-                                              key={feature}>
-                                        <TableHeaderCell id={`pricing-feature-cell-${feature}`}
-                                                         className={styles.featureCell}>{feature}</TableHeaderCell>
-                                        {[free, personal, business].map((value, index) => (
-                                            <TableCell id={`pricing-value-cell-${feature}-${index}`}
-                                                       key={`${feature}-${index}`}>
-                                                <PricingFeatureValue id={`pricing-value-${feature}-${index}`}
-                                                                     value={value}/>
-                                            </TableCell>
-                                        ))}
-                                    </TableRow>
-                                ))}
+                                {featureRows.map(([feature, ...planValues]) => {
+                                    const featureKey = toElementId(feature);
+                                    return (
+                                        <TableRow id={`pricing-feature-row-${featureKey}`}
+                                                  key={feature}>
+                                            <TableHeaderCell id={`pricing-feature-cell-${featureKey}`}
+                                                             className={styles.featureCell}>{feature}</TableHeaderCell>
+                                            {pricingPlans.map((plan, planIndex) => (
+                                                <TableCell id={`pricing-value-cell-${featureKey}-${toElementId(plan.name)}`}
+                                                           key={plan.name}>
+                                                    <PricingFeatureValue id={`pricing-value-${featureKey}-${toElementId(plan.name)}`}
+                                                                         value={planValues[planIndex]}/>
+                                                </TableCell>
+                                            ))}
+                                        </TableRow>
+                                    );
+                                })}
                             </TableBody>
                         </Table>
                     </div>

@@ -1,5 +1,5 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
-import {BREAKPOINT_MOBILE, CARD_RADIUS, SPACE_MD, SPACE_SM, SPACE_XS} from "../shared.ts";
+import {BREAKPOINT_MOBILE, CARD_RADIUS} from "../shared.ts";
 
 export const useIndustryPickerDialogStyles = makeStyles({
     surface: {
@@ -26,12 +26,12 @@ export const useIndustryPickerDialogStyles = makeStyles({
     grid: {
         display: "grid",
         gridTemplateColumns: "1fr 1fr",
-        gap: SPACE_SM,
-        marginTop: SPACE_MD,
+        gap: tokens.spacingHorizontalM,
+        marginTop: tokens.spacingVerticalL,
 
         [BREAKPOINT_MOBILE]: {
             gridTemplateColumns: "1fr",
-            gap: SPACE_XS,
+            gap: tokens.spacingHorizontalS,
         },
     },
 
@@ -45,7 +45,7 @@ export const useIndustryPickerDialogStyles = makeStyles({
     actions: {
         display: "flex",
         justifyContent: "flex-end",
-        gap: SPACE_SM,
-        paddingTop: SPACE_MD,
+        gap: tokens.spacingHorizontalM,
+        paddingTop: tokens.spacingVerticalL,
     },
 });

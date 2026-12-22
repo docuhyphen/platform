@@ -56,7 +56,7 @@ export const audienceGroups: AudienceGroup[] = [
             },
             {
                 title: "Corporate secretarial services",
-                body: "Secure storage and exchange of statutory and company records.",
+                body: "Secure storage and Exchange of statutory and company records.",
             },
         ],
     },

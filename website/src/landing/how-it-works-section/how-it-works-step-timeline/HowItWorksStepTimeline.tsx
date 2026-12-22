@@ -1,7 +1,7 @@
 import {ProgressBar, mergeClasses} from "@fluentui/react-components";
-import type {HowItWorksStep} from "../howItWorksSteps.ts";
-import {HowItWorksPauseButton} from "./HowItWorksPauseButton.tsx";
-import {HowItWorksStepMarker} from "./HowItWorksStepMarker.tsx";
+import type {HowItWorksStep} from "../../../model/howItWorksModels.ts";
+import {HowItWorksPauseButton} from "./how-it-works-pause-button/HowItWorksPauseButton.tsx";
+import {HowItWorksStepMarker} from "./how-it-works-step-marker/HowItWorksStepMarker.tsx";
 import {useHowItWorksStepTimelineStyles} from "./HowItWorksStepTimelineStyles.tsx";
 
 interface HowItWorksStepTimelineProps

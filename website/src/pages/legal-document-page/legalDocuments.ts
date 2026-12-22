@@ -1,4 +1,4 @@
-import type {LegalDocument} from "./LegalDocumentPage.tsx";
+import type {LegalDocument} from "../../model/legalDocumentModels.ts";
 
 export const privacyPolicyDocument: LegalDocument = {
     title: "Privacy Policy",

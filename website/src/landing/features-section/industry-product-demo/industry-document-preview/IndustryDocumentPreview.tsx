@@ -1,4 +1,4 @@
-import type {IndustryDocumentExample} from "../../featureContent.ts";
+import type {IndustryDocumentExample} from "../../../../model/industryModels.ts";
 import {useIndustryDocumentPreviewStyles} from "./IndustryDocumentPreviewStyles.tsx";
 
 interface IndustryDocumentPreviewProps

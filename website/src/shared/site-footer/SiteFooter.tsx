@@ -21,7 +21,7 @@ export function SiteFooter()
                     id="site-footer-logo"
                     className={styles.logo}
                 >
-                    <AppLogo/>
+                    <AppLogo idPrefix="site-footer"/>
                     <Text
                         id="site-footer-copyright"
                         size={200}

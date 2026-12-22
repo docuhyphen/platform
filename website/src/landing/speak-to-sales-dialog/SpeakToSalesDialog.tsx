@@ -1,17 +1,16 @@
 import {
     Button,
     Dialog,
-    DialogActions,
     DialogBody,
     DialogContent,
     DialogSurface,
     DialogTitle,
     DialogTrigger,
-    Spinner,
 } from "@fluentui/react-components";
-import {Dismiss24Regular, Send24Regular} from "@fluentui/react-icons";
+import {Dismiss24Regular} from "@fluentui/react-icons";
 import {useState} from "react";
 import type {ReactElement} from "react";
+import {SpeakToSalesDialogActions} from "./speak-to-sales-dialog-actions/SpeakToSalesDialogActions.tsx";
 import {SpeakToSalesFeedback} from "./speak-to-sales-feedback/SpeakToSalesFeedback.tsx";
 import {SpeakToSalesForm} from "./speak-to-sales-form/SpeakToSalesForm.tsx";
 import {useSpeakToSalesDialogStyles} from "./SpeakToSalesDialogStyles.tsx";
@@ -80,8 +79,7 @@ export function SpeakToSalesDialog({trigger}: SpeakToSalesDialogProps)
                         {submitStatus === "success" && <SpeakToSalesFeedback status="success"/>}
                         {submitStatus === "error" && (
                             <SpeakToSalesFeedback status="error"
-                                                  errorMessage={errorMessage}
-                                                  onRetry={retry}/>
+                                                  errorMessage={errorMessage}/>
                         )}
                         {isEditing && (
                             <SpeakToSalesForm form={form}
@@ -91,41 +89,10 @@ export function SpeakToSalesDialog({trigger}: SpeakToSalesDialogProps)
                         )}
                     </DialogContent>
 
-                    <DialogActions id={"speak-to-sales-dialog-actions"}
-                                   className={styles.actions}>
-                        {submitStatus === "success" ? (
-                            <DialogTrigger action="close">
-                                <Button id={"speak-to-sales-close-btn"}
-                                        appearance="primary"
-                                        shape="circular">
-                                    Close
-                                </Button>
-                            </DialogTrigger>
-                        ) : submitStatus !== "error" && (
-                            <>
-                                <Button id={"speak-to-sales-submit-btn"}
-                                        appearance="primary"
-                                        shape="circular"
-                                        icon={isSubmitting
-                                            ? <Spinner id={"speak-to-sales-submit-spinner"}
-                                                       size="tiny"/>
-                                            : <Send24Regular id={"speak-to-sales-submit-icon"}/>}
-                                        iconPosition="after"
-                                        disabled={!isValid || isSubmitting}
-                                        onClick={handleSubmit}>
-                                    {isSubmitting ? "Sending..." : "Send enquiry"}
-                                </Button>
-                                <DialogTrigger action="close">
-                                    <Button id={"speak-to-sales-cancel-btn"}
-                                            appearance="secondary"
-                                            shape="circular"
-                                            disabled={isSubmitting}>
-                                        Cancel
-                                    </Button>
-                                </DialogTrigger>
-                            </>
-                        )}
-                    </DialogActions>
+                    <SpeakToSalesDialogActions submitStatus={submitStatus}
+                                               isValid={isValid}
+                                               onSubmit={handleSubmit}
+                                               onRetry={retry}/>
                 </DialogBody>
             </DialogSurface>
         </Dialog>

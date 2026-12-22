@@ -2,9 +2,9 @@ import {Button, mergeClasses} from "@fluentui/react-components";
 import {Link, useLocation, useNavigate} from "react-router-dom";
 import AppLogo from "../../app-logo/AppLogo.tsx";
 import {SIGN_IN_URL, SIGN_UP_URL} from "../shared.ts";
-import {DesktopNavigationLinks} from "./DesktopNavigationLinks.tsx";
+import {DesktopNavigationLinks} from "./desktop-navigation-links/DesktopNavigationLinks.tsx";
 import {useLandingHeaderStyles} from "./LandingHeaderStyles.tsx";
-import {MobileNavigationMenu} from "./MobileNavigationMenu.tsx";
+import {MobileNavigationMenu} from "./mobile-navigation-menu/MobileNavigationMenu.tsx";
 
 interface LandingHeaderProps
 {
@@ -37,7 +37,7 @@ export function LandingHeader({fixed = false}: LandingHeaderProps)
                         aria-label="DocuHyphen home"
                         className={styles.logo}
                     >
-                        <AppLogo/>
+                        <AppLogo idPrefix="landing-header"/>
                     </Link>
                     <DesktopNavigationLinks
                         activePath={location.pathname}

@@ -2,14 +2,10 @@ import {makeStyles, tokens} from "@fluentui/react-components";
 import {
     BREAKPOINT_MOBILE,
     CARD_RADIUS,
-    LAW_SECTION_GRADIENT,
+    BRAND_SECTION_GRADIENT,
     SECTION_PADDING_DESKTOP,
     SECTION_PADDING_MOBILE,
     SECTION_TOP_RADIUS,
-    SPACE_LG,
-    SPACE_SM,
-    SPACE_XL,
-    SPACE_XS,
     SUBHEADING_FONT_WEIGHT,
     WIDTH_CONTENT,
     WIDTH_SUBTITLE,
@@ -18,7 +14,7 @@ import {
 export const useAudienceSectionStyles = makeStyles({
     wrapper: {
         color: tokens.colorNeutralForegroundOnBrand,
-        background: LAW_SECTION_GRADIENT,
+        background: BRAND_SECTION_GRADIENT,
         padding: SECTION_PADDING_DESKTOP,
         boxSizing: "border-box",
         borderTopLeftRadius: SECTION_TOP_RADIUS,
@@ -32,10 +28,10 @@ export const useAudienceSectionStyles = makeStyles({
     intro: {
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
         maxWidth: WIDTH_CONTENT,
         margin: "0 auto",
-        marginBottom: SPACE_XL,
+        marginBottom: tokens.spacingVerticalXXXL,
         alignItems: "flex-start",
     },
 
@@ -51,10 +47,10 @@ export const useAudienceSectionStyles = makeStyles({
         maxWidth: WIDTH_CONTENT,
         width: "100%",
         color: tokens.colorNeutralForegroundOnBrand,
-        backgroundColor: "transparent",
+        backgroundColor: tokens.colorTransparentBackground,
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_LG,
+        gap: tokens.spacingVerticalXXL,
         padding: 0,
 
         [BREAKPOINT_MOBILE]: {
@@ -85,11 +81,11 @@ export const useAudienceSectionStyles = makeStyles({
         border: `${tokens.strokeWidthThicker} dotted ${tokens.colorNeutralStrokeAlpha2}`,
         borderRadius: CARD_RADIUS,
         padding: tokens.spacingVerticalM,
-        marginTop: SPACE_XS,
-        paddingLeft: SPACE_SM,
+        marginTop: tokens.spacingVerticalS,
+        paddingLeft: tokens.spacingHorizontalM,
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
 
         "& li": {
             display: "flex",

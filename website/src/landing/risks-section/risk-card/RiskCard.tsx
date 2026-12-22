@@ -1,5 +1,5 @@
 import {Badge, Button, Text, mergeClasses} from "@fluentui/react-components";
-import type {RiskItem} from "../risksContent.ts";
+import type {RiskItem} from "../../../model/riskModels.ts";
 import {useRiskCardStyles} from "./RiskCardStyles.tsx";
 
 interface RiskCardProps

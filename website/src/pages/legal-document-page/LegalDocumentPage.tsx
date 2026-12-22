@@ -1,19 +1,9 @@
 import {Text, Title1, Title3} from "@fluentui/react-components";
+import type {LegalDocument} from "../../model/legalDocumentModels.ts";
 import {LinkButton} from "../../shared/LinkButton.tsx";
 import {PageShell} from "../../shared/page-shell/PageShell.tsx";
+import {toElementId} from "../../shared/toElementId.ts";
 import {useLegalDocumentPageStyles} from "./LegalDocumentPageStyles.tsx";
-
-export type LegalSection = {
-    heading: string;
-    paragraphs: readonly string[];
-};
-
-export type LegalDocument = {
-    title: string;
-    pageId: string;
-    summary: string;
-    sections: readonly LegalSection[];
-};
 
 type LegalDocumentPageProps = {
     document: LegalDocument;
@@ -53,31 +43,34 @@ export function LegalDocumentPage({document}: LegalDocumentPageProps)
                     id={`${document.pageId}-content`}
                     className={styles.content}
                 >
-                    {document.sections.map((section, sectionIndex) => (
-                        <section
-                            id={`${document.pageId}-section-${sectionIndex + 1}`}
-                            className={styles.section}
-                            key={section.heading}
-                        >
-                            <Title3
-                                id={`${document.pageId}-section-${sectionIndex + 1}-title`}
-                                as="h2"
-                                className={styles.sectionTitle}
+                    {document.sections.map((section) => {
+                        const sectionId = `${document.pageId}-section-${toElementId(section.heading)}`;
+                        return (
+                            <section
+                                id={sectionId}
+                                className={styles.section}
+                                key={section.heading}
                             >
-                                {section.heading}
-                            </Title3>
-                            {section.paragraphs.map((paragraph, paragraphIndex) => (
-                                <Text
-                                    id={`${document.pageId}-section-${sectionIndex + 1}-paragraph-${paragraphIndex + 1}`}
-                                    as="p"
-                                    className={styles.paragraph}
-                                    key={paragraph}
+                                <Title3
+                                    id={`${sectionId}-title`}
+                                    as="h2"
+                                    className={styles.sectionTitle}
                                 >
-                                    {paragraph}
-                                </Text>
-                            ))}
-                        </section>
-                    ))}
+                                    {section.heading}
+                                </Title3>
+                                {section.paragraphs.map((paragraph, paragraphIndex) => (
+                                    <Text
+                                        id={`${sectionId}-paragraph-${paragraphIndex + 1}`}
+                                        as="p"
+                                        className={styles.paragraph}
+                                        key={paragraph}
+                                    >
+                                        {paragraph}
+                                    </Text>
+                                ))}
+                            </section>
+                        );
+                    })}
                 </div>
                 <div
                     id={`${document.pageId}-actions`}

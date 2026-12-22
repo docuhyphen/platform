@@ -1,11 +1,11 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
-import {BREAKPOINT_MOBILE, SPACE_SM, SPACE_XL, WIDTH_CONTENT} from "../../shared.ts";
+import {BREAKPOINT_MOBILE, WIDTH_CONTENT} from "../../shared.ts";
 
 export const useIndustryExperienceStyles = makeStyles({
     section: {
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_XL,
+        gap: tokens.spacingVerticalXXXL,
         width: "100%",
         maxWidth: `min(92rem, calc(100vw - ${tokens.spacingHorizontalXXXL}))`,
         margin: "0 auto",
@@ -22,7 +22,7 @@ export const useIndustryExperienceStyles = makeStyles({
         display: "flex",
         flexDirection: "column",
         alignItems: "flex-start",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
         textAlign: "left",
     },
 

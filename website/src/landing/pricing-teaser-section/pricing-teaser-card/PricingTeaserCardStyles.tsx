@@ -1,5 +1,5 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
-import {CARD_RADIUS, SPACE_LG, SPACE_MD, SPACE_SM, SPACE_XS} from "../../shared.ts";
+import {CARD_RADIUS} from "../../shared.ts";
 
 export const usePricingTeaserCardStyles = makeStyles({
     card: {
@@ -7,10 +7,10 @@ export const usePricingTeaserCardStyles = makeStyles({
         backgroundColor: tokens.colorNeutralBackground1,
         border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
         borderRadius: CARD_RADIUS,
-        padding: SPACE_LG,
+        padding: tokens.spacingHorizontalXXL,
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
     },
 
     cardFeatured: {
@@ -32,7 +32,7 @@ export const usePricingTeaserCardStyles = makeStyles({
     metaRow: {
         display: "flex",
         alignItems: "center",
-        gap: SPACE_XS,
+        gap: tokens.spacingHorizontalS,
     },
 
     metaIcon: {
@@ -52,7 +52,7 @@ export const usePricingTeaserCardStyles = makeStyles({
     priceRow: {
         display: "flex",
         alignItems: "baseline",
-        gap: SPACE_XS,
+        gap: tokens.spacingHorizontalS,
     },
 
     price: {
@@ -69,13 +69,13 @@ export const usePricingTeaserCardStyles = makeStyles({
 
     blurb: {
         color: tokens.colorNeutralForeground2,
-        marginBottom: SPACE_SM,
+        marginBottom: tokens.spacingVerticalM,
     },
 
     bullets: {
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_XS,
+        gap: tokens.spacingVerticalS,
         flex: 1,
         margin: 0,
         padding: 0,
@@ -85,7 +85,7 @@ export const usePricingTeaserCardStyles = makeStyles({
     bullet: {
         display: "flex",
         alignItems: "center",
-        gap: SPACE_XS,
+        gap: tokens.spacingHorizontalS,
         color: tokens.colorNeutralForeground1,
         fontSize: tokens.fontSizeBase300,
     },
@@ -101,13 +101,13 @@ export const usePricingTeaserCardStyles = makeStyles({
     },
 
     cta: {
-        marginTop: SPACE_MD,
+        marginTop: tokens.spacingVerticalL,
     },
 
     featuredBadge: {
         position: "absolute",
         top: `calc(-1 * ${tokens.spacingVerticalMNudge})`,
-        left: SPACE_LG,
+        left: tokens.spacingHorizontalXXL,
         background: tokens.colorBrandBackground,
         color: tokens.colorNeutralForegroundOnBrand,
         padding: `${tokens.spacingVerticalXXS} ${tokens.spacingHorizontalMNudge}`,

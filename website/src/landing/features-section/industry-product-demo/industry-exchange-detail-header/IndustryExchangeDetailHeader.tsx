@@ -1,6 +1,5 @@
 import {Button} from "@fluentui/react-components";
 import {
-    bundleIcon,
     ChevronDownFilled,
     ChevronDownRegular,
     DocumentAddFilled,
@@ -11,17 +10,13 @@ import {
     WindowEditFilled,
     WindowEditRegular,
 } from "@fluentui/react-icons";
+import {BundledIcon} from "../../../../shared/bundled-icon/BundledIcon.tsx";
 import {useIndustryExchangeDetailHeaderStyles} from "./IndustryExchangeDetailHeaderStyles.tsx";
 
 interface IndustryExchangeDetailHeaderProps
 {
     title: string;
 }
-
-const DocumentAddIcon = bundleIcon(DocumentAddFilled, DocumentAddRegular);
-const EditExchangeIcon = bundleIcon(WindowEditFilled, WindowEditRegular);
-const ManageAccessIcon = bundleIcon(PeopleLockFilled, PeopleLockRegular);
-const ToggleHeaderDownIcon = bundleIcon(ChevronDownFilled, ChevronDownRegular);
 
 export function IndustryExchangeDetailHeader({title}: IndustryExchangeDetailHeaderProps)
 {
@@ -49,8 +44,10 @@ export function IndustryExchangeDetailHeader({title}: IndustryExchangeDetailHead
                     shape="circular"
                     aria-label="Add Exchange Document"
                     icon={
-                        <DocumentAddIcon
+                        <BundledIcon
                             id="industry-demo-add-document-icon"
+                            filledIcon={DocumentAddFilled}
+                            regularIcon={DocumentAddRegular}
                             aria-hidden="true"
                         />
                     }
@@ -62,8 +59,10 @@ export function IndustryExchangeDetailHeader({title}: IndustryExchangeDetailHead
                     shape="circular"
                     aria-label="Edit"
                     icon={
-                        <EditExchangeIcon
+                        <BundledIcon
                             id="industry-demo-edit-exchange-icon"
+                            filledIcon={WindowEditFilled}
+                            regularIcon={WindowEditRegular}
                             aria-hidden="true"
                         />
                     }
@@ -75,8 +74,10 @@ export function IndustryExchangeDetailHeader({title}: IndustryExchangeDetailHead
                     shape="circular"
                     aria-label="Manage access"
                     icon={
-                        <ManageAccessIcon
+                        <BundledIcon
                             id="industry-demo-manage-participants-icon"
+                            filledIcon={PeopleLockFilled}
+                            regularIcon={PeopleLockRegular}
                             aria-hidden="true"
                         />
                     }
@@ -102,8 +103,10 @@ export function IndustryExchangeDetailHeader({title}: IndustryExchangeDetailHead
                     size="small"
                     aria-label="Expand details"
                     icon={
-                        <ToggleHeaderDownIcon
+                        <BundledIcon
                             id="industry-demo-collapse-exchange-icon"
+                            filledIcon={ChevronDownFilled}
+                            regularIcon={ChevronDownRegular}
                             aria-hidden="true"
                         />
                     }

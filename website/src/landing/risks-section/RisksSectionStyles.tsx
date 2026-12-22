@@ -3,10 +3,6 @@ import {
     BREAKPOINT_MOBILE,
     SECTION_PADDING_DESKTOP,
     SECTION_PADDING_MOBILE,
-    SPACE_LG,
-    SPACE_MD,
-    SPACE_SM,
-    SPACE_XL,
     SUBHEADING_FONT_WEIGHT,
     WIDTH_CONTENT,
     WIDTH_SUBTITLE,
@@ -30,10 +26,10 @@ export const useRisksSectionStyles = makeStyles({
     introWrapper: {
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_LG,
+        gap: tokens.spacingVerticalXXL,
         maxWidth: WIDTH_CONTENT,
         margin: "0 auto",
-        marginBottom: SPACE_XL,
+        marginBottom: tokens.spacingVerticalXXXL,
         alignItems: "flex-start",
     },
 
@@ -41,29 +37,29 @@ export const useRisksSectionStyles = makeStyles({
         display: "flex",
         flexDirection: "column",
         alignItems: "flex-start",
-        gap: SPACE_SM,
+        gap: tokens.spacingVerticalM,
 
         [BREAKPOINT_MOBILE]: {
-            gap: SPACE_SM,
+            gap: tokens.spacingHorizontalM,
         },
     },
 
     cardsWrapper: {
         boxSizing: "border-box",
-        background: "transparent",
+        background: tokens.colorTransparentBackground,
         marginTop: 0,
     },
 
     cardsContainer: {
         display: "grid",
-        gap: SPACE_LG,
+        gap: tokens.spacingHorizontalXXL,
         gridTemplateColumns: "repeat(2, 1fr)",
         maxWidth: WIDTH_CONTENT,
         margin: "0 auto",
 
         [BREAKPOINT_MOBILE]: {
             gridTemplateColumns: "1fr",
-            gap: SPACE_MD,
+            gap: tokens.spacingHorizontalL,
         },
     },
 

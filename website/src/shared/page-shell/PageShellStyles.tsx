@@ -4,7 +4,6 @@ import {
     HEADER_HEIGHT,
     SECTION_PADDING_DESKTOP,
     SECTION_PADDING_MOBILE,
-    SPACE_LG,
     WIDTH_CONTENT,
 } from "../../landing/shared.ts";
 
@@ -32,7 +31,7 @@ export const usePageShellStyles = makeStyles({
         boxSizing: "border-box",
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_LG,
+        gap: tokens.spacingVerticalXXL,
 
         [BREAKPOINT_MOBILE]: {
             padding: SECTION_PADDING_MOBILE,

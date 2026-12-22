@@ -19,6 +19,7 @@ export function IndustryExchangeListFilters()
             <TabList id={"industry-demo-exchange-statuses"}
                      className={styles.statuses}
                      selectedValue="active"
+                     reserveSelectedTabSpace={false}
                      size="small">
                 <Tab id={"industry-demo-requests-status"}
                      value="requests">

@@ -1,22 +1,11 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
-import {BREAKPOINT_MOBILE, SPACE_MD, SPACE_SM} from "../../shared.ts";
 
 export const useSpeakToSalesFormStyles = makeStyles({
     form: {
         display: "flex",
         flexDirection: "column",
-        gap: SPACE_MD,
-        marginTop: SPACE_SM,
-    },
-
-    row: {
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: SPACE_MD,
-
-        [BREAKPOINT_MOBILE]: {
-            gridTemplateColumns: "1fr",
-        },
+        gap: tokens.spacingVerticalL,
+        marginTop: tokens.spacingVerticalM,
     },
 
     sectionLabel: {
@@ -29,14 +18,5 @@ export const useSpeakToSalesFormStyles = makeStyles({
 
     divider: {
         borderBottom: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
-    },
-
-    honeypot: {
-        position: "absolute",
-        width: "1px",
-        height: "1px",
-        overflow: "hidden",
-        left: "-9999px",
-        top: "auto",
     },
 });
