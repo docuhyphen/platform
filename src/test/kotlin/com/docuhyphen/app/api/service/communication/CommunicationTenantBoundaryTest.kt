@@ -18,7 +18,6 @@ import com.docuhyphen.app.api.service.organization.OrganizationLookupService
 import com.docuhyphen.app.api.service.subscription.OrganizationFeatureSubscriptionGuard
 import com.docuhyphen.app.api.service.subscription.PlanFeature
 import com.docuhyphen.app.api.service.user.AppUserLookupService
-import com.docuhyphen.app.api.service.variable.TemplateVariableInterpolator
 import io.quarkus.security.ForbiddenException
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertNull
@@ -76,7 +75,7 @@ class CommunicationTenantBoundaryTest
                 repository = repository,
                 appUserLookupService = AppUserLookupService(mock<AppUserRepository>()),
                 organizationLookupService = OrganizationLookupService(mock<OrganizationRepository>()),
-                interpolator = mock<TemplateVariableInterpolator>(),
+                communicationResolver = mock<CommunicationResolver>(),
                 authorizationService = authorizationService(*allowedActions),
                 authorizationContextFactory = contextFactory(context),
                 userRoleService = roleService(appAdmin, orgAdmin),

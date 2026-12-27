@@ -1,6 +1,7 @@
 package com.docuhyphen.app.api.service.communication
 
 import com.docuhyphen.app.api.model.CommunicationDtoMapper
+import com.docuhyphen.app.api.model.GeneralTagsJson
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
@@ -19,14 +20,10 @@ import com.docuhyphen.app.api.service.organization.OrganizationLookupService
 import com.docuhyphen.app.api.service.subscription.OrganizationFeatureSubscriptionGuard
 import com.docuhyphen.app.api.service.subscription.PlanFeature
 import com.docuhyphen.app.api.service.user.AppUserLookupService
-import com.docuhyphen.app.api.service.variable.TemplateVariableInterpolator
 import io.quarkus.security.ForbiddenException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import jakarta.transaction.Transactional
-import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.builtins.serializer
-import kotlinx.serialization.json.Json
 import org.slf4j.LoggerFactory
 import java.sql.Timestamp
 import java.time.Instant
@@ -37,7 +34,7 @@ class CommunicationService @Inject constructor(
     private val repository: CommunicationRepository,
     private val appUserLookupService: AppUserLookupService,
     private val organizationLookupService: OrganizationLookupService,
-    private val interpolator: TemplateVariableInterpolator,
+    private val communicationResolver: CommunicationResolver,
     private val authorizationService: AuthorizationService,
     private val authorizationContextFactory: AuthorizationContextFactory,
     private val userRoleService: UserRoleService,
@@ -45,7 +42,6 @@ class CommunicationService @Inject constructor(
 )
 {
     private val logger = LoggerFactory.getLogger(CommunicationService::class.java)
-    private val json = Json { ignoreUnknownKeys = true }
 
     fun listTemplates(scope: String?, tag: String?, isTemplate: Boolean?): List<CommunicationDto>
     {
@@ -57,7 +53,7 @@ class CommunicationService @Inject constructor(
         return repository.findAllAccessibleForCaller(principal.id, activeOrgId, isOrgAdmin)
             .asSequence()
             .filter { scope == null || it.scope.name == scope.uppercase() }
-            .filter { tag == null || decodeTags(it.generalTags).contains(tag) }
+            .filter { tag == null || GeneralTagsJson.decode(it.generalTags).contains(tag) }
             .filter { isTemplate == null || it.isTemplate == isTemplate }
             .map(CommunicationDtoMapper::toDto)
             .toList()
@@ -93,7 +89,7 @@ class CommunicationService @Inject constructor(
             body = request.body
             summary = request.summary?.trim()
             description = request.description?.trim()
-            generalTags = encodeTags(request.generalTags)
+            generalTags = GeneralTagsJson.encode(request.generalTags)
             isActive = request.isActive
             scope = resolvedScope
             organizationId = if (resolvedScope == CommunicationScope.ORG) activeOrgId else null
@@ -118,7 +114,7 @@ class CommunicationService @Inject constructor(
         request.body?.let { if (it.isNotBlank()) communication.body = it }
         request.summary?.let { communication.summary = it.trim().ifBlank { null } }
         request.description?.let { communication.description = it.trim().ifBlank { null } }
-        request.generalTags?.let { communication.generalTags = encodeTags(it) }
+        request.generalTags?.let { communication.generalTags = GeneralTagsJson.encode(it) }
         communication.updatedAt = Timestamp.from(Instant.now())
 
         return CommunicationDtoMapper.toDto(repository.update(communication))
@@ -217,22 +213,7 @@ class CommunicationService @Inject constructor(
             overrides = sampleVariables,
         )
 
-        val hasSeqTokens = communication.subject.contains("{{SEQ:") || communication.body.contains("{{SEQ:")
-
-        val resolvedSubject: String
-        val resolvedBody: String
-        if (hasSeqTokens)
-        {
-            resolvedSubject = interpolator.interpolateWithSequences(communication.subject, ctx).resolved
-            resolvedBody = interpolator.interpolateWithSequences(communication.body, ctx).resolved
-        }
-        else
-        {
-            resolvedSubject = interpolator.interpolate(communication.subject, ctx).resolved
-            resolvedBody = interpolator.interpolate(communication.body, ctx).resolved
-        }
-
-        return RenderedCommunication(subject = resolvedSubject, body = resolvedBody)
+        return communicationResolver.render(communication.subject, communication.body, ctx)
     }
 
     private fun checkReadAccess(communication: Communication, principal: PrincipalRef, context: AuthorizationContext)
@@ -320,12 +301,4 @@ class CommunicationService @Inject constructor(
             else -> CommunicationScope.PERSONAL
         }
     }
-
-    private fun decodeTags(tagsJson: String): List<String> =
-        runCatching {
-            json.decodeFromString(ListSerializer(String.serializer()), tagsJson)
-        }.getOrDefault(emptyList())
-
-    private fun encodeTags(tags: List<String>): String =
-        json.encodeToString(ListSerializer(String.serializer()), tags)
 }

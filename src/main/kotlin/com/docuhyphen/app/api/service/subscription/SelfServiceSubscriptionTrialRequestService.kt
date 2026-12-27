@@ -78,7 +78,7 @@ class SelfServiceSubscriptionTrialRequestService @Inject constructor(
     {
         val user = authTokenContext.authToken.appUser
             ?: throw UnauthorizedException("Authentication is required")
-        if (user.isTemporary || user.application != null)
+        if (!user.isRegisteredIndividualAccount())
         {
             throw ForbiddenException("Only registered users can request subscription trials")
         }

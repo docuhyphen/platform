@@ -1,6 +1,7 @@
 package com.docuhyphen.app.api.service.documentlibrary
 
 import com.docuhyphen.app.api.model.DocumentLibraryDtoMapper
+import com.docuhyphen.app.api.model.GeneralTagsJson
 import com.docuhyphen.app.api.model.audit.AuditEventDraft
 import com.docuhyphen.app.api.model.audit.AuditOwnerScope
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
@@ -23,9 +24,6 @@ import io.quarkus.security.ForbiddenException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import jakarta.transaction.Transactional
-import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.builtins.serializer
-import kotlinx.serialization.json.Json
 import org.slf4j.LoggerFactory
 import java.io.File
 import java.sql.Timestamp
@@ -44,7 +42,6 @@ class DocumentLibraryService @Inject constructor(
 )
 {
     private val logger = LoggerFactory.getLogger(DocumentLibraryService::class.java)
-    private val json = Json { ignoreUnknownKeys = true }
 
     fun listEntries(scope: String?, tag: String?): List<DocumentLibraryEntrySummaryDto>
     {
@@ -56,7 +53,7 @@ class DocumentLibraryService @Inject constructor(
         return repository.findAllAccessibleForCaller(principal.id, activeOrgId, isOrgAdmin)
             .asSequence()
             .filter { scope == null || it.scope.name == scope.uppercase() }
-            .filter { tag == null || decodeTags(it.generalTags).contains(tag) }
+            .filter { tag == null || GeneralTagsJson.decode(it.generalTags).contains(tag) }
             .map(DocumentLibraryDtoMapper::toSummaryDto)
             .toList()
     }
@@ -85,7 +82,7 @@ class DocumentLibraryService @Inject constructor(
         val entry = DocumentLibraryEntry().apply {
             title = request.title.trim()
             description = request.description?.trim()
-            generalTags = encodeTags(request.generalTags)
+            generalTags = GeneralTagsJson.encode(request.generalTags)
             scope = resolvedScope
             organizationId = if (resolvedScope == BlueprintScope.ORG) activeOrgId else null
             createdByAppUserId = principal.id
@@ -108,7 +105,7 @@ class DocumentLibraryService @Inject constructor(
 
         request.title?.trim()?.let { if (it.isNotBlank()) entry.title = it }
         request.description?.let { entry.description = it.trim().ifBlank { null } }
-        request.generalTags?.let { entry.generalTags = encodeTags(it) }
+        request.generalTags?.let { entry.generalTags = GeneralTagsJson.encode(it) }
         request.restrictType?.let { entry.restrictType = it }
         request.restrictedType?.let { entry.restrictedType = it }
         request.required?.let { entry.required = it }
@@ -344,14 +341,6 @@ class DocumentLibraryService @Inject constructor(
             else -> throw ForbiddenException("Cannot clone directly into scope: $requested")
         }
     }
-
-    private fun decodeTags(tagsJson: String): List<String> =
-        runCatching {
-            json.decodeFromString(ListSerializer(String.serializer()), tagsJson)
-        }.getOrDefault(emptyList())
-
-    private fun encodeTags(tags: List<String>): String =
-        json.encodeToString(ListSerializer(String.serializer()), tags)
 
     private fun recordLibraryDownloadEvent(entry: DocumentLibraryEntry, actorId: UUID)
     {

@@ -47,17 +47,17 @@ class PlatformOrganizationSubscriptionPolicyServiceTest
         val subscriptionPolicyService = mock<SubscriptionPolicyService>()
         val userRoleService = mock<UserRoleService>()
         val membershipService = mock<OrganizationMembershipService>()
+        val auditService = mock<AuthAuditService>()
         whenever(userRoleService.isAppAdmin(actor.id)).thenReturn(true)
         whenever(organizationService.getOrganizationById(organizationId)).thenReturn(organization)
         whenever(subscriptionPolicyService.ensureOrganizationPolicy(organizationId)).thenReturn(policy)
         whenever(subscriptionPolicyService.findOrganizationPolicyForUpdate(organizationId)).thenReturn(policy)
         whenever(membershipService.membersOf(organizationId)).thenReturn(emptyList())
         val service = PlatformOrganizationSubscriptionPolicyService(
-            authTokenContext,
+            PlatformSubscriptionAdminGuard(authTokenContext, userRoleService, auditService),
             organizationService,
             subscriptionPolicyService,
-            mock<AuthAuditService>(),
-            userRoleService,
+            auditService,
             membershipService,
             SubscriptionLifecycleValidator(),
         )

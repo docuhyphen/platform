@@ -14,6 +14,7 @@ import com.docuhyphen.app.api.service.auth.AuthAuditService
 import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.service.organization.OrganizationMembershipLookupService
 import com.docuhyphen.app.api.service.organization.OrganizationMembershipService
+import com.docuhyphen.app.api.service.organization.PlatformOrganizationAdminGuard
 import com.docuhyphen.app.api.service.organization.PlatformOrganizationService
 import com.docuhyphen.app.api.service.organization.PlatformOrganizationStatusService
 import com.docuhyphen.app.api.service.subscription.SubscriptionFeatureEntitlementAdminService
@@ -162,17 +163,18 @@ class PlatformOrganizationAuthorizationMatrixTest
         val authTokenContext = AuthTokenContext().apply {
             authToken = AuthToken().apply { appUser = actor }
         }
+        val authAuditService = mock<AuthAuditService>()
         val service = PlatformOrganizationService(
-            authTokenContext = authTokenContext,
-            userRoleService = userRoleService,
+            adminGuard = PlatformOrganizationAdminGuard(authTokenContext, userRoleService, authAuditService),
             organizationRepository = organizationRepository,
             subscriptionPolicyService = mock<SubscriptionPolicyService>(),
             featureEntitlementAdminService = SubscriptionFeatureEntitlementAdminService(
                 mock<SubscriptionFeatureEntitlementRepository>(),
+                authAuditService,
             ),
             organizationMembershipService = mock<OrganizationMembershipService>(),
             mapper = PlatformOrganizationDtoMapper(),
-            authAuditService = mock<AuthAuditService>(),
+            authAuditService = authAuditService,
         )
 
         return PlatformOrganizationHarness(

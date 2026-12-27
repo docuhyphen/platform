@@ -3,14 +3,9 @@ package com.docuhyphen.app.api.model
 import com.docuhyphen.app.api.model.dto.*
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.model.workflow.SubjectFieldEntry
-import com.docuhyphen.app.api.service.workflow.WorkflowSpecJson
-import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.builtins.serializer
 
 object WorkflowDefinitionDtoMapper
 {
-    private val json = WorkflowSpecJson.instance
-
     fun toDto(definition: WorkflowDefinition): WorkflowDefinitionDto = WorkflowDefinitionDto(
         id = definition.id,
         name = definition.name,
@@ -22,7 +17,7 @@ object WorkflowDefinitionDtoMapper
         isActive = definition.isActive,
         isPublished = definition.isPublished,
         isTemplate = definition.isTemplate,
-        generalTags = decodeTags(definition.generalTags),
+        generalTags = GeneralTagsJson.decode(definition.generalTags),
         organizationId = definition.organizationId,
         sourceTemplateId = definition.sourceTemplateId,
         createdByAppUserId = definition.createdByAppUserId,
@@ -40,7 +35,7 @@ object WorkflowDefinitionDtoMapper
         isActive = definition.isActive,
         isPublished = definition.isPublished,
         isTemplate = definition.isTemplate,
-        generalTags = decodeTags(definition.generalTags),
+        generalTags = GeneralTagsJson.decode(definition.generalTags),
         organizationId = definition.organizationId,
         sourceTemplateId = definition.sourceTemplateId,
         createdAt = definition.createdAt,
@@ -178,9 +173,4 @@ object WorkflowDefinitionDtoMapper
         label = group.name,
         sublabel = group.description,
     )
-
-    private fun decodeTags(tagsJson: String): List<String> =
-        runCatching {
-            json.decodeFromString(ListSerializer(String.serializer()), tagsJson)
-        }.getOrDefault(emptyList())
 }

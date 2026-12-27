@@ -5,6 +5,7 @@ import com.docuhyphen.app.api.model.subscription.FeatureEntitlementDecision
 import com.docuhyphen.app.api.model.subscription.FeatureEntitlementReplacement
 import com.docuhyphen.app.api.model.subscription.SubscriptionContext
 import com.docuhyphen.app.api.repository.subscription.SubscriptionFeatureEntitlementRepository
+import com.docuhyphen.app.api.service.auth.AuthAuditService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import java.sql.Timestamp
@@ -14,12 +15,14 @@ import java.util.*
 @ApplicationScoped
 class SubscriptionFeatureEntitlementAdminService @Inject constructor(
     private val subscriptionFeatureEntitlementRepository: SubscriptionFeatureEntitlementRepository,
+    private val authAuditService: AuthAuditService,
 )
 {
     companion object
     {
         const val MAX_DECISIONS_PER_OWNER: Int = 100
 
+        private const val MAX_CHANGE_REASON_LENGTH = 1024
         private val FEATURE_CODE_PATTERN = Regex("[A-Z][A-Z0-9_]{0,63}")
     }
 
@@ -38,7 +41,7 @@ class SubscriptionFeatureEntitlementAdminService @Inject constructor(
     ): List<SubscriptionFeatureEntitlement> =
         subscriptionFeatureEntitlementRepository.findByOrganizationIds(organizationIds)
 
-    fun replaceDecisions(
+    private fun replaceDecisions(
         owner: SubscriptionContext,
         requested: List<FeatureEntitlementDecision>,
         actorId: UUID,
@@ -75,6 +78,42 @@ class SubscriptionFeatureEntitlementAdminService @Inject constructor(
             afterSnapshot = snapshot(updated),
             entitlements = updated,
         )
+    }
+
+    fun replaceDecisionsAsAppAdmin(
+        owner: SubscriptionContext,
+        requested: List<FeatureEntitlementDecision>,
+        actorId: UUID,
+        changeReason: String?,
+        requestId: String?,
+        auditAction: String,
+        auditTargetType: String,
+        defaultReason: String,
+    ): FeatureEntitlementReplacement
+    {
+        require(changeReason == null || changeReason.length <= MAX_CHANGE_REASON_LENGTH) {
+            "Change reason must be at most $MAX_CHANGE_REASON_LENGTH characters"
+        }
+
+        val replacement = replaceDecisions(owner, requested, actorId)
+
+        authAuditService.emitRequired(
+            action = auditAction,
+            outcome = "SUCCESS",
+            actorId = actorId,
+            actorRole = "APP_ADMIN",
+            requestId = requestId,
+            reason = changeReason?.trim()?.takeIf { it.isNotBlank() } ?: defaultReason,
+            beforeSnapshot = replacement.beforeSnapshot,
+            afterSnapshot = replacement.afterSnapshot,
+            targetType = auditTargetType,
+            targetId = owner.ownerId.toString(),
+            structuredDetails = mapOf(
+                "before_state" to replacement.beforeSnapshot,
+                "after_state" to replacement.afterSnapshot,
+            ),
+        )
+        return replacement
     }
 
     private fun newDecision(

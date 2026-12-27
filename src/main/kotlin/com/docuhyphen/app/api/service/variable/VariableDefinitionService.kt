@@ -4,10 +4,10 @@ import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
 import com.docuhyphen.app.api.model.auth.authz.PrincipalRef
 import com.docuhyphen.app.api.model.auth.authz.ResourceRef
+import com.docuhyphen.app.api.model.VariableDefinitionDtoMapper
 import com.docuhyphen.app.api.model.dto.CreateVariableRequest
 import com.docuhyphen.app.api.model.dto.UpdateVariableRequest
 import com.docuhyphen.app.api.model.dto.VariableDefinitionDto
-import com.docuhyphen.app.api.model.dto.toDto
 import com.docuhyphen.app.api.model.entity.VariableDefinition
 import com.docuhyphen.app.api.model.entity.VariableScope
 import com.docuhyphen.app.api.repository.variable.VariableDefinitionRepository
@@ -35,7 +35,6 @@ class VariableDefinitionService @Inject constructor(
     companion object
     {
         private val logger = LoggerFactory.getLogger(VariableDefinitionService::class.java)
-        private val KEY_REGEX = Regex("^[A-Z0-9_]{1,64}$")
     }
 
     fun listVariables(scopeName: String?): List<VariableDefinitionDto> = listVariables(parseScope(scopeName))
@@ -50,12 +49,12 @@ class VariableDefinitionService @Inject constructor(
             {
                 if (activeOrgId == null) emptyList()
                 else repository.findByScopeAndOrganizationIdAndIsDeletedFalse(scope, activeOrgId)
-                    .map { it.toDto() }
+                    .map(VariableDefinitionDtoMapper::toDto)
             }
 
             VariableScope.PERSONAL ->
                 repository.findByScopeAndCreatedByAppUserIdAndIsDeletedFalse(scope, principal.id)
-                    .map { it.toDto() }
+                    .map(VariableDefinitionDtoMapper::toDto)
         }
     }
 
@@ -69,9 +68,8 @@ class VariableDefinitionService @Inject constructor(
         val scope = runCatching { VariableScope.valueOf(request.scope.uppercase()) }
             .getOrElse { throw IllegalArgumentException("Invalid scope '${request.scope}'") }
 
-        val normalizedKey = request.key.trim().uppercase()
-        if (!KEY_REGEX.matches(normalizedKey))
-            throw IllegalArgumentException("Variable key must be 1-64 uppercase alphanumeric characters or underscores")
+        val normalizedKey = TemplateTokenKey.normalize(request.key)
+            ?: throw IllegalArgumentException("Variable key must be 1-64 uppercase alphanumeric characters or underscores")
 
         when (scope)
         {
@@ -106,7 +104,7 @@ class VariableDefinitionService @Inject constructor(
             this.organizationId = if (scope == VariableScope.ORG) activeOrgId else null
             this.createdByAppUserId = principal.id
         }
-        return repository.save(variable).toDto()
+        return VariableDefinitionDtoMapper.toDto(repository.save(variable))
     }
 
     @Transactional
@@ -124,7 +122,7 @@ class VariableDefinitionService @Inject constructor(
         requirePlanAllowance(variable.scope, variable.createdByAppUserId, variable.organizationId)
         request.defaultValue?.let { variable.defaultValue = it.takeIf { v -> v.isNotBlank() } }
         request.isActive?.let { variable.isActive = it }
-        return repository.update(variable).toDto()
+        return VariableDefinitionDtoMapper.toDto(repository.update(variable))
     }
 
     @Transactional

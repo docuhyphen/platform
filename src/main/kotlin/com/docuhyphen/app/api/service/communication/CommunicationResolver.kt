@@ -43,18 +43,23 @@ class CommunicationResolver @Inject constructor(
         }
 
         val enrichedContext = context.copy(overrides = context.overrides + subjectData)
-        val hasSeqTokens = communication.subject.contains("{{SEQ:") || communication.body.contains("{{SEQ:")
+        return render(communication.subject, communication.body, enrichedContext)
+    }
+
+    fun render(subject: String, body: String, context: VariableResolutionContext): RenderedCommunication
+    {
+        val hasSeqTokens = subject.contains("{{SEQ:") || body.contains("{{SEQ:")
 
         return if (hasSeqTokens)
         {
-            val resolvedSubject = interpolator.interpolateWithSequences(communication.subject, enrichedContext).resolved
-            val resolvedBody = interpolator.interpolateWithSequences(communication.body, enrichedContext).resolved
+            val resolvedSubject = interpolator.interpolateWithSequences(subject, context).resolved
+            val resolvedBody = interpolator.interpolateWithSequences(body, context).resolved
             RenderedCommunication(subject = resolvedSubject, body = resolvedBody)
         }
         else
         {
-            val resolvedSubject = interpolator.interpolate(communication.subject, enrichedContext).resolved
-            val resolvedBody = interpolator.interpolate(communication.body, enrichedContext).resolved
+            val resolvedSubject = interpolator.interpolate(subject, context).resolved
+            val resolvedBody = interpolator.interpolate(body, context).resolved
             RenderedCommunication(subject = resolvedSubject, body = resolvedBody)
         }
     }

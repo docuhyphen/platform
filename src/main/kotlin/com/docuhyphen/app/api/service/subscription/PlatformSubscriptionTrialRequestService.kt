@@ -1,6 +1,5 @@
 package com.docuhyphen.app.api.service.subscription
 
-import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.interceptor.EnforceAdminAction
 import com.docuhyphen.app.api.model.dto.SubscriptionTrialRequestDecisionRequest
 import com.docuhyphen.app.api.model.entity.AppUser
@@ -9,9 +8,6 @@ import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.subscription.SubscriptionTrialRequestPage
 import com.docuhyphen.app.api.model.subscription.SubscriptionTrialRequestView
 import com.docuhyphen.app.api.service.auth.AuthAuditService
-import com.docuhyphen.app.api.service.auth.UserRoleService
-import io.quarkus.security.ForbiddenException
-import io.quarkus.security.UnauthorizedException
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
 import jakarta.transaction.Transactional
@@ -19,8 +15,7 @@ import java.util.*
 
 @RequestScoped
 class PlatformSubscriptionTrialRequestService @Inject constructor(
-    private val authTokenContext: AuthTokenContext,
-    private val userRoleService: UserRoleService,
+    private val adminGuard: PlatformSubscriptionAdminGuard,
     private val requestService: SubscriptionTrialRequestService,
     private val decisionService: SubscriptionTrialRequestDecisionService,
     private val authAuditService: AuthAuditService,
@@ -85,23 +80,12 @@ class PlatformSubscriptionTrialRequestService @Inject constructor(
         return result
     }
 
-    private fun requirePlatformAdmin(action: String): AppUser
-    {
-        val actor = authTokenContext.authToken.appUser
-            ?: throw UnauthorizedException("User is not authenticated")
-        if (!userRoleService.isAppAdmin(actor.id))
-        {
-            authAuditService.emit(
-                action = action,
-                outcome = "DENIED",
-                actorId = actor.id,
-                reason = "Caller lacks effective App Administrator privilege",
-                targetType = "SUBSCRIPTION_TRIAL_REQUEST",
-            )
-            throw ForbiddenException("User does not have permission to manage trial requests")
-        }
-        return actor
-    }
+    private fun requirePlatformAdmin(action: String): AppUser =
+        adminGuard.requireAppAdmin(
+            action = action,
+            targetType = "SUBSCRIPTION_TRIAL_REQUEST",
+            deniedMessage = "User does not have permission to manage trial requests",
+        )
 
     private fun parseId(value: String): UUID = runCatching { UUID.fromString(value) }
         .getOrElse { throw IllegalArgumentException("Invalid trial request ID") }

@@ -108,5 +108,7 @@ class AppUser
     var identityProviderLinks: MutableList<IdentityProviderLink> = mutableListOf()
 
     constructor()
+
+    fun isRegisteredIndividualAccount(): Boolean = !isTemporary && application == null
 }
 

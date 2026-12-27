@@ -1,6 +1,5 @@
 package com.docuhyphen.app.api.service.subscription
 
-import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.interceptor.EnforceAdminAction
 import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.UserSubscriptionPolicy
@@ -10,21 +9,17 @@ import com.docuhyphen.app.api.model.subscription.UserSubscriptionPolicyResult
 import com.docuhyphen.app.api.model.api.PlatformUserSubscriptionPolicyRequest
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.auth.AuthAuditService
-import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.service.user.AppUserService
-import io.quarkus.security.ForbiddenException
-import io.quarkus.security.UnauthorizedException
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
 import jakarta.transaction.Transactional
 import java.sql.Timestamp
 import java.time.Instant
-import java.util.*
 
 @RequestScoped
 class PlatformUserSubscriptionPolicyService @Inject constructor(
-    private val authTokenContext: AuthTokenContext,
-    private val userRoleService: UserRoleService,
+    private val adminGuard: PlatformSubscriptionAdminGuard,
+    private val accountGuard: PlatformSubscriptionAccountGuard,
     private val authAuditService: AuthAuditService,
     private val appUserService: AppUserService,
     private val subscriptionPolicyService: SubscriptionPolicyService,
@@ -134,34 +129,18 @@ class PlatformUserSubscriptionPolicyService @Inject constructor(
         )
     }
 
-    private fun requireRegisteredUser(value: String): AppUser
-    {
-        val id = runCatching { UUID.fromString(value) }
-            .getOrElse { throw IllegalArgumentException("Invalid app user ID format") }
-        val user = appUserService.getByIdWithPerson(id) ?: throw IllegalArgumentException("App user not found")
-        require(!user.isTemporary && user.application == null) {
-            "Only registered individual accounts can hold user subscriptions"
-        }
-        return user
-    }
+    private fun requireRegisteredUser(value: String): AppUser =
+        accountGuard.requireRegisteredIndividualAccount(
+            appUserId = value,
+            ineligibleMessage = "Only registered individual accounts can hold user subscriptions",
+        )
 
-    private fun requirePlatformAdmin(action: String): AppUser
-    {
-        val actor = authTokenContext.authToken.appUser
-            ?: throw UnauthorizedException("User is not authenticated")
-        if (!userRoleService.isAppAdmin(actor.id))
-        {
-            authAuditService.emit(
-                action = action,
-                outcome = "DENIED",
-                actorId = actor.id,
-                reason = "Caller lacks effective App Administrator privilege",
-                targetType = "PLATFORM_USER_SUBSCRIPTION",
-            )
-            throw ForbiddenException("User does not have permission to manage user subscription policies")
-        }
-        return actor
-    }
+    private fun requirePlatformAdmin(action: String): AppUser =
+        adminGuard.requireAppAdmin(
+            action = action,
+            targetType = "PLATFORM_USER_SUBSCRIPTION",
+            deniedMessage = "User does not have permission to manage user subscription policies",
+        )
 
     private fun parseBillingFrequency(value: String?): BillingFrequency?
     {

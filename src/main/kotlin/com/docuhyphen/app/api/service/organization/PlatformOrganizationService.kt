@@ -1,7 +1,6 @@
 package com.docuhyphen.app.api.service.organization
 
 import com.docuhyphen.app.api.exception.OrganizationNotFoundException
-import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.interceptor.EnforceAdminAction
 import com.docuhyphen.app.api.model.PlatformOrganizationDtoMapper
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
@@ -9,16 +8,13 @@ import com.docuhyphen.app.api.model.dto.PlatformOrganizationFeatureEntitlementsD
 import com.docuhyphen.app.api.model.dto.PlatformOrganizationFeatureEntitlementsUpdateRequest
 import com.docuhyphen.app.api.model.dto.PlatformOrganizationListDto
 import com.docuhyphen.app.api.model.dto.PlatformOrganizationSummaryDto
-import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.Organization
 import com.docuhyphen.app.api.model.subscription.FeatureEntitlementDecision
 import com.docuhyphen.app.api.model.subscription.SubscriptionContext
 import com.docuhyphen.app.api.repository.organization.OrganizationRepository
 import com.docuhyphen.app.api.service.auth.AuthAuditService
-import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.service.subscription.SubscriptionFeatureEntitlementAdminService
 import com.docuhyphen.app.api.service.subscription.SubscriptionPolicyService
-import io.quarkus.security.UnauthorizedException
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
 import jakarta.transaction.Transactional
@@ -26,8 +22,7 @@ import java.util.*
 
 @RequestScoped
 class PlatformOrganizationService @Inject constructor(
-    private val authTokenContext: AuthTokenContext,
-    private val userRoleService: UserRoleService,
+    private val adminGuard: PlatformOrganizationAdminGuard,
     private val organizationRepository: OrganizationRepository,
     private val subscriptionPolicyService: SubscriptionPolicyService,
     private val featureEntitlementAdminService: SubscriptionFeatureEntitlementAdminService,
@@ -36,11 +31,6 @@ class PlatformOrganizationService @Inject constructor(
     private val authAuditService: AuthAuditService,
 )
 {
-    companion object
-    {
-        private const val MAX_CHANGE_REASON_LENGTH = 1024
-    }
-
     fun list(
         query: String?,
         status: String?,
@@ -52,7 +42,7 @@ class PlatformOrganizationService @Inject constructor(
         requestId: String?,
     ): PlatformOrganizationListDto
     {
-        val actor = requirePlatformAdmin("PLATFORM_ORGANIZATION_LIST")
+        val actor = adminGuard.requireAppAdmin("PLATFORM_ORGANIZATION_LIST")
         validatePaging(limit, offset)
         val normalizedQuery = query?.trim()?.lowercase()?.takeIf { it.isNotBlank() }
         if (normalizedQuery != null && normalizedQuery.length > 100)
@@ -93,7 +83,7 @@ class PlatformOrganizationService @Inject constructor(
 
     fun get(organizationId: String, requestId: String?): PlatformOrganizationSummaryDto
     {
-        val actor = requirePlatformAdmin("PLATFORM_ORGANIZATION_VIEW")
+        val actor = adminGuard.requireAppAdmin("PLATFORM_ORGANIZATION_VIEW")
         val organization = requireOrganization(organizationId)
         val result = summaries(listOf(organization)).single()
         authAuditService.emit(
@@ -113,7 +103,7 @@ class PlatformOrganizationService @Inject constructor(
         requestId: String?,
     ): PlatformOrganizationFeatureEntitlementsDto
     {
-        val actor = requirePlatformAdmin("PLATFORM_ORG_FEATURE_ENTITLEMENTS_VIEW")
+        val actor = adminGuard.requireAppAdmin("PLATFORM_ORG_FEATURE_ENTITLEMENTS_VIEW")
         val organization = requireOrganization(organizationId)
         val entitlements = featureEntitlementAdminService.findDecisions(
             SubscriptionContext.forOrganization(organization.id),
@@ -138,34 +128,20 @@ class PlatformOrganizationService @Inject constructor(
         adminApprovalContext: AdminApprovalContext,
     ): PlatformOrganizationFeatureEntitlementsDto
     {
-        val actor = requirePlatformAdmin("PLATFORM_ORG_FEATURE_ENTITLEMENTS_UPDATE")
+        val actor = adminGuard.requireAppAdmin("PLATFORM_ORG_FEATURE_ENTITLEMENTS_UPDATE")
         val organization = requireOrganization(organizationId)
-        validateChangeReason(request)
 
-        val replacement = featureEntitlementAdminService.replaceDecisions(
+        val replacement = featureEntitlementAdminService.replaceDecisionsAsAppAdmin(
             owner = SubscriptionContext.forOrganization(organization.id),
             requested = request.entitlements.map {
                 FeatureEntitlementDecision(it.featureCode, it.enabled)
             },
             actorId = actor.id,
-        )
-
-        authAuditService.emitRequired(
-            action = "PLATFORM_ORG_FEATURE_ENTITLEMENTS_UPDATE",
-            outcome = "SUCCESS",
-            actorId = actor.id,
-            actorRole = "APP_ADMIN",
+            changeReason = request.changeReason,
             requestId = adminApprovalContext.requestId,
-            reason = request.changeReason?.trim()?.takeIf { it.isNotBlank() }
-                ?: "Platform administrator replaced organization feature entitlements",
-            beforeSnapshot = replacement.beforeSnapshot,
-            afterSnapshot = replacement.afterSnapshot,
-            targetType = "ORGANIZATION",
-            targetId = organization.id.toString(),
-            structuredDetails = mapOf(
-                "before_state" to replacement.beforeSnapshot,
-                "after_state" to replacement.afterSnapshot,
-            ),
+            auditAction = "PLATFORM_ORG_FEATURE_ENTITLEMENTS_UPDATE",
+            auditTargetType = "ORGANIZATION",
+            defaultReason = "Platform administrator replaced organization feature entitlements",
         )
         return mapper.toEntitlements(organization.id, replacement.entitlements)
     }
@@ -187,24 +163,6 @@ class PlatformOrganizationService @Inject constructor(
                 entitlements = entitlements[organization.id].orEmpty(),
             )
         }
-    }
-
-    private fun requirePlatformAdmin(attemptedAction: String): AppUser
-    {
-        val actor = authTokenContext.authToken.appUser
-            ?: throw UnauthorizedException("User is not authenticated")
-        if (!userRoleService.isAppAdmin(actor.id))
-        {
-            authAuditService.emit(
-                action = attemptedAction,
-                outcome = "DENIED",
-                actorId = actor.id,
-                reason = "Caller lacks effective App Administrator privilege",
-                targetType = "PLATFORM_ORGANIZATION",
-            )
-            throw UnauthorizedException("User does not have permission to administer platform organizations")
-        }
-        return actor
     }
 
     private fun requireOrganization(organizationId: String): Organization
@@ -242,12 +200,4 @@ class PlatformOrganizationService @Inject constructor(
         "desc" -> "desc"
         else -> throw IllegalArgumentException("Direction must be asc or desc")
     }
-
-    private fun validateChangeReason(request: PlatformOrganizationFeatureEntitlementsUpdateRequest)
-    {
-        require(request.changeReason == null || request.changeReason.length <= MAX_CHANGE_REASON_LENGTH) {
-            "Change reason must be at most $MAX_CHANGE_REASON_LENGTH characters"
-        }
-    }
-
 }

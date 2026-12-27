@@ -1,6 +1,5 @@
 package com.docuhyphen.app.api.service.variable
 
-import com.docuhyphen.app.api.model.dto.formatSequenceValue
 import com.docuhyphen.app.api.model.variable.InterpolationResult
 import com.docuhyphen.app.api.model.variable.SequenceAllocation
 import com.docuhyphen.app.api.model.variable.VariableResolutionContext
@@ -91,7 +90,10 @@ class TemplateVariableInterpolator @Inject constructor(
     }
 
     @Transactional(Transactional.TxType.MANDATORY)
-    fun allocateSequence(organizationId: UUID, key: String): SequenceAllocation?
+    fun allocateSequence(organizationId: UUID, key: String): SequenceAllocation? =
+        incrementSequence(organizationId, key)
+
+    private fun incrementSequence(organizationId: UUID, key: String): SequenceAllocation?
     {
         val rows = entityManager.createNativeQuery(
             """UPDATE sequence_definition
@@ -108,7 +110,7 @@ class TemplateVariableInterpolator @Inject constructor(
         return SequenceAllocation(
             key = key,
             value = value,
-            renderedValue = formatSequenceValue(
+            renderedValue = SequenceValueFormatter.format(
                 value,
                 (row[1] as Number).toInt(),
                 row[2] as String?,
@@ -134,18 +136,8 @@ class TemplateVariableInterpolator @Inject constructor(
 
         return try
         {
-            val rows = entityManager.createNativeQuery(
-                """UPDATE sequence_definition
-                   SET current_value = current_value + 1
-                   WHERE organization_id = :orgId AND key = :key AND is_active = TRUE AND is_deleted = FALSE
-                   RETURNING current_value, pad_width, prefix, suffix"""
-            )
-                .ofType(Array<Any?>::class.java)
-                .setParameter("orgId", orgId)
-                .setParameter("key", seqKey)
-                .resultList
-
-            if (rows.isEmpty())
+            val allocation = incrementSequence(orgId, seqKey)
+            if (allocation == null)
             {
                 logger.warn("Sequence key '{}' not found for org {}", seqKey, orgId)
                 unresolved.add(token)
@@ -153,12 +145,7 @@ class TemplateVariableInterpolator @Inject constructor(
             }
             else
             {
-                val row = rows[0]
-                val value = (row[0] as Number).toLong()
-                val padWidth = (row[1] as Number).toInt()
-                val prefix = row[2] as String?
-                val suffix = row[3] as String?
-                formatSequenceValue(value, padWidth, prefix, suffix)
+                allocation.renderedValue
             }
         }
         catch (e: Exception)

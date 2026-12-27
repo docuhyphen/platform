@@ -1,6 +1,7 @@
 package com.docuhyphen.app.api.service.blueprint
 
 import com.docuhyphen.app.api.model.BlueprintDefinitionDtoMapper
+import com.docuhyphen.app.api.model.GeneralTagsJson
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.model.auth.authz.AuthorizationContext
 import com.docuhyphen.app.api.model.auth.authz.Decision
@@ -23,8 +24,6 @@ import io.quarkus.security.ForbiddenException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import jakarta.transaction.Transactional
-import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
 import org.slf4j.LoggerFactory
 import java.sql.Timestamp
@@ -57,7 +56,7 @@ class BlueprintDefinitionService @Inject constructor(
         return repository.findAllAccessibleForCaller(principal.id, activeOrgId, isOrgAdmin)
             .asSequence()
             .filter { scope == null || it.scope.name == scope.uppercase() }
-            .filter { tag == null || decodeTags(it.generalTags).contains(tag) }
+            .filter { tag == null || GeneralTagsJson.decode(it.generalTags).contains(tag) }
             .filter { isTemplate == null || it.isTemplate == isTemplate }
             .map { it.describe() }
             .toList()
@@ -131,7 +130,7 @@ class BlueprintDefinitionService @Inject constructor(
             informationRequestTemplateVersionId = request.informationRequestTemplateVersionId?.let {
                 selectTemplateVersion(it, resolvedScope, activeOrgId, principal.id)
             }
-            generalTags = encodeTags(request.generalTags)
+            generalTags = GeneralTagsJson.encode(request.generalTags)
             isActive = request.isActive
             scope = resolvedScope
             organizationId = if (resolvedScope == BlueprintScope.ORG) activeOrgId else null
@@ -175,7 +174,7 @@ class BlueprintDefinitionService @Inject constructor(
             defaultsService.replaceFieldDefaults(bp.id, request.schemaDefinitionId, it)
         }
         applyTemplateVersionChange(bp, request, principal.id)
-        request.generalTags?.let { bp.generalTags = encodeTags(it) }
+        request.generalTags?.let { bp.generalTags = GeneralTagsJson.encode(it) }
         bp.updatedAt = Timestamp.from(Instant.now())
 
         return repository.update(bp).describe()
@@ -522,17 +521,9 @@ class BlueprintDefinitionService @Inject constructor(
     private fun encodeConfig(config: BlueprintConfigJson): String =
         json.encodeToString(BlueprintConfigJson.serializer(), config)
 
-    private fun decodeTags(tagsJson: String): List<String> =
-        runCatching {
-            json.decodeFromString(ListSerializer(String.serializer()), tagsJson)
-        }.getOrDefault(emptyList())
-
-    private fun encodeTags(tags: List<String>): String =
-        json.encodeToString(ListSerializer(String.serializer()), tags)
-
     private fun BlueprintDefinition.describe(): BlueprintDefinitionDto = BlueprintDefinitionDtoMapper.toDto(
         blueprint = this,
-        generalTags = decodeTags(generalTags),
+        generalTags = GeneralTagsJson.decode(generalTags),
         exchangeDocuments = defaultsService.documentConfigs(id),
         participants = defaultsService.participantConfigs(id),
         fieldDefaults = defaultsService.fieldDefaultConfigs(id),

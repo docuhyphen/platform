@@ -1,7 +1,5 @@
 package com.docuhyphen.app.api.model.dto
 
-import com.docuhyphen.app.api.model.entity.SequenceDefinition
-import com.docuhyphen.app.api.model.entity.VariableDefinition
 import com.docuhyphen.app.api.serializer.TimestampSerializer
 import com.docuhyphen.app.api.serializer.UUIDSerializer
 import kotlinx.serialization.Serializable
@@ -30,29 +28,6 @@ data class SequenceDefinitionDto(
     val createdAt: Timestamp,
     val previewValue: String,
 )
-
-fun SequenceDefinition.toDto(): SequenceDefinitionDto = SequenceDefinitionDto(
-    id = id,
-    organizationId = organizationId,
-    name = name,
-    key = key,
-    currentValue = currentValue,
-    padWidth = padWidth,
-    prefix = prefix,
-    suffix = suffix,
-    resetPeriod = resetPeriod.name,
-    lastResetAt = lastResetAt,
-    isActive = isActive,
-    createdByAppUserId = createdByAppUserId,
-    createdAt = createdAt,
-    previewValue = formatSequenceValue(currentValue + 1, padWidth, prefix, suffix),
-)
-
-fun formatSequenceValue(value: Long, padWidth: Int, prefix: String?, suffix: String?): String
-{
-    val padded = if (padWidth > 0) value.toString().padStart(padWidth, '0') else value.toString()
-    return "${prefix ?: ""}$padded${suffix ?: ""}"
-}
 
 @Serializable
 data class CreateSequenceRequest(
@@ -88,17 +63,6 @@ data class VariableDefinitionDto(
     val isActive: Boolean,
     @Serializable(with = TimestampSerializer::class)
     val createdAt: Timestamp,
-)
-
-fun VariableDefinition.toDto(): VariableDefinitionDto = VariableDefinitionDto(
-    id = id,
-    key = key,
-    defaultValue = defaultValue,
-    scope = scope.name,
-    organizationId = organizationId,
-    createdByAppUserId = createdByAppUserId,
-    isActive = isActive,
-    createdAt = createdAt,
 )
 
 @Serializable

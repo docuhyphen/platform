@@ -21,9 +21,13 @@ import org.junit.jupiter.api.Test
 import org.mockito.Mockito.mockingDetails
 import org.mockito.kotlin.any
 import org.mockito.kotlin.argumentCaptor
+import org.mockito.kotlin.clearInvocations
+import org.mockito.kotlin.inOrder
 import org.mockito.kotlin.mock
 import org.mockito.kotlin.never
 import org.mockito.kotlin.verify
+import org.mockito.kotlin.verifyNoInteractions
+import org.mockito.kotlin.verifyNoMoreInteractions
 import org.mockito.kotlin.whenever
 import java.util.UUID
 
@@ -47,11 +51,10 @@ class PlatformUserFeatureEntitlementServiceTest
     private val appUserService = mock<AppUserService>()
     private val entitlementRepository = mock<SubscriptionFeatureEntitlementRepository>()
     private val service = PlatformUserFeatureEntitlementService(
-        authTokenContext = authTokenContext,
-        userRoleService = userRoleService,
+        adminGuard = PlatformSubscriptionAdminGuard(authTokenContext, userRoleService, auditService),
+        accountGuard = PlatformSubscriptionAccountGuard(appUserService),
         authAuditService = auditService,
-        appUserService = appUserService,
-        featureEntitlementAdminService = SubscriptionFeatureEntitlementAdminService(entitlementRepository),
+        featureEntitlementAdminService = SubscriptionFeatureEntitlementAdminService(entitlementRepository, auditService),
     )
 
     @Test
@@ -246,6 +249,122 @@ class PlatformUserFeatureEntitlementServiceTest
         }
 
         verify(entitlementRepository, never()).save(any())
+    }
+
+    @Test
+    fun `the replacement audit follows the written decisions and records the trimmed change reason`()
+    {
+        val stored = personalDecision("PROCESS_CAPABILITY", false)
+        whenever(userRoleService.isAppAdmin(actor.id)).thenReturn(true)
+        whenever(appUserService.getByIdWithPerson(subject.id)).thenReturn(subject)
+        whenever(entitlementRepository.findByAppUserId(subject.id))
+            .thenReturn(listOf(stored))
+            .thenReturn(listOf(personalDecision("PROCESS_CAPABILITY", true)))
+
+        service.replace(
+            appUserId = subject.id.toString(),
+            request = PlatformUserFeatureEntitlementsUpdateRequest(
+                entitlements = listOf(PlatformUserFeatureEntitlementDto("PROCESS_CAPABILITY", true)),
+                changeReason = "  Synthetic change  ",
+            ),
+            adminApprovalContext = AdminApprovalContext("request-id"),
+        )
+
+        inOrder(entitlementRepository, auditService) {
+            verify(entitlementRepository).update(stored)
+            verify(auditService).emitRequired(
+                action = "PLATFORM_USER_FEATURE_ENTITLEMENTS_UPDATE",
+                outcome = "SUCCESS",
+                actorId = actor.id,
+                actorRole = "APP_ADMIN",
+                requestId = "request-id",
+                reason = "Synthetic change",
+                beforeSnapshot = "PROCESS_CAPABILITY=false",
+                afterSnapshot = "PROCESS_CAPABILITY=true",
+                targetType = "APP_USER",
+                targetId = subject.id.toString(),
+                structuredDetails = mapOf(
+                    "before_state" to "PROCESS_CAPABILITY=false",
+                    "after_state" to "PROCESS_CAPABILITY=true",
+                ),
+            )
+        }
+        verifyNoMoreInteractions(auditService)
+    }
+
+    @Test
+    fun `a missing or blank change reason records the default replacement reason`()
+    {
+        whenever(userRoleService.isAppAdmin(actor.id)).thenReturn(true)
+        whenever(appUserService.getByIdWithPerson(subject.id)).thenReturn(subject)
+        whenever(entitlementRepository.findByAppUserId(subject.id)).thenReturn(emptyList())
+
+        listOf(null, "", "   ").forEach { changeReason ->
+            clearInvocations(auditService)
+
+            service.replace(
+                appUserId = subject.id.toString(),
+                request = PlatformUserFeatureEntitlementsUpdateRequest(
+                    entitlements = emptyList(),
+                    changeReason = changeReason,
+                ),
+                adminApprovalContext = AdminApprovalContext("request-id"),
+            )
+
+            verify(auditService).emitRequired(
+                action = "PLATFORM_USER_FEATURE_ENTITLEMENTS_UPDATE",
+                outcome = "SUCCESS",
+                actorId = actor.id,
+                actorRole = "APP_ADMIN",
+                requestId = "request-id",
+                reason = "Platform administrator replaced individual account feature entitlements",
+                beforeSnapshot = "",
+                afterSnapshot = "",
+                targetType = "APP_USER",
+                targetId = subject.id.toString(),
+                structuredDetails = mapOf("before_state" to "", "after_state" to ""),
+            )
+            verifyNoMoreInteractions(auditService)
+        }
+    }
+
+    @Test
+    fun `the change reason limit applies after the account lookup and before any decision is read`()
+    {
+        whenever(userRoleService.isAppAdmin(actor.id)).thenReturn(true)
+        whenever(appUserService.getByIdWithPerson(subject.id)).thenReturn(subject)
+        val invalidCodes = listOf(PlatformUserFeatureEntitlementDto("not a code", true))
+
+        val lookupRefusal = assertThrows(IllegalArgumentException::class.java) {
+            service.replace(
+                appUserId = UUID.randomUUID().toString(),
+                request = PlatformUserFeatureEntitlementsUpdateRequest(invalidCodes, "r".repeat(1025)),
+                adminApprovalContext = AdminApprovalContext("request-id"),
+            )
+        }
+        val refusal = assertThrows(IllegalArgumentException::class.java) {
+            service.replace(
+                appUserId = subject.id.toString(),
+                request = PlatformUserFeatureEntitlementsUpdateRequest(invalidCodes, "r".repeat(1025)),
+                adminApprovalContext = AdminApprovalContext("request-id"),
+            )
+        }
+
+        assertEquals("App user not found", lookupRefusal.message)
+        assertEquals("Change reason must be at most 1024 characters", refusal.message)
+        verifyNoInteractions(entitlementRepository)
+        assertTrue(mockingDetails(auditService).invocations.none { it.method.name == "emitRequired" })
+
+        whenever(entitlementRepository.findByAppUserId(subject.id)).thenReturn(emptyList())
+        service.replace(
+            appUserId = subject.id.toString(),
+            request = PlatformUserFeatureEntitlementsUpdateRequest(emptyList(), "r".repeat(1024)),
+            adminApprovalContext = AdminApprovalContext("request-id"),
+        )
+        val auditArguments = mockingDetails(auditService).invocations
+            .single { it.method.name == "emitRequired" }
+            .arguments
+        assertEquals("r".repeat(1024), auditArguments[8])
     }
 
     private fun personalDecision(code: String, enabled: Boolean): SubscriptionFeatureEntitlement =

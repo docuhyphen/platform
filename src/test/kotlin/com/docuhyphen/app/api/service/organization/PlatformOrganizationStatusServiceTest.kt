@@ -34,8 +34,7 @@ class PlatformOrganizationStatusServiceTest
     private val auditService = mock<AuthAuditService>()
     private val subscriptionPolicyService = mock<SubscriptionPolicyService>()
     private val service = PlatformOrganizationStatusService(
-        authTokenContext,
-        userRoleService,
+        PlatformOrganizationAdminGuard(authTokenContext, userRoleService, auditService),
         organizationRepository,
         auditService,
         subscriptionPolicyService,

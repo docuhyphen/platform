@@ -97,7 +97,7 @@ class AppUserService @Inject constructor(
 
     fun provisionSubscriptionIfRegistered(user: AppUser)
     {
-        if (user.isTemporary || user.application != null)
+        if (!user.isRegisteredIndividualAccount())
         {
             return
         }

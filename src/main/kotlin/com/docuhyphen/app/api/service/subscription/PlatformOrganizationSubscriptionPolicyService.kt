@@ -1,6 +1,5 @@
 package com.docuhyphen.app.api.service.subscription
 
-import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.interceptor.EnforceAdminAction
 import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.Organization
@@ -11,10 +10,7 @@ import com.docuhyphen.app.api.model.subscription.SubscriptionLifecycleUpdate
 import com.docuhyphen.app.api.model.api.PlatformOrganizationSubscriptionPolicyRequest
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.auth.AuthAuditService
-import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.service.organization.OrganizationService
-import io.quarkus.security.ForbiddenException
-import io.quarkus.security.UnauthorizedException
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
 import jakarta.transaction.Transactional
@@ -24,11 +20,10 @@ import java.util.*
 
 @RequestScoped
 class PlatformOrganizationSubscriptionPolicyService @Inject constructor(
-    private val authTokenContext: AuthTokenContext,
+    private val adminGuard: PlatformSubscriptionAdminGuard,
     private val organizationService: OrganizationService,
     private val subscriptionPolicyService: SubscriptionPolicyService,
     private val authAuditService: AuthAuditService,
-    private val userRoleService: UserRoleService,
     private val organizationMembershipService: com.docuhyphen.app.api.service.organization.OrganizationMembershipService,
     private val subscriptionLifecycleValidator: SubscriptionLifecycleValidator,
 )
@@ -177,25 +172,12 @@ class PlatformOrganizationSubscriptionPolicyService @Inject constructor(
         return result
     }
 
-    private fun requirePlatformAdmin(attemptedAction: String): AppUser
-    {
-        val currentUser = authTokenContext.authToken.appUser
-            ?: throw UnauthorizedException("User is not authenticated")
-
-        if (!userRoleService.isAppAdmin(currentUser.id))
-        {
-            authAuditService.emit(
-                action = attemptedAction,
-                outcome = "DENIED",
-                actorId = currentUser.id,
-                reason = "Caller lacks effective App Administrator privilege",
-                targetType = "PLATFORM_ORGANIZATION",
-            )
-            throw ForbiddenException("User does not have permission to manage organization subscription policies")
-        }
-
-        return currentUser
-    }
+    private fun requirePlatformAdmin(attemptedAction: String): AppUser =
+        adminGuard.requireAppAdmin(
+            action = attemptedAction,
+            targetType = "PLATFORM_ORGANIZATION",
+            deniedMessage = "User does not have permission to manage organization subscription policies",
+        )
 
     private fun requireOrganization(organizationId: String): Organization
     {

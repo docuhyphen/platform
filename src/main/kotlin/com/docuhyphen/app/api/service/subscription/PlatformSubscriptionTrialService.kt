@@ -1,6 +1,5 @@
 package com.docuhyphen.app.api.service.subscription
 
-import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.interceptor.EnforceAdminAction
 import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.subscription.SubscriptionTrialMutation
@@ -8,11 +7,7 @@ import com.docuhyphen.app.api.model.api.PlatformSubscriptionTrialExtensionReques
 import com.docuhyphen.app.api.model.api.PlatformSubscriptionTrialStartRequest
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.auth.AuthAuditService
-import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.service.organization.OrganizationService
-import com.docuhyphen.app.api.service.user.AppUserService
-import io.quarkus.security.ForbiddenException
-import io.quarkus.security.UnauthorizedException
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
 import jakarta.transaction.Transactional
@@ -21,10 +16,9 @@ import java.util.*
 
 @RequestScoped
 class PlatformSubscriptionTrialService @Inject constructor(
-    private val authTokenContext: AuthTokenContext,
-    private val userRoleService: UserRoleService,
+    private val adminGuard: PlatformSubscriptionAdminGuard,
+    private val accountGuard: PlatformSubscriptionAccountGuard,
     private val authAuditService: AuthAuditService,
-    private val appUserService: AppUserService,
     private val organizationService: OrganizationService,
     private val subscriptionTrialService: SubscriptionTrialService,
 )
@@ -113,16 +107,11 @@ class PlatformSubscriptionTrialService @Inject constructor(
         return mutation
     }
 
-    private fun requireRegisteredUser(value: String): AppUser
-    {
-        val id = parseId(value, "app user ID")
-        val user = appUserService.getByIdWithPerson(id)
-            ?: throw IllegalArgumentException("App user not found")
-        require(!user.isTemporary && user.application == null) {
-            "Only registered individual accounts can receive user trials"
-        }
-        return user
-    }
+    private fun requireRegisteredUser(value: String): AppUser =
+        accountGuard.requireRegisteredIndividualAccount(
+            appUserId = value,
+            ineligibleMessage = "Only registered individual accounts can receive user trials",
+        )
 
     private fun requireOrganizationId(value: String): UUID
     {
@@ -134,23 +123,12 @@ class PlatformSubscriptionTrialService @Inject constructor(
         return id
     }
 
-    private fun requirePlatformAdmin(action: String): AppUser
-    {
-        val actor = authTokenContext.authToken.appUser
-            ?: throw UnauthorizedException("User is not authenticated")
-        if (!userRoleService.isAppAdmin(actor.id))
-        {
-            authAuditService.emit(
-                action = action,
-                outcome = "DENIED",
-                actorId = actor.id,
-                reason = "Caller lacks effective App Administrator privilege",
-                targetType = "SUBSCRIPTION_TRIAL",
-            )
-            throw ForbiddenException("User does not have permission to manage subscription trials")
-        }
-        return actor
-    }
+    private fun requirePlatformAdmin(action: String): AppUser =
+        adminGuard.requireAppAdmin(
+            action = action,
+            targetType = "SUBSCRIPTION_TRIAL",
+            deniedMessage = "User does not have permission to manage subscription trials",
+        )
 
     private fun recordRequired(
         action: String,

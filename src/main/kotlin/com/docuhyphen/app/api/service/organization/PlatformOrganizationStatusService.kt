@@ -1,7 +1,6 @@
 package com.docuhyphen.app.api.service.organization
 
 import com.docuhyphen.app.api.exception.OrganizationNotFoundException
-import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.interceptor.EnforceAdminAction
 import com.docuhyphen.app.api.model.PlatformOrganizationStatusDtoMapper
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
@@ -10,9 +9,7 @@ import com.docuhyphen.app.api.model.dto.PlatformOrganizationStatusUpdateRequest
 import com.docuhyphen.app.api.model.entity.Organization
 import com.docuhyphen.app.api.repository.organization.OrganizationRepository
 import com.docuhyphen.app.api.service.auth.AuthAuditService
-import com.docuhyphen.app.api.service.auth.UserRoleService
 import com.docuhyphen.app.api.service.subscription.SubscriptionPolicyService
-import io.quarkus.security.UnauthorizedException
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
 import jakarta.transaction.Transactional
@@ -21,8 +18,7 @@ import java.util.*
 
 @RequestScoped
 class PlatformOrganizationStatusService @Inject constructor(
-    private val authTokenContext: AuthTokenContext,
-    private val userRoleService: UserRoleService,
+    private val adminGuard: PlatformOrganizationAdminGuard,
     private val organizationRepository: OrganizationRepository,
     private val authAuditService: AuthAuditService,
     private val subscriptionPolicyService: SubscriptionPolicyService,
@@ -41,7 +37,7 @@ class PlatformOrganizationStatusService @Inject constructor(
         adminApprovalContext: AdminApprovalContext,
     ): PlatformOrganizationStatusDto
     {
-        val actorId = requirePlatformAdmin()
+        val actorId = adminGuard.requireAppAdmin("PLATFORM_ORGANIZATION_STATUS_UPDATE").id
         require(request.changeReason == null || request.changeReason.length <= 1024) {
             "Change reason must be at most 1024 characters"
         }
@@ -83,24 +79,6 @@ class PlatformOrganizationStatusService @Inject constructor(
         )
 
         return PlatformOrganizationStatusDtoMapper.toDto(organization)
-    }
-
-    private fun requirePlatformAdmin(): UUID
-    {
-        val actor = authTokenContext.authToken.appUser
-            ?: throw UnauthorizedException("User is not authenticated")
-        if (!userRoleService.isAppAdmin(actor.id))
-        {
-            authAuditService.emit(
-                action = "PLATFORM_ORGANIZATION_STATUS_UPDATE",
-                outcome = "DENIED",
-                actorId = actor.id,
-                reason = "Caller lacks effective App Administrator privilege",
-                targetType = "PLATFORM_ORGANIZATION",
-            )
-            throw UnauthorizedException("User does not have permission to administer platform organizations")
-        }
-        return actor.id
     }
 
     private fun requireOrganization(organizationId: String): Organization

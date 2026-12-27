@@ -110,18 +110,12 @@ class AppUserRepository : BaseRepository<AppUser>(AppUser::class.java)
 
     fun findForSubscriptionAdministration(query: String?, limit: Int, offset: Int): List<AppUser>
     {
-        val normalized = query?.trim()?.lowercase()?.takeIf { it.isNotBlank() }
-        val jpql = buildString {
-            append("SELECT a FROM AppUser a LEFT JOIN FETCH a.person p ")
-            append("WHERE a.isTemporary = false AND a.application IS NULL ")
-            if (normalized != null)
-            {
-                append("AND (LOWER(a.email) LIKE :query OR LOWER(p.firstName) LIKE :query OR LOWER(p.lastName) LIKE :query) ")
-            }
-            append("ORDER BY LOWER(a.email)")
-        }
-        val typed = entityManager.createQuery(jpql, AppUser::class.java)
-        normalized?.let { typed.setParameter("query", "%$it%") }
+        val typed = subscriptionAdministrationQuery(
+            select = "SELECT a FROM AppUser a LEFT JOIN FETCH a.person p",
+            query = query,
+            orderBy = "LOWER(a.email)",
+            resultClass = AppUser::class.java,
+        )
         typed.firstResult = offset
         typed.maxResults = limit
         return typed.resultList
@@ -129,18 +123,34 @@ class AppUserRepository : BaseRepository<AppUser>(AppUser::class.java)
 
     fun countForSubscriptionAdministration(query: String?): Long
     {
-        val normalized = query?.trim()?.lowercase()?.takeIf { it.isNotBlank() }
+        return subscriptionAdministrationQuery(
+            select = "SELECT COUNT(a) FROM AppUser a LEFT JOIN a.person p",
+            query = query,
+            orderBy = null,
+            resultClass = Long::class.javaObjectType,
+        ).singleResult
+    }
+
+    private fun <T> subscriptionAdministrationQuery(
+        select: String,
+        query: String?,
+        orderBy: String?,
+        resultClass: Class<T>,
+    ): TypedQuery<T>
+    {
+        val search = query?.trim()?.lowercase()?.takeIf { it.isNotBlank() }
         val jpql = buildString {
-            append("SELECT COUNT(a) FROM AppUser a LEFT JOIN a.person p ")
-            append("WHERE a.isTemporary = false AND a.application IS NULL ")
-            if (normalized != null)
+            append(select)
+            append(" WHERE a.isTemporary = false AND a.application IS NULL")
+            if (search != null)
             {
-                append("AND (LOWER(a.email) LIKE :query OR LOWER(p.firstName) LIKE :query OR LOWER(p.lastName) LIKE :query)")
+                append(" AND (LOWER(a.email) LIKE :query OR LOWER(p.firstName) LIKE :query OR LOWER(p.lastName) LIKE :query)")
             }
+            orderBy?.let { append(" ORDER BY $it") }
         }
-        val typed = entityManager.createQuery(jpql, Long::class.javaObjectType)
-        normalized?.let { typed.setParameter("query", "%$it%") }
-        return typed.singleResult
+        val typed = entityManager.createQuery(jpql, resultClass)
+        search?.let { typed.setParameter("query", "%$it%") }
+        return typed
     }
 
     fun detach(user: AppUser)

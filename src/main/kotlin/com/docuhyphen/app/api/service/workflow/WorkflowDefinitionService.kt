@@ -1,6 +1,7 @@
 package com.docuhyphen.app.api.service.workflow
 
 import com.docuhyphen.app.api.interceptor.EnforceAdminAction
+import com.docuhyphen.app.api.model.GeneralTagsJson
 import com.docuhyphen.app.api.model.WorkflowDefinitionDtoMapper
 import com.docuhyphen.app.api.model.audit.AuditEventDraft
 import com.docuhyphen.app.api.model.audit.AuditOwnerScope
@@ -30,8 +31,6 @@ import io.quarkus.security.ForbiddenException
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
 import jakarta.transaction.Transactional
-import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.builtins.serializer
 import org.slf4j.LoggerFactory
 import java.util.*
 
@@ -51,7 +50,6 @@ class WorkflowDefinitionService @Inject constructor(
 )
 {
     private val logger = LoggerFactory.getLogger(WorkflowDefinitionService::class.java)
-    private val json = WorkflowSpecJson.instance
 
     fun listDefinitions(
         scope: String?,
@@ -74,7 +72,7 @@ class WorkflowDefinitionService @Inject constructor(
         )
             .asSequence()
             .filter { scope == null || it.scope.name == scope.uppercase() }
-            .filter { tag == null || decodeTags(it.generalTags).contains(tag) }
+            .filter { tag == null || GeneralTagsJson.decode(it.generalTags).contains(tag) }
             .filter { triggerEvent == null || it.triggerEvent == triggerEvent }
             .filter { isTemplate == null || it.isTemplate == isTemplate }
             .map(WorkflowDefinitionDtoMapper::toListItemDto)
@@ -120,7 +118,7 @@ class WorkflowDefinitionService @Inject constructor(
             summary = request.summary?.trim()
             triggerEvent = request.triggerEvent.trim()
             stepsJson = request.stepsJson
-            generalTags = encodeTags(request.generalTags)
+            generalTags = GeneralTagsJson.encode(request.generalTags)
             isActive = request.isActive
             scope = resolvedScope
             organizationId = if (resolvedScope == WorkflowScope.ORG) activeOrgId else null
@@ -168,7 +166,7 @@ class WorkflowDefinitionService @Inject constructor(
             )
             def.stepsJson = it
         }
-        request.generalTags?.let { def.generalTags = encodeTags(it) }
+        request.generalTags?.let { def.generalTags = GeneralTagsJson.encode(it) }
         request.isActive?.let { def.isActive = it }
 
         val updated = definitionRepository.update(def)
@@ -469,14 +467,6 @@ class WorkflowDefinitionService @Inject constructor(
             )
         }
     }
-
-    private fun decodeTags(tagsJson: String): List<String> =
-        runCatching {
-            json.decodeFromString(ListSerializer(String.serializer()), tagsJson)
-        }.getOrDefault(emptyList())
-
-    private fun encodeTags(tags: List<String>): String =
-        json.encodeToString(ListSerializer(String.serializer()), tags)
 
     private fun findBlockingInstances(definitionId: UUID): List<WorkflowInstance> =
         instanceRepository.findActiveForDefinition(definitionId)

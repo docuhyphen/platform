@@ -1,5 +1,6 @@
 package com.docuhyphen.app.api.service.organization
 
+import com.docuhyphen.app.api.exception.OrganizationNotFoundException
 import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.model.PlatformOrganizationDtoMapper
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
@@ -39,11 +40,10 @@ class PlatformOrganizationServiceTest
     private val membershipService = mock<OrganizationMembershipService>()
     private val auditService = mock<AuthAuditService>()
     private val service = PlatformOrganizationService(
-        authTokenContext = authTokenContext,
-        userRoleService = userRoleService,
+        adminGuard = PlatformOrganizationAdminGuard(authTokenContext, userRoleService, auditService),
         organizationRepository = organizationRepository,
         subscriptionPolicyService = subscriptionPolicyService,
-        featureEntitlementAdminService = SubscriptionFeatureEntitlementAdminService(entitlementRepository),
+        featureEntitlementAdminService = SubscriptionFeatureEntitlementAdminService(entitlementRepository, auditService),
         organizationMembershipService = membershipService,
         mapper = PlatformOrganizationDtoMapper(),
         authAuditService = auditService,
@@ -207,6 +207,124 @@ class PlatformOrganizationServiceTest
 
         verify(entitlementRepository, never()).save(any())
         verify(entitlementRepository, never()).update(any())
+    }
+
+    @Test
+    fun `the replacement audit follows the written decisions and records the trimmed change reason`()
+    {
+        val organization = organization("Process Owner")
+        val stored = entitlement(organization.id, "PROCESS_CAPABILITY", false)
+        whenever(userRoleService.isAppAdmin(actor.id)).thenReturn(true)
+        whenever(organizationRepository.findById(organization.id)).thenReturn(organization)
+        whenever(entitlementRepository.findByOrganizationId(organization.id))
+            .thenReturn(listOf(stored))
+            .thenReturn(listOf(entitlement(organization.id, "PROCESS_CAPABILITY", true)))
+
+        service.replaceFeatureEntitlements(
+            organizationId = organization.id.toString(),
+            request = PlatformOrganizationFeatureEntitlementsUpdateRequest(
+                entitlements = listOf(PlatformOrganizationFeatureEntitlementUpdateDto("PROCESS_CAPABILITY", true)),
+                changeReason = "  Synthetic change  ",
+            ),
+            adminApprovalContext = AdminApprovalContext("request-id"),
+        )
+
+        inOrder(entitlementRepository, auditService) {
+            verify(entitlementRepository).update(stored)
+            verify(auditService).emitRequired(
+                action = "PLATFORM_ORG_FEATURE_ENTITLEMENTS_UPDATE",
+                outcome = "SUCCESS",
+                actorId = actor.id,
+                actorRole = "APP_ADMIN",
+                requestId = "request-id",
+                reason = "Synthetic change",
+                beforeSnapshot = "PROCESS_CAPABILITY=false",
+                afterSnapshot = "PROCESS_CAPABILITY=true",
+                targetType = "ORGANIZATION",
+                targetId = organization.id.toString(),
+                structuredDetails = mapOf(
+                    "before_state" to "PROCESS_CAPABILITY=false",
+                    "after_state" to "PROCESS_CAPABILITY=true",
+                ),
+            )
+        }
+        verifyNoMoreInteractions(auditService)
+    }
+
+    @Test
+    fun `a missing or blank change reason records the default replacement reason`()
+    {
+        val organization = organization("Process Owner")
+        whenever(userRoleService.isAppAdmin(actor.id)).thenReturn(true)
+        whenever(organizationRepository.findById(organization.id)).thenReturn(organization)
+        whenever(entitlementRepository.findByOrganizationId(organization.id)).thenReturn(emptyList())
+
+        listOf(null, "", "   ").forEach { changeReason ->
+            clearInvocations(auditService)
+
+            service.replaceFeatureEntitlements(
+                organizationId = organization.id.toString(),
+                request = PlatformOrganizationFeatureEntitlementsUpdateRequest(
+                    entitlements = emptyList(),
+                    changeReason = changeReason,
+                ),
+                adminApprovalContext = AdminApprovalContext("request-id"),
+            )
+
+            verify(auditService).emitRequired(
+                action = "PLATFORM_ORG_FEATURE_ENTITLEMENTS_UPDATE",
+                outcome = "SUCCESS",
+                actorId = actor.id,
+                actorRole = "APP_ADMIN",
+                requestId = "request-id",
+                reason = "Platform administrator replaced organization feature entitlements",
+                beforeSnapshot = "",
+                afterSnapshot = "",
+                targetType = "ORGANIZATION",
+                targetId = organization.id.toString(),
+                structuredDetails = mapOf("before_state" to "", "after_state" to ""),
+            )
+            verifyNoMoreInteractions(auditService)
+        }
+    }
+
+    @Test
+    fun `the change reason limit applies after the organization lookup and before any decision is read`()
+    {
+        val organization = organization("Process Owner")
+        whenever(userRoleService.isAppAdmin(actor.id)).thenReturn(true)
+        whenever(organizationRepository.findById(organization.id)).thenReturn(organization)
+        val invalidCodes = listOf(PlatformOrganizationFeatureEntitlementUpdateDto("not a code", true))
+
+        assertThrows(OrganizationNotFoundException::class.java) {
+            service.replaceFeatureEntitlements(
+                organizationId = UUID.randomUUID().toString(),
+                request = PlatformOrganizationFeatureEntitlementsUpdateRequest(invalidCodes, "r".repeat(1025)),
+                adminApprovalContext = AdminApprovalContext("request-id"),
+            )
+        }
+        val refusal = assertThrows(IllegalArgumentException::class.java) {
+            service.replaceFeatureEntitlements(
+                organizationId = organization.id.toString(),
+                request = PlatformOrganizationFeatureEntitlementsUpdateRequest(invalidCodes, "r".repeat(1025)),
+                adminApprovalContext = AdminApprovalContext("request-id"),
+            )
+        }
+
+        assertEquals("Change reason must be at most 1024 characters", refusal.message)
+        verifyNoInteractions(entitlementRepository)
+        assertTrue(mockingDetails(auditService).invocations.none { it.method.name == "emitRequired" })
+
+        whenever(entitlementRepository.findByOrganizationId(organization.id)).thenReturn(emptyList())
+        service.replaceFeatureEntitlements(
+            organizationId = organization.id.toString(),
+            request = PlatformOrganizationFeatureEntitlementsUpdateRequest(emptyList(), "r".repeat(1024)),
+            adminApprovalContext = AdminApprovalContext("request-id"),
+        )
+        val auditArguments = mockingDetails(auditService).invocations
+            .single { it.method.name == "emitRequired" }
+            .arguments
+        assertEquals("r".repeat(1024), auditArguments[8])
     }
 
     private fun organization(name: String): Organization = Organization().apply {

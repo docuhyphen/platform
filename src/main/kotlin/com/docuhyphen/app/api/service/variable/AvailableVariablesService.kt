@@ -1,5 +1,7 @@
 package com.docuhyphen.app.api.service.variable
 
+import com.docuhyphen.app.api.model.SequenceDefinitionDtoMapper
+import com.docuhyphen.app.api.model.VariableDefinitionDtoMapper
 import com.docuhyphen.app.api.model.dto.*
 import com.docuhyphen.app.api.model.entity.VariableScope
 import com.docuhyphen.app.api.repository.variable.SequenceDefinitionRepository
@@ -38,21 +40,21 @@ class AvailableVariablesService @Inject constructor(
         val sequences: List<SequenceDefinitionDto> = callerOrgId
             ?.let {
                 sequenceRepository.findAllByOrganizationIdAndIsDeletedFalse(it).filter { s -> s.isActive }
-                    .map { s -> s.toDto() }
+                    .map(SequenceDefinitionDtoMapper::toDto)
             }
             ?: emptyList()
 
         val orgVariables: List<VariableDefinitionDto> = callerOrgId
             ?.let {
                 variableRepository.findByScopeAndOrganizationIdAndIsDeletedFalse(VariableScope.ORG, it)
-                    .filter { v -> v.isActive }.map { v -> v.toDto() }
+                    .filter { v -> v.isActive }.map(VariableDefinitionDtoMapper::toDto)
             }
             ?: emptyList()
 
         val personalVariables: List<VariableDefinitionDto> =
             variableRepository.findByScopeAndCreatedByAppUserIdAndIsDeletedFalse(VariableScope.PERSONAL, callerUserId)
                 .filter { it.isActive }
-                .map { it.toDto() }
+                .map(VariableDefinitionDtoMapper::toDto)
 
         return AvailableVariablesDto(
             system = SYSTEM_VARIABLES,

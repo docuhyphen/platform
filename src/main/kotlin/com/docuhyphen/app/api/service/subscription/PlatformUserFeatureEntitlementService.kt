@@ -1,6 +1,5 @@
 package com.docuhyphen.app.api.service.subscription
 
-import com.docuhyphen.app.api.interceptor.AuthTokenContext
 import com.docuhyphen.app.api.interceptor.EnforceAdminAction
 import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.subscription.FeatureEntitlementDecision
@@ -9,27 +8,20 @@ import com.docuhyphen.app.api.model.subscription.UserFeatureEntitlementResult
 import com.docuhyphen.app.api.model.api.PlatformUserFeatureEntitlementsUpdateRequest
 import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.service.auth.AuthAuditService
-import com.docuhyphen.app.api.service.auth.UserRoleService
-import com.docuhyphen.app.api.service.user.AppUserService
-import io.quarkus.security.ForbiddenException
-import io.quarkus.security.UnauthorizedException
 import jakarta.enterprise.context.RequestScoped
 import jakarta.inject.Inject
 import jakarta.transaction.Transactional
-import java.util.*
 
 @RequestScoped
 class PlatformUserFeatureEntitlementService @Inject constructor(
-    private val authTokenContext: AuthTokenContext,
-    private val userRoleService: UserRoleService,
+    private val adminGuard: PlatformSubscriptionAdminGuard,
+    private val accountGuard: PlatformSubscriptionAccountGuard,
     private val authAuditService: AuthAuditService,
-    private val appUserService: AppUserService,
     private val featureEntitlementAdminService: SubscriptionFeatureEntitlementAdminService,
 )
 {
     companion object
     {
-        private const val MAX_CHANGE_REASON_LENGTH = 1024
         private const val TARGET_TYPE = "APP_USER"
     }
 
@@ -62,73 +54,32 @@ class PlatformUserFeatureEntitlementService @Inject constructor(
     {
         val actor = requirePlatformAdmin("PLATFORM_USER_FEATURE_ENTITLEMENTS_UPDATE")
         val account = requireIndividualAccount(appUserId)
-        val changeReason = validatedChangeReason(request.changeReason)
 
-        val replacement = featureEntitlementAdminService.replaceDecisions(
+        val replacement = featureEntitlementAdminService.replaceDecisionsAsAppAdmin(
             owner = SubscriptionContext.forUser(account.id),
             requested = request.entitlements.map {
                 FeatureEntitlementDecision(it.featureCode, it.enabled)
             },
             actorId = actor.id,
-        )
-
-        authAuditService.emitRequired(
-            action = "PLATFORM_USER_FEATURE_ENTITLEMENTS_UPDATE",
-            outcome = "SUCCESS",
-            actorId = actor.id,
-            actorRole = "APP_ADMIN",
+            changeReason = request.changeReason,
             requestId = adminApprovalContext.requestId,
-            reason = changeReason
-                ?: "Platform administrator replaced individual account feature entitlements",
-            beforeSnapshot = replacement.beforeSnapshot,
-            afterSnapshot = replacement.afterSnapshot,
-            targetType = TARGET_TYPE,
-            targetId = account.id.toString(),
-            structuredDetails = mapOf(
-                "before_state" to replacement.beforeSnapshot,
-                "after_state" to replacement.afterSnapshot,
-            ),
+            auditAction = "PLATFORM_USER_FEATURE_ENTITLEMENTS_UPDATE",
+            auditTargetType = TARGET_TYPE,
+            defaultReason = "Platform administrator replaced individual account feature entitlements",
         )
         return UserFeatureEntitlementResult(account, replacement.entitlements)
     }
 
-    private fun requirePlatformAdmin(attemptedAction: String): AppUser
-    {
-        val actor = authTokenContext.authToken.appUser
-            ?: throw UnauthorizedException("User is not authenticated")
-        if (!userRoleService.isAppAdmin(actor.id))
-        {
-            authAuditService.emit(
-                action = attemptedAction,
-                outcome = "DENIED",
-                actorId = actor.id,
-                reason = "Caller lacks effective App Administrator privilege",
-                targetType = TARGET_TYPE,
-            )
-            throw ForbiddenException(
-                "User does not have permission to administer individual account feature entitlements",
-            )
-        }
-        return actor
-    }
+    private fun requirePlatformAdmin(attemptedAction: String): AppUser =
+        adminGuard.requireAppAdmin(
+            action = attemptedAction,
+            targetType = TARGET_TYPE,
+            deniedMessage = "User does not have permission to administer individual account feature entitlements",
+        )
 
-    private fun requireIndividualAccount(value: String): AppUser
-    {
-        val id = runCatching { UUID.fromString(value) }
-            .getOrElse { throw IllegalArgumentException("Invalid app user ID format") }
-        val account = appUserService.getByIdWithPerson(id)
-            ?: throw IllegalArgumentException("App user not found")
-        require(!account.isTemporary && account.application == null) {
-            "Only registered individual accounts can hold feature entitlements"
-        }
-        return account
-    }
-
-    private fun validatedChangeReason(changeReason: String?): String?
-    {
-        require(changeReason == null || changeReason.length <= MAX_CHANGE_REASON_LENGTH) {
-            "Change reason must be at most $MAX_CHANGE_REASON_LENGTH characters"
-        }
-        return changeReason?.trim()?.takeIf { it.isNotBlank() }
-    }
+    private fun requireIndividualAccount(value: String): AppUser =
+        accountGuard.requireRegisteredIndividualAccount(
+            appUserId = value,
+            ineligibleMessage = "Only registered individual accounts can hold feature entitlements",
+        )
 }

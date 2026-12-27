@@ -2,8 +2,10 @@ package com.docuhyphen.app.api.service.subscription
 
 import com.docuhyphen.app.api.model.entity.SubscriptionFeatureEntitlement
 import com.docuhyphen.app.api.model.subscription.FeatureEntitlementDecision
+import com.docuhyphen.app.api.model.subscription.FeatureEntitlementReplacement
 import com.docuhyphen.app.api.model.subscription.SubscriptionContext
 import com.docuhyphen.app.api.repository.subscription.SubscriptionFeatureEntitlementRepository
+import com.docuhyphen.app.api.service.auth.AuthAuditService
 import org.junit.jupiter.api.Assertions.*
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.*
@@ -16,17 +18,17 @@ class SubscriptionFeatureEntitlementAdminServiceTest
     private val actorId: UUID = UUID.randomUUID()
 
     private val repository: SubscriptionFeatureEntitlementRepository = mock()
-    private val service = SubscriptionFeatureEntitlementAdminService(repository)
+    private val audit: AuthAuditService = mock()
+    private val service = SubscriptionFeatureEntitlementAdminService(repository, audit)
 
     @Test
     fun `a decision recorded for a person names the person as its owner`()
     {
         whenever(repository.findByAppUserId(appUserId)).thenReturn(emptyList())
 
-        service.replaceDecisions(
+        replaceAsAppAdmin(
             owner = SubscriptionContext.forUser(appUserId),
             requested = listOf(FeatureEntitlementDecision("PROCESS_CAPABILITY", true)),
-            actorId = actorId,
         )
 
         val saved = argumentCaptor<SubscriptionFeatureEntitlement>()
@@ -42,10 +44,9 @@ class SubscriptionFeatureEntitlementAdminServiceTest
     {
         whenever(repository.findByOrganizationId(organizationId)).thenReturn(emptyList())
 
-        service.replaceDecisions(
+        replaceAsAppAdmin(
             owner = SubscriptionContext.forOrganization(organizationId),
             requested = listOf(FeatureEntitlementDecision("PROCESS_CAPABILITY", false)),
-            actorId = actorId,
         )
 
         val saved = argumentCaptor<SubscriptionFeatureEntitlement>()
@@ -60,10 +61,9 @@ class SubscriptionFeatureEntitlementAdminServiceTest
     {
         whenever(repository.findByAppUserId(appUserId)).thenReturn(emptyList())
 
-        service.replaceDecisions(
+        replaceAsAppAdmin(
             owner = SubscriptionContext.forUser(appUserId),
             requested = listOf(FeatureEntitlementDecision("PROCESS_CAPABILITY", true)),
-            actorId = actorId,
         )
 
         verify(repository, never()).findByOrganizationId(any())
@@ -76,10 +76,9 @@ class SubscriptionFeatureEntitlementAdminServiceTest
         val retained = personalDecision("PROCESS_CAPABILITY", false)
         whenever(repository.findByAppUserId(appUserId)).thenReturn(listOf(removed, retained))
 
-        service.replaceDecisions(
+        replaceAsAppAdmin(
             owner = SubscriptionContext.forUser(appUserId),
             requested = listOf(FeatureEntitlementDecision("  process_capability  ", true)),
-            actorId = actorId,
         )
 
         verify(repository).delete(removed)
@@ -92,13 +91,12 @@ class SubscriptionFeatureEntitlementAdminServiceTest
     fun `duplicate normalized codes are refused before anything is written`()
     {
         val exception = assertThrows(IllegalArgumentException::class.java) {
-            service.replaceDecisions(
+            replaceAsAppAdmin(
                 owner = SubscriptionContext.forUser(appUserId),
                 requested = listOf(
                     FeatureEntitlementDecision("PROCESS_CAPABILITY", true),
                     FeatureEntitlementDecision("process_capability", false),
                 ),
-                actorId = actorId,
             )
         }
 
@@ -106,20 +104,21 @@ class SubscriptionFeatureEntitlementAdminServiceTest
         verify(repository, never()).save(any())
         verify(repository, never()).update(any())
         verify(repository, never()).delete(any())
+        verifyNoInteractions(audit)
     }
 
     @Test
     fun `a code outside the stored shape is refused before anything is written`()
     {
         assertThrows(IllegalArgumentException::class.java) {
-            service.replaceDecisions(
+            replaceAsAppAdmin(
                 owner = SubscriptionContext.forUser(appUserId),
                 requested = listOf(FeatureEntitlementDecision("process capability", true)),
-                actorId = actorId,
             )
         }
 
         verify(repository, never()).save(any())
+        verifyNoInteractions(audit)
     }
 
     @Test
@@ -128,14 +127,14 @@ class SubscriptionFeatureEntitlementAdminServiceTest
         val requested = (1..101).map { FeatureEntitlementDecision("PROCESS_CAPABILITY_$it", true) }
 
         assertThrows(IllegalArgumentException::class.java) {
-            service.replaceDecisions(
+            replaceAsAppAdmin(
                 owner = SubscriptionContext.forUser(appUserId),
                 requested = requested,
-                actorId = actorId,
             )
         }
 
         verify(repository, never()).save(any())
+        verifyNoInteractions(audit)
     }
 
     @Test
@@ -159,10 +158,9 @@ class SubscriptionFeatureEntitlementAdminServiceTest
             .thenReturn(listOf(withdrawn, granted))
             .thenReturn(listOf(granted))
 
-        val replacement = service.replaceDecisions(
+        val replacement = replaceAsAppAdmin(
             owner = SubscriptionContext.forUser(appUserId),
             requested = listOf(FeatureEntitlementDecision("PROCESS_CAPABILITY", true)),
-            actorId = actorId,
         )
 
         assertEquals(
@@ -172,6 +170,20 @@ class SubscriptionFeatureEntitlementAdminServiceTest
         assertEquals("PROCESS_CAPABILITY=true", replacement.afterSnapshot)
         assertEquals(listOf(granted), replacement.entitlements)
     }
+
+    private fun replaceAsAppAdmin(
+        owner: SubscriptionContext,
+        requested: List<FeatureEntitlementDecision>,
+    ): FeatureEntitlementReplacement = service.replaceDecisionsAsAppAdmin(
+        owner = owner,
+        requested = requested,
+        actorId = actorId,
+        changeReason = null,
+        requestId = null,
+        auditAction = "process.feature_entitlements.replace",
+        auditTargetType = "PROCESS_OWNER",
+        defaultReason = "Synthetic default",
+    )
 
     private fun personalDecision(code: String, enabled: Boolean): SubscriptionFeatureEntitlement =
         SubscriptionFeatureEntitlement().apply {
