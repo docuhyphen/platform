@@ -17,7 +17,10 @@ const NoAuthExchangeHeader: React.FC = () =>
         >
             <div id={"no-auth-exchange-header-div-1"}
                  className={styles.brandContainer}>
-                <AppLogo/>
+                <AppLogo
+                    inHeader
+                    alwaysOnLightSurface
+                />
                 <Text id={"no-auth-exchange-header-text-1"}
                       className={styles.secureRequestLabel}>Secure Exchange</Text>
             </div>

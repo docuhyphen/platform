@@ -38,7 +38,7 @@ const MainMenu: React.FC<{onToggleHelpSidebar: () => void}> = ({onToggleHelpSide
             <span
                 id={"main-menu-brand"}
                 className={styles.mainHeaderAppLogo}>
-                <AppLogo/>
+                <AppLogo inHeader/>
                 {currentSession && (
                         <Text
                             id={"main-menu-organization-name"}
