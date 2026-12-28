@@ -1,26 +1,10 @@
-import {
-    Button,
-    Persona,
-    SplitButton,
-} from "@fluentui/react-components";
-import {
-    AlertFilled,
-    AlertRegular,
-    ChannelShareFilled,
-    ChannelShareRegular,
-    ShareAndroidRegular,
-} from "@fluentui/react-icons";
-import {BundledIcon} from "../../../../shared/bundled-icon/BundledIcon.tsx";
-import logo from "../../../../../assets/logo.svg";
-import type {IndustryPersona} from "../../../../model/industryModels.ts";
+import {Avatar, Button, Text} from "@fluentui/react-components";
+import {AlertRegular, ShareAndroidRegular} from "@fluentui/react-icons";
+import mark from "../../../../../assets/brand/mark.svg";
+import type {WorkspacePersonaProps} from "../../../../model/workspaceDemoModels.ts";
 import {useIndustryDemoHeaderStyles} from "./IndustryDemoHeaderStyles.tsx";
 
-interface IndustryDemoHeaderProps
-{
-    persona: IndustryPersona;
-}
-
-export function IndustryDemoHeader({persona}: IndustryDemoHeaderProps)
+export function IndustryDemoHeader({persona}: WorkspacePersonaProps)
 {
     const styles = useIndustryDemoHeaderStyles();
 
@@ -36,103 +20,66 @@ export function IndustryDemoHeader({persona}: IndustryDemoHeaderProps)
                 <img
                     id="industry-demo-logo"
                     className={styles.logo}
-                    src={logo}
-                    alt="DocuHyphen"
-                    width={140}
-                    height={80}
+                    src={mark}
+                    alt=""
+                    width={64}
+                    height={64}
                 />
-                <span
+                <Text
                     id="industry-demo-organization-short-name"
-                    className={styles.organizationShortName}
+                    className={styles.organization}
                 >
                     {persona.organizationShortName}
-                </span>
+                </Text>
             </div>
-
             <div
                 id="industry-demo-header-actions"
                 className={styles.actions}
+                inert
             >
-                <SplitButton
+                <Button
                     id="industry-demo-start-exchange"
                     appearance="primary"
-                    className={styles.startButton}
                     shape="circular"
-                    primaryActionButton={{id: "industry-demo-start-exchange-primary-action"}}
-                    menuButton={{
-                        id: "industry-demo-start-exchange-menu-button",
-                        "aria-label": "Choose sharing type",
-                    }}
-                    icon={
-                        <ShareAndroidRegular
-                            id="industry-demo-start-exchange-icon"
-                            aria-hidden="true"
-                        />
-                    }
+                    icon={<ShareAndroidRegular id="industry-demo-start-exchange-icon"/>}
                 >
-                    <span
-                        id="industry-demo-start-exchange-label"
-                    >
-                        Start Exchange
-                    </span>
-                </SplitButton>
+                    Start Exchange
+                </Button>
                 <Button
-                    id="industry-demo-exchanges-button"
+                    id="industry-demo-notifications-button"
                     appearance="subtle"
-                    className={styles.iconButton}
                     shape="circular"
-                    aria-label="Open Exchanges"
-                    icon={
-                        <BundledIcon
-                            id="industry-demo-exchanges-icon"
-                            filledIcon={ChannelShareFilled}
-                            regularIcon={ChannelShareRegular}
-                            aria-hidden="true"
-                        />
-                    }
+                    aria-label="Notifications"
+                    icon={<AlertRegular id="industry-demo-notifications-icon"/>}
+                />
+            </div>
+            <div
+                id="industry-demo-persona"
+                className={styles.persona}
+            >
+                <Avatar
+                    id="industry-demo-persona-avatar"
+                    name={persona.name}
+                    color="brand"
+                    size={32}
                 />
                 <div
-                    id="industry-demo-notification-control"
-                    className={styles.notificationControl}
+                    id="industry-demo-persona-copy"
+                    className={styles.personaCopy}
                 >
-                    <Button
-                        id="industry-demo-notifications-button"
-                        appearance="subtle"
-                        className={styles.iconButton}
-                        shape="circular"
-                        aria-label="Open notifications"
-                        icon={
-                            <BundledIcon
-                                id="industry-demo-notifications-icon"
-                                filledIcon={AlertFilled}
-                                regularIcon={AlertRegular}
-                                aria-hidden="true"
-                            />
-                        }
-                    />
-                    <span
-                        id="industry-demo-notification-indicator"
-                        className={styles.notificationIndicator}
-                        aria-label="Unread notifications"
-                    />
+                    <Text
+                        id="industry-demo-persona-name"
+                        weight="semibold"
+                    >
+                        {persona.name}
+                    </Text>
+                    <Text
+                        id="industry-demo-persona-organization"
+                        className={styles.organization}
+                    >
+                        {persona.organization}
+                    </Text>
                 </div>
-                <Button
-                    id="industry-demo-persona"
-                    className={styles.persona}
-                    appearance="subtle"
-                    shape="circular"
-                    aria-label={`Account menu for ${persona.email}`}
-                >
-                    <Persona
-                        id="industry-demo-persona-details"
-                        name={persona.name}
-                        secondaryText={persona.email}
-                        avatar={{
-                            id: "industry-demo-persona-avatar",
-                            initials: {id: "industry-demo-persona-avatar-initials"},
-                        }}
-                    />
-                </Button>
             </div>
         </header>
     );

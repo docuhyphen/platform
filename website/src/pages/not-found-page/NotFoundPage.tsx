@@ -1,5 +1,5 @@
 import {Text, Title1} from "@fluentui/react-components";
-import {LinkButton} from "../../shared/LinkButton.tsx";
+import {LinkButton} from "../../shared/link-button/LinkButton.tsx";
 import {PageShell} from "../../shared/page-shell/PageShell.tsx";
 import {useNotFoundPageStyles} from "./NotFoundPageStyles.tsx";
 

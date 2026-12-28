@@ -1,28 +1,29 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
+import {BREAKPOINT_DESKTOP_UP} from "../../../shared.ts";
 
 export const useIndustryDocumentPreviewStyles = makeStyles({
-    documentCanvas: {
-        display: "flex",
-        alignItems: "flex-start",
-        justifyContent: "center",
-        minHeight: "21rem",
-        flex: 1,
-        paddingTop: tokens.spacingVerticalXL,
-        paddingRight: tokens.spacingHorizontalM,
-        paddingBottom: tokens.spacingVerticalM,
-        paddingLeft: tokens.spacingHorizontalM,
-        overflow: "hidden",
-        backgroundColor: tokens.colorNeutralBackground2,
+    canvas: {
+        display: "none",
+
+        [BREAKPOINT_DESKTOP_UP]: {
+            display: "flex",
+            flex: 1,
+            alignItems: "flex-start",
+            justifyContent: "center",
+            minHeight: 0,
+            margin: `0 calc(-1 * ${tokens.spacingHorizontalXL}) calc(-1 * ${tokens.spacingVerticalXL})`,
+            padding: `${tokens.spacingVerticalXL} ${tokens.spacingHorizontalXL} 0`,
+            overflow: "hidden",
+            borderTop: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
+            backgroundColor: tokens.colorNeutralBackground3,
+        },
     },
 
-    documentPreview: {
+    preview: {
         display: "block",
-        width: "auto",
-        height: "36rem",
-        maxWidth: "100%",
-        boxShadow: tokens.shadow8,
-        transform: "translateY(-3.5rem)",
+        width: "min(38rem, 100%)",
+        height: "auto",
         backgroundColor: tokens.colorNeutralBackground1,
-        objectFit: "contain",
+        boxShadow: tokens.shadow8,
     },
 });

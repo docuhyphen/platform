@@ -1,8 +1,9 @@
 import {FluentProvider, SSRProvider} from "@fluentui/react-components";
 import {createDOMRenderer, RendererProvider, renderToStyleElements} from "@griffel/react";
 import {renderToString} from "react-dom/server";
-import {StaticRouter} from "react-router";
+import {StaticRouter} from "react-router-dom";
 import App from "./App.tsx";
+import {bundledPages} from "./pages/bundledPages.ts";
 import {absoluteUrl, getRouteSeo, INDEXABLE_ROUTES, PRERENDERED_ROUTES} from "./seo/seoConfig.ts";
 import {createStructuredData} from "./seo/structuredData.ts";
 import {lightTheme} from "./theme.ts";
@@ -31,7 +32,7 @@ export function renderApp(pathname: string): string
                     id="fluent-provider"
                 >
                     <StaticRouter location={pathname}>
-                        <App/>
+                        <App pages={bundledPages}/>
                     </StaticRouter>
                 </FluentProvider>
             </SSRProvider>

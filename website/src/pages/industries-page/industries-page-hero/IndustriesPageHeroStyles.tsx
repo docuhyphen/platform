@@ -1,80 +1,63 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
-import {
-    AZURE_GRADIENT,
-    BREAKPOINT_MOBILE,
-    CARD_RADIUS,
-    INDIGO_GRADIENT,
-    NAVY_GRADIENT,
-    SLATE_GRADIENT,
-    TEAL_GRADIENT,
-} from "../../../landing/shared.ts";
+import {BREAKPOINT_DESKTOP_UP, BREAKPOINT_TABLET_UP, TOUCH_TARGET} from "../../../landing/shared.ts";
 
 export const useIndustriesPageHeroStyles = makeStyles({
     hero: {
-        display: "grid",
-        gridTemplateColumns: "minmax(18rem, 0.72fr) minmax(0, 1fr)",
-        alignItems: "center",
-        gap: tokens.spacingHorizontalXXL,
-        padding: tokens.spacingHorizontalXXXL,
-        overflow: "hidden",
-        borderRadius: CARD_RADIUS,
-        color: tokens.colorNeutralForegroundInverted,
+        display: "flex",
+        flexDirection: "column",
+        gap: tokens.spacingVerticalXXXL,
+        minWidth: 0,
 
-        [BREAKPOINT_MOBILE]: {
-            gridTemplateColumns: "1fr",
-            padding: tokens.spacingHorizontalXXL,
+        [BREAKPOINT_DESKTOP_UP]: {
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
+            alignItems: "center",
+            gap: `calc(${tokens.spacingHorizontalXXXL} * 2)`,
         },
-    },
-
-    heroSlate: {
-        backgroundImage: SLATE_GRADIENT,
-    },
-
-    heroNavy: {
-        backgroundImage: NAVY_GRADIENT,
-    },
-
-    heroTeal: {
-        backgroundImage: TEAL_GRADIENT,
-    },
-
-    heroIndigo: {
-        backgroundImage: INDIGO_GRADIENT,
-    },
-
-    heroAzure: {
-        backgroundImage: AZURE_GRADIENT,
     },
 
     heroText: {
         display: "flex",
         flexDirection: "column",
-        gap: tokens.spacingVerticalM,
+        gap: tokens.spacingVerticalL,
+        minWidth: 0,
     },
 
-    heroEyebrow: {
-        color: tokens.colorNeutralForegroundInverted,
-        opacity: 0.85,
-        fontSize: tokens.fontSizeBase200,
+    name: {
+        color: tokens.colorBrandForeground1,
+        fontSize: "0.9375rem",
         fontWeight: tokens.fontWeightSemibold,
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
     },
 
     heroTitle: {
-        color: tokens.colorNeutralForegroundInverted,
+        margin: 0,
+        fontSize: "clamp(1.875rem, 4vw, 2.75rem)",
+        lineHeight: 1.15,
+        fontWeight: tokens.fontWeightSemibold,
+        letterSpacing: "-0.02em",
+        textWrap: "balance",
     },
 
     heroBlurb: {
-        color: tokens.colorNeutralForegroundInverted,
-        opacity: 0.9,
+        maxWidth: "36rem",
+        margin: 0,
+        color: tokens.colorNeutralForeground2,
+        fontSize: "1.0625rem",
+        lineHeight: 1.6,
     },
 
     heroActions: {
         display: "flex",
-        gap: tokens.spacingHorizontalM,
-        marginTop: tokens.spacingVerticalM,
-        flexWrap: "wrap",
+        flexDirection: "column",
+        gap: tokens.spacingVerticalM,
+
+        [BREAKPOINT_TABLET_UP]: {
+            flexDirection: "row",
+        },
+    },
+
+    action: {
+        minHeight: TOUCH_TARGET,
     },
 
     heroDemo: {

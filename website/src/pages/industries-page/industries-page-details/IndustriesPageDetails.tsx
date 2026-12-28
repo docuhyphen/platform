@@ -1,13 +1,8 @@
 import {Text, Title3} from "@fluentui/react-components";
 import {Checkmark20Filled} from "@fluentui/react-icons";
-import type {IndustriesContent} from "../../../model/industryModels.ts";
+import type {IndustriesPageDetailsProps} from "../../../model/industryModels.ts";
 import {toElementId} from "../../../shared/toElementId.ts";
 import {useIndustriesPageDetailsStyles} from "./IndustriesPageDetailsStyles.tsx";
-
-interface IndustriesPageDetailsProps
-{
-    data: IndustriesContent;
-}
 
 export function IndustriesPageDetails({data}: IndustriesPageDetailsProps)
 {

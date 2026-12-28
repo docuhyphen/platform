@@ -1,112 +1,74 @@
-import {
-    Button,
-    Caption1,
-    Card,
-    Text,
-    mergeClasses,
-} from "@fluentui/react-components";
-import {
-    ArrowUploadRegular,
-    CheckmarkCircleFilled,
-    CircleRegular,
-    MoreHorizontalRegular,
-} from "@fluentui/react-icons";
-import {toElementId} from "../../../../shared/toElementId.ts";
+import {mergeClasses, Text} from "@fluentui/react-components";
+import {CheckmarkCircle20Filled, Circle20Regular} from "@fluentui/react-icons";
+import type {WorkspaceDocumentCardsProps} from "../../../../model/workspaceDemoModels.ts";
 import {useIndustryDocumentCardsStyles} from "./IndustryDocumentCardsStyles.tsx";
 
-interface IndustryDocumentCardsProps
-{
-    labels: readonly string[];
-}
+const SKELETON_CARDS = [1, 2];
 
-export function IndustryDocumentCards({labels}: IndustryDocumentCardsProps)
+export function IndustryDocumentCards({documents, uploadedCount, isInteractive}: WorkspaceDocumentCardsProps)
 {
     const styles = useIndustryDocumentCardsStyles();
 
     return (
         <div
-            id="industry-demo-document-cards"
-            className={styles.documentCards}
+            id="workspace-document-cards"
+            className={mergeClasses(styles.cards, isInteractive && styles.cardsWide)}
         >
-            {labels.map((label, index) => {
-                const cardKey = toElementId(label);
+            {documents.map((document, index) =>
+            {
+                const id = `workspace-document-${index + 1}`;
+                const isUploaded = index < uploadedCount;
+                const StatusIcon = isUploaded ? CheckmarkCircle20Filled : Circle20Regular;
                 return (
-                    <Card
-                        id={`industry-demo-document-card-${cardKey}`}
-                        key={label}
-                        className={mergeClasses(styles.documentCard, index === 0 && styles.selectedDocumentCard)}
-                        appearance="outline"
+                    <article
+                        id={id}
+                        key={document.title}
+                        className={mergeClasses(styles.card, index === 0 && styles.selectedCard)}
                     >
                         <Text
-                            id={`industry-demo-document-card-title-${cardKey}`}
-                            className={styles.documentCardTitle}
-                            size={200}
+                            id={`${id}-title`}
                             weight="semibold"
+                            truncate
+                            wrap={false}
+                            block
                         >
-                            {label}
+                            {document.title}
                         </Text>
-                        <div
-                            id={`industry-demo-document-card-footer-${cardKey}`}
-                            className={styles.documentCardFooter}
+                        <span
+                            id={`${id}-status`}
+                            className={mergeClasses(styles.status, isUploaded && styles.uploaded)}
                         >
-                            <div
-                                id={`industry-demo-document-card-status-${cardKey}`}
-                                className={styles.documentCardStatus}
-                            >
-                                {index === 0 ? (
-                                    <CheckmarkCircleFilled
-                                        id="industry-demo-uploaded-status-icon"
-                                        className={styles.uploadedIcon}
-                                        aria-hidden="true"
-                                    />
-                                ) : (
-                                    <CircleRegular
-                                        id={`industry-demo-not-uploaded-status-icon-${cardKey}`}
-                                        aria-hidden="true"
-                                    />
-                                )}
-                                <Text
-                                    id={`industry-demo-document-card-status-label-${cardKey}`}
-                                    size={200}
-                                    weight="medium"
-                                >
-                                    {index === 0 ? "Uploaded" : "Not Uploaded"}
-                                </Text>
-                                {index === 0 && (
-                                    <Caption1
-                                        id="industry-demo-document-card-upload-date"
-                                        className={styles.uploadDate}
-                                    >
-                                        Today
-                                    </Caption1>
-                                )}
-                            </div>
-                            <div
-                                id={`industry-demo-document-card-actions-${cardKey}`}
-                                className={styles.documentCardActions}
-                            >
-                                <Button
-                                    id={`industry-demo-document-card-upload-${cardKey}`}
-                                    appearance="subtle"
-                                    size="small"
-                                    shape="circular"
-                                    icon={<ArrowUploadRegular id={`industry-demo-upload-icon-${cardKey}`}/>}
-                                >
-                                    {index === 0 ? "Re-upload" : "Upload"}
-                                </Button>
-                                <Button
-                                    id={`industry-demo-document-card-more-${cardKey}`}
-                                    appearance="subtle"
-                                    size="small"
-                                    shape="circular"
-                                    aria-label={`More actions for ${label}`}
-                                    icon={<MoreHorizontalRegular id={`industry-demo-more-icon-${cardKey}`}/>}
-                                />
-                            </div>
-                        </div>
-                    </Card>
+                            <StatusIcon
+                                id={`${id}-status-icon`}
+                                aria-hidden="true"
+                            />
+                            {isUploaded ? "Uploaded" : "Pending"}
+                        </span>
+                    </article>
                 );
             })}
+            {SKELETON_CARDS.map((card) => (
+                <div
+                    id={`workspace-document-skeleton-${card}`}
+                    key={card}
+                    className={mergeClasses(
+                        styles.card,
+                        styles.skeleton,
+                        card > 1 && styles.wideOnly,
+                        card > 1 && isInteractive && styles.wideOnlyShown,
+                    )}
+                    aria-hidden="true"
+                >
+                    <span
+                        id={`workspace-document-skeleton-${card}-title`}
+                        className={styles.skeletonBar}
+                    />
+                    <span
+                        id={`workspace-document-skeleton-${card}-file`}
+                        className={mergeClasses(styles.skeletonBar, styles.skeletonBarShort)}
+                    />
+                </div>
+            ))}
         </div>
     );
 }

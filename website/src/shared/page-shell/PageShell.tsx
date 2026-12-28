@@ -1,12 +1,7 @@
-import type {ReactNode} from "react";
+import type {PageShellProps} from "../../model/pageShellModels.ts";
 import {LandingHeader} from "../../landing/landing-header/LandingHeader.tsx";
 import {SiteFooter} from "../site-footer/SiteFooter.tsx";
 import {usePageShellStyles} from "./PageShellStyles.tsx";
-
-type PageShellProps = {
-    children: ReactNode;
-    constrain?: boolean;
-};
 
 export function PageShell({children, constrain = true}: PageShellProps)
 {
@@ -15,7 +10,7 @@ export function PageShell({children, constrain = true}: PageShellProps)
     return (
         <div id={"page-shell"}
              className={styles.page}>
-            <LandingHeader fixed/>
+            <LandingHeader/>
             <main id={"page-main-content"}
                   className={styles.main}>
                 {constrain ? (

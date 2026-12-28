@@ -1,83 +1,97 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
 import {
-    BREAKPOINT_MOBILE,
-    BUTTON_MIN_WIDTH,
+    BREAKPOINT_DESKTOP_UP,
+    HEADER_HEIGHT_DESKTOP,
+    HEADER_HEIGHT_MOBILE,
     MENU_PADDING_DESKTOP,
     MENU_PADDING_MOBILE,
+    TOUCH_TARGET,
     WIDTH_CONTENT,
 } from "../shared.ts";
 
 export const useLandingHeaderStyles = makeStyles({
     wrapper: {
-        width: "100%",
-        padding: MENU_PADDING_DESKTOP,
-        boxSizing: "border-box",
-        borderBottom: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
-        backgroundColor: tokens.colorNeutralBackgroundAlpha,
-        backdropFilter: "blur(1rem)",
-        zIndex: 1000,
-
-        [BREAKPOINT_MOBILE]: {
-            padding: MENU_PADDING_MOBILE,
-        },
-    },
-
-    fixedWrapper: {
         position: "fixed",
         top: 0,
         right: 0,
         left: 0,
-        boxShadow: tokens.shadow4,
+        zIndex: 1000,
+        display: "flex",
+        flexDirection: "column",
+        height: HEADER_HEIGHT_MOBILE,
+        boxSizing: "border-box",
+        borderBottom: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
+        backgroundColor: tokens.colorNeutralBackground1,
+
+        [BREAKPOINT_DESKTOP_UP]: {
+            height: HEADER_HEIGHT_DESKTOP,
+        },
     },
 
     nav: {
         display: "flex",
-        flexDirection: "row",
+        flex: 1,
         alignItems: "center",
-        width: WIDTH_CONTENT,
-        maxWidth: "100%",
-        margin: "0 auto",
         justifyContent: "space-between",
-        paddingTop: tokens.spacingVerticalL,
-        paddingBottom: tokens.spacingVerticalL,
-        gap: tokens.spacingHorizontalL,
+        gap: tokens.spacingHorizontalS,
+        width: "100%",
+        minHeight: 0,
+        boxSizing: "border-box",
+        padding: MENU_PADDING_MOBILE,
+
+        [BREAKPOINT_DESKTOP_UP]: {
+            maxWidth: `calc(${WIDTH_CONTENT} + 2 * ${tokens.spacingHorizontalXXXL})`,
+            margin: "0 auto",
+            padding: MENU_PADDING_DESKTOP,
+        },
     },
 
     leftGroup: {
         display: "flex",
         alignItems: "center",
-        gap: tokens.spacingHorizontalXXL,
-        flex: 1,
+        gap: tokens.spacingHorizontalM,
         minWidth: 0,
+
+        [BREAKPOINT_DESKTOP_UP]: {
+            gap: tokens.spacingHorizontalL,
+        },
     },
 
     logo: {
         display: "inline-flex",
-        flexShrink: 0,
-    },
-
-    rightActions: {
-        display: "flex",
         alignItems: "center",
-        gap: tokens.spacingHorizontalM,
         flexShrink: 0,
+        minWidth: TOUCH_TARGET,
+        minHeight: TOUCH_TARGET,
     },
 
-    signInButton: {
-        minWidth: BUTTON_MIN_WIDTH,
+    separator: {
+        display: "none",
 
-        [BREAKPOINT_MOBILE]: {
-            minWidth: "auto",
-            paddingLeft: tokens.spacingHorizontalM,
-            paddingRight: tokens.spacingHorizontalM,
+        [BREAKPOINT_DESKTOP_UP]: {
+            display: "block",
+            width: tokens.strokeWidthThin,
+            height: "2rem",
+            backgroundColor: tokens.colorNeutralStroke2,
         },
     },
 
-    tryFreeButton: {
-        minWidth: BUTTON_MIN_WIDTH,
+    rightGroup: {
+        display: "flex",
+        alignItems: "center",
+        flexShrink: 0,
+        gap: tokens.spacingHorizontalXL,
+    },
 
-        [BREAKPOINT_MOBILE]: {
-            display: "none",
+    startFreeButton: {
+        display: "none",
+
+        [BREAKPOINT_DESKTOP_UP]: {
+            display: "inline-flex",
+            minWidth: 0,
+            height: "1.75rem",
+            padding: `0 ${tokens.spacingHorizontalM}`,
+            fontSize: tokens.fontSizeBase200,
         },
     },
 });

@@ -1,4 +1,5 @@
-import {defineConfig, loadEnv, type Plugin} from 'vite'
+import {loadEnv, type Plugin} from 'vite'
+import {defineConfig} from 'vitest/config'
 import react from '@vitejs/plugin-react'
 
 function googleAnalyticsPlugin(mode: string): Plugin
@@ -27,7 +28,28 @@ function googleAnalyticsPlugin(mode: string): Plugin
 export default defineConfig(({mode}) => ({
   plugins: [react(), googleAnalyticsPlugin(mode)],
   ssr: {
-    noExternal: true,
+    noExternal: process.env.VITEST ? undefined : true,
+  },
+  test: {
+    projects: [
+      {
+        extends: true,
+        test: {
+          name: "browser",
+          environment: "jsdom",
+          include: ["src/**/*.test.{ts,tsx}"],
+          exclude: ["src/**/*.ssr.test.tsx"],
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: "prerender",
+          environment: "node",
+          include: ["src/**/*.ssr.test.tsx"],
+        },
+      },
+    ],
   },
   server: {
     proxy: {

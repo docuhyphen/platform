@@ -1,6 +1,6 @@
 import {Field, Input, Select} from "@fluentui/react-components";
 import {toElementId} from "../../../../shared/toElementId.ts";
-import type {SalesFormFieldsProps} from "../SpeakToSalesForm.tsx";
+import type {SalesFormFieldsProps} from "../../../../model/salesEnquiryModels.ts";
 import {useSpeakToSalesOrganizationFieldsStyles} from "./SpeakToSalesOrganizationFieldsStyles.tsx";
 
 const organizationTypes = [

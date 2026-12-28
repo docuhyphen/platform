@@ -1,6 +1,6 @@
 import {Text} from "@fluentui/react-components";
 import {ArrowRight20Regular} from "@fluentui/react-icons";
-import {LinkButton} from "../../../shared/LinkButton.tsx";
+import {LinkButton} from "../../../shared/link-button/LinkButton.tsx";
 import {useIndustriesPageFinalCtaStyles} from "./IndustriesPageFinalCtaStyles.tsx";
 
 export function IndustriesPageFinalCta()

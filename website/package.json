@@ -6,11 +6,11 @@
   "scripts": {
     "dev": "vite",
     "buildWTsc": "npm run build",
-    "build": "npm run generate:industry-assets && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
+    "build": "npm run generate:document-previews && tsc -b && vite build && vite build --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender.mjs",
     "lint": "eslint .",
+    "test": "vitest run",
     "preview": "vite preview",
-    "generate:industry-assets": "node scripts/generate-industry-demo-pdfs.mjs",
-    "generate:industry-pdfs": "npm run generate:industry-assets"
+    "generate:document-previews": "node scripts/generate-document-previews.mjs"
   },
   "dependencies": {
     "@fluentui/react-components": "^9.75.3",
@@ -25,6 +25,8 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
@@ -34,8 +36,10 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
     "globals": "^17.15.0",
+    "jsdom": "^31.3.0",
     "typescript": "npm:@typescript/typescript6@~6.0.2",
     "typescript-eslint": "^8.76.0",
-    "vite": "^8.4.4"
+    "vite": "^8.4.4",
+    "vitest": "^5.1.2"
   }
 }

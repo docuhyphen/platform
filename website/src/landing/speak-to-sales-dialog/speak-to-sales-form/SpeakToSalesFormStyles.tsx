@@ -9,11 +9,9 @@ export const useSpeakToSalesFormStyles = makeStyles({
     },
 
     sectionLabel: {
-        color: tokens.colorNeutralForeground3,
-        fontSize: tokens.fontSizeBase200,
+        color: tokens.colorNeutralForeground1,
+        fontSize: tokens.fontSizeBase400,
         fontWeight: tokens.fontWeightSemibold,
-        letterSpacing: "0.06em",
-        textTransform: "uppercase",
     },
 
     divider: {

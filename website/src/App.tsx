@@ -1,59 +1,54 @@
-import {Routes, Route} from "react-router-dom";
-import {useState, useSyncExternalStore} from "react";
-import {IndustryPickerDialog} from "./landing/industry-picker-dialog/IndustryPickerDialog.tsx";
-import {getStoredIndustry} from "./landing/industryOptions.ts";
-import type {IndustrySlug} from "./model/industryModels.ts";
-import {LandingPage} from "./pages/landing-page/LandingPage.tsx";
-import {PricingPage} from "./pages/pricing-page/PricingPage.tsx";
-import {IndustriesPage} from "./pages/industries-page/IndustriesPage.tsx";
-import {SecurityPage} from "./pages/security-page/SecurityPage.tsx";
-import {LegalDocumentPage} from "./pages/legal-document-page/LegalDocumentPage.tsx";
-import {
-    privacyPolicyDocument,
-    termsOfServiceDocument,
-} from "./pages/legal-document-page/legalDocuments.ts";
-import {NotFoundPage} from "./pages/not-found-page/NotFoundPage.tsx";
+import {Suspense} from "react";
+import {Route, Routes} from "react-router-dom";
+import {StoryProfileProvider} from "./context/StoryProfileContext.tsx";
+import {INDUSTRY_PAGES_ENABLED} from "./landing/industryOptions.ts";
+import type {AppProps} from "./model/pageModels.ts";
 import {Seo} from "./seo/Seo.tsx";
+import {ReadingPanelProvider} from "./shared/reading-panel/ReadingPanelContext.tsx";
 import {ScrollToHashHandler} from "./shared/ScrollToHashHandler.tsx";
 
-export default function App()
+export default function App({pages}: AppProps)
 {
-    const storedIndustrySlug = useSyncExternalStore(
-        () => () => undefined,
-        getStoredIndustry,
-        () => null,
-    );
-    const [selectedIndustrySlug, setSelectedIndustrySlug] = useState<IndustrySlug | null>(null);
-    const industrySlug = selectedIndustrySlug ?? storedIndustrySlug;
-    const showPicker = industrySlug === null;
-
     return (
-        <>
-            <Seo/>
-            <ScrollToHashHandler/>
-            {showPicker && (
-                <IndustryPickerDialog onSelect={(slug) => setSelectedIndustrySlug(slug)}/>
-            )}
-            <Routes>
-                <Route path="/"
-                       element={<LandingPage industrySlug={industrySlug}/>}/>
-                <Route path="/pricing"
-                       element={<PricingPage/>}/>
-                <Route path="/industries/:industry"
-                       element={<IndustriesPage/>}/>
-                <Route path="/security"
-                       element={<SecurityPage/>}/>
-                <Route
-                    path="/privacy-policy"
-                    element={<LegalDocumentPage document={privacyPolicyDocument}/>}
-                />
-                <Route
-                    path="/terms-of-service"
-                    element={<LegalDocumentPage document={termsOfServiceDocument}/>}
-                />
-                <Route path="*"
-                       element={<NotFoundPage/>}/>
-            </Routes>
-        </>
+        <StoryProfileProvider>
+            <ReadingPanelProvider>
+                <Seo/>
+                <ScrollToHashHandler/>
+                <Suspense>
+                    <Routes>
+                        <Route
+                            path="/"
+                            element={<pages.landing/>}
+                        />
+                        <Route
+                            path="/pricing"
+                            element={<pages.pricing/>}
+                        />
+                        {INDUSTRY_PAGES_ENABLED && (
+                            <Route
+                                path="/industries/:industry"
+                                element={<pages.industries/>}
+                            />
+                        )}
+                        <Route
+                            path="/security"
+                            element={<pages.security/>}
+                        />
+                        <Route
+                            path="/privacy-policy"
+                            element={<pages.privacyPolicy/>}
+                        />
+                        <Route
+                            path="/terms-of-service"
+                            element={<pages.termsOfService/>}
+                        />
+                        <Route
+                            path="*"
+                            element={<pages.notFound/>}
+                        />
+                    </Routes>
+                </Suspense>
+            </ReadingPanelProvider>
+        </StoryProfileProvider>
     );
 }

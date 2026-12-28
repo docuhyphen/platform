@@ -1,5 +1,5 @@
 import {Field, Textarea} from "@fluentui/react-components";
-import type {SalesFormFieldsProps} from "../SpeakToSalesForm.tsx";
+import type {SalesFormFieldsProps} from "../../../../model/salesEnquiryModels.ts";
 import {useSpeakToSalesMessageFieldsStyles} from "./SpeakToSalesMessageFieldsStyles.tsx";
 
 export function SpeakToSalesMessageFields({form, errors, update, isSubmitting}: SalesFormFieldsProps)

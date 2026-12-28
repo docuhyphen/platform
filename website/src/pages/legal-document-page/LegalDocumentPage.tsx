@@ -1,13 +1,9 @@
 import {Text, Title1, Title3} from "@fluentui/react-components";
-import type {LegalDocument} from "../../model/legalDocumentModels.ts";
-import {LinkButton} from "../../shared/LinkButton.tsx";
+import type {LegalDocumentPageProps} from "../../model/legalDocumentModels.ts";
+import {LinkButton} from "../../shared/link-button/LinkButton.tsx";
 import {PageShell} from "../../shared/page-shell/PageShell.tsx";
 import {toElementId} from "../../shared/toElementId.ts";
 import {useLegalDocumentPageStyles} from "./LegalDocumentPageStyles.tsx";
-
-type LegalDocumentPageProps = {
-    document: LegalDocument;
-};
 
 export function LegalDocumentPage({document}: LegalDocumentPageProps)
 {

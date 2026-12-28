@@ -1,46 +1,32 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
+import {BREAKPOINT_DESKTOP_UP} from "../../../shared.ts";
 
 export const useIndustryExchangeDetailHeaderStyles = makeStyles({
     header: {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: tokens.spacingHorizontalM,
-        margin: tokens.spacingVerticalS,
-        padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalL}`,
-        borderTop: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
-        borderRight: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
-        borderBottom: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
-        borderLeft: `0.3125rem solid ${tokens.colorPaletteBlueForeground2}`,
-        borderRadius: tokens.borderRadiusMedium,
-        backgroundColor: tokens.colorNeutralBackground1,
-        boxShadow: tokens.shadow4,
+        display: "none",
+
+        [BREAKPOINT_DESKTOP_UP]: {
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexShrink: 0,
+            gap: tokens.spacingHorizontalM,
+            height: "3rem",
+            padding: `0 ${tokens.spacingHorizontalL}`,
+        },
     },
 
     title: {
-        overflow: "hidden",
+        display: "block",
         minWidth: 0,
-        flex: 1,
-        color: tokens.colorNeutralForeground1,
-        fontSize: tokens.fontSizeBase600,
-        lineHeight: tokens.lineHeightBase600,
-        fontWeight: tokens.fontWeightRegular,
-        textOverflow: "ellipsis",
-        whiteSpace: "nowrap",
+        fontSize: tokens.fontSizeBase500,
+        lineHeight: tokens.lineHeightBase500,
+        fontWeight: tokens.fontWeightSemibold,
     },
 
     actions: {
         display: "flex",
-        alignItems: "center",
-        gap: tokens.spacingHorizontalS,
         flexShrink: 0,
-    },
-
-    actionButton: {
-        flexShrink: 0,
-    },
-
-    wideActionButton: {
-        flexShrink: 0,
+        gap: tokens.spacingHorizontalXS,
     },
 });

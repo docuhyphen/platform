@@ -1,22 +1,20 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
+import {TOUCH_TARGET} from "../../../shared.ts";
 
 export const useIndustryExchangeTabsHeaderStyles = makeStyles({
-    container: {
-        display: "flex",
-        alignItems: "center",
+    viewport: {
+        position: "relative",
+        flexShrink: 0,
         minWidth: 0,
-        backgroundColor: tokens.colorNeutralBackground1,
-    },
-
-    tabsViewport: {
-        minWidth: 0,
-        flex: 1,
         overflowX: "auto",
         overflowY: "hidden",
+        borderBottom: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
         scrollbarWidth: "none",
+    },
 
-        "&::-webkit-scrollbar": {
-            display: "none",
-        },
+    tab: {
+        flexShrink: 0,
+        minHeight: TOUCH_TARGET,
+        whiteSpace: "nowrap",
     },
 });

@@ -1,57 +1,38 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
-import {BREAKPOINT_COMPACT_NAVIGATION} from "../../shared.ts";
+import {BREAKPOINT_DESKTOP_UP, TOUCH_TARGET} from "../../shared.ts";
 
 export const useDesktopNavigationLinksStyles = makeStyles({
-    desktopLinks: {
-        display: "flex",
-        alignItems: "center",
-        gap: tokens.spacingHorizontalXXL,
+    links: {
+        display: "none",
 
-        [BREAKPOINT_COMPACT_NAVIGATION]: {
-            display: "none",
+        [BREAKPOINT_DESKTOP_UP]: {
+            display: "flex",
+            alignItems: "center",
+            gap: tokens.spacingHorizontalXXL,
         },
     },
 
-    navLink: {
-        position: "relative",
+    link: {
         display: "inline-flex",
         alignItems: "center",
-        gap: tokens.spacingHorizontalXXS,
-        padding: `${tokens.spacingVerticalS} ${tokens.spacingHorizontalXS}`,
-        border: 0,
+        minHeight: TOUCH_TARGET,
         color: tokens.colorNeutralForeground1,
-        backgroundColor: tokens.colorTransparentBackground,
-        textDecorationLine: "none",
         fontSize: tokens.fontSizeBase300,
-        cursor: "pointer",
+        textDecorationLine: "none",
 
         ":hover": {
             color: tokens.colorBrandForeground1,
         },
-    },
 
-    navMenuButton: {
-        minWidth: "unset",
-        fontWeight: tokens.fontWeightRegular,
-        lineHeight: tokens.lineHeightBase300,
-    },
-
-    activeNavLink: {
-        color: tokens.colorBrandForeground1,
-
-        "::after": {
-            content: '""',
-            position: "absolute",
-            left: tokens.spacingHorizontalXS,
-            right: tokens.spacingHorizontalXS,
-            bottom: 0,
-            height: tokens.strokeWidthThick,
-            borderRadius: tokens.borderRadiusCircular,
-            backgroundColor: tokens.colorCompoundBrandStroke,
+        "&[aria-current=page]": {
+            color: tokens.colorBrandForeground1,
+            fontWeight: tokens.fontWeightSemibold,
         },
-    },
 
-    activeSubMenuItem: {
-        color: tokens.colorBrandForeground1,
+        ":focus-visible": {
+            outline: `${tokens.strokeWidthThick} solid ${tokens.colorStrokeFocus2}`,
+            outlineOffset: tokens.strokeWidthThick,
+            borderRadius: tokens.borderRadiusSmall,
+        },
     },
 });

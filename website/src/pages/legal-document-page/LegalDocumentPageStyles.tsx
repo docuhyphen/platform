@@ -24,10 +24,8 @@ export const useLegalDocumentPageStyles = makeStyles({
     },
     label: {
         color: tokens.colorBrandForeground1,
-        fontSize: tokens.fontSizeBase200,
+        fontSize: tokens.fontSizeBase300,
         fontWeight: tokens.fontWeightSemibold,
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
     },
     title: {
         color: tokens.colorNeutralForeground1,

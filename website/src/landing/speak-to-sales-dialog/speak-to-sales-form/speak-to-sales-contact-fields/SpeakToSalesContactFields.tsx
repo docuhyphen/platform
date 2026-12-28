@@ -1,5 +1,5 @@
 import {Field, Input} from "@fluentui/react-components";
-import type {SalesFormFieldsProps} from "../SpeakToSalesForm.tsx";
+import type {SalesFormFieldsProps} from "../../../../model/salesEnquiryModels.ts";
 import {useSpeakToSalesContactFieldsStyles} from "./SpeakToSalesContactFieldsStyles.tsx";
 
 export function SpeakToSalesContactFields({form, errors, update, isSubmitting}: SalesFormFieldsProps)

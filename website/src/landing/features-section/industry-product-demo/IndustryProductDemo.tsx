@@ -1,73 +1,75 @@
-import type {IndustryExperience} from "../../../model/industryModels.ts";
+import {mergeClasses} from "@fluentui/react-components";
+import {useRef} from "react";
+import {useInView} from "../../../hooks/useInView.ts";
+import {REDUCED_MOTION_QUERY, useMediaQuery} from "../../../hooks/useMediaQuery.ts";
+import type {IndustryProductDemoProps} from "../../../model/workspaceDemoModels.ts";
+import {LinkButton} from "../../../shared/link-button/LinkButton.tsx";
+import {DemoPointerOverlay} from "./demo-pointer-overlay/DemoPointerOverlay.tsx";
 import {IndustryDemoHeader} from "./industry-demo-header/IndustryDemoHeader.tsx";
-import {IndustryDocumentView} from "./industry-document-view/IndustryDocumentView.tsx";
 import {IndustryExchangeList} from "./industry-exchange-list/IndustryExchangeList.tsx";
-import {
-    INDUSTRY_DEMO_CANVAS_WIDTH_REM,
-    INDUSTRY_DEMO_DEFAULT_SCALE,
-    useIndustryProductDemoStyles,
-} from "./IndustryProductDemoStyles.tsx";
-import {useEffect, useRef, useState, type CSSProperties} from "react";
+import {useIndustryProductDemoStyles} from "./IndustryProductDemoStyles.tsx";
+import {SceneControlBar} from "./scene-control-bar/SceneControlBar.tsx";
+import {useWorkspaceDemoWalkthrough} from "./useWorkspaceDemoWalkthrough.ts";
+import {WorkspaceDetail} from "./workspace-detail/WorkspaceDetail.tsx";
+import {WorkspaceMobileBar} from "./workspace-mobile-bar/WorkspaceMobileBar.tsx";
 
-interface IndustryProductDemoProps
-{
-    industry: IndustryExperience;
-}
-
-interface IndustryDemoInlineVars extends CSSProperties
-{
-    "--industry-demo-scale"?: string;
-}
-
-export function IndustryProductDemo({industry}: IndustryProductDemoProps)
+export function IndustryProductDemo({demo, mode = "interactive"}: IndustryProductDemoProps)
 {
     const styles = useIndustryProductDemoStyles();
-    const shellRef = useRef<HTMLDivElement | null>(null);
-    const [scale, setScale] = useState(INDUSTRY_DEMO_DEFAULT_SCALE);
-
-    useEffect(() =>
-    {
-        const shellElement = shellRef.current;
-
-        if (!shellElement)
-        {
-            return;
-        }
-
-        const canvasWidth = INDUSTRY_DEMO_CANVAS_WIDTH_REM * 16;
-        const updateScale = () =>
-        {
-            const availableWidth = shellElement.clientWidth;
-            const nextScale = availableWidth / canvasWidth;
-
-            setScale(nextScale);
-        };
-
-        updateScale();
-
-        const resizeObserver = new ResizeObserver(updateScale);
-        resizeObserver.observe(shellElement);
-
-        return () => resizeObserver.disconnect();
-    }, []);
-
-    const demoVars: IndustryDemoInlineVars = {
-        "--industry-demo-scale": `${scale}`,
-    };
+    const frameRef = useRef<HTMLDivElement>(null);
+    const isVisible = useInView(frameRef, 0.25);
+    const prefersReducedMotion = useMediaQuery(REDUCED_MOTION_QUERY);
+    const walkthrough = useWorkspaceDemoWalkthrough({isVisible, prefersReducedMotion});
+    const isInteractive = mode === "interactive";
 
     return (
-        <div ref={shellRef}
-             id={"industry-product-demo"}
-             className={styles.shell}
-             style={demoVars}>
-            <div id={"industry-demo-scaled-viewport"}
-                 className={styles.scaledViewport}>
-                <IndustryDemoHeader persona={industry.persona}/>
-                <div id={"industry-demo-app-body"}
-                     className={styles.body}>
-                    <IndustryExchangeList exchanges={industry.exchanges}/>
-                    <IndustryDocumentView industry={industry}/>
+        <div
+            id="industry-product-demo"
+            className={styles.demo}
+        >
+            <div
+                id="industry-demo-frame"
+                ref={frameRef}
+                className={styles.frame}
+            >
+                {isInteractive && <IndustryDemoHeader persona={demo.persona}/>}
+                <WorkspaceMobileBar
+                    persona={demo.persona}
+                    activeExchange={demo.exchanges[0]}
+                    isInteractive={isInteractive}
+                />
+                <div
+                    id="industry-demo-app-body"
+                    className={mergeClasses(styles.body, isInteractive && styles.bodyWide)}
+                >
+                    {isInteractive && <IndustryExchangeList exchanges={demo.exchanges}/>}
+                    <WorkspaceDetail
+                        demo={demo}
+                        walkthrough={walkthrough}
+                        isInteractive={isInteractive}
+                    />
                 </div>
+                {isInteractive && walkthrough.isPlaying && (
+                    <DemoPointerOverlay
+                        containerRef={frameRef}
+                        targetId={walkthrough.pointerTargetId}
+                    />
+                )}
+            </div>
+            <div
+                id="industry-demo-actions"
+                className={styles.actions}
+            >
+                <SceneControlBar walkthrough={walkthrough}/>
+                {isInteractive && (
+                    <LinkButton
+                        id="industry-demo-other-processes"
+                        to="/#beyond-one-process"
+                        appearance="secondary"
+                    >
+                        Try another process
+                    </LinkButton>
+                )}
             </div>
         </div>
     );

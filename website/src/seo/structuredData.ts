@@ -8,7 +8,7 @@ const organization: JsonLdValue = {
     "@id": `${SITE_URL}/#organization`,
     name: "DocuHyphen",
     url: SITE_URL,
-    logo: absoluteUrl("/favicon.svg"),
+    logo: absoluteUrl("/icon-512.png"),
 };
 
 function breadcrumbList(metadata: RouteSeo): JsonLdValue | null

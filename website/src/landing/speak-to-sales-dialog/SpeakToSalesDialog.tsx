@@ -9,16 +9,12 @@ import {
 } from "@fluentui/react-components";
 import {Dismiss24Regular} from "@fluentui/react-icons";
 import {useState} from "react";
-import type {ReactElement} from "react";
+import type {SpeakToSalesDialogProps} from "../../model/salesEnquiryModels.ts";
 import {SpeakToSalesDialogActions} from "./speak-to-sales-dialog-actions/SpeakToSalesDialogActions.tsx";
 import {SpeakToSalesFeedback} from "./speak-to-sales-feedback/SpeakToSalesFeedback.tsx";
 import {SpeakToSalesForm} from "./speak-to-sales-form/SpeakToSalesForm.tsx";
 import {useSpeakToSalesDialogStyles} from "./SpeakToSalesDialogStyles.tsx";
 import {useSpeakToSalesForm} from "./useSpeakToSalesForm.ts";
-
-type SpeakToSalesDialogProps = {
-    trigger: ReactElement;
-};
 
 export function SpeakToSalesDialog({trigger}: SpeakToSalesDialogProps)
 {
@@ -68,6 +64,7 @@ export function SpeakToSalesDialog({trigger}: SpeakToSalesDialogProps)
                                          <Button id={"speak-to-sales-header-close-btn"}
                                                  appearance="subtle"
                                                  shape="circular"
+                                                 className={styles.closeButton}
                                                  aria-label="Close"
                                                  icon={<Dismiss24Regular id={"speak-to-sales-header-close-icon"}/>}/>
                                      </DialogTrigger>

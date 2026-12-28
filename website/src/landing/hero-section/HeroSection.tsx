@@ -1,16 +1,21 @@
-import {Button, LargeTitle, Text, mergeClasses} from "@fluentui/react-components";
+import {Button, LargeTitle, Text} from "@fluentui/react-components";
+import {useStoryProfile} from "../../context/useStoryProfile.ts";
+import {LinkButton} from "../../shared/link-button/LinkButton.tsx";
 import {SIGN_UP_URL} from "../shared.ts";
-import {ExchangeOrchestrationCanvas} from "./exchange-orchestration-canvas/ExchangeOrchestrationCanvas.tsx";
+import {ExchangeLineScene} from "./exchange-line-scene/ExchangeLineScene.tsx";
+import {HeroHeadline} from "./hero-headline/HeroHeadline.tsx";
 import {useHeroSectionStyles} from "./HeroSectionStyles.tsx";
 
 export function HeroSection()
 {
     const styles = useHeroSectionStyles();
+    const {activeProfile: {hero}} = useStoryProfile();
 
     return (
         <section
             id="home-hero"
             className={styles.wrapper}
+            aria-labelledby="home-hero-title"
         >
             <div
                 id="home-hero-content"
@@ -18,21 +23,24 @@ export function HeroSection()
             >
                 <div
                     id="home-hero-copy"
-                    className={styles.content}
+                    className={styles.copy}
                 >
                     <LargeTitle
                         id="home-hero-title"
                         as="h1"
                         className={styles.title}
                     >
-                        One Secure Workspace for Every Document-Driven Business Process
+                        <HeroHeadline
+                            headline={hero.headline}
+                            unbrokenTerm={hero.unbrokenTerm}
+                        />
                     </LargeTitle>
                     <Text
                         id="home-hero-supporting-text"
+                        as="p"
                         className={styles.supportingText}
                     >
-                        Securely exchange documents, automate workflows, and collaborate seamlessly with clients, teams,
-                        and partners using configurable workflows built for your business.
+                        {hero.supportingText}
                     </Text>
                     <div
                         id="home-hero-actions"
@@ -42,7 +50,7 @@ export function HeroSection()
                             id="home-hero-start-free"
                             appearance="primary"
                             as="a"
-                            className={mergeClasses(styles.buttonBase, styles.primaryCta)}
+                            className={styles.action}
                             shape="circular"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -50,9 +58,17 @@ export function HeroSection()
                         >
                             Start Free
                         </Button>
+                        <LinkButton
+                            id="home-hero-how-it-works"
+                            to="/#live-workspace"
+                            appearance="secondary"
+                            className={styles.action}
+                        >
+                            See how it works
+                        </LinkButton>
                     </div>
                 </div>
-                <ExchangeOrchestrationCanvas/>
+                <ExchangeLineScene/>
             </div>
         </section>
     );

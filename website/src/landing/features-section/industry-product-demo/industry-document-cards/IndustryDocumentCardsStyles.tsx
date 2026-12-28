@@ -1,86 +1,78 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
+import {BREAKPOINT_DESKTOP_UP} from "../../../shared.ts";
 
 export const useIndustryDocumentCardsStyles = makeStyles({
-    documentCards: {
-        display: "flex",
-        gap: tokens.spacingHorizontalM,
-        padding: `${tokens.spacingVerticalXS} ${tokens.spacingHorizontalXXS}`,
-        marginRight: tokens.spacingHorizontalM,
-        marginLeft: tokens.spacingHorizontalM,
-        overflowX: "auto",
-        overflowY: "hidden",
-        scrollSnapType: "x proximity",
-        backgroundColor: tokens.colorNeutralBackground1,
-        scrollbarWidth: "none",
+    cards: {
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 1fr)",
+        gap: tokens.spacingVerticalM,
+    },
 
-        "&::-webkit-scrollbar": {
-            display: "none",
+    cardsWide: {
+        [BREAKPOINT_DESKTOP_UP]: {
+            gridTemplateColumns: "repeat(4, minmax(0, 1fr))",
         },
     },
 
-    documentCard: {
-        width: "300px",
-        minWidth: "300px",
-        maxWidth: "300px",
-        flex: "0 0 300px",
-        scrollSnapAlign: "start",
-        boxSizing: "border-box",
-        gap: tokens.spacingVerticalXS,
-        paddingTop: tokens.spacingVerticalM,
-        paddingRight: tokens.spacingHorizontalM,
-        paddingBottom: tokens.spacingVerticalM,
-        paddingLeft: tokens.spacingHorizontalM,
-        borderLeftWidth: "5px",
-        borderLeftStyle: "solid",
-        borderLeftColor: tokens.colorTransparentStroke,
-    },
-
-    selectedDocumentCard: {
-        borderLeftColor: tokens.colorBrandForeground1,
-        backgroundColor: tokens.colorNeutralBackground1Selected,
-        boxShadow: tokens.shadow4,
-    },
-
-    documentCardTitle: {
-        display: "block",
-        width: "100%",
-        minWidth: 0,
-        overflow: "hidden",
-        textOverflow: "ellipsis",
-        whiteSpace: "nowrap",
-        lineHeight: tokens.lineHeightBase300,
-    },
-
-    documentCardFooter: {
+    card: {
         display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: tokens.spacingHorizontalS,
+        flexDirection: "column",
+        gap: tokens.spacingVerticalXXS,
         minWidth: 0,
+        padding: `${tokens.spacingVerticalM} ${tokens.spacingHorizontalM}`,
+        border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke1}`,
+        borderRadius: tokens.borderRadiusMedium,
     },
 
-    documentCardStatus: {
-        display: "flex",
+    selectedCard: {
+        borderTopColor: tokens.colorBrandStroke1,
+        borderRightColor: tokens.colorBrandStroke1,
+        borderBottomColor: tokens.colorBrandStroke1,
+        borderLeftColor: tokens.colorBrandStroke1,
+    },
+
+    status: {
+        display: "inline-flex",
         alignItems: "center",
         gap: tokens.spacingHorizontalXS,
-        minWidth: 0,
         color: tokens.colorNeutralForeground2,
+        fontSize: tokens.fontSizeBase300,
+        transitionProperty: "color",
+        transitionDuration: tokens.durationSlow,
     },
 
-    uploadedIcon: {
+    uploaded: {
         color: tokens.colorPaletteGreenForeground1,
-        flexShrink: 0,
     },
 
-    uploadDate: {
-        color: tokens.colorNeutralForeground3,
-        whiteSpace: "nowrap",
+    skeleton: {
+        justifyContent: "center",
+        gap: tokens.spacingVerticalS,
+        minHeight: "3.25rem",
+        borderTopStyle: "dashed",
+        borderRightStyle: "dashed",
+        borderBottomStyle: "dashed",
+        borderLeftStyle: "dashed",
     },
 
-    documentCardActions: {
-        display: "flex",
-        alignItems: "center",
-        flexShrink: 0,
-        gap: tokens.spacingHorizontalXXS,
+    wideOnly: {
+        display: "none",
+    },
+
+    wideOnlyShown: {
+        [BREAKPOINT_DESKTOP_UP]: {
+            display: "flex",
+        },
+    },
+
+    skeletonBar: {
+        width: "72%",
+        height: "0.625rem",
+        borderRadius: tokens.borderRadiusCircular,
+        backgroundColor: tokens.colorNeutralBackground4,
+    },
+
+    skeletonBarShort: {
+        width: "44%",
     },
 });

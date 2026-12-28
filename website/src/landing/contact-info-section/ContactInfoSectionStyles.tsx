@@ -1,133 +1,61 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
-import {
-    BREAKPOINT_MOBILE,
-    CARD_RADIUS,
-    SECTION_PADDING_DESKTOP,
-    SECTION_PADDING_MOBILE,
-    SUBHEADING_FONT_WEIGHT,
-    WIDTH_CONTENT,
-    WIDTH_SUBTITLE,
-} from "../shared.ts";
+import {sectionStyles} from "../sectionStyles.ts";
+import {BREAKPOINT_DESKTOP_UP, BREAKPOINT_TABLET_UP, TOUCH_TARGET} from "../shared.ts";
 
 export const useContactInfoSectionStyles = makeStyles({
     wrapper: {
-        padding: SECTION_PADDING_DESKTOP,
-        boxSizing: "border-box",
+        ...sectionStyles.wrapper,
+        backgroundColor: tokens.colorNeutralBackground1,
+    },
 
-        [BREAKPOINT_MOBILE]: {
-            padding: SECTION_PADDING_MOBILE,
+    container: {
+        ...sectionStyles.container,
+
+        [BREAKPOINT_DESKTOP_UP]: {
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1.4fr)",
+            gap: `calc(${tokens.spacingHorizontalXXXL} * 2)`,
         },
     },
 
-    introWrapper: {
+    introduction: {
         display: "flex",
         flexDirection: "column",
-        gap: tokens.spacingVerticalXXL,
-        maxWidth: WIDTH_CONTENT,
-        margin: "0 auto",
-        marginBottom: tokens.spacingVerticalXXXL,
-        alignItems: "flex-start",
-    },
-
-    intro: {
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
         gap: tokens.spacingVerticalM,
 
-        [BREAKPOINT_MOBILE]: {
-            gap: tokens.spacingHorizontalM,
+        [BREAKPOINT_DESKTOP_UP]: {
+            order: 1,
         },
     },
 
-    sectionTitle: {
-        color: tokens.colorBrandForeground1,
-        fontWeight: tokens.fontWeightSemibold,
-        fontSize: tokens.fontSizeHero800,
-    },
+    heading: sectionStyles.heading,
 
     subheading: {
-        maxWidth: WIDTH_SUBTITLE,
-        color: tokens.colorNeutralForeground1,
-        fontWeight: SUBHEADING_FONT_WEIGHT,
+        maxWidth: "40rem",
+        margin: 0,
+        color: tokens.colorNeutralForeground2,
+        fontSize: "1.125rem",
+        lineHeight: 1.55,
     },
 
-    grid: {
-        display: "grid",
-        gridTemplateColumns: "1fr 1fr",
-        gap: tokens.spacingHorizontalXXL,
-        alignItems: "stretch",
-        maxWidth: WIDTH_CONTENT,
-        marginLeft: "auto",
-        marginRight: "auto",
+    actions: {
+        display: "flex",
+        flexDirection: "column",
+        gap: tokens.spacingVerticalM,
+        marginTop: tokens.spacingVerticalL,
 
-        [BREAKPOINT_MOBILE]: {
-            gridTemplateColumns: "1fr",
+        [BREAKPOINT_TABLET_UP]: {
+            flexDirection: "row",
         },
     },
 
-    cardsColumn: {
+    action: {
+        minHeight: TOUCH_TARGET,
+    },
+
+    cards: {
         display: "flex",
         flexDirection: "column",
-        gap: tokens.spacingVerticalM,
-    },
-
-    card: {
-        backgroundColor: tokens.colorNeutralBackground1,
-        border: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
-        borderRadius: CARD_RADIUS,
-        padding: tokens.spacingHorizontalL,
-        display: "flex",
-        flexDirection: "column",
-        alignItems: "flex-start",
-        gap: tokens.spacingVerticalM,
-    },
-
-    cardHeader: {
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "space-between",
-        gap: tokens.spacingHorizontalM,
-    },
-
-    cardContent: {
-        display: "flex",
-        flexDirection: "column",
-        gap: tokens.spacingVerticalXS,
-        minWidth: 0,
-    },
-
-    cardTitle: {
-        fontSize: tokens.fontSizeBase300,
-        fontWeight: tokens.fontWeightSemibold,
-        lineHeight: tokens.lineHeightBase300,
-    },
-
-    icon: {
-        flexShrink: 0,
-        width: "2rem",
-        height: "2rem",
-        borderRadius: tokens.borderRadiusXLarge,
-        backgroundColor: tokens.colorBrandBackground2,
-        color: tokens.colorBrandForeground1,
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-    },
-
-    link: {
-        color: tokens.colorBrandForeground1,
-        fontWeight: tokens.fontWeightSemibold,
-        textDecorationLine: "none",
+        borderBottom: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
     },
 });
-
-
-
-
-
-
-
-
-
-

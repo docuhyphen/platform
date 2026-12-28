@@ -9,3 +9,7 @@ export type LegalDocument = {
     summary: string;
     sections: readonly LegalSection[];
 };
+
+export type LegalDocumentPageProps = {
+    document: LegalDocument;
+};

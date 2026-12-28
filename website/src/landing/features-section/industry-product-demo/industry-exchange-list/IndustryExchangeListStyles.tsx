@@ -1,101 +1,61 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
+import {BREAKPOINT_DESKTOP_UP} from "../../../shared.ts";
 
 export const useIndustryExchangeListStyles = makeStyles({
     sidebar: {
-        display: "flex",
-        flexDirection: "column",
-        width: "25%",
-        minWidth: "20rem",
-        borderRight: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
-        backgroundColor: tokens.colorNeutralBackground1,
-    },
+        display: "none",
 
-    exchangeExamples: {
-        display: "flex",
-        flexDirection: "column",
-        flex: 1,
-        minHeight: 0,
-        overflow: "hidden",
-    },
-
-    exchange: {
-        position: "relative",
-        display: "grid",
-        gridTemplateColumns: "2rem minmax(0, 1fr) auto",
-        alignItems: "center",
-        gap: tokens.spacingHorizontalS,
-        minHeight: "4.35rem",
-        paddingRight: tokens.spacingHorizontalS,
-        paddingLeft: tokens.spacingHorizontalS,
-        borderBottom: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
-        backgroundColor: tokens.colorNeutralBackground1,
-    },
-
-    selectedExchange: {
-        backgroundColor: tokens.colorNeutralBackground2,
-
-        ":before": {
-            position: "absolute",
-            top: 0,
-            bottom: 0,
-            left: 0,
-            width: "0.2rem",
-            backgroundColor: tokens.colorBrandBackground,
-            content: '""',
+        [BREAKPOINT_DESKTOP_UP]: {
+            display: "flex",
+            flexDirection: "column",
+            flexShrink: 0,
+            width: "18rem",
+            overflow: "hidden",
+            borderRight: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
         },
     },
 
-    exchangeAvatar: {
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        width: "2rem",
-        height: "2rem",
-        borderRadius: tokens.borderRadiusCircular,
-        color: tokens.colorNeutralForeground3,
-        backgroundColor: tokens.colorNeutralBackground3,
-    },
-
-    exchangeCopy: {
+    exchange: {
         display: "flex",
         flexDirection: "column",
         gap: tokens.spacingVerticalXXS,
-        minWidth: 0,
+        padding: `${tokens.spacingVerticalM} ${tokens.spacingHorizontalL}`,
+        borderBottom: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
+        borderLeft: `${tokens.strokeWidthThickest} solid ${tokens.colorTransparentStroke}`,
     },
 
-    exchangeTitle: {
-        overflow: "hidden",
-        color: tokens.colorNeutralForeground1,
-        fontSize: tokens.fontSizeBase100,
-        fontWeight: tokens.fontWeightSemibold,
-        textOverflow: "ellipsis",
-        whiteSpace: "nowrap",
+    selectedExchange: {
+        borderLeftColor: tokens.colorBrandStroke1,
+        backgroundColor: tokens.colorBrandBackground2,
     },
 
-    exchangeSummary: {
-        overflow: "hidden",
-        color: tokens.colorNeutralForeground2,
-        fontSize: tokens.fontSizeBase100,
-        fontStyle: "italic",
-        textOverflow: "ellipsis",
-        whiteSpace: "nowrap",
-    },
-
-    updated: {
-        alignSelf: "start",
-        paddingTop: tokens.spacingVerticalM,
-        color: tokens.colorNeutralForeground2,
-        fontSize: tokens.fontSizeBase100,
-        whiteSpace: "nowrap",
-    },
-
-    footer: {
+    meta: {
         display: "flex",
-        alignItems: "center",
-        minHeight: "2.5rem",
-        paddingLeft: tokens.spacingHorizontalM,
-        borderTop: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke2}`,
+        justifyContent: "space-between",
         color: tokens.colorNeutralForeground2,
-        fontSize: tokens.fontSizeBase400,
+        fontVariantNumeric: "tabular-nums",
+    },
+
+    summary: {
+        color: tokens.colorNeutralForeground2,
+    },
+
+    skeleton: {
+        display: "flex",
+        flexDirection: "column",
+        gap: tokens.spacingVerticalS,
+        padding: `${tokens.spacingVerticalL} ${tokens.spacingHorizontalL}`,
+        borderBottom: `${tokens.strokeWidthThin} solid ${tokens.colorNeutralStroke3}`,
+    },
+
+    skeletonBar: {
+        width: "76%",
+        height: "0.625rem",
+        borderRadius: tokens.borderRadiusCircular,
+        backgroundColor: tokens.colorNeutralBackground4,
+    },
+
+    skeletonBarShort: {
+        width: "48%",
     },
 });

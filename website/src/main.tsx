@@ -5,9 +5,11 @@ import App from './App.tsx'
 import {FluentProvider, SSRProvider} from "@fluentui/react-components";
 import {createDOMRenderer, RendererProvider} from "@griffel/react";
 import {BrowserRouter} from "react-router-dom";
+import {loadSplitPages} from "./pages/splitPages.ts";
 import {lightTheme} from "./theme.ts";
 
 const container = document.getElementById('docu-hyphen-app')!;
+const pages = await loadSplitPages(window.location.pathname);
 const renderer = createDOMRenderer(document);
 const application = (
     <RendererProvider
@@ -18,7 +20,7 @@ const application = (
             <FluentProvider theme={lightTheme}
                             id="fluent-provider">
                 <BrowserRouter>
-                    <App/>
+                    <App pages={pages}/>
                 </BrowserRouter>
             </FluentProvider>
         </SSRProvider>
@@ -34,3 +36,8 @@ if (container.hasChildNodes())
     container.replaceChildren();
 }
 createRoot(container).render(application);
+window.addEventListener("vite:preloadError", (event) =>
+{
+    event.preventDefault();
+    window.location.reload();
+});

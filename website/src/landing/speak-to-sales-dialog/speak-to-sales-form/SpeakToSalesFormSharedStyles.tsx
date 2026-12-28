@@ -1,15 +1,19 @@
 import {tokens} from "@fluentui/react-components";
 import type {GriffelStyle} from "@fluentui/react-components";
-import {BREAKPOINT_MOBILE} from "../../shared.ts";
+import {BREAKPOINT_TABLET_UP, TOUCH_TARGET} from "../../shared.ts";
 
 export const speakToSalesFormSharedStyles = {
     fieldRow: {
         display: "grid",
-        gridTemplateColumns: "1fr 1fr",
+        gridTemplateColumns: "minmax(0, 1fr)",
         gap: tokens.spacingHorizontalL,
 
-        [BREAKPOINT_MOBILE]: {
-            gridTemplateColumns: "1fr",
+        "& .fui-Input, & .fui-Select__select": {
+            minHeight: TOUCH_TARGET,
+        },
+
+        [BREAKPOINT_TABLET_UP]: {
+            gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
         },
     },
 } satisfies Record<string, GriffelStyle>;

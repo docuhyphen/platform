@@ -1,27 +1,24 @@
-import {Button, mergeClasses} from "@fluentui/react-components";
-import {Link, useLocation, useNavigate} from "react-router-dom";
+import {Button} from "@fluentui/react-components";
+import {Link, useLocation} from "react-router-dom";
 import AppLogo from "../../app-logo/AppLogo.tsx";
-import {SIGN_IN_URL, SIGN_UP_URL} from "../shared.ts";
+import {SIGN_UP_URL} from "../shared.ts";
 import {DesktopNavigationLinks} from "./desktop-navigation-links/DesktopNavigationLinks.tsx";
+import {HeaderUtilityLinks} from "./header-utility-links/HeaderUtilityLinks.tsx";
+import {IndustryContextMenu} from "./industry-context-menu/IndustryContextMenu.tsx";
 import {useLandingHeaderStyles} from "./LandingHeaderStyles.tsx";
-import {MobileNavigationMenu} from "./mobile-navigation-menu/MobileNavigationMenu.tsx";
+import {MobileNavigationDrawer} from "./mobile-navigation-drawer/MobileNavigationDrawer.tsx";
 
-interface LandingHeaderProps
-{
-    fixed?: boolean;
-}
-
-export function LandingHeader({fixed = false}: LandingHeaderProps)
+export function LandingHeader()
 {
     const styles = useLandingHeaderStyles();
-    const navigate = useNavigate();
-    const location = useLocation();
+    const {pathname} = useLocation();
 
     return (
         <header
             id="landing-header"
-            className={mergeClasses(styles.wrapper, fixed && styles.fixedWrapper)}
+            className={styles.wrapper}
         >
+            <HeaderUtilityLinks activePath={pathname}/>
             <nav
                 id="landing-primary-navigation"
                 className={styles.nav}
@@ -37,24 +34,28 @@ export function LandingHeader({fixed = false}: LandingHeaderProps)
                         aria-label="DocuHyphen home"
                         className={styles.logo}
                     >
-                        <AppLogo idPrefix="landing-header"/>
+                        <AppLogo
+                            idPrefix="landing-header"
+                            inHeader
+                        />
                     </Link>
-                    <DesktopNavigationLinks
-                        activePath={location.pathname}
-                        onNavigate={navigate}
+                    <span
+                        id="landing-navigation-separator"
+                        className={styles.separator}
+                        aria-hidden="true"
                     />
+                    <IndustryContextMenu/>
                 </div>
-
                 <div
                     id="landing-navigation-actions"
-                    className={styles.rightActions}
+                    className={styles.rightGroup}
                 >
+                    <DesktopNavigationLinks activePath={pathname}/>
                     <Button
                         id="landing-start-free"
                         appearance="primary"
-                        size={"small"}
                         as="a"
-                        className={styles.tryFreeButton}
+                        className={styles.startFreeButton}
                         target="_blank"
                         rel="noopener noreferrer"
                         shape="circular"
@@ -62,23 +63,7 @@ export function LandingHeader({fixed = false}: LandingHeaderProps)
                     >
                         Start Free
                     </Button>
-                    <Button
-                        id="landing-sign-in"
-                        appearance="outline"
-                        as="a"
-                        size={"small"}
-                        className={styles.signInButton}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        shape="circular"
-                        href={SIGN_IN_URL}
-                    >
-                        Sign in
-                    </Button>
-                    <MobileNavigationMenu
-                        activePath={location.pathname}
-                        onNavigate={navigate}
-                    />
+                    <MobileNavigationDrawer activePath={pathname}/>
                 </div>
             </nav>
         </header>

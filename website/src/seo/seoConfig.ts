@@ -1,30 +1,22 @@
-import type {RouteSeo} from "../model/seoModels.ts";
+import {INDUSTRY_PAGE_LINKS, INDUSTRY_PAGES_ENABLED} from "../landing/industryOptions.ts";
+import type {RouteSeo, RouteSeoInput} from "../model/seoModels.ts";
 
 export const SITE_URL = "https://www.docuhyphen.com";
 export const SOCIAL_IMAGE_PATH = "/social/docuhyphen-social-card.webp";
 
-export const INDEXABLE_ROUTES = [
+export const INDEXABLE_ROUTES: readonly string[] = [
     "/",
     "/security",
     "/privacy-policy",
     "/terms-of-service",
-    "/industries/real-estate",
-    "/industries/legal",
-    "/industries/healthcare",
-    "/industries/accounting",
-    "/industries/banking",
-] as const;
+    ...(INDUSTRY_PAGES_ENABLED ? INDUSTRY_PAGE_LINKS.map(({to}) => to) : []),
+];
 
-export const PRERENDERED_ROUTES = [
+export const PRERENDERED_ROUTES: readonly string[] = [
     ...INDEXABLE_ROUTES,
     "/pricing",
     "/404",
-] as const;
-
-type RouteSeoInput = Omit<RouteSeo,
-    "openGraphTitle" | "openGraphDescription" | "openGraphPath" | "openGraphImagePath" |
-    "twitterCard" | "twitterTitle" | "twitterDescription" | "twitterImagePath"
->;
+];
 
 function defineRoute(input: RouteSeoInput): RouteSeo
 {
@@ -44,8 +36,8 @@ function defineRoute(input: RouteSeoInput): RouteSeo
 const routeSeoByPath: Readonly<Record<string, RouteSeo>> = {
     "/": defineRoute({
         path: "/",
-        title: "Secure Document Exchanges and Workflows | DocuHyphen",
-        description: "Request, collect, review, approve, share, and audit sensitive documents in one secure, controlled workspace.",
+        title: "Document-Driven Process Execution | DocuHyphen",
+        description: "Run document-driven business processes end to end: collect evidence, route decisions, trigger webhooks, and keep one audit history.",
         canonicalPath: "/",
         robots: "index,follow",
         pageType: "home",
@@ -58,15 +50,6 @@ const routeSeoByPath: Readonly<Record<string, RouteSeo>> = {
         robots: "index,follow",
         pageType: "webpage",
         breadcrumbs: [{name: "Home", path: "/"}, {name: "Security", path: "/security"}],
-    }),
-    "/contact": defineRoute({
-        path: "/contact",
-        title: "Contact DocuHyphen",
-        description: "Contact DocuHyphen to discuss secure document Exchanges, workflow requirements, support, or a guided product demonstration.",
-        canonicalPath: "/contact",
-        robots: "index,follow",
-        pageType: "webpage",
-        breadcrumbs: [{name: "Home", path: "/"}, {name: "Contact", path: "/contact"}],
     }),
     "/pricing": defineRoute({
         path: "/pricing",
@@ -102,7 +85,7 @@ const routeSeoByPath: Readonly<Record<string, RouteSeo>> = {
         canonicalPath: "/industries/real-estate",
         robots: "index,follow",
         pageType: "industry",
-        breadcrumbs: [{name: "Home", path: "/"}, {name: "Industries", path: "/#industries"}, {name: "Real Estate", path: "/industries/real-estate"}],
+        breadcrumbs: [{name: "Home", path: "/"}, {name: "Industries", path: "/#beyond-one-process"}, {name: "Real Estate", path: "/industries/real-estate"}],
     }),
     "/industries/legal": defineRoute({
         path: "/industries/legal",
@@ -111,7 +94,7 @@ const routeSeoByPath: Readonly<Record<string, RouteSeo>> = {
         canonicalPath: "/industries/legal",
         robots: "index,follow",
         pageType: "industry",
-        breadcrumbs: [{name: "Home", path: "/"}, {name: "Industries", path: "/#industries"}, {name: "Legal", path: "/industries/legal"}],
+        breadcrumbs: [{name: "Home", path: "/"}, {name: "Industries", path: "/#beyond-one-process"}, {name: "Legal", path: "/industries/legal"}],
     }),
     "/industries/healthcare": defineRoute({
         path: "/industries/healthcare",
@@ -120,7 +103,7 @@ const routeSeoByPath: Readonly<Record<string, RouteSeo>> = {
         canonicalPath: "/industries/healthcare",
         robots: "index,follow",
         pageType: "industry",
-        breadcrumbs: [{name: "Home", path: "/"}, {name: "Industries", path: "/#industries"}, {name: "Healthcare", path: "/industries/healthcare"}],
+        breadcrumbs: [{name: "Home", path: "/"}, {name: "Industries", path: "/#beyond-one-process"}, {name: "Healthcare", path: "/industries/healthcare"}],
     }),
     "/industries/accounting": defineRoute({
         path: "/industries/accounting",
@@ -129,7 +112,7 @@ const routeSeoByPath: Readonly<Record<string, RouteSeo>> = {
         canonicalPath: "/industries/accounting",
         robots: "index,follow",
         pageType: "industry",
-        breadcrumbs: [{name: "Home", path: "/"}, {name: "Industries", path: "/#industries"}, {name: "Accounting", path: "/industries/accounting"}],
+        breadcrumbs: [{name: "Home", path: "/"}, {name: "Industries", path: "/#beyond-one-process"}, {name: "Accounting", path: "/industries/accounting"}],
     }),
     "/industries/banking": defineRoute({
         path: "/industries/banking",
@@ -138,7 +121,7 @@ const routeSeoByPath: Readonly<Record<string, RouteSeo>> = {
         canonicalPath: "/industries/banking",
         robots: "index,follow",
         pageType: "industry",
-        breadcrumbs: [{name: "Home", path: "/"}, {name: "Industries", path: "/#industries"}, {name: "Banking", path: "/industries/banking"}],
+        breadcrumbs: [{name: "Home", path: "/"}, {name: "Industries", path: "/#beyond-one-process"}, {name: "Banking", path: "/industries/banking"}],
     }),
 };
 
@@ -159,7 +142,9 @@ export function normalizePath(pathname: string): string
 
 export function getRouteSeo(pathname: string): RouteSeo
 {
-    return routeSeoByPath[normalizePath(pathname)] ?? NOT_FOUND_SEO;
+    const metadata = routeSeoByPath[normalizePath(pathname)];
+    if (!metadata || (metadata.pageType === "industry" && !INDUSTRY_PAGES_ENABLED)) return NOT_FOUND_SEO;
+    return metadata;
 }
 
 export function absoluteUrl(path: string): string

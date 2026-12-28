@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" role="img" aria-label="Onboarding Summary">
+<rect width="595" height="842" fill="#ffffff"/>
+<text x="48" y="58" fill="#4b6496" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="start">Brightwater Group</text>
+<text x="547" y="58" fill="#616161" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="end">ONB-0482</text>
+<line x1="48" y1="72" x2="547" y2="72" stroke="#d1d1d1"/>
+<text x="48" y="112" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" text-anchor="start">Onboarding Summary</text>
+<text x="48" y="146" fill="#616161" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400" text-anchor="start">Partner</text>
+<text x="48" y="162" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start">Northfield Supply Co.</text>
+<text x="297.5" y="146" fill="#616161" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400" text-anchor="start">Category</text>
+<text x="297.5" y="162" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start">Logistics services</text>
+<text x="48" y="188" fill="#616161" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400" text-anchor="start">Risk level</text>
+<text x="48" y="204" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start">Standard</text>
+<text x="297.5" y="188" fill="#616161" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400" text-anchor="start">Proposed start date</text>
+<text x="297.5" y="204" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start">1 August 2026</text>
+<text x="48" y="256" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" text-anchor="start">Purpose</text>
+<text x="48" y="278" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start">Brightwater Group plans to appoint Northfield Supply Co. for regional delivery and</text>
+<text x="48" y="294" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start">warehousing. This summary sets out the services being agreed and who is responsible for each</text>
+<text x="48" y="310" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start">one.</text>
+<text x="48" y="350" fill="#616161" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400" text-anchor="start">Service</text>
+<text x="214.33333333333334" y="350" fill="#616161" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400" text-anchor="start">Location</text>
+<text x="380.6666666666667" y="350" fill="#616161" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400" text-anchor="start">Responsible</text>
+<line x1="48" y1="360" x2="547" y2="360" stroke="#d1d1d1"/>
+<text x="48" y="378" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start">Regional delivery</text>
+<text x="214.33333333333334" y="378" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start">Johannesburg</text>
+<text x="380.6666666666667" y="378" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start">Northfield</text>
+<line x1="48" y1="388" x2="547" y2="388" stroke="#d1d1d1"/>
+<text x="48" y="406" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start">Warehousing</text>
+<text x="214.33333333333334" y="406" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start">Durban</text>
+<text x="380.6666666666667" y="406" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start">Northfield</text>
+<line x1="48" y1="416" x2="547" y2="416" stroke="#d1d1d1"/>
+<text x="48" y="434" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start">Stock planning</text>
+<text x="214.33333333333334" y="434" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start">Johannesburg</text>
+<text x="380.6666666666667" y="434" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start">Brightwater</text>
+<line x1="48" y1="444" x2="547" y2="444" stroke="#d1d1d1"/>
+<text x="48" y="760" fill="#616161" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400" text-anchor="start">Prepared by</text>
+<text x="48" y="776" fill="#242424" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="start">Jordan Ellis, Brightwater Group</text>
+<text x="547" y="776" fill="#616161" font-family="Arial, Helvetica, sans-serif" font-size="9" font-weight="400" text-anchor="end">Page 1 of 1</text>
+</svg>

@@ -1,23 +1,30 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
-import {
-    BREAKPOINT_MOBILE,
-    HEADER_HEIGHT,
-    SECTION_PADDING_DESKTOP,
-    SECTION_PADDING_MOBILE,
-} from "../shared.ts";
+import {sectionStyles} from "../sectionStyles.ts";
+import {TOUCH_TARGET} from "../shared.ts";
 
 export const useFeaturesSectionStyles = makeStyles({
-    section: {
-        display: "flex",
-        flexDirection: "column",
-        gap: tokens.spacingVerticalXXXL,
-        padding: SECTION_PADDING_DESKTOP,
-        scrollMarginTop: `calc(${HEADER_HEIGHT} + ${tokens.spacingVerticalS})`,
-
-        [BREAKPOINT_MOBILE]: {
-            gap: tokens.spacingVerticalXXL,
-            padding: SECTION_PADDING_MOBILE,
-        },
+    wrapper: {
+        ...sectionStyles.wrapper,
+        borderTopWidth: 0,
+        backgroundColor: tokens.colorNeutralBackground1,
     },
 
+    container: sectionStyles.container,
+
+    introduction: {
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: tokens.spacingVerticalL,
+        textAlign: "center",
+    },
+
+    heading: {
+        ...sectionStyles.heading,
+        textAlign: "center",
+    },
+
+    readButton: {
+        minHeight: TOUCH_TARGET,
+    },
 });

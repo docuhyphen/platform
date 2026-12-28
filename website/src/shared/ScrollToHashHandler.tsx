@@ -1,5 +1,6 @@
 import {useEffect} from "react";
 import {useLocation} from "react-router-dom";
+import {REDUCED_MOTION_QUERY} from "../hooks/useMediaQuery.ts";
 
 const HASH_SCROLL_GAP = 16;
 const HEADER_ID = "landing-header";
@@ -43,10 +44,11 @@ export function ScrollToHashHandler()
             {
                 const targetTop = target.getBoundingClientRect().top + window.scrollY;
 
+                target.focus({preventScroll: true});
                 window.scrollTo({
                     top: Math.max(targetTop - getHeaderOffset(), 0),
                     left: 0,
-                    behavior: "smooth",
+                    behavior: window.matchMedia(REDUCED_MOTION_QUERY).matches ? "auto" : "smooth",
                 });
                 return;
             }

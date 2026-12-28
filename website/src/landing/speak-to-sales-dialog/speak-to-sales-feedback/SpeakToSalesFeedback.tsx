@@ -1,12 +1,7 @@
 import {Text, mergeClasses} from "@fluentui/react-components";
 import {CheckmarkCircle24Regular, ErrorCircle24Regular} from "@fluentui/react-icons";
+import type {SpeakToSalesFeedbackProps} from "../../../model/salesEnquiryModels.ts";
 import {useSpeakToSalesFeedbackStyles} from "./SpeakToSalesFeedbackStyles.tsx";
-
-interface SpeakToSalesFeedbackProps
-{
-    status: "success" | "error";
-    errorMessage?: string;
-}
 
 export function SpeakToSalesFeedback({status, errorMessage}: SpeakToSalesFeedbackProps)
 {
@@ -24,7 +19,7 @@ export function SpeakToSalesFeedback({status, errorMessage}: SpeakToSalesFeedbac
                       weight="semibold">Enquiry received, thank you!</Text>
                 <Text id={"speak-to-sales-feedback-success-message"}>
                     Our sales team will review your details and be in touch shortly
-                    to arrange a personalised demo.
+                    to arrange a personalized demo.
                 </Text>
             </div>
         );

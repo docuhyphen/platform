@@ -1,6 +1,7 @@
 import {Text} from "@fluentui/react-components";
 import {Link} from "react-router-dom";
 import AppLogo from "../../app-logo/AppLogo.tsx";
+import {FOOTER_NAVIGATION} from "../../landing/siteNavigation.ts";
 import {useSiteFooterStyles} from "./SiteFooterStyles.tsx";
 
 export function SiteFooter()
@@ -17,44 +18,44 @@ export function SiteFooter()
                 id="site-footer-content"
                 className={styles.inner}
             >
-                <span
-                    id="site-footer-logo"
-                    className={styles.logo}
+                <div
+                    id="site-footer-brand"
+                    className={styles.brand}
                 >
                     <AppLogo idPrefix="site-footer"/>
                     <Text
                         id="site-footer-copyright"
-                        size={200}
                         className={styles.copyright}
                     >
                         &copy; {year} DocuHyphen. All rights reserved.
                     </Text>
-                </span>
-                <div
-                    id="site-footer-meta"
-                    className={styles.meta}
-                >
-                    <nav
-                        id="site-footer-legal-links"
-                        className={styles.legalLinks}
-                        aria-label="Legal links"
-                    >
-                        <Link
-                            id="site-footer-privacy-policy-link"
-                            to="/privacy-policy"
-                            className={styles.legalLink}
-                        >
-                            Privacy Policy
-                        </Link>
-                        <Link
-                            id="site-footer-terms-of-service-link"
-                            to="/terms-of-service"
-                            className={styles.legalLink}
-                        >
-                            Terms of Service
-                        </Link>
-                    </nav>
                 </div>
+                {FOOTER_NAVIGATION.map((group) => (
+                    <nav
+                        id={`site-footer-${group.id}`}
+                        key={group.id}
+                        className={styles.group}
+                        aria-labelledby={`site-footer-${group.id}-title`}
+                    >
+                        <Text
+                            id={`site-footer-${group.id}-title`}
+                            as="h2"
+                            className={styles.groupTitle}
+                        >
+                            {group.title}
+                        </Text>
+                        {group.links.map((link) => (
+                            <Link
+                                id={`site-footer-${group.id}-${link.id}`}
+                                key={link.id}
+                                to={link.to}
+                                className={styles.link}
+                            >
+                                {link.label}
+                            </Link>
+                        ))}
+                    </nav>
+                ))}
             </div>
         </footer>
     );

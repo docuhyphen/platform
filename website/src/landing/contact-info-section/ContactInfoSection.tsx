@@ -1,126 +1,100 @@
-import {Divider, Text, Title2} from "@fluentui/react-components";
-import {Mail24Regular, ChatHelp24Regular, Location24Regular} from "@fluentui/react-icons";
+import {Button, Text, Title2} from "@fluentui/react-components";
+import {ChatHelp24Regular, Location24Regular, Mail24Regular} from "@fluentui/react-icons";
+import {useStoryProfile} from "../../context/useStoryProfile.ts";
 import {SALES_EMAIL_URL} from "../shared.ts";
-import {GuidedDemoPanel} from "../guided-demo-panel/GuidedDemoPanel.tsx";
+import {SpeakToSalesDialog} from "../speak-to-sales-dialog/SpeakToSalesDialog.tsx";
+import {ContactCard} from "./contact-card/ContactCard.tsx";
 import {useContactInfoSectionStyles} from "./ContactInfoSectionStyles.tsx";
 
 export function ContactInfoSection()
 {
     const styles = useContactInfoSectionStyles();
+    const {activeProfile: {contact}} = useStoryProfile();
 
     return (
-        <>
-            <section
-                id="home-contact-info"
-                className={styles.wrapper}
-                aria-labelledby="home-contact-info-title"
+        <section
+            id="home-contact-info"
+            className={styles.wrapper}
+            aria-labelledby="home-contact-info-title"
+        >
+            <div
+                id="home-contact-info-content"
+                className={styles.container}
             >
-                <div id={"home-contact-info-intro-wrapper"}
-                     className={styles.introWrapper}>
-                    <div id={"home-contact-info-intro"}
-                         className={styles.intro}>
-                        <Title2
-                            id="home-contact-info-title"
-                            align="start"
-                            className={styles.sectionTitle}
-                        >
-                            Get in touch
-                        </Title2>
-                        <Text id={"home-contact-info-subheading"}
-                              size={500}
-                              className={styles.subheading}>
-                            Whether you&apos;re evaluating, mid-rollout, or already a customer, we&apos;re here to help.
-                        </Text>
-                    </div>
-                </div>
-
                 <div
-                    id="home-contact-info-grid"
-                    className={styles.grid}
+                    id="home-contact-info-intro"
+                    className={styles.introduction}
                 >
-                    <div
-                        id="home-contact-info-cards"
-                        className={styles.cardsColumn}
+                    <Title2
+                        id="home-contact-info-title"
+                        as="h2"
+                        className={styles.heading}
                     >
-                        <article
-                            id="home-contact-info-sales"
-                            className={styles.card}
-                        >
-                            <div id={"home-contact-info-sales-header"}
-                                 className={styles.cardHeader}>
-                                <div id={"home-contact-info-sales-icon-wrapper"}
-                                     className={styles.icon}><Mail24Regular id={"home-contact-info-sales-icon"}/></div>
-                                <Text id={"home-contact-info-sales-title"}
-                                      as="h3"
-                                      className={styles.cardTitle}>Sales</Text>
-                            </div>
-                            <div id={"home-contact-info-sales-content"}
-                                 className={styles.cardContent}>
-                                <Text id={"home-contact-info-sales-description"}>For pricing, procurement, and security reviews.</Text>
-                                <a
-                                    id={"home-contact-info-sales-email"}
-                                    className={styles.link}
-                                    href={SALES_EMAIL_URL}
+                        {contact.headline}
+                    </Title2>
+                    <Text
+                        id="home-contact-info-subheading"
+                        as="p"
+                        className={styles.subheading}
+                    >
+                        {contact.subheading}
+                    </Text>
+                    <div
+                        id="home-contact-info-actions"
+                        className={styles.actions}
+                    >
+                        <SpeakToSalesDialog
+                            trigger={(
+                                <Button
+                                    id="home-contact-info-speak-to-sales"
+                                    appearance="primary"
+                                    shape="circular"
+                                    size="large"
+                                    className={styles.action}
                                 >
-                                    sales@docuhyphen.com
-                                </a>
-                            </div>
-                        </article>
-
-                        <article
-                            id="home-contact-info-support"
-                            className={styles.card}
+                                    Speak to sales
+                                </Button>
+                            )}
+                        />
+                        <Button
+                            id="home-contact-info-email"
+                            as="a"
+                            href={SALES_EMAIL_URL}
+                            appearance="secondary"
+                            shape="circular"
+                            size="large"
+                            className={styles.action}
                         >
-                            <div id={"home-contact-info-support-header"}
-                                 className={styles.cardHeader}>
-                                <div id={"home-contact-info-support-icon-wrapper"}
-                                     className={styles.icon}><ChatHelp24Regular id={"home-contact-info-support-icon"}/></div>
-                                <Text id={"home-contact-info-support-title"}
-                                      as="h3"
-                                      className={styles.cardTitle}>Support</Text>
-                            </div>
-                            <div id={"home-contact-info-support-content"}
-                                 className={styles.cardContent}>
-                                <Text id={"home-contact-info-support-description"}>For help with your account or technical issues.</Text>
-                                <a
-                                    id={"home-contact-info-support-email"}
-                                    className={styles.link}
-                                    href="mailto:support@docuhyphen.com"
-                                >
-                                    support@docuhyphen.com
-                                </a>
-                            </div>
-                        </article>
-
-                        <article
-                            id="home-contact-info-office"
-                            className={styles.card}
-                        >
-                            <div id={"home-contact-info-office-header"}
-                                 className={styles.cardHeader}>
-                                <div id={"home-contact-info-office-icon-wrapper"}
-                                     className={styles.icon}><Location24Regular id={"home-contact-info-office-icon"}/></div>
-                                <Text id={"home-contact-info-office-title"}
-                                      as="h3"
-                                      className={styles.cardTitle}>Office</Text>
-                            </div>
-                            <div id={"home-contact-info-office-content"}
-                                 className={styles.cardContent}>
-                                <Text id={"home-contact-info-office-description"}>
-                                    We are based in South Africa.<br id={"home-contact-info-office-line-break"}/>
-                                    Available for meetings across SAST hours.
-                                </Text>
-                            </div>
-                        </article>
+                            Email us directly
+                        </Button>
                     </div>
-
-                    <GuidedDemoPanel idPrefix="home-contact-info"/>
                 </div>
-            </section>
-            <Divider id={"home-contact-info-divider"}/>
-        </>
+                <div
+                    id="home-contact-info-cards"
+                    className={styles.cards}
+                >
+                    <ContactCard
+                        id="home-contact-info-sales"
+                        title="Sales"
+                        icon={<Mail24Regular id="home-contact-info-sales-icon"/>}
+                        description="For pricing, procurement, and security reviews."
+                        email="sales@docuhyphen.com"
+                    />
+                    <ContactCard
+                        id="home-contact-info-support"
+                        title="Support"
+                        icon={<ChatHelp24Regular id="home-contact-info-support-icon"/>}
+                        description="For help with your account or technical issues."
+                        email="support@docuhyphen.com"
+                    />
+                    <ContactCard
+                        id="home-contact-info-office"
+                        title="Office"
+                        icon={<Location24Regular id="home-contact-info-office-icon"/>}
+                        description="Based in South Africa. Available for meetings across SAST hours."
+                    />
+                </div>
+            </div>
+        </section>
     );
 }
-
-
-

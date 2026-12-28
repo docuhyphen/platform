@@ -1,120 +1,114 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
-import {
-    BREAKPOINT_MOBILE,
-    BUTTON_MIN_WIDTH,
-    HERO_TITLE_FONT_SIZE,
-    HERO_TITLE_LINE_HEIGHT,
-    SECTION_PADDING_DESKTOP,
-    SECTION_PADDING_MOBILE,
-} from "../shared.ts";
+import {BREAKPOINT_DESKTOP_UP, BREAKPOINT_TABLET_UP, TOUCH_TARGET, WIDTH_CONTENT} from "../shared.ts";
+
+const sceneGlow = (position: string, reach: string) =>
+    `radial-gradient(circle at ${position}, color-mix(in srgb, ${tokens.colorBrandBackground2} 55%, ${tokens.colorNeutralBackground1}) 0%, ${tokens.colorTransparentBackground} ${reach}), linear-gradient(135deg, ${tokens.colorNeutralBackground2} 0%, ${tokens.colorNeutralBackground1} 100%)`;
 
 export const useHeroSectionStyles = makeStyles({
     wrapper: {
-        width: "100%",
-        padding: SECTION_PADDING_DESKTOP,
-        boxSizing: "border-box",
         position: "relative",
+        display: "flex",
+        flexDirection: "column",
+        width: "100%",
         overflow: "hidden",
-        backgroundImage: `radial-gradient(circle at 82% 42%, ${tokens.colorBrandBackground2} 0%, ${tokens.colorTransparentBackground} 35%), linear-gradient(135deg, ${tokens.colorNeutralBackground2} 0%, ${tokens.colorNeutralBackground1} 100%)`,
+        backgroundColor: tokens.colorNeutralBackground2,
+        backgroundImage: sceneGlow("60% 80%", "50%"),
 
-        [BREAKPOINT_MOBILE]: {
-            padding: SECTION_PADDING_MOBILE,
+        [BREAKPOINT_DESKTOP_UP]: {
+            justifyContent: "center",
+            minHeight: "42rem",
+            backgroundImage: sceneGlow("72% 48%", "50%"),
         },
     },
 
     container: {
-        display: "grid",
-        gridTemplateColumns: "minmax(0, 1fr) minmax(30rem, 0.9fr)",
-        alignItems: "center",
-        gap: tokens.spacingHorizontalXXXL,
-        maxWidth: "73rem",
-        minHeight: "38rem",
+        position: "relative",
+        zIndex: 2,
+        boxSizing: "border-box",
+        width: "100%",
+        maxWidth: `calc(${WIDTH_CONTENT} + 2 * ${tokens.spacingHorizontalXXXL})`,
         margin: "0 auto",
-        paddingTop: tokens.spacingVerticalXXXL,
-        paddingBottom: tokens.spacingVerticalXXXL,
+        display: "flex",
+        flexDirection: "column",
+        gap: `calc(${tokens.spacingVerticalXXXL} * 1.25)`,
+        padding: `calc(${tokens.spacingVerticalXXXL} * 2) ${tokens.spacingHorizontalXXL} ${tokens.spacingVerticalXXXL}`,
 
-        [BREAKPOINT_MOBILE]: {
-            gridTemplateColumns: "minmax(0, 1fr)",
-            gap: `calc(${tokens.spacingVerticalXXXL} * 2)`,
-            minHeight: "auto",
+        [BREAKPOINT_TABLET_UP]: {
+            paddingRight: tokens.spacingHorizontalXXXL,
+            paddingLeft: tokens.spacingHorizontalXXXL,
+        },
+
+        [BREAKPOINT_DESKTOP_UP]: {
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
+            alignItems: "center",
+            gap: 0,
             paddingTop: tokens.spacingVerticalXXL,
             paddingBottom: tokens.spacingVerticalXXL,
         },
     },
 
-    content: {
+    copy: {
         display: "flex",
         flexDirection: "column",
         alignItems: "flex-start",
-        gap: tokens.spacingVerticalL,
-        position: "relative",
-        zIndex: 1,
+        gap: tokens.spacingVerticalXXXL,
 
-        [BREAKPOINT_MOBILE]: {
-            alignItems: "center",
-            textAlign: "center",
+        [BREAKPOINT_TABLET_UP]: {
+            maxWidth: "38rem",
+        },
+
+        [BREAKPOINT_DESKTOP_UP]: {
+            position: "relative",
+            zIndex: 1,
+            gap: `calc(${tokens.spacingVerticalXXXL} * 1.25)`,
+            maxWidth: "none",
         },
     },
 
     title: {
-        maxWidth: "42rem",
-        paddingTop: tokens.spacingVerticalXS,
-        paddingBottom: tokens.spacingVerticalXS,
+        maxWidth: "10.3em",
+        opacity: 1,
+        margin: 0,
         backgroundImage: `linear-gradient(90deg, ${tokens.colorBrandForeground1} 0%, ${tokens.colorBrandForeground2} 100%)`,
         backgroundClip: "text",
-        WebkitBackgroundClip: "text",
-        WebkitTextFillColor: tokens.colorTransparentBackground,
         color: tokens.colorTransparentBackground,
-        fontSize: HERO_TITLE_FONT_SIZE,
-        lineHeight: HERO_TITLE_LINE_HEIGHT,
+        fontSize: "clamp(2rem, 7.5vw, 3.75rem)",
+        lineHeight: 1.25,
         fontWeight: tokens.fontWeightSemibold,
 
-        [BREAKPOINT_MOBILE]: {
-            fontSize: tokens.fontSizeHero800,
-            lineHeight: tokens.lineHeightHero800,
+        [BREAKPOINT_DESKTOP_UP]: {
+            fontSize: "clamp(2.5rem, 4.15vw, 3.75rem)",
+            lineHeight: 1.2,
+        },
+
+        "@media (forced-colors: active)": {
+            backgroundImage: "none",
+            color: "CanvasText",
         },
     },
 
     supportingText: {
         maxWidth: "38rem",
+        margin: 0,
         color: tokens.colorNeutralForeground1,
         fontSize: tokens.fontSizeBase500,
         lineHeight: tokens.lineHeightBase500,
     },
 
-    productDefinition: {
-        maxWidth: "38rem",
-        color: tokens.colorNeutralForeground2,
-        fontSize: tokens.fontSizeBase300,
-        lineHeight: tokens.lineHeightBase400,
-    },
-
     actions: {
         display: "flex",
-        alignItems: "flex-start",
         flexWrap: "wrap",
         gap: tokens.spacingHorizontalM,
-        marginTop: tokens.spacingVerticalL,
+    },
 
-        [BREAKPOINT_MOBILE]: {
-            flexDirection: "column",
-            justifyContent: "flex-start",
-            gap: tokens.spacingHorizontalS,
-            width: "100%",
+    action: {
+        minHeight: TOUCH_TARGET,
+        fontSize: tokens.fontSizeBase300,
+
+        [BREAKPOINT_TABLET_UP]: {
+            fontSize: tokens.fontSizeBase400,
+            minWidth: "11rem",
         },
     },
-
-    buttonBase: {
-        minWidth: BUTTON_MIN_WIDTH,
-    },
-
-    primaryCta: {
-        minWidth: "12rem",
-        minHeight: "2.5rem",
-        fontSize: tokens.fontSizeBase400,
-        lineHeight: tokens.lineHeightBase400,
-        fontWeight: tokens.fontWeightSemibold,
-        boxShadow: tokens.shadow8,
-    },
-
 });

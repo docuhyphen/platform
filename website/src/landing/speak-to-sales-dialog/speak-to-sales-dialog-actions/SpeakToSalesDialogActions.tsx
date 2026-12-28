@@ -1,15 +1,7 @@
 import {Button, DialogActions, DialogTrigger, Spinner} from "@fluentui/react-components";
 import {Send24Regular} from "@fluentui/react-icons";
-import type {SubmitStatus} from "../../../model/salesEnquiryModels.ts";
+import type {SpeakToSalesDialogActionsProps} from "../../../model/salesEnquiryModels.ts";
 import {useSpeakToSalesDialogActionsStyles} from "./SpeakToSalesDialogActionsStyles.tsx";
-
-interface SpeakToSalesDialogActionsProps
-{
-    submitStatus: SubmitStatus;
-    isValid: boolean;
-    onSubmit: () => void;
-    onRetry: () => void;
-}
 
 export function SpeakToSalesDialogActions({submitStatus, isValid, onSubmit, onRetry}: SpeakToSalesDialogActionsProps)
 {

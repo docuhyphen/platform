@@ -1,75 +1,70 @@
-import {
-    Tab,
-    TabList,
-} from "@fluentui/react-components";
+import {Tab, TabList} from "@fluentui/react-components";
 import {
     BranchRegular,
-    DocumentBulletListClockFilled,
+    ClipboardTaskListLtrRegular,
     DocumentBulletListClockRegular,
-    DocumentBulletListMultipleFilled,
     DocumentBulletListMultipleRegular,
-    DocumentOnePageFilled,
     DocumentOnePageRegular,
 } from "@fluentui/react-icons";
-import {BundledIcon} from "../../../../shared/bundled-icon/BundledIcon.tsx";
+import {useEffect, useRef} from "react";
+import type {WorkspaceTabsProps} from "../../../../model/workspaceDemoModels.ts";
 import {useIndustryExchangeTabsHeaderStyles} from "./IndustryExchangeTabsHeaderStyles.tsx";
+import {isWorkspaceTab, WORKSPACE_TABS} from "./workspaceTabs.ts";
 
-export function IndustryExchangeTabsHeader()
+const TAB_ICONS = {
+    documents: DocumentBulletListMultipleRegular,
+    details: DocumentOnePageRegular,
+    "information-requests": ClipboardTaskListLtrRegular,
+    workflow: BranchRegular,
+    audit: DocumentBulletListClockRegular,
+};
+
+export function IndustryExchangeTabsHeader({activeTab, onSelect}: WorkspaceTabsProps)
 {
     const styles = useIndustryExchangeTabsHeaderStyles();
+    const viewportRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() =>
+    {
+        const viewport = viewportRef.current;
+        const tab = viewport?.querySelector<HTMLElement>(`#workspace-tab-${activeTab}`);
+        if (!viewport || !tab) return;
+
+        viewport.scrollLeft = tab.offsetLeft - (viewport.clientWidth - tab.clientWidth) / 2;
+    }, [activeTab]);
 
     return (
         <div
-            id="industry-demo-exchange-tabs-header"
-            className={styles.container}
+            id="industry-demo-exchange-tabs-viewport"
+            ref={viewportRef}
+            className={styles.viewport}
         >
-            <div
-                id="industry-demo-exchange-tabs-viewport"
-                className={styles.tabsViewport}
+            <TabList
+                id="industry-demo-exchange-tabs"
+                selectedValue={activeTab}
+                aria-label="Exchange sections"
+                onTabSelect={(_, data) =>
+                {
+                    if (isWorkspaceTab(data.value)) onSelect(data.value);
+                }}
             >
-                <TabList
-                    id="industry-demo-exchange-tabs"
-                    selectedValue="documents"
-                    size="small"
-                >
-                    <Tab
-                        id="industry-demo-documents-tab"
-                        value="documents"
-                        icon={<BundledIcon id="industry-demo-documents-tab-icon"
-                                           filledIcon={DocumentBulletListMultipleFilled}
-                                           regularIcon={DocumentBulletListMultipleRegular}/>}
-                    >
-                        Documents
-                    </Tab>
-                    <Tab
-                        id="industry-demo-details-tab"
-                        value="details"
-                        icon={<BundledIcon id="industry-demo-details-tab-icon"
-                                           filledIcon={DocumentOnePageFilled}
-                                           regularIcon={DocumentOnePageRegular}/>}
-                    >
-                        Details
-                    </Tab>
-                    <Tab
-                        id="industry-demo-workflow-tab"
-                        value="workflow"
-                        icon={<BundledIcon id="industry-demo-workflow-tab-icon"
-                                           filledIcon={BranchRegular}
-                                           regularIcon={BranchRegular}/>}
-                    >
-                        Workflow
-                    </Tab>
-                    <Tab
-                        id="industry-demo-audit-tab"
-                        value="audit"
-                        icon={<BundledIcon id="industry-demo-audit-tab-icon"
-                                           filledIcon={DocumentBulletListClockFilled}
-                                           regularIcon={DocumentBulletListClockRegular}/>}
-                    >
-                        Audit
-                    </Tab>
-                </TabList>
-            </div>
+                {WORKSPACE_TABS.map(({id, label}) =>
+                {
+                    const TabIcon = TAB_ICONS[id];
+                    return (
+                        <Tab
+                            id={`workspace-tab-${id}`}
+                            key={id}
+                            value={id}
+                            className={styles.tab}
+                            aria-controls="workspace-panel"
+                            icon={<TabIcon id={`workspace-tab-${id}-icon`}/>}
+                        >
+                            {label}
+                        </Tab>
+                    );
+                })}
+            </TabList>
         </div>
     );
 }

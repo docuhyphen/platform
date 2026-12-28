@@ -22,3 +22,8 @@ export type RouteSeo = {
     pageType: "home" | "webpage" | "industry" | "pricing" | "not-found";
     breadcrumbs?: readonly BreadcrumbItem[];
 };
+
+export type RouteSeoInput = Omit<RouteSeo,
+    "openGraphTitle" | "openGraphDescription" | "openGraphPath" | "openGraphImagePath" |
+    "twitterCard" | "twitterTitle" | "twitterDescription" | "twitterImagePath"
+>;

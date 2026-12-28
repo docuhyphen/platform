@@ -1,5 +1,5 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
-import {BREAKPOINT_MOBILE, HEADER_HEIGHT} from "../../landing/shared.ts";
+import {BREAKPOINT_DESKTOP_UP, HEADER_HEIGHT_DESKTOP, HEADER_HEIGHT_MOBILE} from "../../landing/shared.ts";
 
 export const useLandingPageStyles = makeStyles({
     page: {
@@ -14,31 +14,10 @@ export const useLandingPageStyles = makeStyles({
     mainContent: {
         display: "flex",
         flexDirection: "column",
-        paddingTop: HEADER_HEIGHT,
-        backgroundColor: tokens.colorNeutralBackground1,
-    },
+        paddingTop: HEADER_HEIGHT_MOBILE,
 
-    mobileSectionGap: {
-        [BREAKPOINT_MOBILE]: {
-            paddingTop: tokens.spacingVerticalXXXL,
+        [BREAKPOINT_DESKTOP_UP]: {
+            paddingTop: HEADER_HEIGHT_DESKTOP,
         },
-    },
-
-    featuresSurface: {
-        backgroundImage: `linear-gradient(180deg, ${tokens.colorNeutralBackground1} 0%, ${tokens.colorBrandBackground2} 48%, ${tokens.colorNeutralBackground1} 100%)`,
-    },
-
-    risksSurface: {
-        backgroundImage: `linear-gradient(180deg, ${tokens.colorNeutralBackground1} 0%, ${tokens.colorNeutralBackground2} 18%, ${tokens.colorBrandBackground2} 100%)`,
-
-        "& > section": {
-            backgroundColor: tokens.colorTransparentBackground,
-            backgroundImage: "none",
-        },
-    },
-
-    audienceSurface: {
-        backgroundImage: `linear-gradient(180deg, ${tokens.colorBrandBackground2} 0%, ${tokens.colorNeutralBackground1} 32%, ${tokens.colorNeutralBackground1} 100%)`,
     },
 });
-

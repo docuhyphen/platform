@@ -1,7 +1,9 @@
 import {makeStyles, tokens} from "@fluentui/react-components";
 import {
-    BREAKPOINT_MOBILE,
-    HEADER_HEIGHT,
+    BREAKPOINT_DESKTOP_UP,
+    BREAKPOINT_TABLET_UP,
+    HEADER_HEIGHT_DESKTOP,
+    HEADER_HEIGHT_MOBILE,
     SECTION_PADDING_DESKTOP,
     SECTION_PADDING_MOBILE,
     WIDTH_CONTENT,
@@ -14,27 +16,32 @@ export const usePageShellStyles = makeStyles({
         flexDirection: "column",
         minHeight: "100vh",
         width: "100%",
+        overflowX: "clip",
         backgroundColor: tokens.colorNeutralBackground2,
     },
 
     main: {
         flex: 1,
         width: "100%",
-        paddingTop: HEADER_HEIGHT,
+        paddingTop: HEADER_HEIGHT_MOBILE,
         boxSizing: "border-box",
+
+        [BREAKPOINT_DESKTOP_UP]: {
+            paddingTop: HEADER_HEIGHT_DESKTOP,
+        },
     },
 
     content: {
-        maxWidth: WIDTH_CONTENT,
+        maxWidth: `calc(${WIDTH_CONTENT} + 2 * ${tokens.spacingHorizontalXXXL})`,
         margin: "0 auto",
-        padding: SECTION_PADDING_DESKTOP,
+        padding: SECTION_PADDING_MOBILE,
         boxSizing: "border-box",
         display: "flex",
         flexDirection: "column",
         gap: tokens.spacingVerticalXXL,
 
-        [BREAKPOINT_MOBILE]: {
-            padding: SECTION_PADDING_MOBILE,
+        [BREAKPOINT_TABLET_UP]: {
+            padding: SECTION_PADDING_DESKTOP,
         },
     },
 });

@@ -1,24 +1,9 @@
-import {Button} from "@fluentui/react-components";
-import {
-    ChevronDownFilled,
-    ChevronDownRegular,
-    DocumentAddFilled,
-    DocumentAddRegular,
-    MoreVerticalRegular,
-    PeopleLockFilled,
-    PeopleLockRegular,
-    WindowEditFilled,
-    WindowEditRegular,
-} from "@fluentui/react-icons";
-import {BundledIcon} from "../../../../shared/bundled-icon/BundledIcon.tsx";
+import {Button, Text} from "@fluentui/react-components";
+import {DocumentAddRegular, MoreVerticalRegular, PeopleLockRegular} from "@fluentui/react-icons";
+import type {WorkspaceExchange} from "../../../../model/workspaceDemoModels.ts";
 import {useIndustryExchangeDetailHeaderStyles} from "./IndustryExchangeDetailHeaderStyles.tsx";
 
-interface IndustryExchangeDetailHeaderProps
-{
-    title: string;
-}
-
-export function IndustryExchangeDetailHeader({title}: IndustryExchangeDetailHeaderProps)
+export function IndustryExchangeDetailHeader({exchange}: {exchange: WorkspaceExchange})
 {
     const styles = useIndustryExchangeDetailHeaderStyles();
 
@@ -27,89 +12,39 @@ export function IndustryExchangeDetailHeader({title}: IndustryExchangeDetailHead
             id="industry-demo-exchange-header"
             className={styles.header}
         >
-            <span
+            <Text
                 id="industry-demo-exchange-heading"
                 className={styles.title}
+                truncate
+                wrap={false}
             >
-                {title}
-            </span>
+                {exchange.title}
+            </Text>
             <div
                 id="industry-demo-exchange-actions"
                 className={styles.actions}
+                inert
             >
                 <Button
                     id="industry-demo-add-document"
-                    appearance="primary"
-                    className={styles.wideActionButton}
+                    appearance="subtle"
                     shape="circular"
-                    aria-label="Add Exchange Document"
-                    icon={
-                        <BundledIcon
-                            id="industry-demo-add-document-icon"
-                            filledIcon={DocumentAddFilled}
-                            regularIcon={DocumentAddRegular}
-                            aria-hidden="true"
-                        />
-                    }
+                    aria-label="Add document"
+                    icon={<DocumentAddRegular id="industry-demo-add-document-icon"/>}
                 />
                 <Button
-                    id="industry-demo-edit-exchange"
+                    id="industry-demo-manage-access"
                     appearance="subtle"
-                    className={styles.wideActionButton}
-                    shape="circular"
-                    aria-label="Edit"
-                    icon={
-                        <BundledIcon
-                            id="industry-demo-edit-exchange-icon"
-                            filledIcon={WindowEditFilled}
-                            regularIcon={WindowEditRegular}
-                            aria-hidden="true"
-                        />
-                    }
-                />
-                <Button
-                    id="industry-demo-manage-participants"
-                    appearance="subtle"
-                    className={styles.wideActionButton}
                     shape="circular"
                     aria-label="Manage access"
-                    icon={
-                        <BundledIcon
-                            id="industry-demo-manage-participants-icon"
-                            filledIcon={PeopleLockFilled}
-                            regularIcon={PeopleLockRegular}
-                            aria-hidden="true"
-                        />
-                    }
+                    icon={<PeopleLockRegular id="industry-demo-manage-access-icon"/>}
                 />
                 <Button
                     id="industry-demo-more-actions"
                     appearance="subtle"
-                    className={styles.actionButton}
                     shape="circular"
                     aria-label="More Exchange actions"
-                    icon={
-                        <MoreVerticalRegular
-                            id="industry-demo-more-actions-icon"
-                            aria-hidden="true"
-                        />
-                    }
-                />
-                <Button
-                    id="industry-demo-collapse-exchange"
-                    appearance="subtle"
-                    className={styles.actionButton}
-                    shape="circular"
-                    size="small"
-                    aria-label="Expand details"
-                    icon={
-                        <BundledIcon
-                            id="industry-demo-collapse-exchange-icon"
-                            filledIcon={ChevronDownFilled}
-                            regularIcon={ChevronDownRegular}
-                            aria-hidden="true"
-                        />
-                    }
+                    icon={<MoreVerticalRegular id="industry-demo-more-actions-icon"/>}
                 />
             </div>
         </header>

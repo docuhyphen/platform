@@ -1,16 +1,9 @@
 import {Text} from "@fluentui/react-components";
-import type {SalesFormErrors, SalesFormState, SalesFormUpdate} from "../../../model/salesEnquiryModels.ts";
+import type {SalesFormFieldsProps} from "../../../model/salesEnquiryModels.ts";
 import {SpeakToSalesContactFields} from "./speak-to-sales-contact-fields/SpeakToSalesContactFields.tsx";
 import {SpeakToSalesMessageFields} from "./speak-to-sales-message-fields/SpeakToSalesMessageFields.tsx";
 import {SpeakToSalesOrganizationFields} from "./speak-to-sales-organization-fields/SpeakToSalesOrganizationFields.tsx";
 import {useSpeakToSalesFormStyles} from "./SpeakToSalesFormStyles.tsx";
-
-export type SalesFormFieldsProps = {
-    form: SalesFormState;
-    errors: SalesFormErrors;
-    update: SalesFormUpdate;
-    isSubmitting: boolean;
-};
 
 export function SpeakToSalesForm(props: SalesFormFieldsProps)
 {
