@@ -5,6 +5,8 @@ import com.docuhyphen.app.api.exception.PasswordRequirementsNotMetException
 import com.docuhyphen.app.api.exception.SignUpVerificationBusyException
 import com.docuhyphen.app.api.exception.SignUpVerificationRejectedException
 import com.docuhyphen.app.api.model.entity.AppUser
+import com.docuhyphen.app.api.model.entity.IdentityProviderType
+import com.docuhyphen.app.api.repository.identity.IdentityProviderLinkRepository
 import com.docuhyphen.app.api.service.communication.EmailService
 import com.docuhyphen.app.api.service.communication.EmailTemplateService
 import com.docuhyphen.app.api.service.communication.OtpService
@@ -296,6 +298,61 @@ class SignUpCompletionIntegrationTest
         assertEquals(1, registeredAccountCount(email))
     }
 
+    @Test
+    fun `signup gives a new account one password sign-in link keyed by the account`()
+    {
+        val email = uniqueEmail()
+        insertSignUp(email)
+
+        val account = complete(email, CODE)
+
+        assertEquals(listOf("INTERNAL|${account.id}|$email"), storedLinks(account.id))
+    }
+
+    @Test
+    fun `signup gives an invited recipient one password sign-in link keyed by the account`()
+    {
+        val email = uniqueEmail()
+        val placeholderId = insertAccount(email, temporary = true)
+        insertSignUp(email)
+
+        assertEquals(placeholderId, complete(email, CODE).id)
+
+        assertEquals(listOf("INTERNAL|$placeholderId|$email"), storedLinks(placeholderId))
+    }
+
+    @Test
+    fun `signup keeps an existing password sign-in link of the account`()
+    {
+        val email = uniqueEmail()
+        val placeholderId = insertAccount(email, temporary = true)
+        insertInternalLink(placeholderId, "earlier-$email")
+        insertSignUp(email)
+
+        assertEquals(placeholderId, complete(email, CODE).id)
+
+        assertEquals(listOf("INTERNAL|$placeholderId|earlier-$email"), storedLinks(placeholderId))
+    }
+
+    @Test
+    fun `a failed password sign-in link does not undo signup`()
+    {
+        val links = mock<IdentityProviderLinkRepository>()
+        whenever(links.save(any())).thenThrow(IllegalStateException("Synthetic link failure"))
+        QuarkusMock.installMockForType(links, IdentityProviderLinkRepository::class.java)
+        val email = uniqueEmail()
+        insertSignUp(email)
+
+        val account = complete(email, CODE)
+
+        assertEquals(email, account.email)
+        assertEquals("VERIFIED", storedStatus(email))
+        assertEquals(1, registeredAccountCount(email))
+        assertEquals(emptyList<String>(), storedLinks(account.id))
+        verify(links).findByProviderAndExternalSubjectId(IdentityProviderType.INTERNAL, account.id.toString())
+        verify(links).save(any())
+    }
+
     private fun complete(email: String, code: String): AppUser =
         signUpService.completeSignUp(email, code, PASSWORD, PASSWORD, CLIENT_IP, null)
 
@@ -387,6 +444,44 @@ class SignUpCompletionIntegrationTest
                 statement.executeQuery().use { result ->
                     result.next()
                     return result.getInt(1)
+                }
+            }
+        }
+    }
+
+    private fun insertInternalLink(appUserId: UUID, externalEmail: String)
+    {
+        dataSource.connection.use { connection ->
+            connection.prepareStatement(
+                """INSERT INTO identity_provider_link
+                   (id, app_user_id, provider, external_subject_id, external_email, created_date)
+                   VALUES (?, ?, 'INTERNAL', ?, ?, ?)""",
+            ).use { statement ->
+                statement.setObject(1, UUID.randomUUID())
+                statement.setObject(2, appUserId)
+                statement.setString(3, appUserId.toString())
+                statement.setString(4, externalEmail)
+                statement.setTimestamp(5, Timestamp.from(Instant.now()))
+                statement.executeUpdate()
+            }
+        }
+    }
+
+    private fun storedLinks(appUserId: UUID): List<String>
+    {
+        dataSource.connection.use { connection ->
+            connection.prepareStatement(
+                """SELECT provider, external_subject_id, external_email FROM identity_provider_link
+                   WHERE app_user_id = ? ORDER BY created_date""",
+            ).use { statement ->
+                statement.setObject(1, appUserId)
+                statement.executeQuery().use { result ->
+                    val rows = mutableListOf<String>()
+                    while (result.next())
+                    {
+                        rows += "${result.getString(1)}|${result.getString(2)}|${result.getString(3)}"
+                    }
+                    return rows
                 }
             }
         }

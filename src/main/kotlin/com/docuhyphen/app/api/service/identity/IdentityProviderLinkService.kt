@@ -1,5 +1,6 @@
 package com.docuhyphen.app.api.service.identity
 
+import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.IdentityProviderLink
 import com.docuhyphen.app.api.model.entity.IdentityProviderType
 import com.docuhyphen.app.api.repository.identity.IdentityProviderLinkRepository
@@ -20,6 +21,24 @@ class IdentityProviderLinkService @Inject constructor(
     fun create(link: IdentityProviderLink): IdentityProviderLink = identityProviderLinkRepository.save(link)
 
     fun update(link: IdentityProviderLink): IdentityProviderLink = identityProviderLinkRepository.update(link)
+
+    fun ensureInternalLink(appUser: AppUser): Boolean
+    {
+        if (findByProviderAndExternalSubjectId(IdentityProviderType.INTERNAL, appUser.id.toString()) != null)
+        {
+            return false
+        }
+
+        create(
+            IdentityProviderLink().apply {
+                this.appUser = appUser
+                this.provider = IdentityProviderType.INTERNAL
+                this.externalSubjectId = appUser.id.toString()
+                this.externalEmail = appUser.email
+            }
+        )
+        return true
+    }
 
     fun deleteByProviderAndAppUserId(provider: IdentityProviderType, appUserId: UUID)
     {

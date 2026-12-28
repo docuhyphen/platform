@@ -202,19 +202,10 @@ class OAuthUserLinkingService @Inject constructor(
     @Transactional
     fun ensureInternalLink(appUser: AppUser)
     {
-        val existing = identityProviderLinkService.findByProviderAndExternalSubjectId(
-            IdentityProviderType.INTERNAL, appUser.id.toString()
-        )
-        if (existing != null) return
-
-        val link = IdentityProviderLink().apply {
-            this.appUser = appUser
-            this.provider = IdentityProviderType.INTERNAL
-            this.externalSubjectId = appUser.id.toString()
-            this.externalEmail = appUser.email
+        if (identityProviderLinkService.ensureInternalLink(appUser))
+        {
+            logger.info("Backfilled INTERNAL IDP link for existing user={}", appUser.id)
         }
-        identityProviderLinkService.create(link)
-        logger.info("Backfilled INTERNAL IDP link for existing user={}", appUser.id)
     }
 
     @Transactional
@@ -240,7 +231,14 @@ class OAuthUserLinkingService @Inject constructor(
 
             if (!hasInternal && !appUser.password.isNullOrBlank())
             {
-                createLink(appUser, IdentityProviderType.INTERNAL, appUser.id.toString(), appUser.email)
+                if (identityProviderLinkService.ensureInternalLink(appUser))
+                {
+                    logger.info("Created IDP link for user={} provider={}", appUser.id, IdentityProviderType.INTERNAL)
+                }
+                else
+                {
+                    logger.warn("IDP link already exists for provider={}", IdentityProviderType.INTERNAL)
+                }
             }
         }
 

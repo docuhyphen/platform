@@ -13,11 +13,10 @@ export const useAppLogoStyles = makeStyles({
     appLogo: {
         display: "block",
         width: "auto",
-        height: "2rem",
+        height: "1.4rem",
         aspectRatio: "313 / 52",
     },
     headerLogo: {
-        height: "1.4rem",
         "@media (max-width: 768px)": {
             aspectRatio: "50 / 52",
         },

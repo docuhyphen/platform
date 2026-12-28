@@ -451,19 +451,10 @@ class SignUpService @Inject constructor(
 
     private fun createInternalIdpLink(appUser: AppUser)
     {
-        val existing = identityProviderLinkService.findByProviderAndExternalSubjectId(
-            IdentityProviderType.INTERNAL, appUser.id.toString()
-        )
-        if (existing != null) return
-
-        val link = IdentityProviderLink().apply {
-            this.appUser = appUser
-            this.provider = IdentityProviderType.INTERNAL
-            this.externalSubjectId = appUser.id.toString()
-            this.externalEmail = appUser.email
+        if (identityProviderLinkService.ensureInternalLink(appUser))
+        {
+            logger.info("Created INTERNAL IDP link for user={}", appUser.id)
         }
-        identityProviderLinkService.create(link)
-        logger.info("Created INTERNAL IDP link for user={}", appUser.id)
     }
 
 }

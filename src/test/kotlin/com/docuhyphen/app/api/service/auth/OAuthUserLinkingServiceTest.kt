@@ -9,6 +9,7 @@ import com.docuhyphen.app.api.service.notification.AppAdminNotificationService
 import com.docuhyphen.app.api.service.organization.OrganizationMembershipService
 import com.docuhyphen.app.api.service.user.AppUserService
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
@@ -148,6 +149,172 @@ class OAuthUserLinkingServiceTest
         assertTrue(result.requiresLinkConfirmation)
         verify(appUserService, never()).create(any())
     }
+
+    @Test
+    fun `password sign-in link is created once and keyed by the account`()
+    {
+        val user = user(active = true)
+
+        service.ensureInternalLink(user)
+
+        val saved = argumentCaptor<IdentityProviderLink>()
+        verify(linkRepository).findByProviderAndExternalSubjectId(IdentityProviderType.INTERNAL, user.id.toString())
+        verify(linkRepository).save(saved.capture())
+        verifyNoMoreInteractions(linkRepository)
+        assertSame(user, saved.firstValue.appUser)
+        assertEquals(IdentityProviderType.INTERNAL, saved.firstValue.provider)
+        assertEquals(user.id.toString(), saved.firstValue.externalSubjectId)
+        assertEquals(user.email, saved.firstValue.externalEmail)
+    }
+
+    @Test
+    fun `existing password sign-in link is kept`()
+    {
+        val user = user(active = true)
+        val existing = IdentityProviderLink().apply {
+            appUser = user
+            provider = IdentityProviderType.INTERNAL
+            externalSubjectId = user.id.toString()
+            externalEmail = "earlier@example.com"
+        }
+        whenever(
+            linkRepository.findByProviderAndExternalSubjectId(IdentityProviderType.INTERNAL, user.id.toString())
+        ).thenReturn(existing)
+
+        service.ensureInternalLink(user)
+
+        verify(linkRepository).findByProviderAndExternalSubjectId(IdentityProviderType.INTERNAL, user.id.toString())
+        verifyNoMoreInteractions(linkRepository)
+        assertEquals("earlier@example.com", existing.externalEmail)
+    }
+
+    @Test
+    fun `unlinking an external provider adds the password sign-in link before the removal`()
+    {
+        val user = passwordUser()
+        whenever(linkRepository.findAllByAppUserId(user.id)).thenReturn(externalLinks(user))
+
+        service.unlinkProvider(user.id, IdentityProviderType.GOOGLE, user)
+
+        val saved = argumentCaptor<IdentityProviderLink>()
+        inOrder(linkRepository) {
+            verify(linkRepository).findAllByAppUserId(user.id)
+            verify(linkRepository).findByProviderAndExternalSubjectId(IdentityProviderType.INTERNAL, user.id.toString())
+            verify(linkRepository).save(saved.capture())
+            verify(linkRepository).deleteByProviderAndAppUserId(IdentityProviderType.GOOGLE, user.id)
+        }
+        verifyNoMoreInteractions(linkRepository)
+        verifyNoInteractions(appUserService)
+        assertSame(user, saved.firstValue.appUser)
+        assertEquals(IdentityProviderType.INTERNAL, saved.firstValue.provider)
+        assertEquals(user.id.toString(), saved.firstValue.externalSubjectId)
+        assertEquals(user.email, saved.firstValue.externalEmail)
+    }
+
+    @Test
+    fun `unlinking an external provider keeps a password sign-in link found by the account key`()
+    {
+        val user = passwordUser()
+        val existing = IdentityProviderLink().apply {
+            appUser = user
+            provider = IdentityProviderType.INTERNAL
+            externalSubjectId = user.id.toString()
+            externalEmail = "earlier@example.com"
+        }
+        whenever(linkRepository.findAllByAppUserId(user.id)).thenReturn(externalLinks(user))
+        whenever(
+            linkRepository.findByProviderAndExternalSubjectId(IdentityProviderType.INTERNAL, user.id.toString())
+        ).thenReturn(existing)
+
+        service.unlinkProvider(user.id, IdentityProviderType.MICROSOFT, user)
+
+        inOrder(linkRepository) {
+            verify(linkRepository).findAllByAppUserId(user.id)
+            verify(linkRepository).findByProviderAndExternalSubjectId(IdentityProviderType.INTERNAL, user.id.toString())
+            verify(linkRepository).deleteByProviderAndAppUserId(IdentityProviderType.MICROSOFT, user.id)
+        }
+        verifyNoMoreInteractions(linkRepository)
+        assertEquals("earlier@example.com", existing.externalEmail)
+    }
+
+    @Test
+    fun `unlinking an external provider adds no password sign-in link when the account already has one`()
+    {
+        val user = passwordUser()
+        val internal = IdentityProviderLink().apply {
+            appUser = user
+            provider = IdentityProviderType.INTERNAL
+            externalSubjectId = user.id.toString()
+            externalEmail = user.email
+        }
+        whenever(linkRepository.findAllByAppUserId(user.id)).thenReturn(listOf(externalLinks(user).first(), internal))
+
+        service.unlinkProvider(user.id, IdentityProviderType.GOOGLE, user)
+
+        verify(linkRepository).findAllByAppUserId(user.id)
+        verify(linkRepository).deleteByProviderAndAppUserId(IdentityProviderType.GOOGLE, user.id)
+        verifyNoMoreInteractions(linkRepository)
+    }
+
+    @Test
+    fun `a failed password sign-in link stops the unlink before the removal`()
+    {
+        val user = passwordUser()
+        whenever(linkRepository.findAllByAppUserId(user.id)).thenReturn(externalLinks(user))
+        whenever(linkRepository.save(any())).thenThrow(RuntimeException("Synthetic link failure"))
+
+        val exception = assertThrows<RuntimeException> {
+            service.unlinkProvider(user.id, IdentityProviderType.GOOGLE, user)
+        }
+
+        assertEquals("Synthetic link failure", exception.message)
+        verify(linkRepository, never()).deleteByProviderAndAppUserId(any(), any())
+        verifyNoInteractions(appUserService)
+    }
+
+    @Test
+    fun `unlink refusals write no password sign-in link`()
+    {
+        val user = passwordUser()
+        whenever(linkRepository.findAllByAppUserId(user.id)).thenReturn(externalLinks(user).take(1))
+
+        val last = assertThrows<IllegalStateException> {
+            service.unlinkProvider(user.id, IdentityProviderType.GOOGLE, user)
+        }
+
+        assertEquals("Cannot unlink the last identity provider", last.message)
+
+        val noPassword = user(active = true)
+        whenever(linkRepository.findAllByAppUserId(noPassword.id)).thenReturn(externalLinks(noPassword))
+
+        val setup = assertThrows<IllegalStateException> {
+            service.unlinkProvider(noPassword.id, IdentityProviderType.GOOGLE, noPassword)
+        }
+
+        assertEquals(
+            "Set up a password via /auth/identity-providers/internal/password-setup before unlinking your external provider.",
+            setup.message,
+        )
+        verify(linkRepository).findAllByAppUserId(user.id)
+        verify(linkRepository).findAllByAppUserId(noPassword.id)
+        verifyNoMoreInteractions(linkRepository)
+        verifyNoInteractions(appUserService)
+    }
+
+    private fun passwordUser(): AppUser = user(active = true).apply {
+        password = "synthetic-password-hash"
+        passwordSalt = "synthetic-salt"
+    }
+
+    private fun externalLinks(user: AppUser): List<IdentityProviderLink> =
+        listOf(IdentityProviderType.GOOGLE, IdentityProviderType.MICROSOFT).map { linked ->
+            IdentityProviderLink().apply {
+                appUser = user
+                provider = linked
+                externalSubjectId = "${linked.name.lowercase()}-subject"
+                externalEmail = user.email
+            }
+        }
 
     private fun user(active: Boolean): AppUser = AppUser().apply {
         id = UUID.randomUUID()

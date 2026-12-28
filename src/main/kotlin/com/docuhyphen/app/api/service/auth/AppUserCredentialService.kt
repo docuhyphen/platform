@@ -1,6 +1,7 @@
 package com.docuhyphen.app.api.service.auth
 
 import com.docuhyphen.app.api.model.entity.IdentityProviderType
+import com.docuhyphen.app.api.service.identity.IdentityProviderLinkService
 import com.docuhyphen.app.api.service.user.AppUserService
 import jakarta.enterprise.context.ApplicationScoped
 import jakarta.inject.Inject
@@ -12,7 +13,7 @@ import java.util.*
 class AppUserCredentialService @Inject constructor(
     private val appUserService: AppUserService,
     private val authenticationService: AuthenticationService,
-    private val oauthUserLinkingService: OAuthUserLinkingService,
+    private val identityProviderLinkService: IdentityProviderLinkService,
     private val userSessionService: UserSessionService,
 )
 {
@@ -34,12 +35,14 @@ class AppUserCredentialService @Inject constructor(
         appUser.temporaryPasswordExpiresAt = null
         appUserService.update(appUser)
 
-        oauthUserLinkingService.createLink(
-            appUser,
-            IdentityProviderType.INTERNAL,
-            appUser.id.toString(),
-            appUser.email,
-        )
+        if (identityProviderLinkService.ensureInternalLink(appUser))
+        {
+            logger.info("Created IDP link for user={} provider={}", appUser.id, IdentityProviderType.INTERNAL)
+        }
+        else
+        {
+            logger.warn("IDP link already exists for provider={}", IdentityProviderType.INTERNAL)
+        }
 
         authenticationService.deleteAllRefreshTokensForUser(appUser.id, RevocationReasonCode.SECURITY_POLICY)
         userSessionService.revokeAllUserSessions(appUser.id, RevocationReasonCode.SECURITY_POLICY)
