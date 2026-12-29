@@ -136,14 +136,12 @@ class ResourceRouteResolutionHttpTest {
             "GET /workflows/entity-lookup-results",
             "POST /workflows/steps/$ID/decisions",
             "GET /exchanges/search-results",
-            "POST /organizations/$ID/identity-providers/secrets/rotation/runs",
             "GET /auth/applications/integration/pings",
             "GET /auth/applications/service/pings",
         )
         val PUBLIC_ROUTES = listOf(
             "POST /auth/sign-in/initiation",
             "POST /auth/sign-in/method-lookup",
-            "POST /auth/oauth/link-confirmations",
             "POST /auth/sign-up/email-confirmations",
             "GET /auth/sign-up/email-confirmations/confirmation-token",
             "POST /auth/token/refreshes",

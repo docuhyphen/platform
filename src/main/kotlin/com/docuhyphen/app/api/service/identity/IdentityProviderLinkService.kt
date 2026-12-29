@@ -18,6 +18,14 @@ class IdentityProviderLinkService @Inject constructor(
     fun findAllByAppUserId(appUserId: UUID): List<IdentityProviderLink> =
         identityProviderLinkRepository.findAllByAppUserId(appUserId)
 
+    fun hasExternalLink(appUserId: UUID): Boolean =
+        findAllByAppUserId(appUserId).any { it.provider != IdentityProviderType.INTERNAL }
+
+    fun findConflictingExternalLink(appUserId: UUID, provider: IdentityProviderType): IdentityProviderLink? =
+        findAllByAppUserId(appUserId)
+            .firstOrNull { it.provider != IdentityProviderType.INTERNAL }
+            ?.takeIf { it.provider != provider }
+
     fun create(link: IdentityProviderLink): IdentityProviderLink = identityProviderLinkRepository.save(link)
 
     fun update(link: IdentityProviderLink): IdentityProviderLink = identityProviderLinkRepository.update(link)

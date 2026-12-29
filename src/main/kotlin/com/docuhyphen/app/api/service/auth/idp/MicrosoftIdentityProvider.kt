@@ -29,7 +29,7 @@ class MicrosoftIdentityProvider @Inject constructor(
         private val logger = LoggerFactory.getLogger(MicrosoftIdentityProvider::class.java)
         private const val PROVIDER_LABEL = "Microsoft"
 
-        private val MULTI_TENANT_PLACEHOLDERS = setOf("common", "organizations", "consumers")
+        val MULTI_TENANT_PLACEHOLDERS = setOf("common", "organizations", "consumers")
     }
 
     override fun getProviderType(): IdentityProviderType = MICROSOFT

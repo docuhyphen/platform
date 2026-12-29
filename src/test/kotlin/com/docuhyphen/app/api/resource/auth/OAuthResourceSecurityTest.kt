@@ -15,7 +15,6 @@ class OAuthResourceSecurityTest
     private val resource = OAuthResource(
         oauthAuthorizationService = mock(),
         oauthCallbackService = mock(),
-        oauthLinkConfirmationService = mock(),
         oauthTokenHandoffService = handoffService,
         clientIpResolver = mock(),
     )

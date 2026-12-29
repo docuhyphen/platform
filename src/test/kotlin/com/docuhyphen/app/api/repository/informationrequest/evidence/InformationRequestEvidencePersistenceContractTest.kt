@@ -39,7 +39,6 @@ class RequestEvidencePostgreSQLResource : QuarkusTestResourceLifecycleManager
             "quarkus.datasource.username" to postgres.username,
             "quarkus.datasource.password" to postgres.password,
             "file.storage.service" to "local",
-            "app.secrets.rotation.enabled" to "false",
         )
     }
 

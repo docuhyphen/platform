@@ -4,6 +4,7 @@ import com.docuhyphen.app.api.exception.*
 import com.docuhyphen.app.api.extension.maskEmailForLogs
 import com.docuhyphen.app.api.extension.normalizeEmailOrNull
 import com.docuhyphen.app.api.model.MfaSessionDtoMapper
+import com.docuhyphen.app.api.model.auth.SignInEligibility
 import com.docuhyphen.app.api.model.auth.TokenTriple
 import com.docuhyphen.app.api.model.dto.MfaSessionDto
 import com.docuhyphen.app.api.model.entity.MultifactorAuthenticationStatus
@@ -83,16 +84,24 @@ class SignInService @Inject constructor(
             throw InvalidSignInCredentialsException()
         }
 
-        if (appUser.isTemporary && appUser.deprovisionedAt == null)
+        when (appUser.signInEligibility())
         {
-            logger.warn("Sign in blocked: temporary account requires sign-up for {}", sanitizedEmail.maskEmailForLogs())
-            throw SignUpRequiredException()
-        }
+            SignInEligibility.SIGN_UP_REQUIRED ->
+            {
+                logger.warn(
+                    "Sign in blocked: temporary account requires sign-up for {}",
+                    sanitizedEmail.maskEmailForLogs()
+                )
+                throw SignUpRequiredException()
+            }
 
-        if (!appUser.isActive || appUser.deprovisionedAt != null)
-        {
-            logger.warn("Sign in blocked: inactive/deprovisioned account for {}", sanitizedEmail.maskEmailForLogs())
-            throw InactiveAccountException()
+            SignInEligibility.INACTIVE ->
+            {
+                logger.warn("Sign in blocked: inactive/deprovisioned account for {}", sanitizedEmail.maskEmailForLogs())
+                throw InactiveAccountException()
+            }
+
+            SignInEligibility.ELIGIBLE -> Unit
         }
 
         if (appUser.isPasswordTemporary)
@@ -248,16 +257,21 @@ class SignInService @Inject constructor(
 
         val signedInUser = mfaRecord.appUser!!
 
-        if (signedInUser.isTemporary && signedInUser.deprovisionedAt == null)
+        when (signedInUser.signInEligibility())
         {
-            logger.warn("Sign in completion blocked: temporary account for {}", sanitizedEmail.maskEmailForLogs())
-            throw SignUpRequiredException()
-        }
+            SignInEligibility.SIGN_UP_REQUIRED ->
+            {
+                logger.warn("Sign in completion blocked: temporary account for {}", sanitizedEmail.maskEmailForLogs())
+                throw SignUpRequiredException()
+            }
 
-        if (!signedInUser.isActive || signedInUser.deprovisionedAt != null)
-        {
-            logger.warn("Sign in completion blocked: inactive account for {}", sanitizedEmail.maskEmailForLogs())
-            throw InactiveAccountException()
+            SignInEligibility.INACTIVE ->
+            {
+                logger.warn("Sign in completion blocked: inactive account for {}", sanitizedEmail.maskEmailForLogs())
+                throw InactiveAccountException()
+            }
+
+            SignInEligibility.ELIGIBLE -> Unit
         }
 
         val tokenTriple = tokenIssuanceService.issueTokenTriple(signedInUser, userAgent, ipAddress)

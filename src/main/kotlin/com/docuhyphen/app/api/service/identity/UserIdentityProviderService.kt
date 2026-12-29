@@ -20,6 +20,7 @@ class CurrentPasswordRejectedException : RuntimeException("Current password is i
 class UserIdentityProviderService @Inject constructor(
     private val authTokenContext: AuthTokenContext,
     private val oauthUserLinkingService: OAuthUserLinkingService,
+    private val identityProviderLinkService: IdentityProviderLinkService,
     private val identityProviderRegistry: IdentityProviderRegistry,
     private val authenticationService: AuthenticationService,
     private val configurationService: ConfigurationService,
@@ -55,13 +56,12 @@ class UserIdentityProviderService @Inject constructor(
 
         val appUser = authTokenContext.authToken.appUser!!
 
-        val existingLinks = oauthUserLinkingService.getLinksForUser(appUser.id)
-        val existingExternal = existingLinks.firstOrNull { it.provider != IdentityProviderType.INTERNAL }
+        val conflictingLink = identityProviderLinkService.findConflictingExternalLink(appUser.id, providerType)
 
-        if (existingExternal != null && existingExternal.provider != providerType)
+        if (conflictingLink != null)
         {
             throw ExternalProviderAlreadyLinkedException(
-                "Already linked to ${existingExternal.provider.displayName}. Unlink it first."
+                "Already linked to ${conflictingLink.provider.displayName}. Unlink it first."
             )
         }
 

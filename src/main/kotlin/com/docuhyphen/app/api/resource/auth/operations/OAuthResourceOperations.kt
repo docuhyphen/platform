@@ -1,7 +1,6 @@
 package com.docuhyphen.app.api.resource.auth.operations
 
 import com.docuhyphen.app.api.resource.RequestHeaders.REQUEST_ID
-import com.docuhyphen.app.api.model.api.OAuthLinkConfirmRequest
 import com.docuhyphen.app.api.model.api.OAuthTokenExchangeRequest
 import io.vertx.core.http.HttpServerRequest
 import jakarta.ws.rs.*
@@ -37,12 +36,4 @@ interface OAuthResourceOperations
     @POST
     @Path("/token-exchanges")
     fun exchangeTokenHandoff(payload: OAuthTokenExchangeRequest): Response
-
-    @POST
-    @Path("/link-confirmations")
-    fun linkConfirm(
-        payload: OAuthLinkConfirmRequest,
-        @HeaderParam(REQUEST_ID) requestId: String?,
-        @Context request: HttpServerRequest,
-    ): Response
 }

@@ -831,18 +831,6 @@ export interface OrgMemberCapacityResponse
     nearCap: boolean;
 }
 
-export interface OAuthLinkConfirmRequest
-{
-    linkToken: string;
-    password: string;
-}
-
-export interface OAuthLinkConfirmResponse
-{
-    accessToken: string;
-    idToken: string;
-}
-
 export interface OAuthTokenExchangeResponse
 {
     accessToken: string;

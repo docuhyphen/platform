@@ -19,13 +19,6 @@ data class OrganizationIdpRotationPreviewResult(
     val candidates: List<OrganizationIdpRotationPreviewCandidate>,
 )
 
-data class OrganizationIdpRotationRunResult(
-    val evaluated: Int,
-    val rotated: Int,
-    val failed: Int,
-    val skipped: Int,
-)
-
 data class OrganizationIdpRotationStatusItem(
     val configId: UUID,
     val provider: String,

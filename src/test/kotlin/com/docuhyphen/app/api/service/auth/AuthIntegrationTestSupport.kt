@@ -30,7 +30,6 @@ private fun authApplicationProperties(postgres: PostgreSQLContainer): Map<String
     "quarkus.datasource.username" to postgres.username,
     "quarkus.datasource.password" to postgres.password,
     "file.storage.service" to "local",
-    "app.secrets.rotation.enabled" to "false",
     "app.auth.signup.disposable-email.enabled" to "false",
 )
 

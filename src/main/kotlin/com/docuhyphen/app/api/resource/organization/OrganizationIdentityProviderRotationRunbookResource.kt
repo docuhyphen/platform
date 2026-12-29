@@ -2,7 +2,6 @@ package com.docuhyphen.app.api.resource.organization
 
 import com.docuhyphen.app.api.model.organization.OrganizationIdpSecretRotationRunbookDtoMapper
 import com.docuhyphen.app.api.model.api.ResponseError
-import com.docuhyphen.app.api.model.auth.AdminApprovalContext
 import com.docuhyphen.app.api.resource.organization.operations.OrganizationIdentityProviderRotationRunbookResourceOperations
 import com.docuhyphen.app.api.service.identity.OrganizationIdpSecretRotationRunbookService
 import io.quarkus.security.UnauthorizedException
@@ -51,11 +50,11 @@ class OrganizationIdentityProviderRotationRunbookResource @Inject constructor(
         }
     }
 
-    override fun previewEmergencyRotation(organizationId: String): Response
+    override fun previewRotation(organizationId: String): Response
     {
         return try
         {
-            val preview = rotationRunbookService.previewEmergencyRotationCandidates(organizationId)
+            val preview = rotationRunbookService.previewRotationCandidates(organizationId)
             Response.ok(OrganizationIdpSecretRotationRunbookDtoMapper.toPreviewResponse(preview)).build()
         }
         catch (exception: Exception)
@@ -72,43 +71,7 @@ class OrganizationIdentityProviderRotationRunbookResource @Inject constructor(
 
                 else ->
                 {
-                    logger.error("Error previewing emergency organization IdP secret rotation", exception)
-                    Response.status(INTERNAL_SERVER_ERROR)
-                        .entity(ResponseError("An unexpected error occurred"))
-                        .build()
-                }
-            }
-        }
-    }
-
-    override fun runEmergencyRotation(
-        organizationId: String,
-        requestId: String?,
-    ): Response
-    {
-        return try
-        {
-            val result = rotationRunbookService.runEmergencyRotation(
-                organizationId = organizationId,
-                adminApprovalContext = AdminApprovalContext(requestId = requestId),
-            )
-            Response.ok(OrganizationIdpSecretRotationRunbookDtoMapper.toRunResponse(result)).build()
-        }
-        catch (exception: Exception)
-        {
-            when (exception)
-            {
-                is WebApplicationException -> throw exception
-
-                is UnauthorizedException ->
-                    Response.status(FORBIDDEN).entity(ResponseError(exception.message)).build()
-
-                is IllegalArgumentException ->
-                    Response.status(BAD_REQUEST).entity(ResponseError(exception.message)).build()
-
-                else ->
-                {
-                    logger.error("Error running emergency organization IdP secret rotation", exception)
+                    logger.error("Error previewing organization IdP secret rotation", exception)
                     Response.status(INTERNAL_SERVER_ERROR)
                         .entity(ResponseError("An unexpected error occurred"))
                         .build()
@@ -117,12 +80,3 @@ class OrganizationIdentityProviderRotationRunbookResource @Inject constructor(
         }
     }
 }
-
-
-
-
-
-
-
-
-

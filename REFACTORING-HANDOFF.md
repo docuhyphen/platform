@@ -1,43 +1,92 @@
-# Temporary refactoring handoff (do not commit)
+# Temporary refactoring handoff
 
-This file passes context between LLM sessions working on behavior-preserving backend refactoring slices.
-Delete it when the work is finished. It is not part of the product.
+This file is the whole brief for the next LLM session working on behavior-preserving backend refactoring slices.
+Delete it when the work is finished. It is not part of the product. It is tracked by Git: never commit it yourself.
+
+To start a session, give it this message:
+
+    Read REFACTORING-HANDOFF.md in the repository root and follow section 0, "Start here".
 
 ---
 
-## 0. Session rules (read first)
+## 0. Start here
 
-- Run one slice per session using the prompt in section 1, with the overrides in this section. AGENTS.md takes
-  precedence over everything.
-- Target: the first item in section 4 that is not marked as needing user approval. Use it as the Phase 2
-  starting point instead of `POST /sequences`. Verify the friction yourself; if it no longer exists or is not
-  justified, end NO CHANGE for that item and say why.
-- Uncommitted changes: files listed under "Changes" in section 2 (from earlier slices) may be uncommitted. You
-  may read and edit them only if they are in your declared write set. Any other uncommitted file stays
-  untouched, and you must not pick a slice that needs one.
-- Notes: keep your working plan in the session. At the end, update this file. It is the only repository file
-  outside your write set that you may edit:
-  - Append your slice to section 2 (revision, outcome, behavior traced, friction, files changed, tests added,
-    exact commands and results, what was not verified).
-  - Add new findings to section 3.
-  - Rewrite section 4 so the item you finished is removed and the next recommended slice, with evidence, is
-    first.
-  - Add new practical gotchas to section 5.
-  - Do not edit sections 0 or 1.
-- Never commit, push, stash, reset, restore, or check out files.
-- Items in section 4 that need user approval: do not start them. Use ask_user only if no other item remains.
+You are running one behavior-preserving backend refactoring slice on DocuHyphen (Kotlin, Quarkus) in
+`D:\Projects\docu-hyphen`. Everything you need is in this file and in `AGENTS.md`, which takes precedence over
+everything here.
+
+### What to read
+
+This file is long. Do not read it end to end.
+
+1. This section.
+2. Section 1, the slice prompt (Phases 1 to 6 and all limits). Follow it exactly.
+3. Section 4, the next target.
+4. Section 5, practical gotchas.
+5. Sections 2 (history) and 3 (findings): search them for the classes and files you are about to touch, and read
+   only the matching parts.
+
+### Current state (after slice 19, 2026-12-28)
+
+- `HEAD` is `a6b5b1761b25094c554c499c7f547071a5fa3307`, branch `main`.
+- Slices 1 to 17 are committed. Slices 18 and 19, the retirement of password account linking, automatic linking
+  through an organization's own identity provider (both at the end of section 3) and this file are uncommitted.
+  Those two changes also edit files of both slices and delete `OAuthLinkConfirmationService.kt` and
+  `OAuthLinkConfirmationServiceEligibilityTest.kt`.
+- An ownership check on organization identity provider secret references and a change to organization identity
+  provider secret rotation are also uncommitted (organization identity provider services, `ConfigurationService.kt`,
+  `AwsSecretsManagerService.kt`, environment files and tests). The table below covers slices 18 and 19 only, so treat
+  every other uncommitted file as belonging to another change.
+- Java 25 and Docker are required. Check Docker with `docker info`, not `docker --version`.
+- On 2026-12-28 the full suites passed on this uncommitted tree: backend `.\mvnw.cmd package` with 6,268 tests in 869
+  classes (1 h 2 min, run from a copy of the tree), web app with 2,097 tests and `npm run build`, website with 65
+  passed and 9 skipped.
+
+Uncommitted files at the end of slice 19 (compare with `git status`, the user may have committed since):
+
+| Owner | Files |
+|---|---|
+| Slice 18 | `IdentityProviderLinkService.kt`, `UserIdentityProviderService.kt`, `OAuthUserLinkingService.kt`, `OAuthUserLinkingServiceTest.kt`, `IdentityProviderLinkServiceTest.kt`, `IdentityProviderLinkInitiationHttpTest.kt` (new), `UserIdentityProviderServiceLinkInitiationTest.kt` (new) |
+| Slice 19 | `AppUser.kt`, `SignInEligibility.kt` (new), `SignInService.kt`, `OAuthUserLinkingService.kt`, `OAuthCallbackService.kt`, `OAuthLinkConfirmationService.kt`, `SignInServiceTest.kt`, `OAuthUserLinkingServiceTest.kt`, `SignInEligibilityHttpTest.kt` (new), `OAuthCallbackServiceLinkEligibilityTest.kt` (new), `OAuthLinkConfirmationServiceEligibilityTest.kt` (new) |
+| Neither (leave alone) | `website/PLAN.md` |
+
+### Session rules
+
+- Run one slice per session.
+- Target: the first item in section 4 that is not marked as needing user approval. Verify the friction yourself;
+  if it no longer exists or is not justified, end NO CHANGE for that item and say why.
+- Files listed under "Changes" in section 2 may be uncommitted from earlier slices. Read and edit them only if they
+  are in your declared write set. Any other uncommitted file stays untouched, and you must not pick a slice that
+  needs one.
+- Keep your working plan in the session. This file is the only one outside your write set that you may edit.
+- Never commit, push, stash, reset, restore, or check out files without the user's explicit permission.
+- Do not start behavior changes that section 4 lists as needing approval. Ask the user only if no other item
+  remains.
 - Finish with the Phase 6 handoff (READY, NO CHANGE, or BLOCKED) and confirm this file was updated.
 
+### Before you finish: update this file
+
+- Append your slice to section 2: revision, outcome, behavior traced, friction, files changed, tests added, exact
+  commands and results, what was not verified.
+- Add new findings to section 3.
+- Rewrite section 4 so the finished item is gone and the next recommended slice, with evidence, is first.
+- Add new practical gotchas to section 5.
+- Update "Current state" in this section.
+- Keep section 1 as it is unless something in it has stopped being true.
+
 ---
 
-## 1. Original prompt (verbatim)
+## 1. Slice prompt
+
+Adapted from the user's original prompt so that nothing in it conflicts with section 0 or with the code as it is now.
 
 ```
 # DocuHyphen: one backend refactoring slice
 
 ## Input
 
-Target behavior: none given. Without one, start from `POST /sequences` as described in Phase 2.
+Target behavior: the first item in section 4 that is not marked as needing user approval, unless the user names
+another.
 
 ## The problem
 
@@ -67,8 +116,8 @@ Sub-features within a module may share repositories. That is friction only when 
 - Work in this checkout and this session, on the backend only. Do not modify `web-app/`, run its build, or start another session. Read a frontend call site only to confirm how an existing endpoint is used.
 - Preserve the external contract: routes, HTTP methods, headers, status codes, error bodies, serialized fields and defaults, null versus omitted values, authorization and tenant boundaries, transactions, idempotency, audit records, domain events, and the order of side effects. Internal Kotlin signatures may change if every caller is updated within the write set.
 - Do not change configuration, the database schema or migrations, `pom.xml`, infrastructure, or the release process. Do not add dependencies or services.
-- Do not commit, push, or deploy. Do not stash, reset, restore, or check out files. Leave existing uncommitted changes alone, and do not pick a slice that touches a file that already has them.
-- Keep plans and notes in the session, not in new repository files.
+- Do not commit, push, or deploy. Do not stash, reset, restore, or check out files. Leave existing uncommitted changes alone. Files from earlier slices (section 2) may be edited only when they are in your declared write set; do not pick a slice that needs any other uncommitted file.
+- Keep plans in the session. `REFACTORING-HANDOFF.md` is the only file outside your write set that you may edit; create no other notes files.
 
 ## Phase 1: Snapshot
 
@@ -84,7 +133,7 @@ Use `java --version` rather than `java -version` so JDK 25 writes to stdout inst
 
 Trace one real behavior from its entry point (usually a `...ResourceOperations` method) through the resource, the service that makes the business decision, and that service's direct dependencies. Follow persistence, authorization, interceptors, events, and side effects only where they affect the behavior. Use symbol searches and targeted reads. Do not inventory the backend or read generated output.
 
-Without a target, start at `POST /sequences` (`SequenceDefinitionResourceOperations.createSequence`). This is a navigation anchor, not a request to change Sequences. A behavior is well owned when its entry point, business rules, direct dependencies, and tests can be found without reading unrelated features. If it is well owned, examine at most one adjacent bounded behavior that has existing tests, chosen deterministically from a direct consumer or neighbor encountered during the first trace (for example `TemplateVariableInterpolator` or `VariableDefinitionResourceOperations.createVariable`) rather than picked at random. Examine at most two behaviors total. If neither justifies a safe change, end NO CHANGE.
+Start from the section 4 target. A behavior is well owned when its entry point, business rules, direct dependencies, and tests can be found without reading unrelated features. If the target is well owned, examine at most one adjacent bounded behavior that has existing tests, chosen deterministically from a direct consumer or neighbor encountered during the first trace rather than picked at random. Examine at most two behaviors total. If neither justifies a safe change, end NO CHANGE.
 
 Friction worth fixing, shown with paths and symbols:
 
@@ -94,7 +143,7 @@ Friction worth fixing, shown with paths and symbols:
 - One class or file with several unrelated responsibilities, or `toDto` and formatting logic mixed into a DTO data-class file instead of a dedicated mapper class as AGENTS.md requires.
 - Two implementations of the same behavior with equivalent inputs and outputs.
 - Dense code that hides a business rule. Name the rule.
-- Tests for a behavior that sit in another feature's test package (such as `service.content.ResourceAuthorizationTest`), where a maintainer would not look.
+- Tests for a behavior that sit in another feature's test package (a test package with no production counterpart and no grouping purpose), where a maintainer would not look.
 
 Not friction on its own:
 
@@ -127,7 +176,7 @@ Run the baseline selection once with `package` before editing production code, s
 
     .\mvnw.cmd "-Dtest=FirstTest,SecondTest" package
 
-For a Sequence slice, a starting selection is `VariableResourceOperationsContractTest,SequenceTenantBoundaryTest,ResourceAuthorizationTest`. It covers authorization rules and annotation placement only, not HTTP responses or interceptors.
+For example, a Sequence slice can start from `VariableResourceOperationsContractTest,SequenceTenantBoundaryTest,SequenceAuthorizationTest`. It covers authorization rules and annotation placement only, not HTTP responses or interceptors.
 
 If the baseline fails before any production edit, record the failures and leave unrelated ones alone. If a failing test covers the behavior under change, end BLOCKED.
 
@@ -170,15 +219,13 @@ Then report:
 - One next slice, with evidence. Do not start it.
 ```
 
-Note: the prompt says "Keep plans and notes in the session, not in new repository files". This file exists
-only because the user explicitly asked for it afterwards. Do not commit it.
 
 ---
 
 ## 2. What was done (slice 1, outcome READY)
 
 Starting revision: `c47c1f49978d3c44572c7cb489892e7a35a15cdc`, clean tree. OpenJDK 25.0.5, Docker 26.0.0.
-Nothing has been committed. All changes below are uncommitted in the working tree.
+Slices 1 to 17 have since been committed; section 0 has the current state.
 
 ### Behavior traced
 
@@ -1411,6 +1458,382 @@ contract unchanged, so no frontend impact. Industry-neutral check: `subscription
 `list-...@process.test`, `List-...-Beta@Process.Test`, `given-...`, `family-...`, `Given...`, `Family...`, `Process Member`,
 `Process Service`, `Synthetic policy`, `key-...`, `secret-...`; no industry terms.
 
+### Slice 16 (outcome READY; section 4 item 1 ended NO CHANGE, the adjacent behavior was changed)
+
+Starting revision: `0e1963fe226bff8a59ff87e49ebfc3fefa6108e4` ("BE CHUNK refactor", child of `c47c1f49`): slices 1 to 15 are now
+committed. `git status` had 427 entries: ` M src/main/resources/email-templates/email-header.ftl` (not touched) and 426
+`web-app/` and `website/` entries; nothing under `src/main/kotlin` or `src/test`. OpenJDK 25.0.5, Docker 26.0.0 (Docker Desktop
+had to be started). Nothing committed.
+
+Behavior 1 traced (section 4 item 1): sign-up provisioning. `POST /auth/sign-up/completion` (and the confirmation-link
+completion) reach `SignUpService.completeSignUp` (`@Transactional(dontRollbackOn = [SignUpVerificationRejectedException])`) or
+`completeSignUpViaToken` (`@Transactional`), both calling private `finalizeSignUp`: sign-up row `VERIFIED`, hash, then either
+upgrade the account from `AppUserLookupService.findTemporaryByEmail` (seat check, `isTemporary = false`,
+`AppUserRecordService.update`) or `AppUserRecordService.create` a new one; then, each in its own `runCatching` with a `WARN` on
+the masked email: contacts seeding, `subscriptionPolicyService.ensureUserPolicy(savedUser.id)` (line 403), INTERNAL link, App
+Administrator notification; then the after-commit follow-up. Checks from section 4:
+(a) `findTemporaryByEmail` filters only `isTemporary = true`. The schema allows `app_user.application_id` on any row (V1), no
+Kotlin production code assigns `AppUser.application`, but SQL (legacy data, the slice 13/14 fixtures) can. For such a row sign-up
+provisions a policy today, while `AppUserService.provisionSubscriptionIfRegistered` (`isRegisteredIndividualAccount()`) would skip
+it, so routing sign-up through it is a behavior change (read from code, not run). (b) Order of side effects would be kept by
+calling at the same position. (c) The log would change from the masked email to the account id. (d) `AppUserService` is a
+12-dependency `@RequestScoped` bean; `AppUserRecordService` was introduced in `926a23b6` only to replace a direct repository
+import. The only exact-preserving alternative (an unconditional shared helper) shares two lines of error handling, keeps the
+divergent eligibility and swaps a subscription dependency for `AppUserService`. Not justified: NO CHANGE for item 1; moved to
+the approval list in section 4.
+
+Behavior 2 traced (adjacent: the next side effect in `finalizeSignUp`): the password sign-in (INTERNAL) identity link.
+`SignUpService.createInternalIdpLink` (private, lines 451-467, inside `runCatching` at line 412) and
+`OAuthUserLinkingService.ensureInternalLink` (`@Transactional`, lines 202-218; only caller `UserIdentityProviderService.linkedProviders`,
+`GET /auth/identity-providers`, when the account has a password) had the same body: look up
+`(INTERNAL, appUser.id.toString())`, return if found, else build `IdentityProviderLink(appUser, INTERNAL, appUser.id.toString(),
+appUser.email)` and `IdentityProviderLinkService.create` it. Only the `INFO` text differed (`Created INTERNAL IDP link for user={}`
+vs `Backfilled INTERNAL IDP link for existing user={}`).
+
+Friction: the rule "an account's password sign-in link is keyed by the account id, carries its email, and exists at most once"
+was built twice in `auth`, outside the `identity` module that owns `IdentityProviderLink`, and neither path had a test (no
+`identity_provider_link` or `ensureInternalLink` in `src\test`).
+
+Change: new `fun ensureInternalLink(appUser: AppUser): Boolean` on `service/identity/IdentityProviderLinkService` (lookup, `false`
+when present, otherwise create the link and return `true`). Both auth methods call it and write their own `INFO` line only when it
+returns `true`. No annotation, injection or bean scope changed: `IdentityProviderLinkService` has no interceptors and both callers
+already injected it; `@Transactional` stays on `OAuthUserLinkingService.ensureInternalLink`; the sign-up call stays private inside
+the same `runCatching` at the same position.
+
+Files changed (3 production files: 19 lines added in the identity service; 3 added and 12 removed in each auth service):
+- M `src/main/kotlin/com/docuhyphen/app/api/service/identity/IdentityProviderLinkService.kt`
+- M `src/main/kotlin/com/docuhyphen/app/api/service/auth/SignUpService.kt` (UTF-8 BOM kept)
+- M `src/main/kotlin/com/docuhyphen/app/api/service/auth/OAuthUserLinkingService.kt`
+- M `src/test/kotlin/com/docuhyphen/app/api/service/auth/OAuthUserLinkingServiceTest.kt` (2; LF-only, kept)
+- M `src/test/kotlin/com/docuhyphen/app/api/service/auth/SignUpCompletionIntegrationTest.kt` (4; LF-only, kept)
+- A `src/test/kotlin/com/docuhyphen/app/api/service/identity/IdentityProviderLinkServiceTest.kt` (2)
+- A `src/test/kotlin/com/docuhyphen/app/api/resource/identity/IdentityProviderLinkedProvidersHttpTest.kt` (3; new directory)
+
+Tests added (the 9 caller-level tests passed on the original code on the first run; `IdentityProviderLinkServiceTest` tests the
+new method and was written after the edit):
+- `OAuthUserLinkingServiceTest`: no link gives exactly one lookup `(INTERNAL, id)` and one `save` of a link with the same account,
+  `INTERNAL`, the id as subject and the account email, nothing else; an existing link gives the lookup only and is not changed.
+- `SignUpCompletionIntegrationTest` (`@QuarkusTest`, `AuthPostgreSQLResource`): sign-up of a new address and of an invited
+  temporary account each leave exactly `INTERNAL|<account id>|<email>`; an existing INTERNAL link of the temporary account (inserted
+  by SQL with another email) is kept as the only row; with `IdentityProviderLinkRepository` replaced by `QuarkusMock` and `save`
+  throwing, sign-up still returns the account, the sign-up row is `VERIFIED`, one registered account, no link row.
+- `IdentityProviderLinkedProvidersHttpTest` (`@QuarkusTest`, `DocumentVersionStoragePostgreSQLResource`, accounts inserted by SQL,
+  signed in with `InformationRequestSignedInCaller.signIn`): a password account gets `200` with exactly one item whose keys are
+  `provider`, `externalEmail`, `createdDate` (`INTERNAL`, its email) on two calls, and one stored row; an account without a
+  password gets `[]` and no row; an existing link is returned unchanged as the only row.
+- `IdentityProviderLinkServiceTest`: `true` after a lookup that finds nothing, then `save` (in that order, nothing else); `false`
+  and no `save` when a link exists.
+
+Invariant table (all passed after the change):
+
+| Contract part | Protected by |
+|---|---|
+| Sign-up (new address and upgraded temporary account) leaves exactly one INTERNAL link with the account, its id as subject, its email | `SignUpCompletionIntegrationTest` |
+| An existing INTERNAL link is never duplicated or changed (sign-up, provider list) | `SignUpCompletionIntegrationTest`, `IdentityProviderLinkedProvidersHttpTest`, `OAuthUserLinkingServiceTest` |
+| A link failure does not undo sign-up; no new interceptor between sign-up and the link write | `SignUpCompletionIntegrationTest` (mutation-checked) |
+| `GET /auth/identity-providers`: `200`, item keys and values, backfill once, none without a password | `IdentityProviderLinkedProvidersHttpTest` |
+| Exact repository calls of the backfill path | `OAuthUserLinkingServiceTest`, `IdentityProviderLinkServiceTest` (mutation-checked) |
+| Other sign-up behavior (budgets, concurrency, link completion, rollback, email failure) | `SignUpCompletionIntegrationTest`, `SignUpAbuseControlIntegrationTest`, `ExchangeNewUserAccessPermutationTest` |
+| OAuth linking | `OAuthUserLinkingServiceTest` |
+| DI, transactions, interceptors on the real beans | the three `@QuarkusTest` classes + `package` Quarkus build |
+| Repository ownership | `RepositoryOwnershipContractTest` |
+| Side-effect order, annotations, log texts | diff review; `Created INTERNAL IDP link` / `Backfilled INTERNAL IDP link` / link failure `WARN` counts `16` / `2` / `1` in the baseline and the post-change log |
+
+Commands and results:
+- `.\mvnw.cmd "-Dtest=OAuthUserLinkingServiceTest,SignUpCompletionIntegrationTest,IdentityProviderLinkedProvidersHttpTest" test`
+  on original code: `Tests run: 29, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS` (3 + 18 + 8).
+- Baseline before edit (3:42 min, `Tests run: 57`) and rerun after edit with `IdentityProviderLinkServiceTest` added (3:43 min,
+  `Tests run: 59`), both `Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS`, no Kotlin warnings:
+  `.\mvnw.cmd "-Dtest=SignUpCompletionIntegrationTest,SignUpAbuseControlIntegrationTest,OAuthUserLinkingServiceTest,ExchangeNewUserAccessPermutationTest,RepositoryOwnershipContractTest,IdentityProviderLinkedProvidersHttpTest,IdentityProviderLinkServiceTest" package`
+- Mutation checks, one at a time, file restored byte-identical (hash compared) after each: `@Transactional` added to the new
+  method gave `SignUpCompletionIntegrationTest` `Tests run: 18, Failures: 0, Errors: 1` (the link failure test:
+  `IllegalStateException: Syncs are not allowed to be registered when the transaction is in state 1`); the lookup result ignored
+  (always create) gave `OAuthUserLinkingServiceTest,IdentityProviderLinkServiceTest` `Tests run: 10, Failures: 2`. Rerun of those
+  two classes afterwards: `Tests run: 10, Failures: 0`, `BUILD SUCCESS`.
+- Proof (`$f = Get-ChildItem -Recurse src\main\kotlin -Filter *.kt`), before -> after:
+  `$f | Select-String -SimpleMatch 'this.provider = IdentityProviderType.INTERNAL'` `OAuthUserLinkingService.kt:212`,
+  `SignUpService.kt:461` -> `IdentityProviderLinkService.kt:35`;
+  `'IdentityProviderType.INTERNAL, appUser.id.toString()'` `OAuthUserLinkingService.kt:206`, `:243`, `SignUpService.kt:455` ->
+  `OAuthUserLinkingService.kt:234` (the generic `createLink` in `unlinkProvider`), `IdentityProviderLinkService.kt:27`;
+  `-Pattern 'IdentityProviderLink\(\)\.apply'` 4 -> 3 (the two OAuth provider links at `OAuthUserLinkingService.kt:138`, `:186`
+  and the identity service).
+- `git diff --check -- src`: exit 0, no output besides Git's LF-to-CRLF warnings for the LF-only test files and the untouched
+  `email-header.ftl`. New files are CRLF-only, no trailing whitespace. `git status` has 434 entries: the 427 snapshot entries plus
+  the 7 write-set entries above (plus this file).
+
+Not verified: the application-bound temporary account case of behavior 1 at runtime (read from code only), OAuth callback and
+password setup paths (they use the generic `createLink`, unchanged), full backend suite, frontend build. HTTP contract unchanged,
+so no frontend impact. Industry-neutral check: `ensureInternalLink`; test strings `member@process.test`,
+`linked-providers-...@process.test`, `earlier-...`, `earlier@example.com`, `synthetic-password-hash`, `synthetic-salt`,
+`Synthetic link failure`, `sign-up-...@example.test`; no industry terms.
+
+### Slice 17 (outcome READY)
+
+Starting revision: `7474a0cd5ad9e6280b61007afe64b78abde8c9fc` ("Add the new logo to the web app"; slices 1 to 15 are in `0e1963fe`).
+`git status` had 10 entries: this file, ` M src/main/resources/email-templates/email-header.ftl` (not touched) and the 8 slice 16
+entries (uncommitted; the two new slice 16 test files are staged as `A `). OpenJDK 25.0.5, Docker 26.0.0 (daemon running).
+Nothing committed.
+
+Behavior traced (the recommended item from section 4): the last two builders of the password sign-in (INTERNAL) link.
+- `POST /auth/identity-providers/internal/password-setup`: `IdentityProviderResource.setupPassword` (thin) to
+  `UserIdentityProviderService.setupPassword` (required fields, match, strength, step-up, current password when one exists) to
+  `AppUserCredentialService.setPassword` (`@Transactional`: `getById` or `User was not found`, salt and hash, `update`, then
+  `OAuthUserLinkingService.createLink(appUser, IdentityProviderType.INTERNAL, appUser.id.toString(), appUser.email)`, then
+  `deleteAllRefreshTokensForUser` and `revokeAllUserSessions` with `SECURITY_POLICY`, then `INFO Password credential updated`).
+- `DELETE /auth/identity-providers/{provider}`: `IdentityProviderResource.unlinkProvider` (thin; `IllegalStateException` to `409`)
+  to `UserIdentityProviderService.unlinkProvider` (step-up) to `OAuthUserLinkingService.unlinkProvider` (`@Transactional`:
+  `findAllByAppUserId`, `Cannot unlink the last identity provider` when at most one link, for an external provider the
+  password-setup refusal or, when the account has a password and no INTERNAL link, a self-invoked `createLink(appUser, INTERNAL,
+  appUser.id.toString(), appUser.email)`, then the delete, password clearing only for INTERNAL, `INFO Unlinked provider`).
+- For `INTERNAL`, `createLink` is lookup `(INTERNAL, subject)`, `WARN IDP link already exists for provider=INTERNAL` and return
+  when found, skip the external-provider conflict check (only for `INTERNAL`), build the link, `IdentityProviderLinkService.create`,
+  `INFO Created IDP link for user={} provider=INTERNAL`. That is exactly `IdentityProviderLinkService.ensureInternalLink`
+  (slice 16) plus the two log lines.
+
+Checks from section 4: (a) neither call sits in a `runCatching`, so any exception ends the request either way; the joined
+`@Transactional` of `createLink` only marked rollback-only a transaction the caller's interceptor rolls back anyway (run-verified
+both routes: `500` and nothing persisted, before and after). (b) Equivalent only for `INTERNAL`; the external callers
+(`OAuthCallbackService` 214, `OAuthLinkConfirmationService` 94) keep `createLink`. (c) Log texts kept in the callers; counts
+identical in the baseline and post-change `package` logs (4 `Created IDP link ... provider=INTERNAL`, 3 `IDP link already exists
+for provider=INTERNAL`, 2 `Backfilled`), but the logger category of the two `setPassword` lines changed from
+`OAuthUserLinkingService` to `AppUserCredentialService`. (d) Order in `setPassword` unchanged and pinned with `inOrder`.
+
+Friction: the INTERNAL key convention (account id as subject, account email) that slice 16 gave to the identity module was still
+spelled in two `auth` callers through the generic `createLink`; `AppUserCredentialService` injected the `@RequestScoped` OAuth
+linking service only for that call; `unlinkProvider` self-invoked a public `@Transactional` method. Neither path had a test.
+
+Change: both callers call `identityProviderLinkService.ensureInternalLink(appUser)` at the same position and log `INFO Created IDP
+link for user={} provider={}` when it returns `true`, otherwise `WARN IDP link already exists for provider={}`.
+`AppUserCredentialService` replaces its `oauthUserLinkingService: OAuthUserLinkingService` constructor parameter with
+`identityProviderLinkService: IdentityProviderLinkService` (same position). No annotation changed; `createLink` is unchanged and
+now has only its two external callers (`OAuthCallbackService`, `OAuthLinkConfirmationService`).
+
+Files changed (2 production files: about 20 lines added and 8 removed):
+- M `src/main/kotlin/com/docuhyphen/app/api/service/auth/AppUserCredentialService.kt`
+- M `src/main/kotlin/com/docuhyphen/app/api/service/auth/OAuthUserLinkingService.kt` (slice 16 file)
+- M `src/test/kotlin/com/docuhyphen/app/api/service/auth/OAuthUserLinkingServiceTest.kt` (5; slice 16 file, LF-only, kept)
+- A `src/test/kotlin/com/docuhyphen/app/api/service/auth/AppUserCredentialServiceTest.kt` (4)
+- A `src/test/kotlin/com/docuhyphen/app/api/resource/identity/IdentityProviderPasswordLinkHttpTest.kt` (5)
+
+Tests added (all 14 passed on the original code on the first run; the only later edit was the `AppUserCredentialService`
+constructor in `AppUserCredentialServiceTest`):
+- `OAuthUserLinkingServiceTest` (real `IdentityProviderLinkService` over a mocked repository): unlinking `GOOGLE` from a password
+  account with `GOOGLE` and `MICROSOFT` links gives `findAllByAppUserId`, the `(INTERNAL, id)` lookup, `save` of a link with the same
+  account, `INTERNAL`, the id and the email, then the delete (`inOrder`, `verifyNoMoreInteractions`, no `AppUserService` call); a
+  link found by the account key is kept (no `save`); an INTERNAL link in the account's links skips the lookup; a failing `save`
+  propagates and nothing is deleted; the last-provider and password-setup refusals touch only `findAllByAppUserId`.
+- `AppUserCredentialServiceTest`: `getById`, salt, hash, `update`, link lookup, `save`, refresh token deletion and session
+  revocation in that order with nothing else, the link fields and the account fields; an existing link is kept and both revocations
+  still run; a failing `save` propagates before either revocation; an unknown account gives `User was not found` with no other call.
+- `IdentityProviderPasswordLinkHttpTest` (`@QuarkusTest`, `DocumentVersionStoragePostgreSQLResource`, accounts and links inserted by
+  SQL, `InformationRequestSignedInCaller.signIn`): first password setup gives `200` with an empty body and exactly
+  `INTERNAL|<id>|<email>`; a second setup (new sign-in, current password) gives `200`, the same single link row (same id) and a new
+  hash; with `IdentityProviderLinkRepository` replaced by `QuarkusMock` and `save` throwing, setup gives `500` with exactly
+  `{"errorMessage": "Failed to set up password", "reasonCode": null, "retryAfterSeconds": null}` and the stored password stays
+  `null` (rolled back); `DELETE /auth/identity-providers/google` gives `200`, removes `GOOGLE`, keeps `MICROSOFT` and adds
+  `INTERNAL|<id>|<email>`; one external link gives `409` `Cannot unlink the last identity provider`, no password gives `409` with
+  the password-setup message, links unchanged; a failing `save` during unlink gives `500` `Failed to unlink provider` and no delete.
+
+Invariant table (all passed after the change):
+
+| Contract part | Protected by |
+|---|---|
+| Password setup: one INTERNAL link with the account, its id, its email; kept on a later setup | `IdentityProviderPasswordLinkHttpTest`, `AppUserCredentialServiceTest` |
+| Order in `setPassword` (update, link, refresh tokens, sessions); link failure stops before revocation | `AppUserCredentialServiceTest` (mutation-checked) |
+| Unlink: INTERNAL link created before the delete, kept when present, refusals without link writes | `OAuthUserLinkingServiceTest` (mutation-checked), `IdentityProviderPasswordLinkHttpTest` |
+| `200` empty bodies, `409` and `500` exact error bodies on both routes | `IdentityProviderPasswordLinkHttpTest` |
+| A link failure still ends the request and rolls back (no new interceptor boundary issue) | `IdentityProviderPasswordLinkHttpTest` (password `null`, no delete) |
+| DI of `IdentityProviderLinkService` into `AppUserCredentialService`, transactions on the real beans | `IdentityProviderPasswordLinkHttpTest` + `package` Quarkus build |
+| Other INTERNAL link paths (backfill on provider list, owner method) | `IdentityProviderLinkedProvidersHttpTest`, `IdentityProviderLinkServiceTest`, `OAuthUserLinkingServiceTest` |
+| Repository ownership | `RepositoryOwnershipContractTest` |
+| Log texts and counts | baseline vs post-change `package` log comparison (category change noted above) |
+
+Commands and results:
+- `.\mvnw.cmd "-Dtest=OAuthUserLinkingServiceTest,AppUserCredentialServiceTest,IdentityProviderPasswordLinkHttpTest" test` on the
+  original code: `Tests run: 22, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS` (13 + 4 + 5).
+- Baseline before edit (2:34 min) and rerun after edit (2:14 min), both `Tests run: 29, Failures: 0, Errors: 0, Skipped: 0`,
+  `BUILD SUCCESS`, no Kotlin warnings:
+  `.\mvnw.cmd "-Dtest=OAuthUserLinkingServiceTest,AppUserCredentialServiceTest,IdentityProviderPasswordLinkHttpTest,IdentityProviderLinkedProvidersHttpTest,IdentityProviderLinkServiceTest,RepositoryOwnershipContractTest" package`
+- Mutation check with `.\mvnw.cmd "-Dtest=OAuthUserLinkingServiceTest,AppUserCredentialServiceTest" test`: in both production files
+  `if (identityProviderLinkService.ensureInternalLink(appUser))` replaced by `if (true)` (this also hit the slice 16 backfill
+  `if`) gave `Tests run: 17, Failures: 8` (3 in `AppUserCredentialServiceTest`; 5 in `OAuthUserLinkingServiceTest`, 3 unlink and
+  2 backfill); files restored byte-identical (hash compared), rerun `Tests run: 17, Failures: 0`, `BUILD SUCCESS`.
+- Proof (`$f = Get-ChildItem -Recurse src\main\kotlin -Filter *.kt`), before -> after:
+  `$f | Select-String -SimpleMatch 'IdentityProviderType.INTERNAL, appUser.id.toString()'` `OAuthUserLinkingService.kt:234`,
+  `IdentityProviderLinkService.kt:27` -> `IdentityProviderLinkService.kt:27`;
+  `$f | Select-String -SimpleMatch 'IdentityProviderType.INTERNAL,'` `AppUserCredentialService.kt:39`, `OAuthUserLinkingService.kt:234`,
+  `SignInService.kt:74` (a policy check), `IdentityProviderLinkService.kt:27` -> `SignInService.kt:74`, `IdentityProviderLinkService.kt:27`;
+  `$f | Select-String -Pattern 'createLink\('` 5 -> 3 (`OAuthCallbackService.kt:214`, `OAuthLinkConfirmationService.kt:94`, the
+  definition); `'oauthUserLinkingService'` in `AppUserCredentialService.kt` `2` -> `0`.
+- `git diff --check -- src`: exit 0, no output besides Git's LF-to-CRLF warnings for LF-only test files and the untouched
+  `email-header.ftl`. Production and new files are CRLF-only, no BOM, no trailing whitespace. `git status` after: the 10 snapshot
+  entries plus ` M AppUserCredentialService.kt` and the two new test files (`??`), and two entries this session did not create or
+  touch, which appeared during it: ` M web-app/src/app/components/app-logo/AppLogoStyles.tsx` and `?? website/PLAN.md` (14 lines).
+
+Not verified: the OAuth callback and link confirmation paths (they keep `createLink`, unchanged), an `IllegalStateException`
+from link persistence during unlink (read from code: it would map to `409`, see section 3), full backend suite, frontend build.
+HTTP contract unchanged, so no frontend impact. Industry-neutral check: no new production identifiers; test strings
+`password-link-...@process.test`, `member@process.test`, `Synthetic-Passw0rd!`, `Another-Synthetic-Passw0rd!`,
+`synthetic-password-hash`, `synthetic-salt`, `Synthetic link failure`, `google-...`, `microsoft-...`, plus the existing
+`user@example.com` and `earlier@example.com`; no industry terms.
+
+### Slice 18 (outcome READY)
+
+Starting revision: `a6b5b1761b25094c554c499c7f547071a5fa3307` ("BE CHUNK refactor and website update"). `git status` had 2
+entries: ` M REFACTORING-HANDOFF.md` and `?? website/PLAN.md` (not touched). OpenJDK 25.0.5, Docker 26.0.0. Nothing
+committed.
+
+Behavior traced (the recommended item from section 4): "an account holds at most one external sign-in provider".
+`POST /auth/identity-providers/link/initiation` (`IdentityProviderResource.initiateLinking`, thin,
+`ExternalProviderAlreadyLinkedException` to `409`) to `service/identity/UserIdentityProviderService.initiateLinking`;
+`service/auth/OAuthUserLinkingService.linkOrCreateUser` (OAuth sign-in of an existing account by email, after
+`requireSignInEligible`) and `createLink` (`OAuthCallbackService` link flow, which turns the exception into an
+`OAUTH_PROVIDER_CONFLICT` redirect with a `DENY` audit, and `OAuthLinkConfirmationService.confirm`, whose resource has no
+branch for it, so it answers `500`). Answers to the four checks of the old section 4: (a) each caller keeps its own
+message; (b) each check keeps its position and `createLink` keeps its `INTERNAL` skip; (c) as above; (d) the identity
+module owns the rows, so `IdentityProviderLinkService` owns the lookup.
+
+Friction: one rule (the first non-`INTERNAL` link of the account, refused when its provider differs from the requested one)
+was written three times in two modules. `UserIdentityProviderService` (identity) read the rows through a pass-through on the
+auth module's `OAuthUserLinkingService` and then applied the rule itself. `StepUpFlowService` (88) uses the same "first
+external link" expression to choose a step-up provider; it is not a refusal rule and was left alone.
+
+Change: new `fun findConflictingExternalLink(appUserId, provider): IdentityProviderLink?` on
+`IdentityProviderLinkService` returns the first external link only when its provider differs. The three callers call it and
+throw their own message. `OAuthUserLinkingService.findExternalLink` is removed; `UserIdentityProviderService` now injects
+`IdentityProviderLinkService`. No annotation or bean scope changed; the new method has no interceptors.
+
+Files changed (3 production files: about 17 lines added, 18 removed):
+- M `src/main/kotlin/com/docuhyphen/app/api/service/identity/IdentityProviderLinkService.kt`
+- M `src/main/kotlin/com/docuhyphen/app/api/service/identity/UserIdentityProviderService.kt`
+- M `src/main/kotlin/com/docuhyphen/app/api/service/auth/OAuthUserLinkingService.kt`
+- M `src/test/kotlin/com/docuhyphen/app/api/service/auth/OAuthUserLinkingServiceTest.kt` (6 new; LF-only, kept)
+- M `src/test/kotlin/com/docuhyphen/app/api/service/identity/IdentityProviderLinkServiceTest.kt` (2 new)
+- A `src/test/kotlin/com/docuhyphen/app/api/service/identity/UserIdentityProviderServiceLinkInitiationTest.kt` (5)
+- A `src/test/kotlin/com/docuhyphen/app/api/resource/identity/IdentityProviderLinkInitiationHttpTest.kt` (2)
+
+Tests added: 13 caller-level tests passed on the original code on the first run (the only later edit was the new
+`UserIdentityProviderService` constructor argument); the 2 `IdentityProviderLinkServiceTest` cases test the new method and
+were written with the edit.
+- `createLink`: refusal with the exact message and no save; same provider accepted; the first external link decides with two
+  external rows; an `INTERNAL` link does not block; no lookup for `INTERNAL` or for an already linked subject.
+- `linkOrCreateUser`: same provider reaches confirmation; an ineligible account is refused before the links are read.
+- `initiateLinking` (unit): refusals (different provider, first external decides, `internal` requested while external
+  linked) before redirect URI, org policy and state; same provider, `INTERNAL` only and no links reach the authorization
+  URL; blank provider reads nothing.
+- HTTP (`@QuarkusTest`, `DocumentVersionStoragePostgreSQLResource`): initiation `409` with the exact body and `200` with a
+  Google authorization URL; link confirmation `500` `An error occurred during account linking` with the links unchanged,
+  then `200` and a second `MICROSOFT` row for the linked provider.
+
+Invariant table (all passed after the change):
+
+| Contract part | Protected by |
+|---|---|
+| `409` status and exact body on initiation; `200` for the linked provider | `IdentityProviderLinkInitiationHttpTest` |
+| Initiation message, position before redirect and state, provider cases | `UserIdentityProviderServiceLinkInitiationTest` |
+| `createLink` and `linkOrCreateUser` messages, exception type, positions, `INTERNAL` skip | `OAuthUserLinkingServiceTest` |
+| First external link decides (not "any external link") | the three caller classes and `IdentityProviderLinkServiceTest` (mutation-checked) |
+| Link confirmation status, body and stored rows through the real `@Transactional` `createLink` | `IdentityProviderLinkInitiationHttpTest` |
+| DI of `IdentityProviderLinkService` into `UserIdentityProviderService` | `IdentityProviderLinkInitiationHttpTest` + `package` Quarkus build |
+| Other link paths (password setup, unlink, backfill, sign-up) | `IdentityProviderPasswordLinkHttpTest`, `IdentityProviderLinkedProvidersHttpTest`, `AppUserCredentialServiceTest`, `ExchangeNewUserAccessPermutationTest` |
+| Repository ownership | `RepositoryOwnershipContractTest` |
+
+Commands and results:
+- `.\mvnw.cmd "-Dtest=OAuthUserLinkingServiceTest,UserIdentityProviderServiceLinkInitiationTest,IdentityProviderLinkInitiationHttpTest" test`
+  on original code: `Tests run: 26, Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS`.
+- Baseline before edit (`Tests run: 60`) and rerun after edit (`Tests run: 62`, the two new method tests), both
+  `Failures: 0, Errors: 0, Skipped: 0`, `BUILD SUCCESS`, no Kotlin warnings:
+  `.\mvnw.cmd "-Dtest=OAuthUserLinkingServiceTest,UserIdentityProviderServiceLinkInitiationTest,IdentityProviderLinkInitiationHttpTest,IdentityProviderLinkServiceTest,IdentityProviderPasswordLinkHttpTest,IdentityProviderLinkedProvidersHttpTest,AppUserCredentialServiceTest,ExchangeNewUserAccessPermutationTest,RepositoryOwnershipContractTest" package`
+- Mutation check: the lookup changed to `firstOrNull { it.provider != INTERNAL && it.provider != provider }` with
+  `.\mvnw.cmd "-Dtest=OAuthUserLinkingServiceTest,UserIdentityProviderServiceLinkInitiationTest,IdentityProviderLinkServiceTest" test`
+  gave `Tests run: 28, Failures: 1, Errors: 3`; file restored byte-identical (hash compared), rerun `Tests run: 28,
+  Failures: 0`, `BUILD SUCCESS`.
+- Proof (`$f = Get-ChildItem -Recurse src\main\kotlin -Filter *.kt`), before -> after:
+  `'it.provider != IdentityProviderType.INTERNAL'` `OAuthUserLinkingService.kt:260`, `StepUpFlowService.kt:88`,
+  `UserIdentityProviderService.kt:59` -> `StepUpFlowService.kt:88`, `IdentityProviderLinkService.kt:23`;
+  `'existingExternal.provider != '` 3 -> 0; `'findExternalLink('` 3 -> 0.
+- `git diff --check -- src`: exit 0, no output besides Git's LF-to-CRLF warning for the LF-only test file. Production and
+  new files are CRLF-only, no BOM. `git status` after: the 2 snapshot entries plus the 7 write-set entries above.
+
+Not verified: the OAuth callback over HTTP (needs a provider token exchange; its `createLink` call and exception handling
+are unchanged), `linkOrCreateUser` against a real database, full backend suite, frontend build. HTTP contract unchanged, so
+no frontend impact. No user-visible change, so no help article update. Industry-neutral check:
+`findConflictingExternalLink`; test strings `member@process.test`, `link-initiation-...@process.test`,
+`https://process.test/...`, `Synthetic-Passw0rd!`, `synthetic-salt`, `state-token`, `state-nonce`, `code-challenge`,
+`subject-1`, `subject-2`, `second-...`; no industry terms.
+
+### Slice 19 (outcome READY)
+
+Starting revision: `a6b5b1761b25094c554c499c7f547071a5fa3307`. `git status` had 9 entries: this file, the 7 slice 18
+entries and `?? website/PLAN.md` (not touched). OpenJDK 25.0.5, Docker 26.0.0. Nothing committed.
+
+Behavior traced (the recommended item from section 4): which accounts may sign in. All four production callers of
+`TokenIssuanceService.issueTokenTriple` pass through it: `SignInService.initiateSignIn` and `completeSignIn`,
+`OAuthUserLinkingService.requireSignInEligible` (both `linkOrCreateUser` paths, which lead to the ordinary
+`OAuthCallbackService` sign-in), `OAuthCallbackService` link flow and `OAuthLinkConfirmationService.confirm`. Token
+refresh applies the narrower "deactivated" rule and was left alone.
+
+Friction: one rule was written five times in four services, in two shapes. Three sites did
+`isTemporary && deprovisionedAt == null` (sign-up required) and then `!isActive || deprovisionedAt != null`
+(inactive); two did `!isActive || deprovisionedAt != null || isTemporary`. Both shapes refuse the same accounts, but
+nothing said so, and a new refusal condition needed five edits with a sign-in path left open if one was missed.
+
+Change: new `enum SignInEligibility { ELIGIBLE, SIGN_UP_REQUIRED, INACTIVE }` in `model/auth` and
+`AppUser.signInEligibility()`, which owns the rule and its precedence. The three sites that distinguish refusals use
+an exhaustive `when` and keep their own log line and exception; the two that do not test `!= ELIGIBLE`. Call
+positions are unchanged.
+
+Files changed (6 production files):
+- A `src/main/kotlin/com/docuhyphen/app/api/model/auth/SignInEligibility.kt`
+- M `src/main/kotlin/com/docuhyphen/app/api/model/entity/AppUser.kt`
+- M `src/main/kotlin/com/docuhyphen/app/api/service/auth/SignInService.kt` (UTF-8 BOM kept)
+- M `src/main/kotlin/com/docuhyphen/app/api/service/auth/OAuthUserLinkingService.kt` (slice 18 file)
+- M `src/main/kotlin/com/docuhyphen/app/api/service/auth/OAuthCallbackService.kt`
+- M `src/main/kotlin/com/docuhyphen/app/api/service/auth/OAuthLinkConfirmationService.kt`
+- M `src/test/kotlin/com/docuhyphen/app/api/service/auth/SignInServiceTest.kt` (2 new; LF-only, kept)
+- M `src/test/kotlin/com/docuhyphen/app/api/service/auth/OAuthUserLinkingServiceTest.kt` (2 new; LF-only, kept)
+- A `src/test/kotlin/com/docuhyphen/app/api/service/auth/OAuthCallbackServiceLinkEligibilityTest.kt` (1)
+- A `src/test/kotlin/com/docuhyphen/app/api/service/auth/OAuthLinkConfirmationServiceEligibilityTest.kt` (1)
+- A `src/test/kotlin/com/docuhyphen/app/api/resource/auth/SignInEligibilityHttpTest.kt` (2)
+
+Tests added (8, all passed on the original code on the first run, no later edit). Each unit class runs all eight
+combinations of temporary, active and deprovisioned: the refusal or success at each site, no token, link or linked
+provider read on refusal, the eligibility check before the temporary password rule, and no audit on the callback
+refusal. The HTTP class (`@QuarkusTest`, `DocumentVersionStoragePostgreSQLResource`) pins the `403` bodies of
+`POST /auth/sign-in/initiation` and `POST /auth/oauth/link-confirmations` and a `200` for an eligible account.
+
+Invariant table (all passed after the change):
+
+| Contract part | Protected by |
+|---|---|
+| Exception per account state at password sign-in initiation and completion, and its position | `SignInServiceTest` |
+| Exception per account state on both provider sign-in paths, linked providers not read on refusal | `OAuthUserLinkingServiceTest` |
+| Link callback redirect, no link, token or audit on refusal | `OAuthCallbackServiceLinkEligibilityTest` |
+| Link confirmation exception and message, password not checked on refusal | `OAuthLinkConfirmationServiceEligibilityTest` |
+| `403` bodies and `reasonCode`, the entity function on real Hibernate entities | `SignInEligibilityHttpTest` |
+| Precedence of sign-up required over inactive | the unit classes (mutation-checked) |
+| Transactions and DI (no annotation, constructor or scope changed) | `SignInVerificationAttemptIntegrationTest` + `package` Quarkus build |
+| Log lines | diff review; counts of the four refusal lines identical in the baseline and post-change logs |
+| Repository ownership | `RepositoryOwnershipContractTest` |
+
+Commands and results (run from PowerShell):
+- The five new or extended test classes with `test` on the original code: `Tests run: 32, Failures: 0`.
+- Baseline before the edit and rerun after it, both `Tests run: 41, Failures: 0, Errors: 0, Skipped: 0`,
+  `BUILD SUCCESS`, 3:05 min:
+  `.\mvnw.cmd "-Dtest=SignInServiceTest,OAuthUserLinkingServiceTest,OAuthCallbackServiceLinkEligibilityTest,OAuthLinkConfirmationServiceEligibilityTest,SignInEligibilityHttpTest,SignInVerificationAttemptIntegrationTest,InternalProviderPolicyTest,IdentityProviderLinkInitiationHttpTest,OAuthResourceSecurityTest,RepositoryOwnershipContractTest" package`
+- Mutation check: the two branches of `signInEligibility()` swapped, then the four unit classes with `test`, gave
+  `Tests run: 30, Failures: 4` (both `SignInService` sites and both provider sign-in paths, each on the placeholder
+  state); file restored byte-identical (hash compared), rerun `Tests run: 30, Failures: 0`, `BUILD SUCCESS`.
+- Proof, over `src\main\kotlin`, before -> after: `isTemporary && \w+\.deprovisionedAt == null` 3 -> 0;
+  `deprovisionedAt != null \|\| \w+\.isTemporary` 2 -> 0; `signInEligibility()` 0 -> 1 definition and 5 callers.
+- `git diff --check -- src`: exit 0, only Git's LF-to-CRLF warnings for the two LF-only test files.
+
+Not verified: the OAuth callback over HTTP (needs a provider token exchange), sign-in completion over HTTP, full
+backend suite, frontend build. HTTP contract unchanged, so no frontend impact and no help article update.
+Industry-neutral check: `SignInEligibility`, `signInEligibility`; test strings `member@process.test`,
+`eligibility-...@process.test`, `https://process.test/...`, `Synthetic-Passw0rd!`, `synthetic-salt`,
+`Synthetic link stop`, `stored-hash`; no industry terms.
+
 ---
 
 ## 3. Records (found, not changed)
@@ -1728,32 +2151,157 @@ contract unchanged, so no frontend impact. Industry-neutral check: `subscription
   `runCatching { subscriptionPolicyService.ensureUserPolicy(savedUser.id) }` with `WARN Failed to create subscription record
   after sign-up for <masked email>`. `AppUserService.create` provisions through `provisionSubscriptionIfRegistered` (entity
   check, `WARN ... for app user <id>`). See section 4.
+- (Slice 16) Item 1 of the old section 4 (one provisioning path for newly registered accounts) is not behavior-preserving:
+  `AppUserRepository.findTemporaryByEmail` filters only `isTemporary = true`, the schema allows `app_user.application_id` on any
+  row, and sign-up provisions unconditionally, so an upgraded temporary account that carries an `application` gets a policy today
+  and would not through `AppUser.isRegisteredIndividualAccount()`. No Kotlin production code assigns `AppUser.application`; only SQL
+  can create such a row. Read from code, not run. Now an approval item in section 4.
+- (Slice 16) Resolved: `service/identity/IdentityProviderLinkService.ensureInternalLink(appUser): Boolean` is the only place that
+  builds the password sign-in (INTERNAL) link (account, `INTERNAL`, account id as subject, account email, at most once).
+  `SignUpService.createInternalIdpLink` and `OAuthUserLinkingService.ensureInternalLink` keep their own `INFO` text and
+  transaction context.
+- (Slice 16) Two more callers create the same INTERNAL link through the generic `OAuthUserLinkingService.createLink(appUser,
+  INTERNAL, appUser.id.toString(), appUser.email)` (`@Transactional`): `OAuthUserLinkingService.unlinkProvider` (line 234, before
+  unlinking an external provider from a password account without an INTERNAL link) and `AppUserCredentialService.setPassword`
+  (lines 37-42, password setup). Same rows; logs differ (`WARN IDP link already exists for provider=INTERNAL` when present, `INFO
+  Created IDP link for user={} provider={}` otherwise). Neither path has a test (`setPassword(` and `unlinkProvider(` appear in
+  no file under `src\test`). See section 4.
+- (Slice 16) Run-verified mechanism (mutation): inside the sign-up transaction, an exception that passes through any
+  `@Transactional` interceptor marks the transaction rollback-only, so the surrounding `runCatching` cannot keep sign-up alive;
+  completion then fails with `IllegalStateException: Syncs are not allowed to be registered when the transaction is in state 1`.
+  The real `BaseRepository.save` and `SubscriptionPolicyService.ensureUserPolicy` are both `@Transactional`, so (inferred, not run
+  with the real beans) the "failure never blocks sign-up" intent of the provisioning and INTERNAL link `runCatching` blocks, and
+  of `AppUserService.provisionSubscriptionIfRegistered`, holds only for exceptions raised outside an intercepted call. The new
+  link failure test replaces the repository with a plain mock, which bypasses that interceptor. Changing this is a behavior change.
+- (Slice 16) Run-verified: `GET /auth/identity-providers` needs no organization membership or person row; it writes (backfills
+  the INTERNAL link) on the first read for an account with a password, never for an account without one, and returns items with
+  exactly `provider`, `externalEmail` and `createdDate`. An existing link keeps its stored email even when it differs from the
+  account email.
+- (Slice 16) `SignUpPermutationSupport` (a `SignUpService` fixture with mocked repositories) lives in
+  `service/exchange/permutation` and is used only by `ExchangeNewUserAccessPermutationTest`. It serves that exchange test, so it
+  is not misplaced, but it is the only unit-level construction of `SignUpService`; a constructor change must update it.
+- (Slice 17) Resolved: `IdentityProviderLinkService.ensureInternalLink` now builds every password sign-in (INTERNAL) link (sign-up,
+  provider list backfill, password setup, unlink). No production code passes `IdentityProviderType.INTERNAL` with an account id
+  outside `service/identity` (the remaining `IdentityProviderType.INTERNAL,` match is the `SignInService` policy check).
+- (Slice 17) Run-verified (contract inconsistency): unlink counts only stored link rows, so a password account whose only row is one
+  external link gets `409 Cannot unlink the last identity provider` even though it can sign in with its password. The INTERNAL link
+  creation inside `unlinkProvider` is reachable only with two or more external rows and no INTERNAL row. In practice
+  `GET /auth/identity-providers` backfills the INTERNAL row first. Changing it is a behavior change.
+- (Slice 17, read only) `IdentityProviderResource.unlinkProvider` maps every `IllegalStateException` to `409` with its message, so
+  an `IllegalStateException` from link persistence (for example the one the slice 16 sign-up test throws) would surface as `409`
+  with an internal message, while other exceptions give `500 Failed to unlink provider` (run-verified with `RuntimeException`).
+- (Slice 17) Run-verified: a failed link write during password setup gives `500 Failed to set up password` and rolls back the new
+  password; a second password setup logs `WARN IDP link already exists for provider=INTERNAL` every time (expected, but noisy).
+- (Slice 17, read only) `OAuthUserLinkingService.createLink` still skips the external-provider conflict check for `INTERNAL`. No
+  production caller passes `INTERNAL` any more, but `InternalIdentityProvider` exists in `IdentityProviderRegistry` and
+  `OAuthLinkConfirmationService` takes the provider from a link token claim, so the branch is not provably dead. Recorded only.
+- (Slice 17) The rule "an account holds at most one external sign-in provider" is written three times:
+  `OAuthUserLinkingService.linkOrCreateUser` (lines 70-78) and `createLink` (175-183), both through private `findExternalLink`
+  (257) with `User already has <X> linked. Unlink it first before linking <Y>.`, and `UserIdentityProviderService.initiateLinking`
+  (58-66) with its own `firstOrNull { it.provider != IdentityProviderType.INTERNAL }` and `Already linked to <X>. Unlink it first.`
+  `StepUpFlowService` (88) uses the same "first external link" expression for another purpose. Only the `linkOrCreateUser`
+  refusal has a test (`OAuthUserLinkingServiceTest` "external provider conflict uses display names"). See section 4.
+- (Slice 17) `AppUserCredentialService` (`@ApplicationScoped`) no longer holds a client proxy of the `@RequestScoped`
+  `OAuthUserLinkingService`; it still holds `AppUserService` (`@RequestScoped`), so it still needs an active request context.
+- (Slice 18) Resolved: `IdentityProviderLinkService.findConflictingExternalLink` is the only copy of "an account holds at most
+  one external sign-in provider". `StepUpFlowService` (88) keeps its own "first external link" expression to pick a step-up
+  provider.
+- (Slice 18, contract inconsistency) The same conflict reaches clients three ways: `409` with the message on link initiation
+  (run-verified), an `OAUTH_PROVIDER_CONFLICT` redirect on the OAuth callback (read only), and `500` `An error occurred
+  during account linking` on `POST /auth/oauth/link-confirmations` (run-verified), because `OAuthResource.linkConfirm` has no
+  branch for `ExternalProviderAlreadyLinkedException`. Changing the `500` is a behavior change.
+- (Slice 18, read only) `IdentityProviderLinkRepository.findAllByAppUserId` has no `ORDER BY`, so for an account with two
+  external rows "the first external link" depends on database order.
+- (Slice 18, read only) The "account must be able to sign in" checks are repeated in `auth`: the two-step check
+  (`isTemporary && deprovisionedAt == null` gives `SignUpRequiredException`, then `!isActive || deprovisionedAt != null`
+  gives `InactiveAccountException`) is in `SignInService` (86-96 and 251-261) and
+  `OAuthUserLinkingService.requireSignInEligible`; `!isActive || deprovisionedAt != null || isTemporary` is in
+  `OAuthCallbackService` (209) and `OAuthLinkConfirmationService` (83). See section 4.
+- (Slice 19) Resolved: `AppUser.signInEligibility()` is the only definition of which accounts may sign in.
+- (Slice 19) The narrower "deactivated account" rule `!isActive || deprovisionedAt != null` (temporary accounts
+  allowed) is still written out at `PasswordResetService` 52 and 115, `TokenRefreshService` 125,
+  `EndpointAuthorizationFilter` 246, `AppRoleAssignmentService` 106 and 212, `ExternalEmailAcceptancePolicyService`
+  40, `ExternalIdentityResolutionService` 83 and 298, `OrganizationAppUserService` 110 and
+  `TrustedRecipientValidationService` 135. `OrganizationMembershipService` 111-112 has the positive form of all three
+  conditions but means "consumes a seat", not sign-in.
+- (Slice 19, contract inconsistency) One ineligible account is answered differently per path: password sign-in `403`
+  (with `reasonCode` `SIGN_UP_REQUIRED` or none), link confirmation `403` `Account is not eligible for sign-in`, the
+  link callback an `OAUTH_ACCOUNT_NOT_ELIGIBLE` redirect, and (read only) the ordinary OAuth callback an
+  `OAUTH_FAILED` redirect, because `handleCallback` does not catch `SignUpRequiredException` or
+  `InactiveAccountException`.
+- (Slice 19, security, needs a user decision) `POST /auth/oauth/link-confirmations` issues a full session after the
+  password alone. Run-verified: an account whose MFA type is `EMAIL` gets `200` with no MFA step
+  (`SignInEligibilityHttpTest`). Read only: there is no `isPasswordTemporary` or temporary password expiry check, no
+  rate limit or attempt limit in the resource or service (no request filter mentions rate limiting; any limit at the
+  load balancer or CDN was not checked), and the link token is not consumed, so it can be retried for its whole
+  5 minute lifetime (`ConfigurationService.getLinkTokenExpiryMinutes`). A link token is issued even for an unverified
+  provider email (pinned by `OAuthUserLinkingServiceTest`).
+- (After slice 19, behavior change approved by the user 2026-12-28, not a refactoring slice) Password account linking is
+  retired, which closes the two records above about `POST /auth/oauth/link-confirmations` (the `500` conflict answer and
+  the missing MFA, temporary password, rate limit and single-use safeguards). Removed: the route, `OAuthResource.linkConfirm`,
+  `OAuthLinkConfirmationService`, the two request and response classes, the link token (`generateLinkToken`,
+  `parseLinkTokenClaims`, `TokenPurpose.LINK_TOKEN`, `getLinkTokenExpiryMinutes`), the two `LinkOrCreateResult` link fields,
+  the web `/oauth/link-confirm` screen and its API call, `OAuthLinkConfirmationServiceEligibilityTest` and the one link
+  confirmation test in each of `SignInEligibilityHttpTest` and `IdentityProviderLinkInitiationHttpTest`. Changed:
+  `OAuthUserLinkingService.linkOrCreateUser` throws `ExistingAccountNotLinkedException` for an eligible account matched by
+  email, and `OAuthCallbackService` answers it with a `/sign-in?errorCode=OAUTH_ACCOUNT_LINK_REQUIRED` redirect, no
+  tokens and a `DENY` audit row. Web error copy and the linked accounts help article now point to
+  **Settings** > **Personal** > **Linked accounts**, and the single sign-on help article tells existing members to link
+  there. The `OAUTH_LINK_CONFIRM` audit event type and its web label stay for
+  past audit rows. Added `OAuthCallbackServiceExistingAccountTest` and `oauthErrorUtils.test.ts`. Verification:
+  41 backend classes (`service/auth`, `service/identity`, `resource/auth`, `resource/identity`, both route contract
+  tests and the filter exclusion test) passed 221 of 221 with `test`; web `npm test -- help-docs oauthErrorUtils
+  identityProviderDisplayName` passed 37 of 37 and `npm run build` succeeded. The full backend and web suites were not
+  run, and the sign-in page redirect was not tried in a browser with a real provider.
+- (Same change, behavior approved by the user 2026-12-28) An organization with a verified domain and an active
+  external provider but no active `INTERNAL` config refuses password sign-in for every account on that domain,
+  member or not (`assertProviderAllowedForEmail` checks the email domain only). So
+  `OAuthUserLinkingService.linkOrCreateUser` now links an eligible account matched by email and signs it in when all
+  of these hold: the sign-in used the provider config of the organization that verified the domain, that config names
+  its own tenant or Workspace domain (`OrganizationIdentityPolicyService.namesOwnDirectory`), the provider confirms
+  the email, the account has an `ACTIVE` membership of that organization
+  (`OrganizationMembershipService.isMember`; `INVITED`, `SUSPENDED`, `LEFT` and removed do not count) and it has no
+  external provider link. The `SUCCESS` audit row of that sign-in says so. Otherwise the refusal above applies. A
+  member added by an administrator gets an `ACTIVE` membership and a temporary password, which does not affect
+  provider sign-in. For Microsoft the email counts as confirmed only when the app registration sends `xms_edov`.
+- (Same change, read only) Still without a way in where password sign-in is refused: an unlinked account that is not
+  a member, until an administrator adds it (`addAppUser` accepts a registered account), and a member whose provider
+  sign-in does not meet the conditions above. An existing session can still link from Settings while it lasts.
+  Added `OAuthCallbackServiceAutomaticLinkTest` (real callback, policy and linking services: own connection links,
+  another organization's connection does not, Microsoft without `xms_edov` does not while it is not required to sign
+  in), `OAuthAutomaticLinkMembershipPostgresTest` (non-member, member of another organization, inactive
+  memberships, new member) and `OrganizationIdentityPolicyDirectoryTest`. Verification: 397 of 397 across
+  `service/auth`, `service/identity`, `resource/auth`, `resource/identity`, both route contract tests and the
+  filter exclusion test; web `npm test -- help-docs oauthErrorUtils identityProviderDisplayName` 37 of 37 and
+  `npm run build` succeeded. Not tried against a real provider.
+- (Same change, read only) `infra/cloudformation.yml` sets `APP_OIDC_MICROSOFT_REQUIRE_EDOV=false` with multi-tenant
+  sign-in on. `GET /auth/oauth/{provider}/authorize` accepts any `orgIdpConfigId`, which
+  `resolveTrustedOrganizationForOAuth` ignores when the email domain has no organization provider config. The OAuth state
+  is not tied to the browser that started the flow, including the signed-in link flow.
+- (Same change, read only) Password sign-in limits attempts per IP address, not per account.
 
 ---
 
 ## 4. What still needs to be done (pick one per session, run the full prompt phases)
 
-1. Recommended next slice (behavior-preserving, verify the friction first; NO CHANGE is a valid outcome): one provisioning
-   path for newly registered accounts. `POST` sign-up verification reaches `service/auth/SignUpService.finalizeSignUp`
-   (find the route through its `...ResourceOperations`), which either upgrades a temporary account found by
-   `AppUserLookupService.findTemporaryByEmail` (`isTemporary = false`, `AppUserRecordService.update`) or creates a new one
-   (`AppUserRecordService.create`), and then provisions with its own `runCatching { subscriptionPolicyService.ensureUserPolicy(savedUser.id) }`
-   (line 403) and its own warning. The rule "a newly registered individual account gets a default subscription, and a failure
-   never blocks the account" is therefore written in two modules (`auth` and `user`, `AppUserService.provisionSubscriptionIfRegistered`
-   line 100). Check first, because each can make this NO CHANGE or an approval item: (a) whether an upgraded temporary
-   account can carry an `application` (then `isRegisteredIndividualAccount()` would skip provisioning that sign-up does
-   today; `findTemporaryByEmail` filters only `isTemporary = true`); (b) the order of side effects in `finalizeSignUp`
-   (contacts seeding before provisioning, the INTERNAL IdP link after) must stay; (c) the log line differs (masked email vs
-   account id; logs are not in the listed contract, but say so); (d) whether calling `AppUserService` from `SignUpService`
-   creates a bean cycle or a `@RequestScoped`/`@ApplicationScoped` problem. Tests by usage: search `SignUpService`,
-   `finalizeSignUp`, `AppUserRecordService`, `provisionSubscriptionIfRegistered` and `ensureUserPolicy` in `src\test\kotlin`
-   (`SignUpPermutationSupport` constructs `AppUserRecordService` and the sign-up service; `AppUserServiceSubscriptionProvisioningTest`
-   covers the user-module rule). Coverage to add first: sign-up of a new address and of an existing temporary account each
-   leave exactly one `user_subscription_policy` row with the default plan, and a failing `ensureUserPolicy` does not fail
-   sign-up. Proof: `(Get-ChildItem -Recurse src\main\kotlin -Filter *.kt | Select-String -SimpleMatch 'runCatching { subscriptionPolicyService.ensureUserPolicy(').Count`
-   now `2` (`SignUpService.kt:403`, `AppUserService.kt:105`).
+1. Recommended next slice (behavior-preserving, verify the friction first; NO CHANGE is a valid outcome): the rule
+   that every issued session carries a policy-scoped refresh cookie and a CSRF cookie. Evidence: the same
+   `buildRefreshTokenCookieWithPolicy`, `generateCsrfToken`, `buildCsrfTokenCookie` sequence is written in
+   `OAuthCallbackService` (the link callback and the ordinary callback),
+   `SignInFlowService` (about 160-172) and `TokenRefreshService` (about 324-326). A likely owner is one method on
+   `TokenIssuanceService` returning the existing `model/auth/SessionCookies`. Check first: (a) `SignInFlowService`
+   falls back to `buildRefreshTokenCookie` when it finds no account for the request email, so that path is not
+   identical; (b) `SignOutFlowService` also builds `SessionCookies` but clears them, so leave it out; (c) keep the
+   refresh cookie built before the CSRF token. No test asserts these cookies on any of those paths (only
+   `TokenIssuanceCookieSecurityTest` covers the cookie builders), so write characterization tests first. `OAuthCallbackServiceLinkEligibilityTest` shows the
+   callback mocks.
+   Second choice if that ends NO CHANGE: an `AppUser` predicate for the deactivated rule used by
+   `signInEligibility()`, `PasswordResetService`, `TokenRefreshService` and `EndpointAuthorizationFilter` (section 3,
+   slice 19). Check that each means "may not hold access" before touching it.
    Not recommended: moving the `/platform/users/**` resources out of `resource/user` (section 3, slice 15: a consistent
-   route-subject convention), and `requireOrganization` in the two platform organization services (section 3, slice 14).
+   route-subject convention), `requireOrganization` in the two platform organization services (section 3, slice 14), sharing two
+   lines of sign-up provisioning error handling with `AppUserService` without the eligibility rule (section 2, slice 16), and
+   removing the `INTERNAL` skip in `createLink` (section 3, slice 17: not provably dead).
 2. Behavior changes that need explicit user approval first: the missing audit catalog entries for
    `ORG_SEQUENCE_*`, `ORG_VARIABLE_*` and `PERSONAL_VARIABLE_*`, aligning sequence and variable create
    authorization with update, delete and reset, the per-token exception handling in `resolveSequenceToken`, the
@@ -1770,9 +2318,15 @@ contract unchanged, so no frontend impact. Industry-neutral check: `subscription
    audit rows for refused `@Transactional` platform mutations (section 3, slice 9), consistent `actor_role` on platform
    success audits, one refusal message for an ineligible account across the user trial routes (section 3, slice 13), one
    refusal status and message for an ineligible account across the self-service trial request routes (`403`) and the platform
-   user routes (`400`) (section 3, slice 14), escaping `%` and `_` in the platform user search, and a
+   user routes (`400`) (section 3, slice 14), escaping `%` and `_` in the platform user search, routing sign-up provisioning
+   through `AppUser.isRegisteredIndividualAccount()` (an upgraded temporary account that carries an `application` would no
+   longer get a policy at sign-up; section 3, slice 16), making the sign-up and `AppUserService` provisioning and INTERNAL link
+   `runCatching` blocks survive failures raised inside `@Transactional` calls (such a failure marks the transaction
+   rollback-only and sign-up fails; the mechanism is run-verified, the real-bean case inferred; section 3, slice 16), and a
    new migration replacing the industry-specific tags in the `V22__platform_seed_data.sql`
-   templates.
+   templates. Also: one response for an ineligible account across sign-in paths (section 3, slice 19), and a way in
+   for unlinked accounts that do not meet the automatic linking conditions where an organization turns password
+   sign-in off (end of section 3).
 
 ---
 ## 5. Practical notes for the next session
@@ -1944,3 +2498,50 @@ contract unchanged, so no frontend impact. Industry-neutral check: `subscription
   compare `Get-FileHash`. Rerun the class afterwards so `target\classes` matches the restored source.
 - (Slice 15) The 8-class platform user list selection with `package` took 2:57 to 3:07 min (about 30 s in the first
   `@QuarkusTest` boot); it needs Docker.
+- (Slice 16) The revision can move between sessions: slices 1 to 15 were committed as `0e1963fe`, and this file is now tracked
+  (edits show as ` M`). Record the new `HEAD`, recount `git status`, and compare against your own snapshot, not an older one.
+- (Slice 16) `SignUpCompletionIntegrationTest` (`AuthPostgreSQLResource`, `restrictToAnnotatedClass = true`) calls the real
+  `SignUpService` bean directly with SQL fixtures (`insertSignUp` with code `246810`, `insertAccount(email, temporary)`), so
+  sign-up side effects can be pinned without HTTP. It gets its own Quarkus boot.
+- (Slice 16) `QuarkusMock.installMockForType(mock, SomeRepository::class.java)` works for a `@RequestScoped` repository for one test
+  only. The mock replaces the bean instance, so the bean's own interceptors (for example `@Transactional` on `BaseRepository.save`)
+  do not run; it cannot reproduce an interceptor-driven rollback.
+- (Slice 16) `IllegalStateException: Syncs are not allowed to be registered when the transaction is in state 1` means the
+  transaction was marked rollback-only (state 1), typically by a `@Transactional` interceptor that saw a runtime exception the
+  caller then swallowed.
+- (Slice 16) For `/auth/identity-providers` an `app_user` row inserted by SQL with any non-blank `password` (and a
+  `password_salt`) is enough; no person row, membership or `X-Active-Organization-Id` header is needed. RestAssured
+  `response.jsonPath().getList<Map<String, Any?>>("$")` reads a root JSON array.
+- (Slice 16) The 7-class sign-up and identity selection with `package` took 3:42 to 3:43 min (three Quarkus boots:
+  `DocumentVersionStoragePostgreSQLResource`, `AuthAbuseControlResource` with Redis, `AuthPostgreSQLResource`); it needs Docker.
+- (Slice 17) `QuarkusMock.installMockForType(mock, IdentityProviderLinkRepository::class.java)` also works for HTTP requests in a
+  `@QuarkusTest` (the request thread sees the mock for that test only). Sign in with `InformationRequestSignedInCaller.signIn`
+  before or after installing it; the sign-in does not touch that repository. Stub every repository method the path reads (for
+  example `findAllByAppUserId` for unlink), because unstubbed list methods return `[]`.
+- (Slice 17) Password setup revokes all sessions of the account, so a second `POST /auth/identity-providers/internal/password-setup`
+  in the same test needs a new `InformationRequestSignedInCaller.signIn` and `currentPassword`. A strong synthetic password needs at
+  least 12 characters with upper case, lower case, a digit and a symbol (`Synthetic-Passw0rd!`).
+- (Slice 17) Sending RestAssured JSON bodies as raw strings with `contentType(ContentType.JSON)` avoids depending on an object
+  mapper in tests; read error bodies with `response.jsonPath().getMap<String, Any?>("$")`.
+- (Slice 17) A text replace used as a mutation can hit more than one site (here the slice 16 backfill `if` had the same text).
+  Count the matches before running and report which tests each site broke.
+- (Slice 17) The working tree can gain unrelated entries during a session (here `web-app/.../AppLogoStyles.tsx` and
+  `website/PLAN.md`). Compare `git status` with your snapshot and report entries you did not create instead of touching them.
+- (Slice 17) The 6-class identity selection with `package` took 2:14 to 2:34 min (one Quarkus boot,
+  `DocumentVersionStoragePostgreSQLResource`); it needs Docker.
+- (Slice 18) Redis-backed paths (for example the OAuth state written by link initiation) work in a `@QuarkusTest` that uses
+  `DocumentVersionStoragePostgreSQLResource`; no extra Redis test resource was needed (run-verified).
+- (Slice 18) `AuthenticationService` is `@RequestScoped`. From a test thread, wrap the call in
+  `Arc.container().requestContext().activate()` / `terminate()`, as `InformationRequestSignedInCaller.signIn` does.
+- (Slice 18) `OAuthStateService.createSignedState` has 8 parameters; a mockito stub needs a matcher for every one, including
+  the defaulted ones.
+- (Slice 18) This file has mostly CRLF lines with a few bare LF lines; edit it in a way that keeps each line's ending.
+- (Slice 19) Run Maven from the PowerShell tool: `cmd /c '.\mvnw.cmd "-Dtest=..." package > "<log>" 2>&1'`. From Git
+  Bash the quoting of `cmd //c` is mangled and nothing runs, while the shell still reports exit code 0.
+- (Slice 19) In a `SignInService.initiateSignIn` unit test, give the account `isPasswordTemporary = true` to stop
+  right after the eligibility check without stubbing MFA.
+- (Slice 19) An `app_user` row with `multifactor_authentication_type = 'EMAIL'`, a BCrypt password and a
+  `password_salt` is enough for `POST /auth/sign-in/initiation` refusals over HTTP; it needs no `person` row or
+  signed-in caller.
+- (Slice 19) The 10-class authentication selection with `package` takes about 3:05 min (two Quarkus boots); it needs
+  Docker.

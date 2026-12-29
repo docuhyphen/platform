@@ -35,9 +35,6 @@ class ConfigurationService @Inject constructor(
     @ConfigProperty(name = "app.secrets.org-idp.prefix", defaultValue = "docuhyphen/org")
     private val orgIdpSecretsPrefixConfig: String,
 
-    @ConfigProperty(name = "app.secrets.rotation.enabled", defaultValue = "true")
-    private val secretsRotationEnabledConfig: Boolean,
-
     @ConfigProperty(name = "app.secrets.rotation.interval-days", defaultValue = "90")
     private val secretsRotationIntervalDaysConfig: Long,
 
@@ -52,9 +49,6 @@ class ConfigurationService @Inject constructor(
 
     @ConfigProperty(name = "app.secrets.rotation.rollback.require-monitor-phase", defaultValue = "true")
     private val secretsRotationRollbackRequireMonitorPhaseConfig: Boolean,
-
-    @ConfigProperty(name = "app.secrets.rotation.runtime.allowed-phases", defaultValue = "MONITOR,ACTIVATE")
-    private val secretsRotationRuntimeAllowedPhasesConfig: String,
 
     @ConfigProperty(name = "app.security.app-admin.bootstrap-email")
     private val bootstrapAppAdminEmailConfig: Optional<String>,
@@ -86,19 +80,12 @@ class ConfigurationService @Inject constructor(
 
     fun getOrgIdpSecretsRegion(): String = orgIdpSecretsRegionConfig
     fun getOrgIdpSecretsPrefix(): String = orgIdpSecretsPrefixConfig
-    fun isSecretsRotationEnabled(): Boolean = secretsRotationEnabledConfig
     fun getSecretsRotationIntervalDays(): Long = secretsRotationIntervalDaysConfig
     fun getSecretsRotationOverlapHours(): Long = secretsRotationOverlapHoursConfig
     fun isSecretsRotationAllowPreviousDuringOverlapEnabled(): Boolean = secretsRotationAllowPreviousDuringOverlapConfig
     fun isSecretsRotationRollbackEnabled(): Boolean = secretsRotationRollbackEnabledConfig
     fun isSecretsRotationRollbackRequireMonitorPhaseEnabled(): Boolean =
         secretsRotationRollbackRequireMonitorPhaseConfig
-
-    fun getSecretsRotationRuntimeAllowedPhases(): Set<String> = secretsRotationRuntimeAllowedPhasesConfig
-        .split(',')
-        .map { it.trim().uppercase() }
-        .filter { it.isNotBlank() }
-        .toSet()
 
     fun getJwtIssuer(): String = baseUrl
 
@@ -145,7 +132,6 @@ class ConfigurationService @Inject constructor(
     fun getIdTokenExpiryMinutes(): Long = 15
     fun getRefreshTokenExpiryMinutes(): Long = authConfig.getRefreshTokenExpiryMinutes()
     fun getIdleTimeoutMinutes(): Long = authConfig.getIdleTimeoutMinutes()
-    fun getLinkTokenExpiryMinutes(): Long = 5
     fun getRefreshRotationGraceSeconds(): Long = authConfig.getRefreshRotationGraceSeconds()
     fun isAuthSessionVersionEnabled(): Boolean = authConfig.isAuthSessionVersionEnabled()
     fun isAuthRefreshRotationEnabled(): Boolean = authConfig.isAuthRefreshRotationEnabled()

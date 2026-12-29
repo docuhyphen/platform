@@ -1,6 +1,7 @@
 package com.docuhyphen.app.api.service.auth
 
 import com.docuhyphen.app.api.exception.InactiveAccountException
+import com.docuhyphen.app.api.exception.SignUpRequiredException
 import com.docuhyphen.app.api.model.auth.idp.OAuthUserInfo
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.repository.identity.IdentityProviderLinkRepository
@@ -9,24 +10,25 @@ import com.docuhyphen.app.api.service.notification.AppAdminNotificationService
 import com.docuhyphen.app.api.service.organization.OrganizationMembershipService
 import com.docuhyphen.app.api.service.user.AppUserService
 import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertFalse
 import org.junit.jupiter.api.Assertions.assertSame
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.junit.jupiter.api.assertThrows
 import org.mockito.kotlin.*
+import java.sql.Timestamp
+import java.time.Instant
 import java.util.*
 
 class OAuthUserLinkingServiceTest
 {
     private val appUserService = mock<AppUserService>()
     private val linkRepository = mock<IdentityProviderLinkRepository>()
-    private val authenticationService = mock<AuthenticationService>()
     private val membershipService = mock<OrganizationMembershipService>()
     private val appAdminNotificationService = mock<AppAdminNotificationService>()
     private val service = OAuthUserLinkingService(
         appUserService,
         IdentityProviderLinkService(linkRepository),
-        authenticationService,
         membershipService,
         appAdminNotificationService,
     )
@@ -133,21 +135,205 @@ class OAuthUserLinkingServiceTest
     }
 
     @Test
-    fun `an unverified provider email still reaches password confirmation for an existing account`()
+    fun `an existing account is not linked or signed in by matching email`()
     {
         val existingUser = user(active = true)
-        whenever(linkRepository.findByProviderAndExternalSubjectId(any(), any())).thenReturn(null)
-        whenever(linkRepository.findAllByAppUserId(existingUser.id)).thenReturn(emptyList())
         whenever(appUserService.findByEmail("user@example.com")).thenReturn(existingUser)
-        whenever(authenticationService.generateLinkToken(any(), any(), any())).thenReturn("link-token")
+
+        listOf(true, false).forEach { emailVerified ->
+            assertThrows<ExistingAccountNotLinkedException> {
+                service.linkOrCreateUser(IdentityProviderType.GOOGLE, userInfo(emailVerified = emailVerified))
+            }
+        }
+
+        verify(appUserService, never()).create(any())
+        verify(linkRepository, never()).save(any())
+    }
+
+    @Test
+    fun `a link callback refuses a second external provider`()
+    {
+        val user = user(active = true)
+        whenever(linkRepository.findAllByAppUserId(user.id)).thenReturn(links(user, IdentityProviderType.MICROSOFT))
+
+        val exception = assertThrows<ExternalProviderAlreadyLinkedException> {
+            service.createLink(user, IdentityProviderType.GOOGLE, "subject-1", user.email)
+        }
+
+        assertEquals(
+            "User already has Microsoft linked. Unlink it first before linking Google.",
+            exception.message,
+        )
+        verify(linkRepository, never()).save(any())
+    }
+
+    @Test
+    fun `a link callback adds another identity of the linked provider or the first external provider decides`()
+    {
+        val user = user(active = true)
+        whenever(linkRepository.findAllByAppUserId(user.id)).thenReturn(
+            links(user, IdentityProviderType.INTERNAL, IdentityProviderType.GOOGLE, IdentityProviderType.MICROSOFT),
+        )
+
+        service.createLink(user, IdentityProviderType.GOOGLE, "subject-1", user.email)
+
+        verify(linkRepository).save(any())
+
+        val exception = assertThrows<ExternalProviderAlreadyLinkedException> {
+            service.createLink(user, IdentityProviderType.MICROSOFT, "subject-2", user.email)
+        }
+
+        assertEquals(
+            "User already has Google linked. Unlink it first before linking Microsoft.",
+            exception.message,
+        )
+        verify(linkRepository).save(any())
+    }
+
+    @Test
+    fun `a password sign-in link does not block linking an external provider`()
+    {
+        val user = user(active = true)
+        whenever(linkRepository.findAllByAppUserId(user.id)).thenReturn(links(user, IdentityProviderType.INTERNAL))
+
+        service.createLink(user, IdentityProviderType.GOOGLE, "subject-1", user.email)
+
+        verify(linkRepository).save(any())
+    }
+
+    @Test
+    fun `the external provider rule is not applied to a password sign-in link or a subject that is already linked`()
+    {
+        val user = user(active = true)
+        whenever(
+            linkRepository.findByProviderAndExternalSubjectId(IdentityProviderType.GOOGLE, "subject-1")
+        ).thenReturn(links(user, IdentityProviderType.GOOGLE).single())
+
+        service.createLink(user, IdentityProviderType.INTERNAL, user.id.toString(), user.email)
+        service.createLink(user, IdentityProviderType.GOOGLE, "subject-1", user.email)
+
+        verify(linkRepository, never()).findAllByAppUserId(any())
+        verify(linkRepository).save(any())
+    }
+
+    @Test
+    fun `an account with the same external provider is asked to sign in before another identity is linked`()
+    {
+        val existingUser = user(active = true)
+        whenever(linkRepository.findAllByAppUserId(existingUser.id)).thenReturn(
+            links(existingUser, IdentityProviderType.GOOGLE, IdentityProviderType.MICROSOFT),
+        )
+        whenever(appUserService.findByEmail("user@example.com")).thenReturn(existingUser)
+
+        assertThrows<ExistingAccountNotLinkedException> {
+            service.linkOrCreateUser(IdentityProviderType.GOOGLE, userInfo())
+        }
+    }
+
+    @Test
+    fun `an ineligible account is refused before its linked providers are read`()
+    {
+        val existingUser = user(active = false)
+        whenever(appUserService.findByEmail("user@example.com")).thenReturn(existingUser)
+
+        assertThrows<InactiveAccountException> {
+            service.linkOrCreateUser(IdentityProviderType.GOOGLE, userInfo())
+        }
+
+        verify(linkRepository, never()).findAllByAppUserId(any())
+    }
+
+    @Test
+    fun `the organization's own directory links an unlinked account that has its verified email`()
+    {
+        val existingUser = user(active = true)
+        val organization = Organization()
+        whenever(appUserService.findByEmail("user@example.com")).thenReturn(existingUser)
+        whenever(membershipService.isMember(existingUser.id, organization.id)).thenReturn(true)
+        whenever(linkRepository.findAllByAppUserId(existingUser.id))
+            .thenReturn(links(existingUser, IdentityProviderType.INTERNAL))
 
         val result = service.linkOrCreateUser(
             IdentityProviderType.GOOGLE,
-            userInfo(emailVerified = false),
+            userInfo(),
+            trustedOrganization = organization,
+            fromOrganizationDirectory = true,
         )
 
-        assertTrue(result.requiresLinkConfirmation)
+        assertSame(existingUser, result.appUser)
+        assertTrue(result.linkedExistingAccount)
+        assertFalse(result.isNewUser)
+        val saved = argumentCaptor<IdentityProviderLink>()
+        verify(linkRepository).save(saved.capture())
+        assertSame(existingUser, saved.firstValue.appUser)
+        assertEquals(IdentityProviderType.GOOGLE, saved.firstValue.provider)
+        assertEquals("subject-1", saved.firstValue.externalSubjectId)
         verify(appUserService, never()).create(any())
+    }
+
+    @Test
+    fun `an existing account is not linked automatically when any proof is missing`()
+    {
+        val existingUser = user(active = true)
+        whenever(appUserService.findByEmail("user@example.com")).thenReturn(existingUser)
+        val organization = Organization()
+        whenever(membershipService.isMember(existingUser.id, organization.id)).thenReturn(true)
+
+        listOf(
+            Triple(null, true, true),
+            Triple(organization, false, true),
+            Triple(organization, true, false),
+        ).forEach { (trustedOrganization, fromDirectory, emailVerified) ->
+            assertThrows<ExistingAccountNotLinkedException>("$trustedOrganization $fromDirectory $emailVerified") {
+                service.linkOrCreateUser(
+                    IdentityProviderType.GOOGLE,
+                    userInfo(emailVerified = emailVerified),
+                    trustedOrganization = trustedOrganization,
+                    fromOrganizationDirectory = fromDirectory,
+                )
+            }
+        }
+
+        verify(linkRepository, never()).save(any())
+    }
+
+    @Test
+    fun `an account that already has an external provider is not given another identity automatically`()
+    {
+        val existingUser = user(active = true)
+        val organization = Organization()
+        whenever(appUserService.findByEmail("user@example.com")).thenReturn(existingUser)
+        whenever(membershipService.isMember(existingUser.id, organization.id)).thenReturn(true)
+        whenever(linkRepository.findAllByAppUserId(existingUser.id))
+            .thenReturn(links(existingUser, IdentityProviderType.GOOGLE))
+
+        assertThrows<ExistingAccountNotLinkedException> {
+            service.linkOrCreateUser(
+                IdentityProviderType.GOOGLE,
+                userInfo(),
+                trustedOrganization = organization,
+                fromOrganizationDirectory = true,
+            )
+        }
+
+        verify(linkRepository, never()).save(any())
+    }
+
+    @Test
+    fun `the organization's directory does not link an account that cannot sign in`()
+    {
+        whenever(appUserService.findByEmail("user@example.com")).thenReturn(user(active = false))
+
+        assertThrows<InactiveAccountException> {
+            service.linkOrCreateUser(
+                IdentityProviderType.GOOGLE,
+                userInfo(),
+                trustedOrganization = Organization(),
+                fromOrganizationDirectory = true,
+            )
+        }
+
+        verify(linkRepository, never()).save(any())
     }
 
     @Test
@@ -301,13 +487,69 @@ class OAuthUserLinkingServiceTest
         verifyNoInteractions(appUserService)
     }
 
+    @Test
+    fun `provider sign-in of a linked subject admits only an eligible account`()
+    {
+        accountStates.forEach { (state, refusal) ->
+            val account = account(state)
+            whenever(
+                linkRepository.findByProviderAndExternalSubjectId(IdentityProviderType.GOOGLE, "subject-1")
+            ).thenReturn(links(account, IdentityProviderType.GOOGLE).single())
+
+            val result = runCatching { service.linkOrCreateUser(IdentityProviderType.GOOGLE, userInfo()) }
+
+            assertEquals(refusal, result.exceptionOrNull()?.javaClass, "$state")
+            if (refusal == null)
+            {
+                assertSame(account, result.getOrThrow().appUser)
+            }
+        }
+    }
+
+    @Test
+    fun `provider sign-in matched by email refuses an ineligible account for its own reason`()
+    {
+        accountStates.forEach { (state, refusal) ->
+            clearInvocations(linkRepository)
+            whenever(appUserService.findByEmail("user@example.com")).thenReturn(account(state))
+
+            val result = runCatching { service.linkOrCreateUser(IdentityProviderType.GOOGLE, userInfo()) }
+
+            val expected = refusal ?: ExistingAccountNotLinkedException::class.java
+            assertEquals(expected, result.exceptionOrNull()?.javaClass, "$state")
+            if (refusal != null)
+            {
+                verify(linkRepository, never()).findAllByAppUserId(any())
+            }
+        }
+    }
+
+    private val accountStates: List<Pair<Triple<Boolean, Boolean, Boolean>, Class<out RuntimeException>?>> = listOf(
+        Triple(false, true, false) to null,
+        Triple(false, false, false) to InactiveAccountException::class.java,
+        Triple(false, true, true) to InactiveAccountException::class.java,
+        Triple(false, false, true) to InactiveAccountException::class.java,
+        Triple(true, true, false) to SignUpRequiredException::class.java,
+        Triple(true, false, false) to SignUpRequiredException::class.java,
+        Triple(true, true, true) to InactiveAccountException::class.java,
+        Triple(true, false, true) to InactiveAccountException::class.java,
+    )
+
+    private fun account(state: Triple<Boolean, Boolean, Boolean>): AppUser = user(active = state.second).apply {
+        isTemporary = state.first
+        deprovisionedAt = if (state.third) Timestamp.from(Instant.now()) else null
+    }
+
     private fun passwordUser(): AppUser = user(active = true).apply {
         password = "synthetic-password-hash"
         passwordSalt = "synthetic-salt"
     }
 
     private fun externalLinks(user: AppUser): List<IdentityProviderLink> =
-        listOf(IdentityProviderType.GOOGLE, IdentityProviderType.MICROSOFT).map { linked ->
+        links(user, IdentityProviderType.GOOGLE, IdentityProviderType.MICROSOFT)
+
+    private fun links(user: AppUser, vararg providers: IdentityProviderType): List<IdentityProviderLink> =
+        providers.map { linked ->
             IdentityProviderLink().apply {
                 appUser = user
                 provider = linked

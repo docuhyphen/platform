@@ -44,7 +44,6 @@ class DocumentVersionStoragePostgreSQLResource : QuarkusTestResourceLifecycleMan
             "quarkus.datasource.password" to postgres.password,
             "file.storage.service" to "local",
             "document.version.storage.local.root-directory" to root.toString(),
-            "app.secrets.rotation.enabled" to "false",
         )
     }
 

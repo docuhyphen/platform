@@ -21,7 +21,6 @@ class InformationRequestOperationsPostgreSQLResource : QuarkusTestResourceLifecy
             "quarkus.datasource.password" to postgres.password,
             "file.storage.service" to "local",
             "document.version.storage.local.root-directory" to root.toString(),
-            "app.secrets.rotation.enabled" to "false",
             "app.domain-event.outbox.dispatch-every" to "off",
             "app.information-request.clock.every" to "off",
             "app.information-request.notice.dispatch-every" to "off",

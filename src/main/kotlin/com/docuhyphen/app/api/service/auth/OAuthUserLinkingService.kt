@@ -4,6 +4,7 @@ import com.docuhyphen.app.api.exception.InactiveAccountException
 import com.docuhyphen.app.api.exception.SignUpRequiredException
 import com.docuhyphen.app.api.extension.maskEmailForLogs
 import com.docuhyphen.app.api.model.auth.LinkOrCreateResult
+import com.docuhyphen.app.api.model.auth.SignInEligibility
 import com.docuhyphen.app.api.model.auth.idp.OAuthUserInfo
 import com.docuhyphen.app.api.model.entity.*
 import com.docuhyphen.app.api.service.identity.IdentityProviderLinkService
@@ -20,7 +21,6 @@ import java.util.*
 class OAuthUserLinkingService @Inject constructor(
     private val appUserService: AppUserService,
     private val identityProviderLinkService: IdentityProviderLinkService,
-    private val authenticationService: AuthenticationService,
     private val organizationMembershipService: OrganizationMembershipService,
     private val appAdminNotificationService: AppAdminNotificationService,
 )
@@ -35,6 +35,7 @@ class OAuthUserLinkingService @Inject constructor(
         provider: IdentityProviderType,
         userInfo: OAuthUserInfo,
         trustedOrganization: Organization? = null,
+        fromOrganizationDirectory: Boolean = false,
     ): LinkOrCreateResult
     {
         var existingLink = identityProviderLinkService.findByProviderAndExternalSubjectId(
@@ -67,30 +68,34 @@ class OAuthUserLinkingService @Inject constructor(
         if (existingUser != null)
         {
             requireSignInEligible(existingUser)
-            val existingExternal = findExternalLink(existingUser.id)
+            val conflictingLink = identityProviderLinkService.findConflictingExternalLink(existingUser.id, provider)
 
-            if (existingExternal != null && existingExternal.provider != provider)
+            if (conflictingLink != null)
             {
                 throw ExternalProviderAlreadyLinkedException(
-                    "User already has ${existingExternal.provider.displayName} linked. " +
+                    "User already has ${conflictingLink.provider.displayName} linked. " +
                             "Unlink it first before linking ${provider.displayName}."
                 )
             }
 
-            logger.info("AppUser exists for email={}, requesting link confirmation", userInfo.email.maskEmailForLogs())
+            val organizationProvesOwnership = trustedOrganization != null &&
+                    fromOrganizationDirectory &&
+                    userInfo.emailVerified &&
+                    organizationMembershipService.isMember(existingUser.id, trustedOrganization.id)
 
-            val linkToken = authenticationService.generateLinkToken(
-                email = userInfo.email,
-                provider = provider.name,
-                externalSubjectId = userInfo.subjectId,
-            )
+            if (!organizationProvesOwnership || identityProviderLinkService.hasExternalLink(existingUser.id))
+            {
+                logger.info(
+                    "AppUser exists for email={}, sign-in is required before linking",
+                    userInfo.email.maskEmailForLogs(),
+                )
+                throw ExistingAccountNotLinkedException(
+                    "Sign in to the existing account before linking ${provider.displayName}."
+                )
+            }
 
-            return LinkOrCreateResult(
-                appUser = existingUser,
-                isNewUser = false,
-                requiresLinkConfirmation = true,
-                linkToken = linkToken,
-            )
+            createLink(existingUser, provider, userInfo.subjectId, userInfo.email)
+            return LinkOrCreateResult(appUser = existingUser, isNewUser = false, linkedExistingAccount = true)
         }
 
         if (!userInfo.emailVerified)
@@ -172,12 +177,12 @@ class OAuthUserLinkingService @Inject constructor(
 
         if (provider != IdentityProviderType.INTERNAL)
         {
-            val existingExternal = findExternalLink(appUser.id)
+            val conflictingLink = identityProviderLinkService.findConflictingExternalLink(appUser.id, provider)
 
-            if (existingExternal != null && existingExternal.provider != provider)
+            if (conflictingLink != null)
             {
                 throw ExternalProviderAlreadyLinkedException(
-                    "User already has ${existingExternal.provider.displayName} linked. " +
+                    "User already has ${conflictingLink.provider.displayName} linked. " +
                             "Unlink it first before linking ${provider.displayName}."
                 )
             }
@@ -254,25 +259,19 @@ class OAuthUserLinkingService @Inject constructor(
         logger.info("Unlinked provider={} for user={}", provider, userId)
     }
 
-    private fun findExternalLink(userId: UUID): IdentityProviderLink?
-    {
-        return identityProviderLinkService.findAllByAppUserId(userId)
-            .firstOrNull { it.provider != IdentityProviderType.INTERNAL }
-    }
-
     private fun requireSignInEligible(appUser: AppUser)
     {
-        if (appUser.isTemporary && appUser.deprovisionedAt == null)
+        when (appUser.signInEligibility())
         {
-            throw SignUpRequiredException()
-        }
-        if (!appUser.isActive || appUser.deprovisionedAt != null)
-        {
-            throw InactiveAccountException()
+            SignInEligibility.SIGN_UP_REQUIRED -> throw SignUpRequiredException()
+            SignInEligibility.INACTIVE -> throw InactiveAccountException()
+            SignInEligibility.ELIGIBLE -> Unit
         }
     }
 }
 
 class ExternalProviderAlreadyLinkedException(message: String) : RuntimeException(message)
+
+class ExistingAccountNotLinkedException(message: String) : RuntimeException(message)
 
 class UnverifiedExternalEmailException(message: String) : RuntimeException(message)

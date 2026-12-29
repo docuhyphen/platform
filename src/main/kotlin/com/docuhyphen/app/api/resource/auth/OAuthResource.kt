@@ -13,7 +13,6 @@ import org.slf4j.LoggerFactory
 class OAuthResource @Inject constructor(
     private val oauthAuthorizationService: OAuthAuthorizationService,
     private val oauthCallbackService: OAuthCallbackService,
-    private val oauthLinkConfirmationService: OAuthLinkConfirmationService,
     private val oauthTokenHandoffService: OAuthTokenHandoffService,
     private val clientIpResolver: ClientIpResolver,
 ) : OAuthResourceOperations
@@ -131,59 +130,6 @@ class OAuthResource @Inject constructor(
             Response.status(Response.Status.INTERNAL_SERVER_ERROR)
                 .entity(ResponseError("An error occurred while exchanging the OAuth code"))
                 .build()
-        }
-    }
-
-    override fun linkConfirm(
-        payload: OAuthLinkConfirmRequest,
-        requestId: String?,
-        request: HttpServerRequest,
-    ): Response
-    {
-        return try
-        {
-            if (payload.linkToken.isNullOrBlank() || payload.password.isNullOrBlank())
-            {
-                return Response.status(Response.Status.BAD_REQUEST)
-                    .entity(ResponseError("Link token and password are required"))
-                    .build()
-            }
-
-            val issued = oauthLinkConfirmationService.confirm(
-                linkToken = payload.linkToken,
-                password = payload.password,
-                requestId = requestId,
-                clientIp = clientIpResolver.resolve(request),
-                userAgent = request.getHeader(AuthHttp.USER_AGENT_HEADER),
-            )
-            Response.ok(OAuthLinkConfirmResponse(issued.accessToken, issued.idToken))
-                .cookie(issued.cookies.refreshCookie, issued.cookies.csrfCookie)
-                .build()
-        }
-        catch (exception: Exception)
-        {
-            when (exception)
-            {
-                is LinkConfirmationRejectedException ->
-                    Response.status(Response.Status.UNAUTHORIZED).entity(ResponseError(exception.message)).build()
-
-                is LinkTokenMalformedException ->
-                    Response.status(Response.Status.BAD_REQUEST).entity(ResponseError(exception.message)).build()
-
-                is LinkAccountNotFoundException ->
-                    Response.status(Response.Status.NOT_FOUND).entity(ResponseError(exception.message)).build()
-
-                is LinkAccountNotEligibleException ->
-                    Response.status(Response.Status.FORBIDDEN).entity(ResponseError(exception.message)).build()
-
-                else ->
-                {
-                    logger.error("Error during OAuth link confirmation", exception)
-                    Response.status(Response.Status.INTERNAL_SERVER_ERROR)
-                        .entity(ResponseError("An error occurred during account linking"))
-                        .build()
-                }
-            }
         }
     }
 

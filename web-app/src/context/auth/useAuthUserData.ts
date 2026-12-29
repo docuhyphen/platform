@@ -16,7 +16,7 @@ interface AuthUserDataOptions
     pathname: string;
 }
 
-const PUBLIC_PATHS = ["/sign-in", "/sign-up", "/account-recovery", "/nas", "/app-session-expired", "/oauth/callback", "/oauth/link-confirm"];
+const PUBLIC_PATHS = ["/sign-in", "/sign-up", "/account-recovery", "/nas", "/app-session-expired", "/oauth/callback"];
 
 export const useAuthUserData = (options: AuthUserDataOptions) =>
 {

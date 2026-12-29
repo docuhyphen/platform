@@ -1,7 +1,6 @@
 import apiClient, {addBearerToHeaderToken} from './apiClient';
 import {requestFailureOf} from './requestFailure';
 import {
-    OAuthLinkConfirmRequest,
     OAuthTokenExchangeResponse,
     OrgMemberCapacityResponse,
     PasswordResetCompletionRequest,
@@ -39,19 +38,6 @@ export const refreshTokens = async () =>
     try
     {
         const response = await apiClient.post(`/auth/token/refreshes`);
-        return response.data;
-    }
-    catch (error: unknown)
-    {
-        throw requestFailureOf(error);
-    }
-};
-
-export const confirmOAuthLink = async (request: OAuthLinkConfirmRequest) =>
-{
-    try
-    {
-        const response = await apiClient.post(`/auth/oauth/link-confirmations`, request);
         return response.data;
     }
     catch (error: unknown)

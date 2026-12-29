@@ -4,7 +4,9 @@ import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.IdentityProviderLink
 import com.docuhyphen.app.api.model.entity.IdentityProviderType
 import com.docuhyphen.app.api.repository.identity.IdentityProviderLinkRepository
+import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertNull
 import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import org.mockito.kotlin.any
@@ -29,6 +31,38 @@ class IdentityProviderLinkServiceTest
             verify(repository).findByProviderAndExternalSubjectId(IdentityProviderType.INTERNAL, account.id.toString())
             verify(repository).save(any())
         }
+        verifyNoMoreInteractions(repository)
+    }
+
+    @Test
+    fun `only a different first external provider conflicts with the requested one`()
+    {
+        whenever(repository.findAllByAppUserId(account.id)).thenReturn(
+            listOf(IdentityProviderType.INTERNAL, IdentityProviderType.GOOGLE, IdentityProviderType.MICROSOFT)
+                .map { linked -> IdentityProviderLink().apply { provider = linked } },
+        )
+
+        assertNull(service.findConflictingExternalLink(account.id, IdentityProviderType.GOOGLE))
+        assertEquals(
+            IdentityProviderType.GOOGLE,
+            service.findConflictingExternalLink(account.id, IdentityProviderType.MICROSOFT)?.provider,
+        )
+        assertEquals(
+            IdentityProviderType.GOOGLE,
+            service.findConflictingExternalLink(account.id, IdentityProviderType.INTERNAL)?.provider,
+        )
+    }
+
+    @Test
+    fun `an account without an external provider has no conflict`()
+    {
+        whenever(repository.findAllByAppUserId(account.id)).thenReturn(
+            listOf(IdentityProviderLink().apply { provider = IdentityProviderType.INTERNAL }),
+        )
+
+        assertNull(service.findConflictingExternalLink(account.id, IdentityProviderType.GOOGLE))
+
+        verify(repository).findAllByAppUserId(account.id)
         verifyNoMoreInteractions(repository)
     }
 

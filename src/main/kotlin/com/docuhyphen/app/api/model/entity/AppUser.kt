@@ -1,5 +1,6 @@
 package com.docuhyphen.app.api.model.entity
 
+import com.docuhyphen.app.api.model.auth.SignInEligibility
 import com.docuhyphen.app.api.model.entity.MultifactorAuthenticationType.EMAIL
 import com.docuhyphen.app.api.serializer.TimestampSerializer
 import com.docuhyphen.app.api.serializer.UUIDSerializer
@@ -110,5 +111,12 @@ class AppUser
     constructor()
 
     fun isRegisteredIndividualAccount(): Boolean = !isTemporary && application == null
+
+    fun signInEligibility(): SignInEligibility = when
+    {
+        isTemporary && deprovisionedAt == null -> SignInEligibility.SIGN_UP_REQUIRED
+        !isActive || deprovisionedAt != null -> SignInEligibility.INACTIVE
+        else -> SignInEligibility.ELIGIBLE
+    }
 }
 

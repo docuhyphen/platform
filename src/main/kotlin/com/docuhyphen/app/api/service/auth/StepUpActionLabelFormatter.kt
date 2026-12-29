@@ -51,7 +51,6 @@ object StepUpActionLabelFormatter
         "ORG_IDP_SECRET_DISABLE" to "disable an identity provider secret",
         "ORG_IDP_SECRET_ENABLE" to "enable an identity provider secret",
         "ORG_IDP_SECRET_RETIRE" to "retire an identity provider secret",
-        "ORG_IDP_SECRET_ROTATION_RUNBOOK" to "run an identity provider secret rotation",
         "ORG_IDP_SECRET_ROTATION_PREVIEW" to "preview an identity provider secret rotation",
         "PLATFORM_ORG_SUBSCRIPTION_POLICY_UPSERT" to "update an organization subscription policy",
         "PLATFORM_ORG_SUBSCRIPTION_POLICY_DELETE" to "delete an organization subscription policy",

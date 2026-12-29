@@ -58,10 +58,7 @@ class OAuthStateServiceTest
 
         val stateKey = keyProvider.keyFor(TokenPurpose.OAUTH_STATE)
         val userKey = keyProvider.keyFor(TokenPurpose.USER_TOKEN)
-        val linkKey = keyProvider.keyFor(TokenPurpose.LINK_TOKEN)
 
         assertNotEquals(stateKey.encoded.toList(), userKey.encoded.toList())
-        assertNotEquals(stateKey.encoded.toList(), linkKey.encoded.toList())
-        assertNotEquals(userKey.encoded.toList(), linkKey.encoded.toList())
     }
 }

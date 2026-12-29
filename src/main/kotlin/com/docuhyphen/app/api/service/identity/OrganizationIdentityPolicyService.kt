@@ -5,6 +5,7 @@ import com.docuhyphen.app.api.model.entity.Organization
 import com.docuhyphen.app.api.model.entity.OrganizationIdentityProviderConfig
 import com.docuhyphen.app.api.repository.identity.OrganizationIdentityDomainRepository
 import com.docuhyphen.app.api.repository.identity.OrganizationIdentityProviderConfigRepository
+import com.docuhyphen.app.api.service.auth.idp.MicrosoftIdentityProvider
 import com.docuhyphen.app.api.service.organization.OrganizationLookupService
 import com.docuhyphen.app.api.service.organization.OrganizationSeatGuard
 import jakarta.enterprise.context.RequestScoped
@@ -94,6 +95,17 @@ class OrganizationIdentityPolicyService @Inject constructor(
         }
 
         return organization
+    }
+
+    fun namesOwnDirectory(orgIdpConfigId: UUID?): Boolean
+    {
+        val directory = orgIdpConfigId
+            ?.let { organizationIdentityProviderConfigRepository.findById(it) }
+            ?.tenantId
+            ?.trim()
+            ?.lowercase()
+
+        return !directory.isNullOrBlank() && directory !in MicrosoftIdentityProvider.MULTI_TENANT_PLACEHOLDERS
     }
 
     fun enforceUserCapForOrganization(organization: Organization)

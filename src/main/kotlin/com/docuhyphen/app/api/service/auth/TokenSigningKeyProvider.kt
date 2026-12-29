@@ -13,8 +13,6 @@ enum class TokenPurpose(val label: String)
 {
     USER_TOKEN("docuhyphen/token/user/v1"),
 
-    LINK_TOKEN("docuhyphen/token/link/v1"),
-
     OAUTH_STATE("docuhyphen/token/oauth-state/v1"),
 }
 

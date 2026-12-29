@@ -23,7 +23,7 @@ export const linkedAccountsArticle: HelpArticleDefinition = {
         },
         {
             kind: "paragraph",
-            text: "A Microsoft or Google account that uses the same email address as your DocuHyphen account asks you to confirm your DocuHyphen password before the two are linked. You can sign in with a connected provider when your organization's sign-in policy allows it.",
+            text: "Choosing **Microsoft** or **Google** on the sign-in page usually does not link it to an account that already uses the same email address. Sign in the way you usually do, then link the provider here. If you are a member of an organization, its own single sign-on can link it for you the first time you use it. You can sign in with a connected provider when your organization's sign-in policy allows it.",
         },
         {kind: "heading", text: "Disconnect a provider"},
         {

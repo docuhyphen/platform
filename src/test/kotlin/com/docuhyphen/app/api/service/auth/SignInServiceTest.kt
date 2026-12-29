@@ -3,6 +3,8 @@ package com.docuhyphen.app.api.service.auth
 import com.docuhyphen.app.api.exception.InactiveAccountException
 import com.docuhyphen.app.api.exception.InvalidSignInCredentialsException
 import com.docuhyphen.app.api.exception.OTPExpiredException
+import com.docuhyphen.app.api.exception.SignUpRequiredException
+import com.docuhyphen.app.api.exception.TemporaryPasswordExpiredException
 import com.docuhyphen.app.api.model.auth.TokenTriple
 import com.docuhyphen.app.api.model.entity.AppUser
 import com.docuhyphen.app.api.model.entity.MfaRecord
@@ -136,6 +138,80 @@ class SignInServiceTest
             service.initiateSignIn("inactive@example.com", "Right-Password-42!", CLIENT_IP)
         }
         verifyNoInteractions(mfaService)
+    }
+
+    @Test
+    fun `password sign in decides account eligibility before the temporary password rule`()
+    {
+        whenever(authenticationService.validatePassword("Right-Password-42!", "stored-hash")).thenReturn(true)
+
+        accountStates.forEach { (state, refusal) ->
+            val account = account(state).apply {
+                password = "stored-hash"
+                isPasswordTemporary = true
+            }
+            whenever(appUserService.findByEmail("member@example.com")).thenReturn(account)
+
+            val failure = assertThrows<RuntimeException> {
+                service.initiateSignIn("member@example.com", "Right-Password-42!", CLIENT_IP)
+            }
+
+            assertEquals(refusal ?: TemporaryPasswordExpiredException::class.java, failure.javaClass, "$state")
+        }
+
+        verifyNoInteractions(mfaService)
+    }
+
+    @Test
+    fun `sign in completion issues tokens only to an eligible account`()
+    {
+        val tokenTriple = TokenTriple("access-token", "id-token", "refresh-token", "refresh-token-jti")
+        whenever(configurationService.getMaxSignInAttempts()).thenReturn(3)
+        whenever(otpService.verifyEmailOtp("123456", "hashed-token")).thenReturn(true)
+
+        accountStates.forEach { (state, refusal) ->
+            clearInvocations(mfaService, tokenIssuanceService)
+            val account = account(state)
+            val record = expiredMfaRecord(EMAIL, account).apply {
+                expiryDateTime = Timestamp.from(Instant.now().plusSeconds(60))
+            }
+            whenever(mfaService.getMfaRecordByEmailAndSessionIdForUpdate("member@example.com", "session-id"))
+                .thenReturn(record)
+            whenever(tokenIssuanceService.issueTokenTriple(account, null, null)).thenReturn(tokenTriple)
+
+            val result = runCatching { service.completeSignIn("member@example.com", "123456", "session-id") }
+
+            assertEquals(refusal, result.exceptionOrNull()?.javaClass, "$state")
+            verify(mfaService).updateRecord(record)
+            if (refusal == null)
+            {
+                assertEquals(tokenTriple, result.getOrNull())
+                verify(mfaService).removeMfaRecord(record)
+            }
+            else
+            {
+                verify(mfaService, never()).removeMfaRecord(any())
+                verifyNoInteractions(tokenIssuanceService)
+            }
+        }
+    }
+
+    private val accountStates: List<Pair<Triple<Boolean, Boolean, Boolean>, Class<out RuntimeException>?>> = listOf(
+        Triple(false, true, false) to null,
+        Triple(false, false, false) to InactiveAccountException::class.java,
+        Triple(false, true, true) to InactiveAccountException::class.java,
+        Triple(false, false, true) to InactiveAccountException::class.java,
+        Triple(true, true, false) to SignUpRequiredException::class.java,
+        Triple(true, false, false) to SignUpRequiredException::class.java,
+        Triple(true, true, true) to InactiveAccountException::class.java,
+        Triple(true, false, true) to InactiveAccountException::class.java,
+    )
+
+    private fun account(state: Triple<Boolean, Boolean, Boolean>): AppUser = AppUser().apply {
+        email = "member@example.com"
+        isTemporary = state.first
+        isActive = state.second
+        deprovisionedAt = if (state.third) Timestamp.from(Instant.now()) else null
     }
 
     private fun inactiveUser(): AppUser = AppUser().apply {

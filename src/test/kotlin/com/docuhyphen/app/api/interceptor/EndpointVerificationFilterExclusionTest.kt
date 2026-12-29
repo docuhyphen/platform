@@ -88,7 +88,6 @@ class EndpointVerificationFilterExclusionTest
             "/auth/sign-up/email-confirmations",
             "/auth/sign-up/email-confirmations/confirmation-token",
             "/auth/token/refreshes",
-            "/auth/oauth/link-confirmations",
             "/auth/applications/tokens",
             "/no-auth/exchanges/$exchangeId/access-code-verifications",
         ).forEach { path ->

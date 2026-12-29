@@ -68,6 +68,7 @@ class OrganizationIdentityProviderConfigService @Inject constructor(
         subscriptionGuard.requireMutation(organization.id, PlanFeature.IDENTITY_AND_INTEGRATIONS)
 
         validateRequest(request)
+        requireOwnClientSecretRef(organization.id, request, storedRef = null)
         ensureProviderUniqueWithinOrganization(organization.id, request.provider, null)
 
         val entity = OrganizationIdentityProviderConfig().apply {
@@ -113,6 +114,7 @@ class OrganizationIdentityProviderConfigService @Inject constructor(
         val config = requireConfigBelongsToOrg(orgId, configId)
         val beforeSnapshot = snapshot(config)
 
+        requireOwnClientSecretRef(orgId, request, storedRef = config.clientSecretRef)
         ensureProviderUniqueWithinOrganization(orgId, request.provider, config.id)
 
         applyRequest(config, request)
@@ -245,6 +247,27 @@ class OrganizationIdentityProviderConfigService @Inject constructor(
         if (request.idleTimeoutMinutes != null && request.idleTimeoutMinutes <= 0)
         {
             throw IllegalArgumentException("Idle timeout must be greater than 0")
+        }
+    }
+
+    private fun requireOwnClientSecretRef(
+        organizationId: UUID,
+        request: OrganizationIdpConfigRequest,
+        storedRef: String?,
+    )
+    {
+        val requestedRef = request.clientSecretRef?.trim()?.takeIf { it.isNotBlank() } ?: return
+        if (requestedRef == storedRef?.trim())
+        {
+            return
+        }
+
+        val ownedPrefix = "${configurationService.getOrgIdpSecretsPrefix().trimEnd('/')}/$organizationId/"
+        if (!requestedRef.startsWith(ownedPrefix) || requestedRef.length == ownedPrefix.length)
+        {
+            throw IllegalArgumentException(
+                "Client secret reference must start with $ownedPrefix and end with a secret name"
+            )
         }
     }
 

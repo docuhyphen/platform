@@ -2,12 +2,10 @@ package com.docuhyphen.app.api.model.organization
 
 import com.docuhyphen.app.api.model.identity.OrganizationIdpRotationPreviewCandidate
 import com.docuhyphen.app.api.model.identity.OrganizationIdpRotationPreviewResult
-import com.docuhyphen.app.api.model.identity.OrganizationIdpRotationRunResult
 import com.docuhyphen.app.api.model.identity.OrganizationIdpRotationStatusItem
 import com.docuhyphen.app.api.model.identity.OrganizationIdpRotationStatusResult
 import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRotationPreviewCandidate
 import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRotationPreviewResponse
-import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRotationRunResponse
 import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRotationStatusItemResponse
 import com.docuhyphen.app.api.model.api.OrganizationIdpSecretRotationStatusResponse
 
@@ -33,16 +31,6 @@ object OrganizationIdpSecretRotationRunbookDtoMapper
             evaluated = preview.evaluated,
             dueCount = preview.dueCount,
             candidates = preview.candidates.map(::toPreviewCandidate),
-        )
-    }
-
-    fun toRunResponse(result: OrganizationIdpRotationRunResult): OrganizationIdpSecretRotationRunResponse
-    {
-        return OrganizationIdpSecretRotationRunResponse(
-            evaluated = result.evaluated,
-            rotated = result.rotated,
-            failed = result.failed,
-            skipped = result.skipped,
         )
     }
 

@@ -127,33 +127,6 @@ class OrganizationIdpRuntimeCredentialService @Inject constructor(
             throw IllegalArgumentException("Organization IdP client secret is scheduled for retirement")
         }
 
-        val configuredAllowedPhases = configurationService.getSecretsRotationRuntimeAllowedPhases()
-        val runtimeAllowedPhases = if (configuredAllowedPhases.isEmpty())
-        {
-            setOf("MONITOR", "ACTIVATE")
-        }
-        else
-        {
-            configuredAllowedPhases
-        }
-
-        val currentPhase = lifecycleStatus.rotationPhase?.trim()?.uppercase()
-        if (!currentPhase.isNullOrBlank() && currentPhase !in runtimeAllowedPhases)
-        {
-            securityIncidentService.record(
-                incidentType = SecurityIncidentType.ORG_IDP_SECRET_RUNTIME_POLICY_DENY,
-                severity = SecurityIncidentSeverity.MEDIUM,
-                details = securityIncidentService.formatDetails(
-                    "reason" to "phase_not_allowed",
-                    "secretRef" to clientSecretRef,
-                    "phase" to currentPhase,
-                    "allowedPhases" to runtimeAllowedPhases.joinToString(","),
-                ),
-                reasonCode = RevocationReasonCode.ORG_IDP_SECRET_RUNTIME_PHASE_DENY,
-            )
-            throw IllegalArgumentException("Organization IdP client secret is not available during rotation phase $currentPhase")
-        }
-
         val currentValue =
             runCatching { awsSecretsManagerService.getSecretString(clientSecretRef, region, "AWSCURRENT") }.getOrNull()
         val currentSecret = extractSecretValue(currentValue)

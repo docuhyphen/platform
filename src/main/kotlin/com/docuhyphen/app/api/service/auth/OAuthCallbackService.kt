@@ -1,6 +1,7 @@
 package com.docuhyphen.app.api.service.auth
 
 import com.docuhyphen.app.api.model.auth.OAuthRedirect
+import com.docuhyphen.app.api.model.auth.SignInEligibility
 import com.docuhyphen.app.api.model.entity.IdentityProviderType
 import com.docuhyphen.app.api.model.entity.SecurityIncidentSeverity
 import com.docuhyphen.app.api.model.entity.SecurityIncidentType
@@ -43,6 +44,7 @@ class OAuthCallbackService @Inject constructor(
         private const val ERROR_INVALID_STATE = "OAUTH_INVALID_STATE"
         private const val ERROR_RATE_LIMITED = "OAUTH_RATE_LIMITED"
         private const val ERROR_PROVIDER_CONFLICT = "OAUTH_PROVIDER_CONFLICT"
+        private const val ERROR_ACCOUNT_LINK_REQUIRED = "OAUTH_ACCOUNT_LINK_REQUIRED"
         private const val ERROR_EMAIL_NOT_VERIFIED = "OAUTH_EMAIL_NOT_VERIFIED"
         private const val ERROR_LINK_CONTEXT_MISSING = "OAUTH_LINK_CONTEXT_MISSING"
         private const val ERROR_ACCOUNT_NOT_ELIGIBLE = "OAUTH_ACCOUNT_NOT_ELIGIBLE"
@@ -73,6 +75,17 @@ class OAuthCallbackService @Inject constructor(
                 requestId = requestId,
             )
             frontendErrorRedirect(ERROR_PROVIDER_CONFLICT)
+        }
+        catch (exception: ExistingAccountNotLinkedException)
+        {
+            authAuditService.emit(
+                action = "OAUTH_CALLBACK",
+                outcome = "DENY",
+                reasonCode = RevocationReasonCode.SECURITY_POLICY,
+                requestId = requestId,
+                reason = "Existing account must sign in before linking this provider",
+            )
+            frontendErrorRedirect(ERROR_ACCOUNT_LINK_REQUIRED)
         }
         catch (exception: UnverifiedExternalEmailException)
         {
@@ -206,7 +219,7 @@ class OAuthCallbackService @Inject constructor(
                 ?: return frontendErrorRedirect(ERROR_LINK_CONTEXT_MISSING)
             val linkingUser = appUserService.getById(linkingUserId)
                 ?: return frontendErrorRedirect(ERROR_LINK_CONTEXT_MISSING)
-            if (!linkingUser.isActive || linkingUser.deprovisionedAt != null || linkingUser.isTemporary)
+            if (linkingUser.signInEligibility() != SignInEligibility.ELIGIBLE)
             {
                 return frontendErrorRedirect(ERROR_ACCOUNT_NOT_ELIGIBLE)
             }
@@ -277,23 +290,13 @@ class OAuthCallbackService @Inject constructor(
             orgIdpConfigId = verifiedState.orgIdpConfigId,
         )
 
-        val result = oauthUserLinkingService.linkOrCreateUser(providerType, userInfo, trustedOrganization)
-
-        if (result.requiresLinkConfirmation)
-        {
-            val baseUrl = configurationService.baseUrl
-            val params = "provider=${providerType.name}" +
-                    "&email=${URLEncoder.encode(userInfo.email, StandardCharsets.UTF_8)}" +
-                    "&linkToken=${URLEncoder.encode(result.linkToken!!, StandardCharsets.UTF_8)}"
-            val linkConfirmRedirect = OAuthRedirect(URI.create("$baseUrl/oauth/link-confirm?$params"))
-            authAuditService.emit(
-                action = "OAUTH_CALLBACK",
-                outcome = "SUCCESS",
-                actorId = result.appUser.id,
-                requestId = requestId,
-            )
-            return linkConfirmRedirect
-        }
+        val result = oauthUserLinkingService.linkOrCreateUser(
+            provider = providerType,
+            userInfo = userInfo,
+            trustedOrganization = trustedOrganization,
+            fromOrganizationDirectory = trustedOrganization != null &&
+                    organizationIdentityPolicyService.namesOwnDirectory(verifiedState.orgIdpConfigId),
+        )
 
         val tokenTriple = tokenIssuanceService.issueTokenTriple(
             result.appUser,
@@ -320,6 +323,8 @@ class OAuthCallbackService @Inject constructor(
             outcome = "SUCCESS",
             actorId = result.appUser.id,
             requestId = requestId,
+            reason = "Provider linked to an existing account through the organization's directory"
+                .takeIf { result.linkedExistingAccount },
         )
         return signedInRedirect
     }

@@ -175,23 +175,6 @@ class AuthenticationService @Inject constructor(
         return Triple(token, jti, familyId)
     }
 
-    fun generateLinkToken(email: String, provider: String, externalSubjectId: String): String
-    {
-        val expiryMinutes = configurationService.getLinkTokenExpiryMinutes()
-        val expiration = Date(System.currentTimeMillis() + TimeUnit.MINUTES.toMillis(expiryMinutes))
-
-        return Jwts.builder()
-            .subject(email)
-            .issuer(configurationService.getJwtIssuer())
-            .claim("provider", provider)
-            .claim("externalSubjectId", externalSubjectId)
-            .claim("token_type", "LINK")
-            .issuedAt(Date())
-            .expiration(expiration)
-            .signWith(tokenSigningKeyProvider.keyFor(TokenPurpose.LINK_TOKEN))
-            .compact()
-    }
-
     fun verifyAccessToken(token: String?): Claims?
     {
         if (token.isNullOrBlank())
@@ -204,8 +187,6 @@ class AuthenticationService @Inject constructor(
     }
 
     fun parseTokenClaims(token: String): Claims? = parseWithPurpose(token, TokenPurpose.USER_TOKEN)
-
-    fun parseLinkTokenClaims(token: String): Claims? = parseWithPurpose(token, TokenPurpose.LINK_TOKEN)
 
     private fun parseWithPurpose(token: String, purpose: TokenPurpose): Claims?
     {

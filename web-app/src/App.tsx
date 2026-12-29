@@ -17,7 +17,6 @@ import AppSessionExpired from "./app/app-session-expired/AppSessionExpired.tsx";
 import {NotificationProvider} from "./context/NotificationContext.tsx";
 import Home from "./app/home/Home.tsx";
 import OAuthCallback from "./app/authorization/oauth/oauth-callback/OAuthCallback.tsx";
-import OAuthLinkConfirm from "./app/authorization/oauth/oauth-link-confirm/OAuthLinkConfirm.tsx";
 import StepUpCompletion from "./app/authorization/step-up/StepUpCompletion.tsx";
 import StepUpModal from "./app/components/step-up/StepUpModal.tsx";
 import ThemeSync from "./app/components/ThemeSync.tsx";
@@ -105,9 +104,6 @@ const App: React.FC = () =>
 
                         <Route path="/oauth/callback"
                                element={<OAuthCallback/>}/>
-
-                        <Route path="/oauth/link-confirm"
-                               element={<OAuthLinkConfirm/>}/>
 
                         <Route path="/step-up-complete"
                                element={<StepUpCompletion/>}/>

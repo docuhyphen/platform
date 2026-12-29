@@ -87,18 +87,6 @@ data class TokenRefreshResponse(
 )
 
 @Serializable
-data class OAuthLinkConfirmRequest(
-    val linkToken: String? = null,
-    val password: String? = null,
-)
-
-@Serializable
-data class OAuthLinkConfirmResponse(
-    val accessToken: String,
-    val idToken: String,
-)
-
-@Serializable
 data class IdentityProviderLinkDto(
     val provider: String,
     val externalEmail: String,
@@ -573,14 +561,6 @@ data class OrganizationIdpConfigResponse(
     val requiredClaims: List<String> = emptyList(),
     val createdDate: String,
     val updatedDate: String,
-)
-
-@Serializable
-data class OrganizationIdpSecretRotationRunResponse(
-    val evaluated: Int,
-    val rotated: Int,
-    val failed: Int,
-    val skipped: Int = 0,
 )
 
 @Serializable
